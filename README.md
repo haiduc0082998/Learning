@@ -19,8 +19,9 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `nguvan-nl.js` | Ngữ văn: phiếu đọc hiểu văn bản nghị luận Đề 01 – 06 |
 | `nguvan-ts10.js` | Ngữ văn: đề minh họa tuyển sinh lớp 10 TP.HCM 2026 – 2027 và đáp án |
 | `hoa.js` | KHTN 9: Bài 18, đề ôn Chương VI, đề ôn cuối kì I (Lý + Hóa) có chấm bài; bảng hóa trị và gốc acid |
+| `khtn-dc.js` | KHTN 9: hệ thống kiến thức trọng tâm ôn tập cuối kì I (Bài 1 – 19) |
 
-Mười một file phải nằm cùng một thư mục.
+Mười hai file phải nằm cùng một thư mục.
 
 ## Ghi chú
 
