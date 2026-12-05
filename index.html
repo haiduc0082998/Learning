@@ -208,6 +208,26 @@ h2.lop{font:800 26px/1.2 "Be Vietnam Pro",sans-serif;margin:30px 0 4px;padding-b
 .mc h3{margin:0;font-size:16px}
 .mc .kt{font-size:15px}
 @media(max-width:720px){.memo{grid-template-columns:1fr}}
+.nvnav{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 26px}
+.nvnav a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px}
+.nvnav a:hover{background:var(--soft)}
+.nvnav b{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--board);color:var(--acc);font-size:13px}
+.nvsec{scroll-margin-top:130px;margin-bottom:44px;padding-top:6px}
+.nvh{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;border-top:2px solid var(--board);padding-top:16px;margin-bottom:6px}
+.nvh>span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--board);color:var(--acc);font:800 20px "Be Vietnam Pro"}
+.nvh h2{font-size:26px;margin:2px 0}
+.nvh3{font-size:15px;font-weight:700;color:var(--okInk);margin:20px 0 10px}
+.dang{display:grid;gap:10px}
+.nlk{border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:14px;scroll-margin-top:130px}
+.nlh{display:flex;justify-content:space-between;gap:12px;align-items:start}.nlh .st{flex:none}.nlh h3{margin:0 0 4px;font-size:18px}
+.nlb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.rub{width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 8px}
+.rub th,.rub td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.rub th{font-size:12.5px;color:var(--mut)}
+.rub .pt{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;color:var(--okInk)}
+.rub tr.tot td{border-bottom:0;font-weight:700}
+.wc{margin:-4px 0 8px;text-align:right}
+@media(max-width:720px){.nlb{grid-template-columns:1fr}}
 .nvln{font-size:26px}
 .nvtext{border:1px solid var(--line);border-radius:18px;padding:20px 24px}
 .nvtext>p{margin:0 0 12px;text-indent:1.5em;font-size:16.5px;line-height:1.75;max-width:75ch}
@@ -391,6 +411,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <script src="sgk-toan.js"></script>
 <script src="sgk-anh.js"></script>
 <script src="nguvan.js"></script>
+<script src="nguvan-pp.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -563,21 +584,47 @@ document.addEventListener('click',e=>{
 
 /* ================= NGỮ VĂN ================= */
 const NVK=window.NV_KT||[],NVP=window.NV_PHIEU||[],NVD=window.NV_DOCS||[];
+const NCT=window.NV_CAU_TRUC||{de:[],muc:[],thoiGian:[]},NDH=window.NV_DH_DANG||[],NNL=window.NV_NL||[],NLV=window.NV_LUYEN_VIET||[];
 const nvDe=NVD.filter(d=>d.kind==='Đề kiểm tra'),nvKn=NVD.filter(d=>d.kind!=='Đề kiểm tra');
-$('#ngu-van').innerHTML=`<div class="vh"><h1>Ngữ văn 9</h1><p>Kiến thức đọc hiểu và viết, phiếu đọc hiểu văn bản nghị luận, đề kiểm tra kèm hướng dẫn chấm và tài liệu kĩ năng viết.</p></div>
-<div class="enk"><div><b>${NVK.length}</b><span>kiến thức cần nhớ</span></div><div><b>${NVP.length}</b><span>phiếu đọc hiểu</span></div><div><b>${nvDe.length}</b><span>đề kiểm tra</span></div><div><b>${nvKn.length}</b><span>tài liệu kĩ năng</span></div></div>
-<h2>Phiếu đọc hiểu văn bản nghị luận</h2>
-<div class="tiles entiles">${NVP.map(p=>`<a class="tile entile" href="#${p.id}"><div class="ln nvln">Đề ${esc(p.n)}</div><div class="tb"><div class="eyebrow">${esc(p.au)} · ${p.q.length} câu</div><h3>${esc(p.t)}</h3></div></a>`).join('')}</div>
-<h2 style="margin-top:28px">Đề kiểm tra</h2>
-<div class="tiles entiles">${nvDe.map(d=>`<a class="tile" href="#${d.id}"><div class="tb"><div class="eyebrow">${esc(d.src)}</div><h3>${esc(d.t)}</h3><div class="tags">${d.tags.map(esc).join(' · ')}</div><span class="st ok">Có hướng dẫn chấm</span></div></a>`).join('')}</div>
-<h2 style="margin-top:28px">Kĩ năng viết</h2>
-<div class="tiles entiles">${nvKn.map(d=>`<a class="tile" href="#${d.id}"><div class="tb"><div class="eyebrow">${esc(d.kind)}</div><h3>${esc(d.t)}</h3><div class="tags">${esc(d.src)}</div></div></a>`).join('')}</div>
-<h2 style="margin-top:28px">Kiến thức cần nhớ</h2>
-<div class="memo">${NVK.map(k=>`<div class="mc s" id="${k.id}" data-cat="Ngữ văn · Kiến thức"><h3>${esc(k.t)}</h3><ul class="kt" style="margin-top:6px">${k.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="box ud" style="margin-top:10px"><div class="lbl2">Cách làm bài</div><p>${esc(k.tip)}</p></div></div>`).join('')}</div>`;
 const nvAns=(()=>{try{return JSON.parse(store.get('tlht-nvans')||'{}')}catch(e){return {}}})();
+const rubric=n=>`<table class="rub"><thead><tr><th>Tiêu chí</th><th>Điểm</th><th>Yêu cầu</th></tr></thead><tbody>${n.cham.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td class="pt">${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}<tr class="tot"><td>Tổng</td><td class="pt">${esc(n.tong)}</td><td></td></tr></tbody></table><p class="note">${esc(n.nguon)}</p>`;
+const KT_DH=['nv-kt-ptbd','nv-kt-tu-tu','nv-kt-nghi-luan','nv-kt-loi-dan','nv-kt-the-tho'];
+$('#ngu-van').innerHTML=`<div class="vh"><h1>Ngữ văn 9</h1><p>Chia theo bốn phần: Đọc hiểu, Văn nghị luận, Đề kiểm tra, Luyện tập. Mỗi phần có phương pháp giải và cấu trúc chấm điểm.</p></div>
+<nav class="nvnav" aria-label="Các phần Ngữ văn"><a href="#nv-doc-hieu"><b>1</b>Đọc hiểu</a><a href="#nv-nghi-luan"><b>2</b>Văn nghị luận</a><a href="#nv-de"><b>3</b>Đề kiểm tra</a><a href="#nv-luyen-tap"><b>4</b>Luyện tập</a></nav>
+
+<section class="nvsec" id="nv-doc-hieu"><div class="nvh"><span>1</span><div><h2>Đọc hiểu</h2><p class="lead">Chiếm 4 – 6 điểm. Mỗi dạng câu hỏi có cách nhận ra, cách trả lời và cách cho điểm.</p></div></div>
+<h3 class="nvh3">Phương pháp giải theo dạng câu hỏi</h3>
+<div class="dang">${NDH.map((d,i)=>`<details class="gr s" id="nv-dang-${i+1}" data-cat="Ngữ văn · Đọc hiểu"><summary><span><span class="eyebrow">Dạng ${i+1} · ${esc(d.nhan)}</span><b>${esc(d.t)}</b></span></summary>
+<div class="grb"><div><div class="lbl2">Phương pháp giải</div><ol class="lto">${d.cach.map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div><div><div class="box ud"><div class="lbl2">Cấu trúc chấm</div><p>${esc(d.cham)}</p></div><div class="box vd" style="margin-top:10px"><div class="lbl2">Ví dụ trong đề</div><p>${esc(d.vd)}</p></div></div></div></details>`).join('')}</div>
+<h3 class="nvh3">Kiến thức cần nhớ</h3>
+<div class="memo">${NVK.filter(k=>KT_DH.includes(k.id)).map(k=>`<div class="mc s" id="${k.id}" data-cat="Ngữ văn · Kiến thức"><h3>${esc(k.t)}</h3><ul class="kt" style="margin-top:6px">${k.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="box ud" style="margin-top:10px"><div class="lbl2">Cách làm bài</div><p>${esc(k.tip)}</p></div></div>`).join('')}</div></section>
+
+<section class="nvsec" id="nv-nghi-luan"><div class="nvh"><span>2</span><div><h2>Văn nghị luận</h2><p class="lead">Chiếm 4 – 6 điểm. Bốn kiểu bài thường gặp, mỗi kiểu có các bước làm, dàn ý và bảng chấm điểm.</p></div></div>
+${NNL.map(n=>`<article class="nlk s" id="${n.id}" data-cat="Ngữ văn · Văn nghị luận"><div class="nlh"><h3>${esc(n.t)}</h3><span class="st ok">${esc(n.tong)} điểm</span></div><p class="note" style="margin-top:0">Ví dụ đề: ${esc(n.vd)}</p>
+<div class="nlb"><div><div class="lbl2">Phương pháp giải</div><ol class="lto">${n.pp.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="lbl2">Dàn ý</div><ul class="kt">${n.dan.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${n.lien?`<p class="used2">Tài liệu chi tiết: <a href="#${n.lien}">Viết đoạn văn nghị luận về thơ</a></p>`:''}</div>
+<div><div class="lbl2">Cấu trúc chấm</div>${rubric(n)}</div></div></article>`).join('')}
+<h3 class="nvh3">Tài liệu kĩ năng viết</h3>
+<div class="tiles entiles">${nvKn.map(d=>`<a class="tile" href="#${d.id}"><div class="tb"><div class="eyebrow">${esc(d.kind)}</div><h3>${esc(d.t)}</h3><div class="tags">${esc(d.src)}</div></div></a>`).join('')}</div></section>
+
+<section class="nvsec" id="nv-de"><div class="nvh"><span>3</span><div><h2>Đề kiểm tra</h2><p class="lead">Cấu trúc chung của đề Ngữ văn 9 rút ra từ ma trận các đề trong sổ, cách phân bổ thời gian và các đề có hướng dẫn chấm.</p></div></div>
+<div class="nlb"><div><div class="lbl2">Cấu trúc đề</div><table class="rub"><tbody>${NCT.de.map(([a,b,c])=>`<tr><td><b>${esc(a)}</b></td><td class="pt">${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>
+<div class="lbl2">Mức độ nhận thức</div><table class="rub"><tbody>${NCT.muc.map(([a,b,c])=>`<tr><td><b>${esc(a)}</b></td><td class="pt">${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></div>
+<div><div class="lbl2">Phân bổ 90 phút (gợi ý)</div><table class="rub"><tbody>${NCT.thoiGian.map(([a,b])=>`<tr><td>${esc(a)}</td><td class="pt">${esc(b)}</td></tr>`).join('')}</tbody></table>
+<div class="box ud"><div class="lbl2">Lưu ý khi chấm</div><p>Đáp án mở: bài khác đáp án nhưng hợp lí vẫn được điểm; trình bày sơ sài không được điểm cao; trừ điểm lỗi chính tả, ngữ pháp; khuyến khích sáng tạo.</p></div></div></div>
+<h3 class="nvh3">Đề có hướng dẫn chấm</h3>
+<div class="tiles entiles">${nvDe.map(d=>`<a class="tile" href="#${d.id}"><div class="tb"><div class="eyebrow">${esc(d.src)}</div><h3>${esc(d.t)}</h3><div class="tags">${d.tags.map(esc).join(' · ')}</div><span class="st ok">Có hướng dẫn chấm</span></div></a>`).join('')}</div></section>
+
+<section class="nvsec" id="nv-luyen-tap"><div class="nvh"><span>4</span><div><h2>Luyện tập</h2><p class="lead">Phiếu đọc hiểu có ô trả lời và gợi ý; đề luyện viết có gợi ý ý chính và liên kết tới bảng chấm điểm.</p></div></div>
+<h3 class="nvh3">Phiếu đọc hiểu văn bản nghị luận</h3>
+<div class="tiles entiles">${NVP.map(p=>`<a class="tile entile" href="#${p.id}"><div class="ln nvln">Đề ${esc(p.n)}</div><div class="tb"><div class="eyebrow">${esc(p.au)} · ${p.q.length} câu</div><h3>${esc(p.t)}</h3></div></a>`).join('')}</div>
+<h3 class="nvh3">Luyện viết</h3>
+${NLV.map((l,i)=>{const n=NNL.find(x=>x.id===l.kieu);return `<section class="cau s" id="nv-lv-${i+1}" data-cat="Ngữ văn · Luyện viết"><div class="ch"><b>${i+1}</b><span>${esc(l.de)}<span class="note" style="display:block;font-weight:400;margin-top:2px">${esc(l.nguon)} · Kiểu bài: <a href="#${l.kieu}">${esc(n?n.t:'')}</a></span></span></div>
+<textarea class="nvta" data-k="lv-${i}" aria-label="Bài viết ${i+1}" placeholder="Lập dàn ý hoặc viết bài tại đây…">${esc(nvAns['lv-'+i]||'')}</textarea><div class="wc note" data-wc="lv-${i}"></div>
+<details class="qz"><summary>Gợi ý ý chính</summary><div class="dc"><ul class="kt">${l.y.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="note">Gợi ý do Claude soạn dựa trên hướng dẫn chấm; tự chấm bài theo bảng ở mục <a href="#${l.kieu}">cấu trúc chấm</a>.</p></div></details></section>`}).join('')}
+</section>`;
 $('main').insertAdjacentHTML('beforeend',NVP.map(p=>`<div class="view s detail" id="${p.id}" data-tab="ngu-van" data-cat="Ngữ văn · Phiếu đọc hiểu">
-<a class="back" href="#ngu-van">← Ngữ văn</a>
-<div class="dh"><div class="eyebrow">Phiếu đọc hiểu – Đề ${esc(p.n)} · Văn bản nghị luận</div><h1>${esc(p.t)}</h1><div class="tags">${esc(p.au)}</div></div>
+<a class="back" href="#nv-luyen-tap">← Luyện tập</a>
+<div class="dh"><div class="eyebrow">Phiếu đọc hiểu – Đề ${esc(p.n)} · Văn bản nghị luận</div><h1>${esc(p.t)}</h1><div class="tags">${esc(p.au)} · Xem <a href="#nv-doc-hieu">phương pháp giải đọc hiểu</a></div></div>
 <div class="nvtext"><div class="lbl2">Văn bản đọc hiểu</div>${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="nvsrc">(${esc(p.au)}, “${esc(p.t)}”, ${esc(p.src)})</p>
 <div class="box vd"><div class="lbl2">Chú thích</div><ul class="kt">${p.notes.map(n=>{const i=n.indexOf(':');return `<li><b>${esc(n.slice(0,i))}</b>${esc(n.slice(i))}</li>`}).join('')}</ul></div></div>
 <h2 class="lg">Câu hỏi</h2>
@@ -585,13 +632,15 @@ ${p.q.map(([q,a],i)=>`<section class="cau"><div class="ch"><b>${i+1}</b><span>${
 <textarea class="nvta" data-k="${p.id}-${i}" aria-label="Câu trả lời câu ${i+1}" placeholder="Viết câu trả lời của em…">${esc(nvAns[p.id+'-'+i]||'')}</textarea>
 <details class="qz"><summary>Gợi ý đáp án</summary><div class="dc"><p>${esc(a)}</p><p class="note">Gợi ý do Claude soạn, phiếu gốc không có đáp án; đối chiếu với thầy cô.</p></div></details></section>`).join('')}
 </div>`).join('')+NVD.map(d=>`<div class="view s detail" id="${d.id}" data-tab="ngu-van" data-cat="Ngữ văn · ${esc(d.kind)}">
-<a class="back" href="#ngu-van">← Ngữ văn</a>
+<a class="back" href="#${d.kind==='Đề kiểm tra'?'nv-de':'nv-nghi-luan'}">← ${d.kind==='Đề kiểm tra'?'Đề kiểm tra':'Văn nghị luận'}</a>
 <div class="dh"><div class="eyebrow">${esc(d.kind)} · ${esc(d.src)}</div><h1>${esc(d.t)}</h1><div class="tags">${d.tags.map(esc).join(' · ')}</div></div>
 ${d.matrix?`<details class="qz nvd"><summary>Ma trận và bảng đặc tả</summary><div class="doc">${d.matrix}</div></details>`:''}
 <div class="doc docmain">${d.de}</div>
 ${d.da?`<details class="qz nvd"><summary>Hướng dẫn chấm, đáp án</summary><div class="doc">${d.da}</div></details>`:''}
 </div>`).join(''));
-document.addEventListener('input',e=>{const t=e.target.closest('.nvta');if(!t)return;nvAns[t.dataset.k]=t.value;store.set('tlht-nvans',JSON.stringify(nvAns))});
+const wc=t=>{const n=(t.value.trim().match(/\S+/g)||[]).length;const el=document.querySelector(`[data-wc="${t.dataset.k}"]`);if(el)el.textContent=n?`${n} chữ`:''};
+document.querySelectorAll('.nvta[data-k^="lv-"]').forEach(wc);
+document.addEventListener('input',e=>{const t=e.target.closest('.nvta');if(!t)return;nvAns[t.dataset.k]=t.value;store.set('tlht-nvans',JSON.stringify(nvAns));wc(t)});
 
 /* ================= TABS ================= */
 const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NVD.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-chu','Ghi chú']];

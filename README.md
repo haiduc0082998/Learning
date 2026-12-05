@@ -14,8 +14,9 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `eng.js` | Từ vựng và ngữ pháp 13 bài IELTS Reading |
 | `sgk-anh.js` | 23 chủ điểm ngữ pháp Tiếng Anh THCS |
 | `nguvan.js` | Ngữ văn 9: kiến thức đọc hiểu – viết, 3 phiếu đọc hiểu, 3 đề kiểm tra kèm hướng dẫn chấm, tài liệu viết đoạn văn nghị luận về thơ |
+| `nguvan-pp.js` | Ngữ văn: cấu trúc đề, phương pháp giải 9 dạng câu đọc hiểu, 4 kiểu bài nghị luận kèm cấu trúc chấm, đề luyện viết |
 
-Sáu file phải nằm cùng một thư mục.
+Bảy file phải nằm cùng một thư mục.
 
 ## Ghi chú
 
