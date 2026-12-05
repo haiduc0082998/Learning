@@ -261,6 +261,39 @@ h2.lop{font:800 26px/1.2 "Be Vietnam Pro",sans-serif;margin:30px 0 4px;padding-b
 .hbr .bl{font-size:15px}
 .hnx{margin:4px 0 8px;font-size:15px;border-left:3px solid var(--acc);padding-left:10px}
 .sol2{font-family:"STIX Two Text",Georgia,serif;font-size:17px;line-height:1.8;white-space:pre-wrap}
+.ctool{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.ctbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
+#ctq{flex:1 1 280px;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.ctchips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+.chip.on{background:var(--board,#1c3528);color:#fff;border-color:transparent}
+.ctgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-top:8px;max-height:760px;overflow:auto;padding:2px}
+.ctc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.ctc[hidden]{display:none}
+.ctg{font-size:12.5px;color:var(--mut)}.cth h3{margin:2px 0 4px;font-size:16px}
+.cte{font-family:"STIX Two Text",Georgia,serif;font-size:21px;margin:4px 0 6px}
+.ctv{list-style:none;padding:0;margin:0;font-size:14px;line-height:1.5}.ctv span{color:var(--mut)}
+.ctcalc summary{cursor:pointer;font-weight:600;margin-top:8px;color:var(--accInk,#8a5a00)}
+.calc{display:grid;gap:8px;margin-top:8px}
+.ctl{display:flex;gap:8px;align-items:center;font-size:14px}.ctl select{flex:1;font:inherit;font-size:15px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cti{display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center}
+.cti span{font-family:"STIX Two Text",Georgia,serif;font-size:18px}.cti em{font-style:normal;font-size:13px;color:var(--mut)}
+.cti input{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
+.cti.tgt input{background:var(--tint);border-style:dashed}
+.cto{display:block;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px}
+.cto.ok{background:var(--tint)}.cto.ok b{font-size:22px;font-family:"STIX Two Text",Georgia,serif}.cto.bad{color:light-dark(#9b1c1c,#ff9b9b)}
+.ctdv{margin-top:14px}.ctdv summary{cursor:pointer;font-weight:600}
+.dvrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.dvrow input,.dvrow select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.dvrow input{width:9em}#dvo{font-family:"STIX Two Text",Georgia,serif;font-size:20px}
+.lop6{background:#1e4634}.lop7{background:#2b3f6b}.lop8{background:#5a2e4c}.lop9{background:#1e3346}
+.phet{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#2b6cb0 10%,transparent);font-size:14px}
+.phk{font-size:12px;color:var(--mut)}.phb{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.btn.sm{padding:6px 12px;font-size:13.5px;min-height:36px}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.nlb>*{min-width:0}#dvs{max-width:100%}.scroll{overflow-x:auto;max-width:100%}
+.phframe{margin-top:8px}.phframe iframe{width:100%;aspect-ratio:16/10;border:0;border-radius:12px;background:#000}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
+.phcard .phet{margin-top:0}
 /* bài học */
 .lesson{border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .lh{padding:24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
@@ -439,6 +472,11 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <script src="nguvan-nl.js"></script>
 <script src="hoa.js"></script>
 <script src="khtn-dc.js"></script>
+<script src="khtn-6.js"></script>
+<script src="khtn-7.js"></script>
+<script src="khtn-8.js"></script>
+<script src="khtn-9.js"></script>
+<script src="congthuc.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -687,12 +725,12 @@ document.addEventListener('input',e=>{const t=e.target.closest('.nvta');if(!t)re
 /* ================= HÓA HỌC ================= */
 const HOA=window.HOA||[];
 const eqh=s=>esc(s).replace(/→\(([^)]*)\)/g,'<span class="arr">→<sup>$1</sup></span>');
-$('#hoa-hoc').innerHTML=`<div class="vh"><h1>Khoa học tự nhiên 9</h1><p>Hóa học và Vật lí: lý thuyết từng bài, phương trình, công thức, đề ôn và bài tập có nhận xét bài làm của bạn. Bảng hóa trị ở cuối trang.</p></div>
+$('#hoa-hoc').innerHTML=`<div class="vh"><h1>Khoa học tự nhiên 9</h1><p>Tra và tính nhanh công thức, lý thuyết từng bài lớp 6 – 9 kèm mô phỏng PhET, đề ôn và bài tập có nhận xét bài làm của bạn. Bảng hóa trị ở cuối trang.</p></div>
 <div class="tiles entiles">${window.KHTN_DC?`<a class="tile entile" href="#khtn-de-cuong"><div class="ln hoaln" style="background:#2d3b1e">Đề cương</div><div class="tb"><div class="eyebrow">Ôn tập cuối kì I · Bài 1 – 19 · công thức</div><h3>${esc(KHTN_DC.t)}</h3></div></a>`:""}${HOA.map(b=>{const c={};b.bt.forEach(x=>c[x.kq]=(c[x.kq]||0)+1);return `<a class="tile entile" href="#${b.id}"><div class="ln hoaln">${esc(b.lab||"Bài "+b.n)}</div><div class="tb"><div class="eyebrow">${esc(b.kind||"Bài học")} · ${b.bt.length} câu · đúng ${c.dung||0}, cần sửa ${(c.thieu||0)+(c.sai||0)}, chưa làm ${c.chua||0}</div><h3>${esc(b.t)}</h3></div></a>`}).join('')}</div>
 <h2 style="margin-top:28px">Phương pháp giải bài tập tính theo phương trình hóa học</h2>
 <div class="nlb"><div><ol class="lto">${(HOA[0]?HOA[0].pp:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
 <div><table class="rub"><thead><tr><th>Đại lượng</th><th>Công thức</th></tr></thead><tbody>${(HOA[0]?HOA[0].ct:[]).map(([a,b])=>`<tr><td>${esc(a)}</td><td class="m">${esc(b)}</td></tr>`).join('')}</tbody></table></div></div>
-${(()=>{const B=window.HOA_BANG;if(!B)return '';const T=(h,rows)=>`<table class="rub"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;return `<section class="s" id="hoa-bang-hoa-tri" data-cat="KHTN · Tra cứu"><h2 style="margin-top:32px">Bảng hóa trị và gốc acid thường gặp</h2>
+${(()=>{const B=window.HOA_BANG;if(!B)return '';const T=(h,rows)=>`<div class="scroll"><table class="rub"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;return `<section class="s" id="hoa-bang-hoa-tri" data-cat="KHTN · Tra cứu"><h2 style="margin-top:32px">Bảng hóa trị và gốc acid thường gặp</h2>
 <div class="nlb"><div><h3 class="nvh3">1. Hóa trị nguyên tố</h3>${T(['Nguyên tố','KHHH','Hóa trị'],B.nt)}<ul class="kt">${B.nho.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
 <div><h3 class="nvh3">2. Hóa trị nhóm nguyên tử</h3>${T(['Nhóm','Tên gọi','HT'],B.nhom)}<h3 class="nvh3">4. Một số gốc acid khác</h3>${T(['Acid','Tên acid','Gốc','Tên gốc','HT'],B.khac)}</div></div>
 <h3 class="nvh3">3. Oxide acid – acid tương ứng – gốc acid</h3><div class="scroll">${T(['Oxide acid','Tên oxide','Acid','Tên acid','Gốc acid','Tên gốc acid','HT'],B.oxit)}</div>
@@ -723,8 +761,55 @@ ${x.nx?`<p class="hnx">${esc(x.nx)}</p>`:''}
 <details class="qz"><summary>Đáp án chuẩn</summary><div class="dc"><div class="sol2">${x.da.split('\n').map(l=>`<div>${eqh(l)}</div>`).join('')}</div></div></details></article>`).join('')}
 <p class="note">Đáp án và nhận xét do Claude soạn, đối chiếu lại với thầy cô.</p></section></div>`}).join(''));
 
+/* ================= KHTN: CÔNG THỨC · LÝ THUYẾT 6–9 · PHET ================= */
+{const CT=window.CONG_THUC||[],LT=(window.KHTN_LT||[]).sort((a,b)=>a.lop-b.lop),PH=window.PHET||{},DV=window.DOI_DV||[];
+const EMB=!/claude/i.test(location.hostname);
+const phUrl=id=>`https://phet.colorado.edu/sims/html/${id}/latest/${id}_all.html?locale=vi`;
+const phBox=id=>PH[id]?`<div class="phet"><span class="phk">Mô phỏng PhET</span><b>${esc(PH[id])}</b><span class="phb">${EMB?`<button type="button" class="btn sm" data-phet="${id}">Mở tại đây</button>`:''}<a class="btn sm ghost" href="${phUrl(id)}" target="_blank" rel="noopener">Mở trong tab mới ↗</a></span></div>`:'';
+const ctCard=f=>`<article class="ctc s" data-cat="KHTN · Công thức" data-g="${esc(f.g)}" data-f="${esc(foldStr(f.t+' '+f.k+' '+f.e+' '+f.g))}">
+<div class="cth"><span class="ctg">${esc(f.g)} · lớp ${esc(f.lop)}</span><h3>${esc(f.t)}</h3></div><div class="cte">${esc(f.e)}</div>
+<ul class="ctv">${f.v.map(x=>`<li><b>${esc(x[1])}</b> ${esc(x[2])} <span>(${esc(x[3])})</span></li>`).join('')}</ul>${f.nt?`<p class="note">${esc(f.nt)}</p>`:''}
+<details class="ctcalc" data-id="${f.id}"><summary>Tính nhanh</summary><div class="calc"><label class="ctl">Cần tìm <select class="cts">${f.v.map(x=>`<option value="${x[0]}">${esc(x[1])} – ${esc(x[2])}</option>`).join('')}</select></label>
+${f.v.map(x=>`<label class="cti" data-k="${x[0]}"><span>${esc(x[1])}</span><input inputmode="decimal" autocomplete="off" placeholder="${esc(x[2])}"><em>${esc(x[3])}</em></label>`).join('')}
+<output class="cto">Nhập các đại lượng đã biết.</output></div></details></article>`;
+const nBai=LT.reduce((s,g)=>s+g.ch.reduce((a,c)=>a+c.b.length,0),0);
+const simsUse={};LT.forEach(g=>g.ch.forEach(c=>c.b.forEach(b=>{if(b.s)(simsUse[b.s]=simsUse[b.s]||[]).push([g.lop,b.n])})));
+$('#hoa-hoc .vh').insertAdjacentHTML('afterend',`<section class="ctool" id="khtn-cong-thuc"><div class="cthead"><div><h2>Tra cứu và tính nhanh công thức</h2><p class="note">${CT.length} công thức Lý – Hóa – Sinh. Gõ tên đại lượng, mở “Tính nhanh”, nhập các số đã biết là ra kết quả. Có thể nhập 3e8, 0,2e-6.</p></div></div>
+<div class="ctbar"><input id="ctq" type="search" placeholder="Gõ: vận tốc, gia tốc, áp suất, nồng độ, điện trở…" aria-label="Tìm công thức"><div class="ctchips" role="group" aria-label="Lọc theo môn">${['Tất cả','Vật lí','Hóa học','Sinh học'].map((g,i)=>`<button type="button" class="chip${i?'':' on'}" data-g="${g}">${g}</button>`).join('')}</div></div>
+<p class="note" id="ctn"></p><div class="ctgrid" id="ctlist">${CT.map(ctCard).join('')}</div>
+<details class="ctdv"><summary>Đổi đơn vị nhanh</summary><div class="dvrow"><input id="dvx" inputmode="decimal" value="1" aria-label="Giá trị"><select id="dvs">${DV.map((d,i)=>`<option value="${i}">${esc(d[0])}: ${esc(d[1])} → ${esc(d[2])}</option>`).join('')}</select><output id="dvo"></output></div></details></section>
+<h2 style="margin-top:32px">Lý thuyết KHTN theo từng bài (lớp 6 – 9)</h2><p class="note">Theo SGK Kết nối tri thức với cuộc sống · ${nBai} bài · tóm tắt do Claude soạn, đối chiếu với SGK và thầy cô.</p>
+<div class="tiles entiles">${LT.map(g=>{const n=g.ch.reduce((a,c)=>a+c.b.length,0),s=g.ch.reduce((a,c)=>a+c.b.filter(b=>b.s).length,0);return `<a class="tile entile" href="#khtn-lop-${g.lop}"><div class="ln hoaln lop${g.lop}">Lớp ${g.lop}</div><div class="tb"><div class="eyebrow">${n} bài · ${g.ch.length} chương · ${s} bài có mô phỏng</div><h3>KHTN ${g.lop}</h3></div></a>`}).join('')}</div>
+<h2 style="margin-top:32px">Phòng mô phỏng PhET</h2><p class="note">Mô phỏng tương tác miễn phí của ĐH Colorado Boulder (có tiếng Việt). ${EMB?'Bấm “Mở tại đây” để chạy ngay trong trang.':'Khi xem trong Claude, mô phỏng mở ở tab mới; mở bản file hoặc GitHub để chạy ngay trong trang.'}</p>
+<div class="phgrid">${Object.keys(simsUse).map(id=>`<div class="phcard">${phBox(id)}<p class="note">Dùng cho: ${simsUse[id].map(([l,n])=>`<a href="#khtn-l${l}-b${n}">KHTN ${l} – Bài ${n}</a>`).join(', ')}</p></div>`).join('')}</div>`);
+$('main').insertAdjacentHTML('beforeend',LT.map(g=>`<div class="view s detail" id="khtn-lop-${g.lop}" data-tab="hoa-hoc" data-cat="KHTN ${g.lop}">
+<a class="back" href="#hoa-hoc">← KHTN</a>
+<div class="dh"><div class="eyebrow">Khoa học tự nhiên ${g.lop} · Kết nối tri thức với cuộc sống</div><h1>Lý thuyết KHTN ${g.lop} theo từng bài</h1><p class="note" style="margin-top:6px">Mỗi bài: ý chính, công thức (nếu có) và mô phỏng PhET phù hợp. Công thức có thể <a href="#khtn-cong-thuc">tính nhanh tại đây</a>.${g.lop===9?' Ôn cuối kì I: <a href="#khtn-de-cuong">đề cương</a> · <a href="#khtn-on-cki1">đề ôn</a>.':''}</p></div>
+<nav class="nvnav">${g.ch.map((c,i)=>`<a href="#khtn-l${g.lop}-c${i}"><b>${i+1}</b>${esc(c.t.replace(/^Chương [IVX]+\.\s*/,''))}</a>`).join('')}</nav>
+${g.ch.map((c,i)=>`<section class="nvsec" id="khtn-l${g.lop}-c${i}"><div class="nvh"><span>${i+1}</span><div><h2>${esc(c.t)}</h2></div></div>
+<div class="memo">${c.b.map(b=>`<div class="mc s" id="khtn-l${g.lop}-b${b.n}" data-cat="KHTN ${g.lop} · Bài ${b.n}"><h3>Bài ${b.n}. ${esc(b.t)}</h3><ul class="kt" style="margin-top:6px">${b.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.c?`<div class="eqs">${b.c.map(e=>`<div class="eq">${eqh(e)}</div>`).join('')}</div>`:''}${phBox(b.s)}${g.lop===9&&b.n===18?'<p class="note"><a href="#hoa-bai-18">Bài chi tiết + bài tập có chấm →</a></p>':''}${g.lop===9&&b.n===19?'<p class="note"><a href="#hoa-de-on-c6">Đề ôn chương VI →</a></p>':''}</div>`).join('')}</div></section>`).join('')}
+</div>`).join(''));
+/* công thức: lọc + tính */
+let ctG='Tất cả';const ctF=()=>{const q=foldStr($('#ctq').value.trim());let n=0;document.querySelectorAll('#ctlist .ctc').forEach(c=>{const ok=(ctG==='Tất cả'||c.dataset.g===ctG)&&(!q||c.dataset.f.includes(q));c.hidden=!ok;n+=ok});$('#ctn').textContent=q||ctG!=='Tất cả'?`${n} công thức phù hợp`:'';};
+$('#ctq').addEventListener('input',ctF);
+document.querySelectorAll('.ctchips .chip').forEach(b=>b.addEventListener('click',()=>{ctG=b.dataset.g;document.querySelectorAll('.ctchips .chip').forEach(x=>x.classList.toggle('on',x===b));ctF()}));
+const num=s=>{s=(s||'').trim().replace(/\s/g,'').replace(/,/g,'.').replace(/[·×x\*]10\^?/i,'e').replace(/−/g,'-');if(!s)return NaN;const v=Number(s);return isFinite(v)?v:NaN};
+const fmt=v=>{if(!isFinite(v))return '—';const a=Math.abs(v);if(a!==0&&(a>=1e7||a<1e-3)){const[m,e]=v.toExponential(3).split('e');return `${(+m).toLocaleString('vi-VN')}·10${(+e).toString().replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`}return (+v.toPrecision(6)).toLocaleString('vi-VN',{maximumFractionDigits:6})};
+const DEG=Math.PI/180;
+const calc=d=>{const f=CT.find(x=>x.id===d.dataset.id);if(!f)return;const t=d.querySelector('.cts').value,ks=f.v.map(x=>x[0]);const vals={};let miss=[];
+d.querySelectorAll('.cti').forEach(l=>{const k=l.dataset.k,inp=l.querySelector('input');l.classList.toggle('tgt',k===t);inp.disabled=k===t;if(k===t)return;const v=num(inp.value);vals[k]=v;if(isNaN(v))miss.push(f.v.find(x=>x[0]===k)[1])});
+const o=d.querySelector('.cto');if(miss.length){o.innerHTML=`Còn thiếu: ${miss.map(esc).join(', ')}`;o.className='cto';return}
+let r;try{r=new Function('DEG',...ks,'return '+f.s[t])(DEG,...ks.map(k=>vals[k]))}catch(e){r=NaN}
+const tv=f.v.find(x=>x[0]===t);if(!isFinite(r)){o.innerHTML='Không tính được với các số này (kiểm tra lại dữ kiện, ví dụ chia cho 0 hoặc sin > 1).';o.className='cto bad';return}
+d.querySelector(`.cti[data-k="${t}"] input`).value='';o.innerHTML=`<span>${esc(tv[1])} =</span> <b>${fmt(r)}</b> <span>${esc(tv[3])}</span>`;o.className='cto ok'};
+document.querySelectorAll('.ctcalc').forEach(d=>{d.addEventListener('input',()=>calc(d));d.querySelector('.cts').addEventListener('change',()=>calc(d));d.addEventListener('toggle',()=>{if(d.open)calc(d)})});
+const dvC=()=>{const d=DV[+$('#dvs').value],v=num($('#dvx').value);$('#dvo').textContent=isNaN(v)?'—':`= ${fmt(v*d[3])} ${d[2]}`};$('#dvx').addEventListener('input',dvC);$('#dvs').addEventListener('change',dvC);dvC();
+/* PhET nhúng */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-phet]');if(!b)return;const box=b.closest('.phet'),nx=box.nextElementSibling;if(nx&&nx.classList.contains('phframe')){nx.remove();b.textContent='Mở tại đây';return}const id=b.dataset.phet;box.insertAdjacentHTML('afterend',`<div class="phframe"><iframe src="${phUrl(id)}" title="${esc(PH[id])}" allowfullscreen loading="lazy"></iframe><p class="note">Khung trống? Bấm “Mở trong tab mới”. Mô phỏng cần kết nối mạng.</p></div>`);b.textContent='Đóng mô phỏng'});
+window.KHTN_NBAI=nBai;}
+
 /* ================= TABS ================= */
-const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',HOA.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-chu','Ghi chú']];
+const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',(window.KHTN_NBAI||0)+HOA.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-chu','Ghi chú']];
 $('#tabs').innerHTML=TABS.map(([id,t,n])=>`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`).join('');
 
 /* ================= TỔNG QUAN ================= */

@@ -20,10 +20,15 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `nguvan-ts10.js` | Ngữ văn: đề minh họa tuyển sinh lớp 10 TP.HCM 2026 – 2027 và đáp án |
 | `hoa.js` | KHTN 9: Bài 18, đề ôn Chương VI, đề ôn cuối kì I (Lý + Hóa) có chấm bài; bảng hóa trị và gốc acid |
 | `khtn-dc.js` | KHTN 9: hệ thống kiến thức trọng tâm ôn tập cuối kì I (Bài 1 – 19) |
+| `khtn-6.js` … `khtn-9.js` | KHTN 6 – 9 (Kết nối tri thức): lý thuyết từng bài, công thức, mô phỏng PhET |
+| `congthuc.js` | Tra cứu và tính nhanh 56 công thức Lý – Hóa – Sinh, đổi đơn vị, danh mục mô phỏng PhET |
 
-Mười hai file phải nằm cùng một thư mục.
+Mười bảy file phải nằm cùng một thư mục.
 
 ## Ghi chú
 
 - Ảnh, ghi chú và bản ghi chữ được lưu trong trình duyệt của từng máy.
 - Chức năng chuyển giọng nói thành chữ chỉ chạy trên bản online tại claude.ai.
+
+
+**Mô phỏng PhET** (phet.colorado.edu) chạy ngay trong trang khi mở bằng trình duyệt hoặc GitHub Pages; trong khung xem của Claude thì mở ở tab mới.
