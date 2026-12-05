@@ -51,16 +51,23 @@ const isKey=q=>/^[A-Z]{14}-[A-Z]{10}-[A-Z]$/.test(q);
 const looksSmiles=q=>!/\s/.test(q)&&/[=#()\[\]@\/\\]/.test(q)&&!looksF(q);
 
 /* ---------- an toàn ---------- */
-const HZ=/(trinitro|tetranitro|hexanitro|pentanitro|nitroglycer|glyceryl trinitrate|nitrocellulose|pentaerythritol tetranitrate|\bpetn\b|\brdx\b|\bhmx\b|\btnt\b|hexogen|octogen|cyclotrimethylenetrinitramine|cyclotetramethylene|\btatp\b|triacetone triperoxide|hexamethylene triperoxide|\bhmtd\b|\bazide\b|fulminate|picric|styphnate|tetryl|\bcl-20\b|hexanitrohexaazaisowurtzitane|ammonium perchlorate|nitrogen triiodide|\bsarin\b|\bsoman\b|\btabun\b|cyclosarin|\bvx\b|novichok|\bmustard gas\b|sulfur mustard|nitrogen mustard|bis\(2-chloroethyl\) sulfide|lewisite|phosgene|diphosgene|chloropicrin|cyanogen chloride|methylphosphonofluorid|phosphonofluoridate|ricin|saxitoxin|tetrodotoxin|botulinum|\bc-?4\b|semtex)/i;
-function hazard(r){if(!r)return false;const t=[r.name,r.name_vi,r.iupac].filter(Boolean).join(' ');if(HZ.test(t))return true;
- const s=(r.identifiers&&(r.identifiers.isomeric_smiles||r.identifiers.canonical_smiles))||'';if(!s)return false;
+const HZX=/(trinitro|tetranitro|hexanitro|pentanitro|nitroglycer|glyceryl trinitrate|nitrocellulose|pentaerythritol tetranitrate|\bpetn\b|\brdx\b|\bhmx\b|\btnt\b|hexogen|octogen|cyclotrimethylenetrinitramine|cyclotetramethylene|\btatp\b|triacetone triperoxide|hexamethylene triperoxide|\bhmtd\b|\bazide\b|fulminate|picric|styphnate|tetryl|\bcl-20\b|hexanitrohexaazaisowurtzitane|ammonium perchlorate|nitrogen triiodide|\bc-?4\b|semtex)/i;
+const HZC=/(\bsarin\b|\bsoman\b|\btabun\b|cyclosarin|\bvx\b|novichok|\bmustard gas\b|sulfur mustard|nitrogen mustard|bis\(2-chloroethyl\) sulfide|lewisite|phosgene|diphosgene|chloropicrin|cyanogen chloride|methylphosphonofluorid|phosphonofluoridate|ricin|saxitoxin|tetrodotoxin|botulinum)/i;
+// trả về 'cw' (chất độc chiến tranh/độc tố – luôn chặn), 'expl' (chất nổ – mở được ở chế độ thử nghiệm) hoặc false
+function hazard(r){if(!r)return false;const t=[r.name,r.name_vi,r.iupac].filter(Boolean).join(' ');if(HZC.test(t))return'cw';
+ const s=(r.identifiers&&(r.identifiers.isomeric_smiles||r.identifiers.canonical_smiles))||'';
+ if(s&&/P/.test(s)&&/F/.test(s)&&/P\(=O\)|P\(=S\)|=P/.test(s)&&/P\(F\)|FP|P[^.]*F\)/.test(s))return'cw';// fluorophosphonate
+ if(HZX.test(t))return'expl';if(!s)return false;
  const nitro=(s.match(/\[N\+\]\(=O\)\[O-\]|\[N\+\]\(\[O-\]\)=O|N\(=O\)=O|\[O-\]\[N\+\]\(=O\)/g)||[]).length;
- if(nitro>=3&&/C|c/.test(s))return true;// hợp chất hữu cơ đa nitro
- if(/N=\[N\+\]=\[N-\]|\[N-\]=\[N\+\]=N|\[N-\]=\[N\+\]=\[N-\]/.test(s))return true;// azide
- if(/\[C-\]#\[N\+\]\[O-\]/.test(s))return true;// fulminate
- if(/P/.test(s)&&/F/.test(s)&&/P\(=O\)|P\(=S\)|=P/.test(s)&&/P\(F\)|FP|P[^.]*F\)/.test(s))return true;// fluorophosphonate
+ if(nitro>=3&&/C|c/.test(s))return'expl';// hợp chất hữu cơ đa nitro
+ if(/N=\[N\+\]=\[N-\]|\[N-\]=\[N\+\]=N|\[N-\]=\[N\+\]=\[N-\]/.test(s))return'expl';// azide
+ if(/\[C-\]#\[N\+\]\[O-\]/.test(s))return'expl';// fulminate
  return false}
+let LAB=false;try{LAB=localStorage.getItem('tlht-chem-lab')==='1'}catch(e){}
+const blocked=r=>{const k=hazard(r);return k==='cw'||(k==='expl'&&!LAB)};
 const HZMSG='Chất này thuộc nhóm chất nổ hoặc chất độc chiến tranh/độc chất cực mạnh. Trang chỉ hiện thông tin định danh và phân loại nguy hiểm; không hiển thị cấu trúc, không lưu và không dùng trong trò ghép.';
+const HZLAB='Chế độ thử nghiệm: đây là <b>chất nổ</b>. Trang cho xem cấu trúc, lưu và ghép để học, nhưng không có và sẽ không có bất kì hướng dẫn điều chế, bảo quản hay sử dụng nào. Ngoài đời chỉ phòng thí nghiệm được cấp phép mới được động vào.';
+const HZCW='Chất độc chiến tranh hoặc độc tố cực mạnh: luôn chỉ hiện thông tin định danh, kể cả ở chế độ thử nghiệm.';
 
 /* ---------- dữ liệu nội bộ ---------- */
 const LOCAL=DBD.records.map(r=>{const a=r.entity_type==='polymer'?null:parseF(r.formula);return Object.assign({},r,{_src:'local',_a:a,_sig:sig(a),_f:fold([r.name,r.name_vi,r.formula,r.formula_display,(r.classification||[]).join(' '),((r.educational||{}).tags||[]).join(' ')].join(' | '))})});
@@ -117,7 +124,7 @@ function fromPC(p){const cid=N(p.CID);if(!cid)return null;const smi=p.SMILES||p.
   identifiers:{pubchem_cid:cid,canonical_smiles:can,isomeric_smiles:smi,inchi:p.InChI,inchikey:p.InChIKey},properties:{molecular_weight:p.MolecularWeight,formal_charge:p.Charge,heavy_atom_count:p.HeavyAtomCount},
   source:{provider:'PubChem',verified:'pubchem',retrieved_at:new Date().toISOString(),source_url:'https://pubchem.ncbi.nlm.nih.gov/compound/'+cid}},'pubchem')}
 async function pcProps(sel,extra=''){let j;try{j=await pcFetch(`${sel}/property/${PROPS}/JSON${extra}`)}catch(e){if(e.kind!=='bad')throw e;j=await pcFetch(`${sel}/property/${PROPS_OLD}/JSON${extra}`)}
- const L=((j||{}).PropertyTable||{}).Properties||[];const out=L.map(fromPC).filter(Boolean);for(const r of out)if(!hazard(r))await IDB.put('records',strip(r));return out}
+ const L=((j||{}).PropertyTable||{}).Properties||[];const out=L.map(fromPC).filter(Boolean);for(const r of out)if(hazard(r)!=='cw')await IDB.put('records',strip(r));return out}
 const strip=r=>{const o=Object.assign({},r);delete o._a;delete o._sig;delete o._src;delete o._f;return o};
 const enc=encodeURIComponent;
 const pc={
@@ -190,6 +197,7 @@ const css=`
 .klab{font-size:12.5px;color:var(--mut);margin:6px 0 0}
 .kwarn{padding:10px 14px;border-radius:12px;background:#c0392b1f;border:1px solid #c0392b55;margin:10px 0;font-size:14.5px}
 .ksafe{padding:8px 12px;border-radius:10px;background:#e8b74026;font-size:14px;margin:8px 0}
+.labtg{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:10px 14px;border-radius:12px;border:1px dashed #c0392b88;margin:10px 0;cursor:pointer}.labtg input{margin-top:4px;accent-color:#c0392b}
 .kbtns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
 .kghs ul{margin:6px 0;padding-left:20px;font-size:14px}
 .ksec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:22px}.ksec h3{margin:0}
@@ -228,6 +236,7 @@ $('main').insertAdjacentHTML('beforeend',`<div class="view s detail" id="kho-hoa
 <div class="dh"><div class="eyebrow">Kho kiến thức hóa học · dữ liệu nội bộ + PubChem</div><h1>Kho hóa chất</h1>
 <p class="note" style="margin-top:6px">Gõ tên (Việt hoặc Anh), công thức (H2SO4), số CID, InChIKey hoặc SMILES. Trang tìm theo thứ tự: <b>${nLocal} chất nội bộ</b> → các chất đã tra trước đó → <b>PubChem</b> (cơ sở dữ liệu hóa học mở của Thư viện Y khoa Quốc gia Hoa Kỳ, cần mạng). PubChem dùng tên tiếng Anh.</p></div>
 <div id="kho-net" class="kho-net" ${inClaude?'':'hidden'}>${inClaude?'Bạn đang xem trong Claude: trình xem chặn kết nối tới trang khác nên <b>chưa tra được PubChem</b> ở đây. Dữ liệu nội bộ, kho đã lưu và trò ghép vẫn chạy. Mở bản file <b>so-on-tap.html</b> hoặc trang GitHub Pages để tra trực tuyến.':''}</div>
+<label class="labtg"><input type="checkbox" class="labck" ${LAB?'checked':''}> <b>Chế độ thử nghiệm</b> – cho phép cả chất nổ hiện ra, lưu và ghép (chỉ để học; chất độc chiến tranh vẫn bị chặn)</label>
 <form class="kho-s" id="kho-f" role="search"><input id="kho-q" type="search" placeholder="vd: caffeine, muối ăn, C6H12O6, 2244…" autocomplete="off" aria-label="Tìm hóa chất"><button class="btn" type="submit">Tìm (cả PubChem)</button></form>
 <div class="kho-st" id="kho-st" aria-live="polite"></div>
 <div class="cbl" id="kho-r"></div>
@@ -265,13 +274,13 @@ async function drawSaved(){const L=await savedList();$('#kho-sn').textContent=L.
 
 async function openRec(id,scroll=true){let r;try{r=await findById(id)}catch(e){$('#kho-ct').innerHTML=`<div class="kct"><p>${netMsg(e)}</p></div>`;return}
  if(!r){$('#kho-ct').innerHTML='<div class="kct"><p>Không tìm thấy bản ghi.</p></div>';return}
- cur=r;const hz=hazard(r);const I=r.identifiers,P=r.properties,E=r.educational,SR=r.source;const isSaved=!!(await IDB.get('saved',r.id));
+ cur=r;const hk=hazard(r),hz=blocked(r);const I=r.identifiers,P=r.properties,E=r.educational,SR=r.source;const isSaved=!!(await IDB.get('saved',r.id));
  const smi=I.isomeric_smiles||I.canonical_smiles||(r.polymer&&r.polymer.monomer_smiles);
  const row=(k,v)=>v==null||v===''?'':`<dt>${k}</dt><dd>${v}</dd>`;
  const ver={'rdkit-computed':'tính bằng RDKit từ SMILES do Sổ ôn tập soạn','curated':'do Sổ ôn tập soạn','pubchem':'lấy trực tiếp từ PubChem','unverified':'chưa xác minh'}[SR.verified]||SR.verified||'';
  $('#kho-ct').innerHTML=`<article class="kct" id="kho-card">
  <h2>${esc(r.name_vi||r.name)} <span style="font-weight:600">· ${fDisp(r)}</span></h2><p class="sub">${esc(r.name)}${r.iupac&&r.iupac!==r.name?' · IUPAC: '+esc(r.iupac):''}</p>
- ${hz?`<div class="kwarn">⚠ ${HZMSG}</div>`:''}
+ ${hk==='cw'?`<div class="kwarn">⚠ ${HZCW}</div>`:hz?`<div class="kwarn">⚠ ${HZMSG} Bật <b>Chế độ thử nghiệm</b> ở đầu trang để xem cấu trúc.</div>`:hk?`<div class="kwarn">⚠ ${HZLAB}</div>`:''}
  ${E.safety?`<div class="ksafe">⚠ ${esc(E.safety)}</div>`:''}
  <div class="kgrid"><div>
  ${E.description?`<p style="margin-top:0">${esc(E.description)}</p>`:''}
@@ -285,7 +294,7 @@ async function openRec(id,scroll=true){let r;try{r=await findById(id)}catch(e){$
  if(!hz&&smi)draw2D($('#k2d'),smi);
  if(scroll)requestAnimationFrame(()=>$('#kho-card').scrollIntoView({block:'start',behavior:'smooth'}))}
 
-async function save(r,extra={}){if(!r||hazard(r))return false;const o=strip(Object.assign({},r,extra,{saved_at:new Date().toISOString()}));const ok=clean(o,'saved');if(!ok)return false;await IDB.put('saved',strip(ok));return true}
+async function save(r,extra={}){if(!r||blocked(r))return false;const o=strip(Object.assign({},r,extra,{saved_at:new Date().toISOString()}));const ok=clean(o,'saved');if(!ok)return false;await IDB.put('saved',strip(ok));return true}
 
 $('#kho-f').addEventListener('submit',e=>{e.preventDefault();doSearch($('#kho-q').value,{force:true})});
 $('#kho-q').addEventListener('input',()=>{clearTimeout(tLocal);tLocal=setTimeout(()=>doSearch($('#kho-q').value),180)});
@@ -310,19 +319,20 @@ $('#kho-hoa-chat').addEventListener('click',async e=>{
 $('#kho-imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>5e6)return st('Tệp quá lớn (tối đa 5 MB).');
  let j;try{j=JSON.parse(await f.text())}catch(er){return st('Tệp không phải JSON hợp lệ.')}
  const L=Array.isArray(j)?j:(j&&Array.isArray(j.records)?j.records:null);if(!L)return st('Không thấy danh sách “records” trong tệp.');
- let ok=0,bad=0,hz=0;for(const x of L.slice(0,2000)){const r=clean(x,'saved');if(!r){bad++;continue}if(hazard(r)){hz++;continue}await IDB.put('saved',strip(r));ok++}
+ let ok=0,bad=0,hz=0;for(const x of L.slice(0,2000)){const r=clean(x,'saved');if(!r){bad++;continue}if(blocked(r)){hz++;continue}await IDB.put('saved',strip(r));ok++}
  await drawSaved();st(`Đã nhập <b>${ok}</b> chất${bad?`, bỏ qua ${bad} bản ghi sai cấu trúc`:''}${hz?`, chặn ${hz} chất nguy hiểm`:''}.`)});
 
 /* ================= GHÉP PHÂN TỬ VÔ HẠN ================= */
 let bench=[];// {k, sym?|rec?, n}
 const benchAtoms=()=>{const a={};for(const b of bench){const src=b.sym?{[b.sym]:1}:b.rec._a;for(const k in src)a[k]=(a[k]||0)+src[k]*b.n}return a};
 const benchCount=()=>bench.reduce((s,b)=>s+b.n,0);
-function benchAdd({sym,rec}){if(benchCount()>=16)return cres('<p>Bàn ghép đầy (tối đa 16 phần).</p>','warn');const k=sym?'el:'+sym:rec.id;const f=bench.find(b=>b.k===k);if(f)f.n++;else bench.push(sym?{k,sym,n:1}:{k,rec,n:1});drawBench()}
+function benchAdd({sym,rec}){if(benchCount()>=40)return cres("<p>Bàn ghép đầy (tối đa 40 phần).</p>","warn");const k=sym?'el:'+sym:rec.id;const f=bench.find(b=>b.k===k);if(f)f.n++;else bench.push(sym?{k,sym,n:1}:{k,rec,n:1});drawBench()}
 const cres=(h,c='')=>{$('#cres').innerHTML=h?`<div class="box ${c}">${h}</div>`:''};
 $('main').insertAdjacentHTML('beforeend',`<div class="view s detail" id="khtn-craft" data-tab="hoa-hoc" data-cat="KHTN · Trò chơi">
 <a class="back" href="#hoa-hoc">← KHTN</a>
 <div class="dh"><div class="eyebrow">Trò chơi · kiểu Infinite Craft</div><h1>Ghép phân tử vô hạn</h1>
 <p class="note" style="margin-top:6px">Ghép nguyên tố hoặc chất đã khám phá. Trang cộng số nguyên tử thành công thức, rồi tìm <b>chất có thật</b> mang công thức đó: trước trong ${nLocal} chất nội bộ, sau đó trên PubChem (cần mạng). Chọn một chất để khám phá và lưu vào kho, rồi đem ghép tiếp. Không tìm thấy thì trang nói thẳng, không bịa chất.</p>
+<label class="labtg"><input type="checkbox" class="labck" ${LAB?'checked':''}> <b>Chế độ thử nghiệm</b> – cho phép cả chất nổ hiện ra, lưu và ghép (chỉ để học; chất độc chiến tranh vẫn bị chặn)</label>
 <p class="note">Muốn làm phản ứng thật (đốt, điện phân, cắt natri…)? Xem <a href="#khtn-game">Phòng thí nghiệm ảo</a>.</p></div>
 <div class="cf">
 <section><h3>Nguyên tố</h3><div class="elg">${PAL.map(x=>`<button type="button" class="elb" data-el="${x}" style="background:${MAU[x]||'#8a8f98'};color:${ink(x)}" title="${esc(VN[x]||x)}">${x}<small>${AW[x]?AW[x].toFixed(AW[x]<10?2:1).replace('.',','):''}</small></button>`).join('')}</div>
@@ -346,7 +356,7 @@ $('#csug').innerHTML=SUG.filter(id=>byId.has(id)).map(id=>{const r=byId.get(id);
 
 async function candidates(a){const s=sig(a);let L=[...LOCAL.filter(r=>r._sig===s),...(await savedList()).filter(r=>r._sig===s),...(await cached()).filter(r=>r._sig===s)];L=dedupe(L);let err=null,pcN=0;
  try{const R=await pc.byFormula(hill(a));pcN=R.length;L=dedupe([...L,...R])}catch(e){err=e}
- const hz=L.filter(hazard).length;return{L:L.filter(r=>!hazard(r)),err,hz,pcN}}
+ const hz=L.filter(blocked).length;return{L:L.filter(r=>!blocked(r)),err,hz,pcN}}
 function dbeNote(a){const ks=Object.keys(a);if(!ks.every(k=>VAL[k]))return'';let d=1;for(const k of ks)d+=a[k]*(VAL[k]-2)/2;
  if(d<0||d%1)return`<p class="note">Theo hóa trị thường gặp, công thức ${fH(hill(a))} không tạo được phân tử trung hòa với mọi electron đều ghép đôi (độ bất bão hòa = ${d}). Có thể chỉ tồn tại dạng gốc tự do, ion hoặc không tồn tại.</p>`;
  return`<p class="note">Độ bất bão hòa (số liên kết π + vòng) = ${d}. Hợp hóa trị không có nghĩa là chất chắc chắn tồn tại.</p>`}
@@ -362,12 +372,12 @@ async function runCraft(){const a=benchAtoms();if(!bench.length)return cres('<p>
  // ghép
  const f=hill(a);cres(`<p>Đang tìm chất có công thức <b>${fH(f)}</b>…</p>`,'');
  const {L,err,hz,pcN}=await candidates(a);
- if(!L.length){return cres(`<p><b>Chưa tìm thấy chất có thật nào</b> mang công thức ${fH(f)} ${err?'trong dữ liệu nội bộ':'trong dữ liệu nội bộ và PubChem'}.</p>${hz?`<p class="note">Có ${hz} chất trùng công thức thuộc nhóm nguy hiểm nên bị ẩn.</p>`:''}${err?`<p class="note">${netMsg(err)}</p>`:''}${dbeNote(a)}`,err?'warn':'bad')}
- cres(`<p>Tìm thấy <b>${L.length}</b> chất có thật mang công thức ${fH(f)}${pcN?` (${pcN} từ PubChem)`:''}${L.length>1?' – đây là các <b>đồng phân</b> hoặc dạng khác nhau của cùng công thức. Chọn một để khám phá':' – bấm để khám phá'}:</p><div class="cbl">${L.slice(0,15).map(r=>card(r).replace('data-open=','data-pick=')).join('')}</div>${hz?`<p class="note">Đã ẩn ${hz} chất thuộc nhóm nguy hiểm.</p>`:''}${err?`<p class="note">${netMsg(err)}</p>`:''}`,'ok');
+ if(!L.length){return cres(`<p><b>Chưa tìm thấy chất có thật nào</b> mang công thức ${fH(f)} ${err?'trong dữ liệu nội bộ':'trong dữ liệu nội bộ và PubChem'}.</p>${hz?`<p class="note">Có ${hz} chất trùng công thức thuộc nhóm nguy hiểm nên bị ẩn.${LAB?'':' Bật Chế độ thử nghiệm để xem chất nổ.'}</p>`:''}${err?`<p class="note">${netMsg(err)}</p>`:''}${dbeNote(a)}`,err?'warn':'bad')}
+ cres(`<p>Tìm thấy <b>${L.length}</b> chất có thật mang công thức ${fH(f)}${pcN?` (${pcN} từ PubChem)`:''}${L.length>1?' – đây là các <b>đồng phân</b> hoặc dạng khác nhau của cùng công thức. Chọn một để khám phá':' – bấm để khám phá'}:</p><div class="cbl">${L.slice(0,15).map(r=>card(r).replace('data-open=','data-pick=')).join('')}</div>${hz?`<p class="note">Đã ẩn ${hz} chất thuộc nhóm nguy hiểm.${LAB?'':' Bật Chế độ thử nghiệm để xem chất nổ.'}</p>`:''}${err?`<p class="note">${netMsg(err)}</p>`:''}`,'ok');
  if(L.length===1&&L[0]._src==='local')discover(L[0])}
-async function discover(r){if(hazard(r))return;const had=!!(await IDB.get('saved',r.id));const recipe=bench.map(b=>(b.n>1?b.n:'')+(b.sym||b.rec.formula_display||b.rec.formula)).join(' + ');
+async function discover(r){if(blocked(r))return;const had=!!(await IDB.get('saved',r.id));const recipe=bench.map(b=>(b.n>1?b.n:'')+(b.sym||b.rec.formula_display||b.rec.formula)).join(' + ');
  if(!had)await save(r,{discovered:true,recipe});
- cres(`<div class="disc">${atomsBalls(r._a)}<div><b>${fDisp(r)} · ${esc(r.name_vi||r.name)}</b>${had?'<em>Đã có trong kho</em>':'<em>✨ Khám phá mới! Đã lưu vào kho.</em>'}<small>${esc(recipe)}</small></div></div>${r.educational&&r.educational.description?`<p>${esc(r.educational.description)}</p>`:''}${r.educational&&r.educational.safety?`<p class="ksafe">⚠ ${esc(r.educational.safety)}</p>`:''}<p class="note">Nguồn: ${esc(r.source.provider)}${r.identifiers.pubchem_cid?' · CID '+esc(r.identifiers.pubchem_cid):''}. <a href="#kho-hoa-chat" data-look="${esc(r.id)}">Xem chi tiết trong Kho hóa chất →</a></p>`,'ok');
+ cres(`<div class="disc">${atomsBalls(r._a)}<div><b>${fDisp(r)} · ${esc(r.name_vi||r.name)}</b>${had?'<em>Đã có trong kho</em>':'<em>✨ Khám phá mới! Đã lưu vào kho.</em>'}${hazard(r)?'<em>⚠ Chất nổ – chỉ để học, không có hướng dẫn điều chế</em>':''}<small>${esc(recipe)}</small></div></div>${r.educational&&r.educational.description?`<p>${esc(r.educational.description)}</p>`:''}${r.educational&&r.educational.safety?`<p class="ksafe">⚠ ${esc(r.educational.safety)}</p>`:''}<p class="note">Nguồn: ${esc(r.source.provider)}${r.identifiers.pubchem_cid?' · CID '+esc(r.identifiers.pubchem_cid):''}. <a href="#kho-hoa-chat" data-look="${esc(r.id)}">Xem chi tiết trong Kho hóa chất →</a></p>`,'ok');
  bench=[];drawBench();await drawSaved()}
 $('#khtn-craft').addEventListener('click',async e=>{
  const el=e.target.closest('[data-el]');if(el){benchAdd({sym:el.dataset.el});return}
@@ -408,6 +418,8 @@ const gc=$('#hoa-hoc .gamecall');if(gc)gc.insertAdjacentHTML('afterend',call);el
 $('#khtn-game .dh')?.insertAdjacentHTML('beforeend','<p class="note">Muốn ghép tự do mọi phân tử? Thử <a href="#khtn-craft">Ghép phân tử vô hạn</a>.</p>');
 
 drawBench();drawSaved();drawRecent();
+document.addEventListener('change',e=>{if(!e.target.classList||!e.target.classList.contains('labck'))return;LAB=e.target.checked;try{localStorage.setItem('tlht-chem-lab',LAB?'1':'0')}catch(er){}
+ $$('.labck').forEach(x=>x.checked=LAB);if(cur)openRec(cur.id,false);if($('#kho-q').value)doSearch($('#kho-q').value)});
 if(typeof route==='function'&&/^#(kho-hoa-chat|khtn-craft)$/.test(location.hash))route();
-window.HOACHAT={parseF,hill,sig,mass,balance,hazard,clean,rank:(q)=>rank(LOCAL,q),IDB,NET};// để kiểm thử
+window.HOACHAT={parseF,hill,sig,mass,balance,hazard,blocked,clean,rank:(q)=>rank(LOCAL,q),IDB,NET};// để kiểm thử
 })();
