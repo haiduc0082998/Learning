@@ -1,6 +1,6 @@
 # Learning
 
-Sổ ôn tập Toán THCS và Tiếng Anh IELTS Reading.
+Sổ ôn tập Toán THCS, Ngữ văn 9 và Tiếng Anh IELTS Reading.
 
 Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 
@@ -8,13 +8,14 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 
 | File | Nội dung |
 | --- | --- |
-| `index.html` | Trang chính: Tổng quan, Lý thuyết, Bài học, Bài tập, Đề ôn thi, Tiếng Anh, Ghi chú |
+| `index.html` | Trang chính: Tổng quan, Lý thuyết, Bài học, Bài tập, Đề ôn thi, Ngữ văn, Tiếng Anh, Ghi chú |
 | `theory.js` | 60 chủ đề lý thuyết Toán lớp 6–9 |
 | `sgk-toan.js` | Ví dụ có lời giải và luyện tập cho từng chủ đề Toán |
 | `eng.js` | Từ vựng và ngữ pháp 13 bài IELTS Reading |
 | `sgk-anh.js` | 23 chủ điểm ngữ pháp Tiếng Anh THCS |
+| `nguvan.js` | Ngữ văn 9: kiến thức đọc hiểu – viết, 3 phiếu đọc hiểu, 3 đề kiểm tra kèm hướng dẫn chấm, tài liệu viết đoạn văn nghị luận về thơ |
 
-Năm file phải nằm cùng một thư mục.
+Sáu file phải nằm cùng một thư mục.
 
 ## Ghi chú
 
