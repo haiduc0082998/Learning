@@ -24,8 +24,9 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `congthuc.js` | Tra cứu và tính nhanh 56 công thức Lý – Hóa – Sinh, đổi đơn vị, danh mục mô phỏng PhET |
 | `nguvan-kttx3.js` | Ngữ văn: cấu trúc KTTX 3, ghi nhớ lời dẫn – luận điểm, 4 đề mẫu có đáp án |
 | `ghinho.js` | Mục Ghi nhớ: thẻ lật theo môn; bảng công thức ghép tự động |
+| `game-hoa.js` | Trò chơi “Phòng thí nghiệm ảo”: ghép nguyên tố, dụng cụ, 61 chất, 67 phản ứng, 15 nhiệm vụ |
 
-Mười chín file phải nằm cùng một thư mục.
+Hai mươi file phải nằm cùng một thư mục.
 
 ## Ghi chú
 

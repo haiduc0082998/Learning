@@ -323,6 +323,35 @@ h2.lop{font:800 26px/1.2 "Be Vietnam Pro",sans-serif;margin:30px 0 4px;padding-b
 .gnr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
 .gnf{display:flex;flex-wrap:wrap;gap:6px 14px}.gnf .m{font-family:"STIX Two Text",Georgia,serif;font-size:16px}
 @media(max-width:600px){.gnr{grid-template-columns:1fr}}
+.gamecall{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:18px 0;padding:16px 18px;border-radius:16px;background:linear-gradient(120deg,#16324a,#1c3528);color:#fff;text-decoration:none}
+.gamecall b{display:block;font-size:18px}.gamecall small{opacity:.85;font-size:14px}.gamecall em{font-style:normal;font-weight:700;color:var(--acc,#e8b740)}
+.gc-b{display:flex}.gc-b i,.balls i{display:inline-grid;place-items:center;border-radius:50%;font-style:normal;font-weight:700;color:#111;box-shadow:inset -3px -3px 6px rgba(0,0,0,.25),inset 2px 2px 4px rgba(255,255,255,.6)}
+.gc-b i{width:34px;height:34px;margin-left:-8px;font-size:12px;border:2px solid #fff}
+@media(max-width:600px){.gamecall{grid-template-columns:1fr}}
+.gprog{display:flex;gap:12px;align-items:center;margin-top:10px;font-size:14px}.gbar{flex:1;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.gbar span{display:block;height:100%;background:var(--acc,#e8b740);transition:width .4s}
+.glab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,.9fr);gap:16px;margin-top:16px;align-items:start}
+@media(max-width:1000px){.glab{grid-template-columns:1fr}}
+.glab h3{font-size:15px;margin:0 0 8px}
+.gshelf,.gbench,.gside{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
+.gchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-bottom:14px}
+.gchip{font:inherit;display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px;text-align:center}
+.gchip:hover{border-color:var(--acc,#e8b740)}.gchip b{font-size:16px}.gchip small{font-size:11px;color:var(--mut);line-height:1.2}.gchip em{font-style:normal;font-size:10.5px;color:var(--mut)}
+.gchip.cp{background:color-mix(in srgb,var(--acc,#e8b740) 10%,var(--bg))}
+.balls{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:110px}.balls i{width:22px;height:22px;margin:-2px;font-size:9.5px;border:1px solid rgba(0,0,0,.25)}
+.jar{min-height:150px;border:2px dashed var(--line);border-radius:0 0 40px 40px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:linear-gradient(transparent 40%,color-mix(in srgb,#2b6cb0 10%,transparent))}
+.jar em{font-style:normal;font-weight:700;color:var(--mut)}
+.jchip{font:inherit;display:grid;justify-items:center;gap:2px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;position:relative}
+.jchip span{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;line-height:18px}
+.jar.boom{animation:shake .5s}@keyframes shake{20%{transform:translateX(-4px) rotate(-1deg)}40%{transform:translateX(4px) rotate(1deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.gtools{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.gact{display:flex;gap:8px;flex-wrap:wrap}#grun.gbig{background:var(--board,#1c3528);color:#fff;border-color:transparent;font-size:16px;padding:10px 22px}
+.gres{margin-top:12px;border-radius:12px;padding:0 14px}.gres:empty{display:none}
+.gres.ok{background:var(--tint);padding:12px 14px}.gres.warn{background:color-mix(in srgb,var(--acc,#e8b740) 18%,transparent);padding:12px 14px}.gres.bad{background:color-mix(in srgb,#c0392b 12%,transparent);padding:12px 14px}
+.geq{font-family:"STIX Two Text",Georgia,serif;font-size:21px;margin-bottom:8px}
+.gprod{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.gp{display:grid;justify-items:center;padding:8px 12px;border-radius:12px;background:var(--card);animation:pop .45s ease-out}.gp b{font-size:18px}.gp small{font-size:12px;color:var(--mut)}.gp em{font-style:normal;font-size:12px;font-weight:700;color:#b7791f}
+.gp.new{outline:2px solid var(--acc,#e8b740)}@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.gq,.glog{padding-left:20px;margin:0 0 14px;font-size:14px;line-height:1.6}.gq li.ok{color:var(--okInk,#2f6b3f);text-decoration:line-through}.gq li span{font-family:"STIX Two Text",Georgia,serif}
+.glog{max-height:260px;overflow:auto;font-family:"STIX Two Text",Georgia,serif;font-size:15px}
 /* bài học */
 .lesson{border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .lh{padding:24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
@@ -509,6 +538,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <script src="congthuc.js"></script>
 <script src="nguvan-kttx3.js"></script>
 <script src="ghinho.js"></script>
+<script src="game-hoa.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -892,6 +922,54 @@ $('#gnchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(
 $('#gnmix').addEventListener('click',()=>{const g=$('#gngrid');[...g.children].sort(()=>Math.random()-.5).forEach(c=>{c.classList.remove('open');g.appendChild(c)})});
 $('#gngrid').addEventListener('click',e=>{const f=e.target.closest('.fc');if(f)f.parentElement.classList.toggle('open')});
 $('#gngrid').addEventListener('change',e=>{const k=e.target.dataset.kn;if(!k)return;known[k]=e.target.checked;st.set('tlht-known',known);gnF()});}
+
+/* ================= TRÒ CHƠI: PHÒNG THÍ NGHIỆM ẢO ================= */
+{const G=window.GAME_HOA;if(G){
+const C=G.chat,E=G.nguyento,ALL=G.pu,cpd=Object.keys(C).filter(k=>!E.includes(k));
+const ld=()=>{try{return JSON.parse(localStorage.getItem('tlht-game')||'{}')}catch(e){return{}}};let S=Object.assign({found:[],eq:[]},ld());const sv=()=>{try{localStorage.setItem('tlht-game',JSON.stringify(S))}catch(e){}};
+let jar={},tool='';
+const atoms=a=>{const out=[];const re=/\(([^)]+)\)(\d*)|([A-Z][a-z]?)(\d*)/g;let m;while(m=re.exec(a)){if(m[1]){const n=+m[2]||1;for(let i=0;i<n;i++)out.push(...atoms(m[1]))}else{const n=+m[4]||1;for(let i=0;i<n;i++)out.push(m[3])}}return out};
+const balls=k=>{const at=atoms(C[k][2]).slice(0,14);return `<span class="balls">${at.map(x=>`<i style="background:${G.mau[x]||'#999'}" title="${x}">${at.length<=6?x:''}</i>`).join('')}</span>`};
+const chip=(k,cls='')=>`<button type="button" class="gchip ${cls}" data-add="${k}" title="${esc(C[k][1])}">${balls(k)}<b>${esc(C[k][0])}</b><small>${esc(C[k][1])}</small>${C[k][3]?`<em>hóa trị ${esc(C[k][3])}</em>`:''}</button>`;
+const same=(a,b)=>{const ka=Object.keys(a),kb=Object.keys(b);return ka.length===kb.length&&ka.every(k=>a[k]===b[k])};
+const TOOLN=Object.fromEntries(G.dungcu);
+$('#hoa-hoc #khtn-cong-thuc').insertAdjacentHTML('afterend',`<a class="gamecall" href="#khtn-game"><span class="gc-b">${['H','O','Na','Cl','C'].map(x=>`<i style="background:${G.mau[x]}">${x}</i>`).join('')}</span><span><b>Trò chơi: Phòng thí nghiệm ảo</b><small>Ghép nguyên tố theo hóa trị, cắt natri, đun nóng, điện phân… để khám phá ${cpd.length} chất và ${ALL.length} phản ứng.</small></span><em>Chơi ngay →</em></a>`);
+$('main').insertAdjacentHTML('beforeend',`<div class="view s detail" id="khtn-game" data-tab="hoa-hoc" data-cat="KHTN · Trò chơi">
+<a class="back" href="#hoa-hoc">← KHTN</a>
+<div class="dh"><div class="eyebrow">Trò chơi hóa học · ghép nguyên tố</div><h1>Phòng thí nghiệm ảo</h1>
+<p class="note" style="margin-top:6px">Bấm nguyên tố hoặc chất để cho vào bình, chọn dụng cụ rồi bấm <b>Phản ứng!</b> Ghép đúng hóa trị sẽ tạo phân tử mới (2H + O → H₂O). Chất mới tạo được thêm vào kệ để dùng tiếp.</p>
+<div class="gprog"><div><b id="gpf">0</b>/${cpd.length} chất</div><div class="gbar"><span id="gpb"></span></div><div><b id="gpq">0</b>/${G.nhiemvu.length} nhiệm vụ</div></div></div>
+<div class="glab">
+<section class="gshelf"><h3>Kệ nguyên tố</h3><div class="gchips">${E.map(k=>chip(k)).join('')}</div><h3>Chất đã tạo <span class="note" id="gfn"></span></h3><div class="gchips" id="gfound"></div></section>
+<section class="gbench"><h3>Bình phản ứng</h3><div class="jar" id="jar"><p class="note">Bình trống – bấm nguyên tố bên trái để cho vào.</p></div>
+<div class="gtools" role="group" aria-label="Dụng cụ">${G.dungcu.map(([k,n])=>`<button type="button" class="chip${k?'':' on'}" data-tool="${k}">${n}</button>`).join('')}</div>
+<div class="gact"><button type="button" class="btn gbig" id="grun">Phản ứng!</button><button type="button" class="btn ghost" id="gclr">Đổ bình</button><button type="button" class="btn ghost" id="ghint">Gợi ý</button></div>
+<div class="gres" id="gres" aria-live="polite"></div></section>
+<section class="gside"><h3>Nhiệm vụ</h3><ol class="gq" id="gq"></ol><h3>Sổ tay phản ứng</h3><ol class="glog" id="glog"></ol><button type="button" class="btn sm ghost" id="greset">Chơi lại từ đầu</button></section>
+</div></div>`);
+const drawFound=()=>{$('#gfound').innerHTML=S.found.length?S.found.filter(k=>C[k]).map(k=>chip(k,'cp')).join(''):'<p class="note">Chưa có – hãy thử 2 H + 1 O!</p>';$('#gfn').textContent=S.found.length?`(${S.found.length})`:'';
+ $('#gpf').textContent=S.found.filter(k=>cpd.includes(k)).length;$('#gpb').style.width=(S.found.filter(k=>cpd.includes(k)).length/cpd.length*100)+'%';
+ const qd=G.nhiemvu.filter(q=>S.found.includes(q[0])).length;$('#gpq').textContent=qd;
+ $('#gq').innerHTML=G.nhiemvu.map(q=>`<li class="${S.found.includes(q[0])?'ok':''}">${esc(q[1])} <span>${esc(C[q[0]][0])}</span></li>`).join('');
+ $('#glog').innerHTML=S.eq.length?S.eq.slice().reverse().map(i=>`<li>${eqh(ALL[i].e)}</li>`).join(''):'<li class="note">Các phản ứng bạn làm được sẽ hiện ở đây.</li>'};
+const drawJar=()=>{const ks=Object.keys(jar);$('#jar').innerHTML=ks.length?ks.map(k=>`<button type="button" class="jchip" data-rm="${k}" title="Bấm để bớt">${balls(k)}<b>${jar[k]>1?jar[k]:''}${esc(C[k][0])}</b><span>×</span></button>`).join('<em>+</em>'):'<p class="note">Bình trống – bấm nguyên tố bên trái để cho vào.</p>'};
+const res=(h,cls)=>{const r=$('#gres');r.className='gres '+cls;r.innerHTML=h};
+const run=()=>{if(!Object.keys(jar).length)return res('<p>Bình đang trống.</p>','');
+ const ms=ALL.map((p,i)=>[p,i]).filter(([p])=>same(p.r,jar));const hit=ms.find(([p])=>(p.d||'')===tool);
+ const J=$('#jar');J.classList.remove('boom');void J.offsetWidth;J.classList.add('boom');
+ if(hit){const [p,i]=hit;const nw=p.p.filter(k=>!S.found.includes(k));nw.forEach(k=>S.found.push(k));if(!S.eq.includes(i))S.eq.push(i);sv();
+  res(`<div class="geq">${eqh(p.e)}</div><div class="gprod">${p.p.map(k=>`<div class="gp${nw.includes(k)?' new':''}">${balls(k)}<b>${esc(C[k][0])}</b><small>${esc(C[k][1])}</small>${nw.includes(k)?'<em>Khám phá mới!</em>':''}</div>`).join('')}</div><p>${esc(p.h)}</p>`,'ok');jar={};drawJar();drawFound();return}
+ if(ms.length){const need=ms.map(([p])=>TOOLN[p.d||'']).join(' hoặc ');return res(`<p><b>Gần đúng rồi!</b> Các chất này phản ứng được nhưng cần dụng cụ: <b>${esc(need)}</b>.</p>`,'warn')}
+ const no=G.khong.find(x=>same(x.r,jar));if(no)return res(`<p><b>Không xảy ra phản ứng.</b> ${esc(no.m)}</p>`,'bad');
+ const onlyEl=Object.keys(jar).every(k=>E.includes(k));
+ res(`<p><b>Chưa tạo được chất nào.</b> ${onlyEl?'Kiểm tra hóa trị: tổng “số liên kết” hai bên phải bằng nhau (ví dụ O hóa trị II cần 2 nguyên tử H hóa trị I).':'Thử đổi số lượng chất, thêm chất khác hoặc dùng dụng cụ khác.'}</p>`,'bad')};
+const hint=()=>{const have=new Set([...E,...S.found]);const c=ALL.map((p,i)=>[p,i]).filter(([p,i])=>!S.eq.includes(i)&&Object.keys(p.r).every(k=>have.has(k)));if(!c.length)return res('<p>Bạn đã làm hết các phản ứng! 🎉</p>','ok');
+ const [p]=c[Math.floor(Math.random()*c.length)];const ks=Object.keys(p.r);res(`<p><b>Gợi ý:</b> thử cho vào bình ${ks.map((k,j)=>j===ks.length-1&&ks.length>1?'<b>?</b>':`${p.r[k]>1?p.r[k]+' ':''}<b>${esc(C[k][0])}</b>`).join(' + ')}${p.d?` và dùng <b>${esc(TOOLN[p.d])}</b>`:''}. Sản phẩm: ${esc(C[p.p[0]][1])}.</p>`,'warn')};
+$('#khtn-game').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;if(Object.values(jar).reduce((x,y)=>x+y,0)>=8)return res('<p>Bình đầy (tối đa 8).</p>','warn');jar[k]=(jar[k]||0)+1;drawJar();return}
+ const r=e.target.closest('[data-rm]');if(r){const k=r.dataset.rm;if(--jar[k]<=0)delete jar[k];drawJar();return}
+ const t=e.target.closest('[data-tool]');if(t){tool=t.dataset.tool;$('#khtn-game').querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('on',x===t));return}
+ if(e.target.closest('#grun'))run();else if(e.target.closest('#gclr')){jar={};drawJar();res('','')}else if(e.target.closest('#ghint'))hint();else if(e.target.closest('#greset')){S={found:[],eq:[]};sv();jar={};drawJar();drawFound();res('<p>Đã xóa tiến độ. Bắt đầu lại nào!</p>','')}});
+drawJar();drawFound();}}
 
 /* ================= TABS ================= */
 const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',(window.KHTN_NBAI||0)+HOA.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-nho','Ghi nhớ',(window.GHI_NHO||[]).reduce((a,g)=>a+g.the.length,0)],['ghi-chu','Ghi chú']];
