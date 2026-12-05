@@ -436,6 +436,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <script src="nguvan-pp.js"></script>
 <script src="nguvan-nom.js"></script>
 <script src="nguvan-ts10.js"></script>
+<script src="nguvan-nl.js"></script>
 <script src="hoa.js"></script>
 <script>
 {
@@ -608,7 +609,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ================= NGỮ VĂN ================= */
-const NVK=window.NV_KT||[],NVP=window.NV_PHIEU||[],NVD=window.NV_DOCS||[],NOM=window.NV_PHIEU_NOM||[];
+const NVK=window.NV_KT||[],NVP=(window.NV_PHIEU||[]).sort((a,b)=>a.n.localeCompare(b.n)),NVD=window.NV_DOCS||[],NOM=window.NV_PHIEU_NOM||[];
 const NCT=window.NV_CAU_TRUC||{de:[],muc:[],thoiGian:[]},NDH=window.NV_DH_DANG||[],NNL=window.NV_NL||[],NLV=window.NV_LUYEN_VIET||[];
 const nvDe=NVD.filter(d=>d.kind==='Đề kiểm tra'),nvKn=NVD.filter(d=>d.kind!=='Đề kiểm tra');
 const nvAns=(()=>{try{return JSON.parse(store.get('tlht-nvans')||'{}')}catch(e){return {}}})();
@@ -643,21 +644,23 @@ ${NNL.map(n=>`<article class="nlk s" id="${n.id}" data-cat="Ngữ văn · Văn n
 <h3 class="nvh3">Phiếu đọc hiểu truyện thơ Nôm</h3>
 <div class="tiles entiles">${NOM.map(p=>`<a class="tile entile" href="#${p.id}"><div class="ln nvln nomln">Đề ${esc(p.n)}</div><div class="tb"><div class="eyebrow">Truyện thơ Nôm · ${esc(p.au)} · ${p.q.length?p.q.length+" câu":"chưa có câu hỏi"}</div><h3>${esc(p.t)}</h3></div></a>`).join("")}</div>
 <h3 class="nvh3">Phiếu đọc hiểu văn bản nghị luận</h3>
-<div class="tiles entiles">${NVP.map(p=>`<a class="tile entile" href="#${p.id}"><div class="ln nvln">Đề ${esc(p.n)}</div><div class="tb"><div class="eyebrow">${esc(p.au)} · ${p.q.length} câu</div><h3>${esc(p.t)}</h3></div></a>`).join('')}</div>
+<div class="tiles entiles">${NVP.map(p=>`<a class="tile entile" href="#${p.id}"><div class="ln nvln">Đề ${esc(p.n)}</div><div class="tb"><div class="eyebrow">${esc(p.loai||"Nghị luận xã hội")} · ${esc(p.au)} · ${p.q.length} câu${p.missing?" (thiếu trang)":""}</div><h3>${esc(p.t)}</h3></div></a>`).join('')}</div>
 <h3 class="nvh3">Luyện viết</h3>
 ${NLV.map((l,i)=>{const n=NNL.find(x=>x.id===l.kieu);return `<section class="cau s" id="nv-lv-${i+1}" data-cat="Ngữ văn · Luyện viết"><div class="ch"><b>${i+1}</b><span>${esc(l.de)}<span class="note" style="display:block;font-weight:400;margin-top:2px">${esc(l.nguon)} · Kiểu bài: <a href="#${l.kieu}">${esc(n?n.t:'')}</a></span></span></div>
 <textarea class="nvta" data-k="lv-${i}" aria-label="Bài viết ${i+1}" placeholder="Lập dàn ý hoặc viết bài tại đây…">${esc(nvAns['lv-'+i]||'')}</textarea><div class="wc note" data-wc="lv-${i}"></div>
 <details class="qz"><summary>Gợi ý ý chính</summary><div class="dc"><ul class="kt">${l.y.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="note">Gợi ý do Claude soạn dựa trên hướng dẫn chấm; tự chấm bài theo bảng ở mục <a href="#${l.kieu}">cấu trúc chấm</a>.</p></div></details></section>`}).join('')}
 </section>`;
+const KQ={dung:['Đúng','ok'],thieu:['Còn thiếu','wait'],sai:['Có chỗ sai','bad'],chua:['Chưa làm','none']};
 $('main').insertAdjacentHTML('beforeend',NVP.map(p=>`<div class="view s detail" id="${p.id}" data-tab="ngu-van" data-cat="Ngữ văn · Phiếu đọc hiểu">
 <a class="back" href="#nv-luyen-tap">← Luyện tập</a>
-<div class="dh"><div class="eyebrow">Phiếu đọc hiểu – Đề ${esc(p.n)} · Văn bản nghị luận</div><h1>${esc(p.t)}</h1><div class="tags">${esc(p.au)} · Xem <a href="#nv-doc-hieu">phương pháp giải đọc hiểu</a></div></div>
-<div class="nvtext"><div class="lbl2">Văn bản đọc hiểu</div>${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="nvsrc">(${esc(p.au)}, “${esc(p.t)}”, ${esc(p.src)})</p>
+<div class="dh"><div class="eyebrow">Phiếu đọc hiểu – Đề ${esc(p.n)} · ${esc(p.loai||"Nghị luận xã hội")}</div><h1>${esc(p.t)}</h1><div class="tags">${esc(p.au)} · Xem <a href="#nv-doc-hieu">phương pháp giải đọc hiểu</a></div></div>
+<div class="nvtext"><div class="lbl2">Văn bản đọc hiểu</div>${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="nvsrc">(${esc(p.cite||p.au+", “"+p.t+"”, "+p.src)})</p>
 <div class="box vd"><div class="lbl2">Chú thích</div><ul class="kt">${p.notes.map(n=>{const i=n.indexOf(':');return `<li><b>${esc(n.slice(0,i))}</b>${esc(n.slice(i))}</li>`}).join('')}</ul></div></div>
 <h2 class="lg">Câu hỏi</h2>
 ${p.q.map(([q,a],i)=>`<section class="cau"><div class="ch"><b>${i+1}</b><span>${esc(q)}</span></div>
 <textarea class="nvta" data-k="${p.id}-${i}" aria-label="Câu trả lời câu ${i+1}" placeholder="Viết câu trả lời của em…">${esc(nvAns[p.id+'-'+i]||'')}</textarea>
-<details class="qz"><summary>Gợi ý đáp án</summary><div class="dc"><p>${esc(a)}</p><p class="note">Gợi ý do Claude soạn, phiếu gốc không có đáp án; đối chiếu với thầy cô.</p></div></details></section>`).join('')}
+${p.bl&&p.bl[i]?`<div class="hbr"><span class="st q-${KQ[p.bl[i][1]][1]}">${KQ[p.bl[i][1]][0]}</span>${p.bl[i][0]?`<span class="bl"><span class="note">Bài làm của bạn:</span> ${esc(p.bl[i][0])}</span>`:''}</div><p class="hnx">${esc(p.bl[i][2])}</p>`:''}
+<details class="qz"><summary>Gợi ý đáp án</summary><div class="dc"><p>${esc(a)}</p><p class="note">Gợi ý do Claude soạn, phiếu gốc không có đáp án; đối chiếu với thầy cô.</p></div></details></section>`).join('')}${p.missing?`<div class="wait-box">${esc(p.missing)}</div>`:''}
 </div>`).join('')+NVD.map(d=>`<div class="view s detail" id="${d.id}" data-tab="ngu-van" data-cat="Ngữ văn · ${esc(d.kind)}">
 <a class="back" href="#${d.kind==='Đề kiểm tra'?'nv-de':'nv-nghi-luan'}">← ${d.kind==='Đề kiểm tra'?'Đề kiểm tra':'Văn nghị luận'}</a>
 <div class="dh"><div class="eyebrow">${esc(d.kind)} · ${esc(d.src)}</div><h1>${esc(d.t)}</h1><div class="tags">${d.tags.map(esc).join(' · ')}</div></div>
@@ -665,7 +668,6 @@ ${d.matrix?`<details class="qz nvd"><summary>Ma trận và bảng đặc tả</s
 <div class="doc docmain">${d.de}</div>
 ${d.da?`<details class="qz nvd"><summary>Hướng dẫn chấm, đáp án</summary><div class="doc">${d.da}</div></details>`:''}
 </div>`).join(''));
-const KQ={dung:['Đúng','ok'],thieu:['Còn thiếu','wait'],sai:['Có chỗ sai','bad'],chua:['Chưa làm','none']};
 $('main').insertAdjacentHTML('beforeend',NOM.map(p=>`<div class="view s detail" id="${p.id}" data-tab="ngu-van" data-cat="Ngữ văn · Truyện thơ Nôm">
 <a class="back" href="#nv-luyen-tap">← Luyện tập</a>
 <div class="dh"><div class="eyebrow">Phiếu đọc hiểu – Đề ${esc(p.n)} · Chuyên đề Truyện thơ Nôm</div><h1>${esc(p.t)}</h1><div class="tags">${esc(p.au)} · Xem <a href="#nv-doc-hieu">phương pháp giải đọc hiểu</a></div></div>

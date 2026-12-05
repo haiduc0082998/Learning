@@ -42,7 +42,7 @@ de:`<p><strong>CHỦ ĐỀ: TRỞ VỀ VỚI LẶNG YÊN</strong><br><em>(Giữa
 <p><strong>Câu 2 (4,0 điểm):</strong> Em hãy chọn một trong hai yêu cầu sau để thực hiện:</p>
 <p>1. Viết bài văn nghị luận với nhan đề: “Sống chậm giữa lòng đô thị vội vã”.</p>
 <p>2. Trong thế giới phẳng, con người ngày càng dễ dàng kết nối với nhân loại nhưng lại khó khăn hơn trong việc tìm về sự kết nối với chính mình. Từ cảm xúc về “khu vườn thân thiết” trong đoạn thơ ở Phần I, em hãy viết bài văn nghị luận xã hội về tầm quan trọng của việc xây dựng “khoảng lặng tâm hồn” để duy trì sự cân bằng và hạnh phúc trước áp lực của nhịp sống hiện đại.</p>`,
-da:`<p><strong>ĐÁP ÁN – BIỂU ĐIỂM</strong> (chép từ trang 3 – 10 của đáp án; chưa có trang 11)</p>
+da:`<p><strong>ĐÁP ÁN – BIỂU ĐIỂM</strong> (chép từ trang 3 – 13 của đáp án)</p>
 <h3>I. Đọc hiểu văn bản văn học và viết đoạn văn nghị luận văn học (5,0)</h3>
 <h4>Câu 1 – Đọc hiểu (3,0)</h4>
 <p><strong>a. (0,5)</strong> Hình ảnh gợi vẻ đẹp và sự bình yên của khu vườn: đất ẩm ướt, mùi hoa cúc dại, những tàu lá ngải, cành dâu tím thẫm trước hiên nhà, cỏ non xanh.<br><em>Hướng dẫn chấm:</em> nêu đúng từ 4 hình ảnh trở lên: 0,5; nêu đúng 2 – 3 hình ảnh: 0,25.</p>
@@ -85,7 +85,29 @@ da:`<p><strong>ĐÁP ÁN – BIỂU ĐIỂM</strong> (chép từ trang 3 – 10 
 <li><strong>Biện pháp tu từ:</strong> so sánh “người về lại ào ào như thác đổ” → sự đông đúc, dồn dập của dòng người bên ngoài. So sánh “bao gương mặt bàng hoàng như vừa bỏ lỡ một chuyến tàu sắp sửa rời ga” → soi vào bên trong con người: tâm thế vội vã, lo âu, luôn sợ trễ của con người hiện đại; thể hiện sự cảm thông của nhà thơ; trạng thái tâm lí vô hình trở nên cụ thể.</li>
 <li><strong>Tín hiệu nghệ thuật khác:</strong> các dòng thơ (trừ dòng đầu) không viết hoa chữ đầu, không dùng dấu câu → cảm xúc tuôn chảy liền mạch, tự nhiên. Lời “tự hỏi phải chăng hạnh phúc” không kết thúc bằng dấu chấm hỏi → câu hỏi nhẹ đi thành lời tự nhủ, gợi suy ngẫm sâu lắng.</li></ol>
 <p><em>Kết đoạn:</em> đánh giá hiệu quả nghệ thuật – hình thức thơ tự nhiên, phóng khoáng; hình ảnh bình dị mà giàu sức gợi; chủ đề, thông điệp – trân trọng phút giây bình yên giữa phố thị, nhắn nhủ con người biết sống chậm lại để cảm nhận hạnh phúc giản dị.</p>
-<p class="note">Đáp án có “Đoạn văn tham khảo” cho cả hai lựa chọn ở trang 10 – 11; ảnh mới có trang 10 nên sổ chưa chép phần này.</p>
+<div class="box vd"><div class="lbl2">Đoạn văn tham khảo (trang 10 – 11) – tóm tắt cách triển khai</div>
+<p><strong>Lựa chọn 1 (chủ đề):</strong> câu mở nêu chủ đề (hạnh phúc bình yên giữa phố thị và nỗi băn khoăn trước nhịp sống hối hả) → nhan đề “vườn” đặt “trong phố” và chữ “Và” → mạch cảm xúc vườn – lời tự hỏi – phố → hình ảnh khu vườn mộc mạc, chữ “dịu mát” dành cho “lòng ta”, chữ “chút” nhỏ nhoi mà quý → ngôn ngữ như lời trò chuyện, đại từ “ta” → giọng chiêm nghiệm “phải chăng hạnh phúc” → đối lập với “con đường hối hả”, phép so sánh “như thác đổ”, gương mặt “bàng hoàng” → câu kết rút thông điệp: biết dừng lại, tìm khoảng lặng để nuôi dưỡng tâm hồn.</p>
+<p><strong>Lựa chọn 2 (nghệ thuật):</strong> câu mở khẳng định lối viết tự nhiên, giản dị mà tinh tế → thể thơ dòng dài ngắn 7 – 9 chữ, không chia khổ, nhịp 3/4, vần chân nhẹ → từ láy “hối hả”, “ào ào”, “bàng hoàng” dồn về cuối → hình ảnh cảm nhận bằng khứu giác, xúc giác, thị giác → hai phép so sánh: “như thác đổ” (bên ngoài) và “như vừa bỏ lỡ một chuyến tàu” (soi vào bên trong, tâm thế sợ trễ) → không viết hoa, không dấu câu, câu hỏi không dấu chấm hỏi → câu kết: bằng hình thức tự nhiên mà tinh tế, nhà thơ nhắn mỗi người sống chậm lại để nâng niu phút bình yên.</p></div>
+<div class="box vd"><div class="lbl2">Bài văn tham khảo (trang 11 – 13) – dàn ý rút ra</div>
+<p><strong>Yêu cầu 1 – Sống chậm giữa lòng đô thị vội vã</strong></p><ol>
+<li><em>Mở bài:</em> bắt đầu từ trải nghiệm cá nhân đứng giữa ngã tư lúc tan tầm, thấy mình giống “bao gương mặt bàng hoàng” trong thơ Ý Nhi; nêu quan điểm: sống chậm không phải bước lùi mà là cách giữ được chính mình.</li>
+<li><em>Giải thích:</em> đô thị vội vã (xe cộ, công việc, lịch học kín) – sống chậm là lối sống có ý thức, biết dừng đúng lúc, “giữ cho tâm hồn một nhịp thở riêng”.</li>
+<li><em>Lí lẽ 1:</em> cân bằng thể chất, tinh thần – hình ảnh sợi dây đàn kéo căng mãi sẽ đứt; dẫn WHO đưa kiệt sức nghề nghiệp vào ICD-11 (2019); liên hệ học sinh lịch học dày đặc.</li>
+<li><em>Lí lẽ 2:</em> thấy vẻ đẹp trong điều giản dị – nhân vật trữ tình đặt tay lên tàu lá ngải; Đường sách Nguyễn Văn Bình (2016); phong trào Cittaslow (Ý, 1999).</li>
+<li><em>Lí lẽ 3:</em> sống sâu hơn với các mối quan hệ – bữa cơm không điện thoại, đi dạo cùng ông bà; cuộc sống vội có nhiều sự kiện nhưng nghèo kỉ niệm.</li>
+<li><em>Phản đề:</em> ý kiến sợ tụt hậu – sống chậm không phải buông tay, vẫn bứt tốc khi cần; phê phán mượn danh “sống chậm”, “chữa lành” để trốn trách nhiệm hoặc khoe trên mạng.</li>
+<li><em>Bài học bản thân:</em> sắp xếp thời gian học khoa học, tưới cây, kể chuyện với mẹ, ăn chậm, nghe nhiều hơn nói.</li>
+<li><em>Kết bài:</em> quay lại hình ảnh “ào ào như thác đổ”; sống chậm để không đánh rơi chính mình; hạnh phúc ở ngay “trước hiên nhà”.</li></ol>
+<p><strong>Yêu cầu 2 – Khoảng lặng tâm hồn</strong></p><ol>
+<li><em>Mở bài:</em> dẫn câu của Blaise Pascal trong “Những suy tưởng” về việc con người không biết ngồi yên trong một căn phòng; nghịch lí thế giới phẳng: dễ trò chuyện với người bên kia địa cầu mà hiếm khi trò chuyện với chính mình; “khu vườn thân thiết” là hình ảnh của khoảng lặng tâm hồn.</li>
+<li><em>Giải thích:</em> thế giới phẳng; khoảng lặng là những khoảnh khắc chủ động rời ồn ào để đối thoại với mình (góc vườn, trang nhật kí, đi dạo không cầm điện thoại…).</li>
+<li><em>Luận điểm 1:</em> cân bằng cảm xúc – tâm trí cần nghỉ như đất cần mưa; nghiên cứu Stanford (2015) về đi bộ giữa thiên nhiên; “cỏ non xanh dịu mát lòng ta”.</li>
+<li><em>Luận điểm 2:</em> kết nối với chính mình giữa hàng trăm thông báo mỗi ngày; “Tuần lễ suy ngẫm” của Bill Gates.</li>
+<li><em>Luận điểm 3:</em> nuôi dưỡng bao dung, yêu thương; tiếng chuông chánh niệm ở Làng Mai; gia đình êm ấm, xã hội bớt va chạm.</li>
+<li><em>Mở rộng:</em> khoảng lặng không phải trốn chạy hay khép mình; không cần chuyến đi xa tốn kém; phê phán thói lấp mọi khoảng trống bằng lướt mạng.</li>
+<li><em>Bài học:</em> tắt điện thoại một giờ trước khi ngủ, viết nhật kí, đọc sách cuối tuần, ra công viên, biết nói “không” với áp lực không cần thiết.</li>
+<li><em>Kết bài:</em> giữa muôn vàn kết nối, sợi dây quan trọng nhất nối ta với chính mình; giữ cho tâm hồn một khu vườn nhỏ có “đất ẩm ướt”, “mùi hoa cúc dại”.</li></ol>
+<p class="note">Phần này là dàn ý Claude tóm tắt từ bài văn tham khảo trong đáp án (không chép nguyên văn); xem bản giấy để đọc đầy đủ.</p></div>
 <h3>II. Đọc hiểu văn bản thông tin và viết bài văn nghị luận xã hội (5,0)</h3>
 <h4>Câu 1 – Đọc hiểu văn bản thông tin (1,0)</h4>
 <p><strong>Các phương tiện phi ngôn ngữ:</strong></p><ul>

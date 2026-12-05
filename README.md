@@ -16,10 +16,11 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `nguvan.js` | Ngữ văn 9: kiến thức đọc hiểu – viết, 3 phiếu đọc hiểu, 3 đề kiểm tra kèm hướng dẫn chấm, tài liệu viết đoạn văn nghị luận về thơ |
 | `nguvan-pp.js` | Ngữ văn: cấu trúc đề, phương pháp giải 9 dạng câu đọc hiểu, 4 kiểu bài nghị luận kèm cấu trúc chấm, đề luyện viết |
 | `nguvan-nom.js` | Ngữ văn: 6 phiếu đọc hiểu truyện thơ Nôm (Đề 01, 02, 04, 05, 06, 07, 09, 10), dạng câu hỏi thể loại, ngôi kể, điển tích |
+| `nguvan-nl.js` | Ngữ văn: phiếu đọc hiểu văn bản nghị luận Đề 01 – 06 |
 | `nguvan-ts10.js` | Ngữ văn: đề minh họa tuyển sinh lớp 10 TP.HCM 2026 – 2027 và đáp án |
 | `hoa.js` | Hóa học 9: Bài 18 Tính chất chung của kim loại – lý thuyết, phương trình, công thức, bài tập có nhận xét bài làm |
 
-Mười file phải nằm cùng một thư mục.
+Mười một file phải nằm cùng một thư mục.
 
 ## Ghi chú
 
