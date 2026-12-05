@@ -294,6 +294,35 @@ h2.lop{font:800 26px/1.2 "Be Vietnam Pro",sans-serif;margin:30px 0 4px;padding-b
 .phframe{margin-top:8px}.phframe iframe{width:100%;aspect-ratio:16/10;border:0;border-radius:12px;background:#000}
 .phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
 .phcard .phet{margin-top:0}
+.kttxcall{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;margin:14px 0;padding:14px 18px;border-radius:14px;background:var(--board,#1c3528);color:#fff;text-decoration:none}
+.kttxcall b{font-size:22px;color:var(--acc,#e8b740)}.kttxcall span{font-size:14.5px;opacity:.9}.kttxcall em{font-style:normal;font-weight:600;color:var(--acc,#e8b740)}
+@media(max-width:600px){.kttxcall{grid-template-columns:1fr}}
+.pbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.pscore{font-weight:600}
+.prac{display:none;margin-top:8px;gap:6px}
+.practice .prac{display:grid}.practice .hbr,.practice .hnx{display:none}
+.practice .haspr .qz{display:none}.practice .haspr.done .qz{display:block}
+.stem{display:none}.practice .haspr .ch .full{display:none}.practice .haspr .ch .stem{display:inline}
+.prac .opt{font:inherit;font-size:15px;text-align:left;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px;display:flex;gap:10px;align-items:baseline}
+.prac .opt b{min-width:1.2em}
+.prac .opt.show{border-color:#2f8a4f;background:color-mix(in srgb,#2f8a4f 14%,transparent)}
+.prac .opt.wrong{border-color:#c0392b;background:color-mix(in srgb,#c0392b 14%,transparent)}
+.prac .opt.right{font-weight:600}
+.dsr{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line)}
+.dsr .opt{justify-content:center;min-width:48px;font-weight:600}
+.gngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:12px}
+.flip[hidden]{display:none}
+.fc{all:unset;box-sizing:border-box;display:grid;width:100%;min-height:150px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15.5px;line-height:1.5}
+.fc:focus-visible{outline:2px solid var(--acc,#e8b740)}
+.fc em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-bottom:6px}
+.ff{font-weight:600}.fb{display:none}
+.flip.open .fc{background:var(--board,#1c3528);color:#fff;border-color:transparent}.flip.open .ff{display:none}.flip.open .fb{display:block}
+.kn{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--mut);margin-top:6px}
+.gnd{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--card)}
+.gnd summary{cursor:pointer;font-weight:600}
+.gnct{display:grid;gap:6px;margin-top:8px}
+.gnr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.gnf{display:flex;flex-wrap:wrap;gap:6px 14px}.gnf .m{font-family:"STIX Two Text",Georgia,serif;font-size:16px}
+@media(max-width:600px){.gnr{grid-template-columns:1fr}}
 /* bài học */
 .lesson{border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .lh{padding:24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
@@ -430,6 +459,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
   <div class="view" id="ngu-van"></div>
   <div class="view" id="hoa-hoc"></div>
   <div class="view" id="tieng-anh"></div>
+  <div class="view" id="ghi-nho"></div>
   <div class="view" id="ghi-chu">
     <div class="vh"><h1>Ghi chú</h1><p>Ghi âm và chuyển giọng nói thành chữ, nghe lại file ghi âm, ghi chú riêng của bạn.</p></div>
     <div class="panel dictp" id="dictPanel">
@@ -477,6 +507,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <script src="khtn-8.js"></script>
 <script src="khtn-9.js"></script>
 <script src="congthuc.js"></script>
+<script src="nguvan-kttx3.js"></script>
+<script src="ghinho.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -808,8 +840,61 @@ const dvC=()=>{const d=DV[+$('#dvs').value],v=num($('#dvx').value);$('#dvo').tex
 document.addEventListener('click',e=>{const b=e.target.closest('[data-phet]');if(!b)return;const box=b.closest('.phet'),nx=box.nextElementSibling;if(nx&&nx.classList.contains('phframe')){nx.remove();b.textContent='Mở tại đây';return}const id=b.dataset.phet;box.insertAdjacentHTML('afterend',`<div class="phframe"><iframe src="${phUrl(id)}" title="${esc(PH[id])}" allowfullscreen loading="lazy"></iframe><p class="note">Khung trống? Bấm “Mở trong tab mới”. Mô phỏng cần kết nối mạng.</p></div>`);b.textContent='Đóng mô phỏng'});
 window.KHTN_NBAI=nBai;}
 
+/* ================= KTTX 3 · LUYỆN ĐỀ ẨN ĐÁP ÁN · GHI NHỚ ================= */
+{const K=window.NV_KTTX3,GN=window.GHI_NHO||[];
+const st={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* --- KTTX 3 --- */
+if(K){const PP=window.NV_PHIEU||[];
+$('#ngu-van .nvnav')&&$('#ngu-van .nvnav').insertAdjacentHTML('afterend',`<a class="kttxcall" href="#nv-kttx3"><b>KTTX 3</b><span>Cấu trúc đề kiểm tra thường xuyên 3 · ${K.de.length} đề mẫu có đáp án, thang điểm · ghi nhớ lời dẫn, luận điểm</span><em>Ôn ngay →</em></a>`);
+const deHTML=d=>{const p=PP.find(x=>x.id===d.phieu);return `<section class="nvsec s" id="${d.id}" data-cat="Ngữ văn · KTTX 3"><h2 class="lg">${esc(d.t)}</h2>
+${p?`<div class="nvtext"><div class="lbl2">Văn bản</div>${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="nvsrc">(${esc(p.cite||p.au)})</p>${p.notes&&p.notes.length?`<div class="box vd"><div class="lbl2">Chú thích</div><ul class="kt">${p.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`:''}</div>`:''}
+${d.q.map(([n,dm,q,a])=>`<section class="cau"><div class="ch"><b>${n}</b><span>${esc(q)} <em class="note">(${dm} điểm)</em></span></div>
+<textarea class="nvta" data-k="${d.id}-${n}" aria-label="Câu trả lời câu ${n}" placeholder="Viết câu trả lời…">${esc(nvAns[d.id+'-'+n]||'')}</textarea>${n==='4'?`<div class="wc note" data-wc="${d.id}-${n}"></div>`:''}
+<details class="qz"><summary>Đáp án và hướng dẫn chấm</summary><div class="dc">${a.split('\n').map(l=>`<p>${esc(l)}</p>`).join('')}${n==='4'?`<p class="note">Chấm theo bảng thang điểm câu 4 ở đầu trang.</p>`:''}</div></details></section>`).join('')}
+<p class="note">Đề và đáp án do Claude soạn theo cấu trúc KTTX 3 trong vở; văn bản lấy từ phiếu đọc hiểu <a href="#${d.phieu}">${esc(p?'Đề '+p.n:'')}</a>.</p></section>`};
+$('main').insertAdjacentHTML('beforeend',`<div class="view s detail" id="nv-kttx3" data-tab="ngu-van" data-cat="Ngữ văn · KTTX 3">
+<a class="back" href="#ngu-van">← Ngữ văn</a>
+<div class="dh"><div class="eyebrow">Ngữ văn 9 · Kiểm tra thường xuyên 3</div><h1>KTTX 3 – Đọc hiểu văn bản nghị luận văn học</h1></div>
+<nav class="nvnav"><a href="#kttx3-ct"><b>A</b>Cấu trúc đề</a><a href="#kttx3-gn"><b>B</b>Ghi nhớ nhanh</a>${K.de.map((d,i)=>`<a href="#${d.id}"><b>${i+1}</b>Đề mẫu ${'ABCD'[i]}</a>`).join('')}</nav>
+<section class="nvsec" id="kttx3-ct"><div class="nvh"><span>A</span><div><h2>Cấu trúc đề (theo vở ghi)</h2><p class="lead">Ngữ liệu: ${esc(K.cautruc.nl)}</p></div></div>
+<table class="rub"><thead><tr><th>Câu</th><th>Điểm</th><th>Yêu cầu</th></tr></thead><tbody>${K.cautruc.cau.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${esc(c[2])}</td></tr>`).join('')}<tr><td></td><td><b>10</b></td><td></td></tr></tbody></table>
+<h3 class="nvh3">Thang điểm gợi ý cho câu 4 (5,0 điểm)</h3><table class="rub"><tbody>${K.thangdiem4.map(r=>`<tr><td>${esc(r[0])}</td><td style="white-space:nowrap">${r[1]}</td></tr>`).join('')}</tbody></table>
+<p class="note">Thang điểm câu 4 do Claude đề xuất; ưu tiên hướng dẫn chấm của thầy cô. Cần ôn: ${K.cautruc.on.map(esc).join(' ')}</p></section>
+<section class="nvsec" id="kttx3-gn"><div class="nvh"><span>B</span><div><h2>Ghi nhớ nhanh</h2></div></div><div class="memo">${K.ghinho.map(g=>`<div class="mc s" data-cat="Ngữ văn · KTTX 3"><h3>${esc(g.t)}</h3><ul class="kt" style="margin-top:6px">${g.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+<p class="note">Luyện thẻ lật ở mục <a href="#ghi-nho">Ghi nhớ</a>.</p></section>
+${K.de.map(deHTML).join('')}</div>`);}
+/* --- Luyện đề: ẩn đáp án, tự chọn --- */
+const parseMC=x=>{if(!/^[A-D]\b/.test((x.da||'').trim()))return null;const i=x.de.search(/(^|\n|\s)A\.\s/);if(i<0)return null;const body=x.de.slice(i);const re=/([A-D])\.\s+([\s\S]*?)(?=\s+[A-D]\.\s|$)/g;let m,o=[];while(m=re.exec(body))o.push([m[1],m[2].trim()]);return o.length>=2?{stem:x.de.slice(0,i).trim(),opt:o,key:x.da.trim()[0]}:null};
+const parseDS=x=>{const L=x.de.split('\n').filter(l=>/^[a-d]\)\s/.test(l.trim()));const key={};let m,re=/([a-d])\)\s*(Đúng|Sai|Đ|S)(?=[\s.,–-]|$)/g;while(m=re.exec(x.da||''))key[m[1]]=m[2][0]==='Đ'?'Đ':'S';return L.length>=2&&Object.keys(key).length===L.length?{st:L.map(l=>[l.trim()[0],l.trim().slice(2).trim()]),key}:null};
+(window.HOA||[]).forEach(b=>{const v=document.getElementById(b.id);if(!v)return;const arts=v.querySelectorAll('article.cau.hb');let tot=0;
+b.bt.forEach((x,i)=>{const a=arts[i];if(!a)return;const mc=parseMC(x),ds=mc?null:parseDS(x);if(!mc&&!ds)return;a.classList.add('haspr');{const sp=a.querySelector('.ch span');if(sp){const stem=mc?mc.stem:x.de.split('\n').filter(l=>!/^[a-d]\)\s/.test(l.trim())).join(' ');sp.classList.add('full');sp.insertAdjacentHTML('afterend',`<span class="stem">${esc(stem||'Chọn đáp án đúng:')}</span>`)}}
+if(mc){tot++;a.insertAdjacentHTML('beforeend',`<div class="prac" data-key="${mc.key}">${mc.opt.map(([l,t])=>`<button type="button" class="opt" data-l="${l}"><b>${l}</b>${esc(t)}</button>`).join('')}</div>`)}
+else{tot+=ds.st.length;a.insertAdjacentHTML('beforeend',`<div class="prac ds">${ds.st.map(([l,t])=>`<div class="dsr" data-key="${ds.key[l]}"><span><b>${l})</b> ${esc(t)}</span><button type="button" class="opt" data-l="Đ">Đ</button><button type="button" class="opt" data-l="S">S</button></div>`).join('')}</div>`)}});
+if(!tot)return;v.dataset.tot=tot;
+v.querySelector('.dh').insertAdjacentHTML('beforeend',`<div class="pbar"><button type="button" class="btn sm" data-pr="on">Luyện lại: ẩn đáp án, tự chọn</button><span class="pscore" hidden></span><button type="button" class="btn sm ghost" data-pr="reset" hidden>Làm lại từ đầu</button></div>`)});
+const score=v=>{const ok=v.querySelectorAll('.prac .opt.right.pick').length,done=v.querySelectorAll('.prac .opt.pick').length;const s=v.querySelector('.pscore');s.hidden=false;s.textContent=`Đúng ${ok}/${done} đã làm · tổng ${v.dataset.tot} ý`};
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pr]');if(p){const v=p.closest('.view');if(p.dataset.pr==='on'){const on=v.classList.toggle('practice');p.textContent=on?'Hiện lại đáp án và nhận xét':'Luyện lại: ẩn đáp án, tự chọn';v.querySelector('[data-pr="reset"]').hidden=!on;if(on)score(v)}else{v.querySelectorAll('.prac .opt').forEach(o=>o.classList.remove('pick','right','wrong','show'));v.querySelectorAll('.haspr').forEach(a=>a.classList.remove('done'));score(v)}return}
+const o=e.target.closest('.prac .opt');if(!o)return;const v=o.closest('.view'),grp=o.closest('.dsr')||o.closest('.prac');if(grp.querySelector('.pick'))return;const key=grp.dataset.key;o.classList.add('pick',o.dataset.l===key?'right':'wrong');grp.querySelectorAll('.opt').forEach(x=>{if(x.dataset.l===key)x.classList.add('show')});
+const a=o.closest('.haspr');if(![...a.querySelectorAll('.dsr')].some(r=>!r.querySelector('.pick')))a.classList.add('done');score(v)});
+/* --- Ghi nhớ: thẻ lật + bảng công thức --- */
+const T=window.LT||[],CT=window.CONG_THUC||[],KL=window.KHTN_LT||[];const mons=[...new Set(GN.map(g=>g.mon))];let known=st.get('tlht-known')||{};
+const cards=GN.flatMap((g,gi)=>g.the.map((c,ci)=>({id:`gn-${gi}-${ci}`,mon:g.mon,nhom:g.nhom,f:c[0],b:c[1]})));
+$('#ghi-nho').innerHTML=`<div class="vh"><h1>Ghi nhớ nhanh</h1><p>Thẻ lật để học thuộc (bấm vào thẻ để xem đáp án), đánh dấu thẻ đã nhớ, và bảng tổng hợp công thức Toán – KHTN.</p></div>
+<nav class="nvnav"><a href="#gn-the"><b>1</b>Thẻ ghi nhớ (${cards.length})</a><a href="#gn-ct"><b>2</b>Bảng công thức</a><a href="#nv-kttx3"><b>3</b>KTTX 3 Ngữ văn</a><a href="#hoa-bang-hoa-tri"><b>4</b>Bảng hóa trị</a></nav>
+<section id="gn-the" class="nvsec"><div class="ctbar"><div class="ctchips" id="gnchips">${['Tất cả',...mons].map((m,i)=>`<button type="button" class="chip${i?'':' on'}" data-m="${m}">${m}</button>`).join('')}<button type="button" class="chip" data-m="__chua">Chưa nhớ</button></div><button type="button" class="btn sm ghost" id="gnmix">Xáo trộn</button><span class="note" id="gnstat"></span></div>
+<div class="gngrid" id="gngrid">${cards.map(c=>`<div class="flip s" data-cat="Ghi nhớ · ${esc(c.mon)}" data-m="${esc(c.mon)}" data-id="${c.id}"><button type="button" class="fc" aria-label="Lật thẻ"><span class="ff"><em>${esc(c.nhom)}</em>${esc(c.f)}</span><span class="fb">${esc(c.b)}</span></button><label class="kn"><input type="checkbox" data-kn="${c.id}" ${known[c.id]?'checked':''}> Đã nhớ</label></div>`).join('')}</div></section>
+<section id="gn-ct" class="nvsec"><h2>Bảng công thức</h2><p class="note">Tổng hợp tự động từ lý thuyết Toán 6 – 9 và KHTN; công thức KHTN có thể <a href="#khtn-cong-thuc">tính nhanh tại đây</a>.</p>
+<h3 class="nvh3">Toán</h3>${[6,7,8,9].map(l=>{const ts=T.filter(t=>t.lop==l&&t.f&&t.f.length);return ts.length?`<details class="gnd" ${l===9?'open':''}><summary>Toán ${l} · ${ts.length} chủ đề</summary><div class="gnct">${ts.map(t=>`<div class="gnr s" data-cat="Công thức · Toán ${l}"><a href="#${t.id}">${esc(t.t)}</a><div class="gnf">${t.f.map(f=>`<span>${f}</span>`).join('')}</div></div>`).join('')}</div></details>`:''}).join('')}
+<h3 class="nvh3">KHTN</h3>${['Vật lí','Hóa học','Sinh học'].map(g=>{const fs=CT.filter(f=>f.g===g);return `<details class="gnd" ${g==='Vật lí'?'open':''}><summary>${g} · ${fs.length} công thức</summary><div class="gnct">${fs.map(f=>`<div class="gnr s" data-cat="Công thức · ${g}"><a href="#khtn-cong-thuc">${esc(f.t)}</a><div class="gnf"><span class="m">${esc(f.e)}</span><span class="note">lớp ${esc(f.lop)}</span></div></div>`).join('')}</div></details>`}).join('')}
+<details class="gnd"><summary>Phương trình và công thức trong lý thuyết KHTN 6 – 9</summary><div class="gnct">${KL.flatMap(g=>g.ch.flatMap(c=>c.b.filter(b=>b.c).map(b=>`<div class="gnr"><a href="#khtn-l${g.lop}-b${b.n}">KHTN ${g.lop} – Bài ${b.n}. ${esc(b.t)}</a><div class="gnf">${b.c.map(x=>`<span class="m">${eqh(x)}</span>`).join('')}</div></div>`))).join('')}</div></details></section>`;
+let gm='Tất cả';const gnF=()=>{let n=0;document.querySelectorAll('#gngrid .flip').forEach(c=>{const ok=(gm==='Tất cả'||(gm==='__chua'?!known[c.dataset.id]:c.dataset.m===gm));c.hidden=!ok;n+=ok});$('#gnstat').textContent=`${n} thẻ · đã nhớ ${Object.values(known).filter(Boolean).length}/${cards.length}`};gnF();
+$('#gnchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gm=b.dataset.m;document.querySelectorAll('#gnchips .chip').forEach(x=>x.classList.toggle('on',x===b));gnF()});
+$('#gnmix').addEventListener('click',()=>{const g=$('#gngrid');[...g.children].sort(()=>Math.random()-.5).forEach(c=>{c.classList.remove('open');g.appendChild(c)})});
+$('#gngrid').addEventListener('click',e=>{const f=e.target.closest('.fc');if(f)f.parentElement.classList.toggle('open')});
+$('#gngrid').addEventListener('change',e=>{const k=e.target.dataset.kn;if(!k)return;known[k]=e.target.checked;st.set('tlht-known',known);gnF()});}
+
 /* ================= TABS ================= */
-const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',(window.KHTN_NBAI||0)+HOA.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-chu','Ghi chú']];
+const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',(window.KHTN_NBAI||0)+HOA.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-nho','Ghi nhớ',(window.GHI_NHO||[]).reduce((a,g)=>a+g.the.length,0)],['ghi-chu','Ghi chú']];
 $('#tabs').innerHTML=TABS.map(([id,t,n])=>`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`).join('');
 
 /* ================= TỔNG QUAN ================= */
@@ -960,7 +1045,7 @@ function route(){
 addEventListener('hashchange',route);
 
 /* ================= TÌM KIẾM ================= */
-const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi','ngu-van':'Ngữ văn','hoa-hoc':'KHTN','tieng-anh':'Tiếng Anh'};
+const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi','ngu-van':'Ngữ văn','hoa-hoc':'KHTN','tieng-anh':'Tiếng Anh','ghi-nho':'Ghi nhớ'};
 const hl=(s,q)=>{const f=foldStr(s);let out='',last=0,i=f.indexOf(q);while(i>=0){out+=esc(s.slice(last,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>';last=i+q.length;i=f.indexOf(q,last)}return out+esc(s.slice(last))};
 function search(){
  const raw=$('#q').value.trim(),q=foldStr(raw);

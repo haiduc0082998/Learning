@@ -22,8 +22,10 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `khtn-dc.js` | KHTN 9: hệ thống kiến thức trọng tâm ôn tập cuối kì I (Bài 1 – 19) |
 | `khtn-6.js` … `khtn-9.js` | KHTN 6 – 9 (Kết nối tri thức): lý thuyết từng bài, công thức, mô phỏng PhET |
 | `congthuc.js` | Tra cứu và tính nhanh 56 công thức Lý – Hóa – Sinh, đổi đơn vị, danh mục mô phỏng PhET |
+| `nguvan-kttx3.js` | Ngữ văn: cấu trúc KTTX 3, ghi nhớ lời dẫn – luận điểm, 4 đề mẫu có đáp án |
+| `ghinho.js` | Mục Ghi nhớ: thẻ lật theo môn; bảng công thức ghép tự động |
 
-Mười bảy file phải nằm cùng một thư mục.
+Mười chín file phải nằm cùng một thư mục.
 
 ## Ghi chú
 
