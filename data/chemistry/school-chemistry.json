@@ -1,0 +1,1473 @@
+{
+"category": "school-chemistry",
+"version": "1.0.0",
+"records": [
+{
+"id": "local:hydrogen",
+"name": "Hydrogen",
+"name_vi": "Khí hydrogen",
+"formula": "H2",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"diatomic"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[H][H]",
+"isomeric_smiles": "[H][H]",
+"inchi": null,
+"inchikey": "UFHFLCQGNIYNRP-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 2.016,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 0
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Hydrogen"
+},
+"educational": {
+"level": "basic",
+"description": "Khí nhẹ nhất, cháy với ngọn lửa xanh nhạt tạo nước.",
+"tags": [
+"khí",
+"nhẹ nhất"
+],
+"safety": "Dễ cháy, nổ khi trộn với oxygen"
+}
+},
+{
+"id": "local:oxygen",
+"name": "Oxygen",
+"name_vi": "Khí oxygen",
+"formula": "O2",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"diatomic"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=O",
+"isomeric_smiles": "O=O",
+"inchi": null,
+"inchikey": "MYMOFIZGZYHOMD-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 31.998,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Oxygen"
+},
+"educational": {
+"level": "basic",
+"description": "Chiếm khoảng 21 % thể tích không khí; duy trì sự cháy và sự hô hấp.",
+"tags": [
+"khí",
+"duy trì sự cháy"
+],
+"safety": null
+}
+},
+{
+"id": "local:ozone",
+"name": "Ozone",
+"name_vi": "Ozone",
+"formula": "O3",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"allotrope"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=[O+][O-]",
+"isomeric_smiles": "O=[O+][O-]",
+"inchi": null,
+"inchikey": "CBENFWSGALASAD-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 47.997,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ozone"
+},
+"educational": {
+"level": "intermediate",
+"description": "Dạng thù hình của oxygen; tầng ozone hấp thụ tia cực tím.",
+"tags": [
+"tầng ozone"
+],
+"safety": null
+}
+},
+{
+"id": "local:nitrogen",
+"name": "Nitrogen",
+"name_vi": "Khí nitrogen",
+"formula": "N2",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"diatomic"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "N#N",
+"isomeric_smiles": "N#N",
+"inchi": null,
+"inchikey": "IJGRMHOSHXDMSA-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 28.014,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Nitrogen"
+},
+"educational": {
+"level": "basic",
+"description": "Chiếm khoảng 78 % thể tích không khí; liên kết ba bền nên khá trơ.",
+"tags": [
+"khí",
+"không khí"
+],
+"safety": null
+}
+},
+{
+"id": "local:chlorine",
+"name": "Chlorine",
+"name_vi": "Khí chlorine",
+"formula": "Cl2",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"halogen"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "ClCl",
+"isomeric_smiles": "ClCl",
+"inchi": null,
+"inchikey": "KZBUYRJDOAKODT-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 70.906,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Chlorine"
+},
+"educational": {
+"level": "basic",
+"description": "Khí màu vàng lục, mùi hắc; dùng khử trùng nước.",
+"tags": [
+"khí",
+"halogen"
+],
+"safety": "Độc"
+}
+},
+{
+"id": "local:bromine",
+"name": "Bromine",
+"name_vi": "Bromine",
+"formula": "Br2",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"halogen"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "BrBr",
+"isomeric_smiles": "BrBr",
+"inchi": null,
+"inchikey": "GDTBXPJZTBHREO-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 159.808,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Bromine"
+},
+"educational": {
+"level": "intermediate",
+"description": "Chất lỏng màu nâu đỏ, dễ bay hơi.",
+"tags": [
+"halogen",
+"lỏng"
+],
+"safety": "Độc, ăn mòn"
+}
+},
+{
+"id": "local:iodine",
+"name": "Iodine",
+"name_vi": "Iodine",
+"formula": "I2",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"halogen"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "II",
+"isomeric_smiles": "II",
+"inchi": null,
+"inchikey": "PNDPGZBMCMUPRI-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 253.808,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Iodine"
+},
+"educational": {
+"level": "intermediate",
+"description": "Tinh thể màu tím đen; làm hồ tinh bột hóa xanh tím.",
+"tags": [
+"halogen"
+],
+"safety": null
+}
+},
+{
+"id": "local:fluorine",
+"name": "Fluorine",
+"name_vi": "Khí fluorine",
+"formula": "F2",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"halogen"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "FF",
+"isomeric_smiles": "FF",
+"inchi": null,
+"inchikey": "PXGOKWXKJXAPGV-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 37.996,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Fluorine"
+},
+"educational": {
+"level": "intermediate",
+"description": "Phi kim hoạt động mạnh nhất.",
+"tags": [
+"halogen"
+],
+"safety": "Rất độc, ăn mòn"
+}
+},
+{
+"id": "local:carbon",
+"name": "Carbon",
+"name_vi": "Carbon (than chì, kim cương)",
+"formula": "C",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"nonmetal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[C]",
+"isomeric_smiles": "[C]",
+"inchi": null,
+"inchikey": "OKTJSMMVPCPJKN-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 12.011,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Carbon"
+},
+"educational": {
+"level": "basic",
+"description": "Phi kim tạo hàng triệu hợp chất hữu cơ.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:sulfur",
+"name": "Sulfur",
+"name_vi": "Lưu huỳnh",
+"formula": "S",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"nonmetal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[S]",
+"isomeric_smiles": "[S]",
+"inchi": null,
+"inchikey": "NINIDFKCEFEMDL-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 32.067,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sulfur"
+},
+"educational": {
+"level": "basic",
+"description": "Chất rắn màu vàng; cháy tạo SO₂.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:phosphorus",
+"name": "Phosphorus",
+"name_vi": "Phosphorus",
+"formula": "P",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"nonmetal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[P]",
+"isomeric_smiles": "[P]",
+"inchi": null,
+"inchikey": "OAICVXFJPJFONN-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 30.974,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Phosphorus"
+},
+"educational": {
+"level": "basic",
+"description": "Phi kim; phosphorus trắng tự bốc cháy trong không khí.",
+"tags": [
+"nguyên tố"
+],
+"safety": "Phosphorus trắng dễ cháy, độc"
+}
+},
+{
+"id": "local:silicon",
+"name": "Silicon",
+"name_vi": "Silicon",
+"formula": "Si",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"nonmetal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Si]",
+"isomeric_smiles": "[Si]",
+"inchi": null,
+"inchikey": "XUIMIQQOPSSXEZ-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 28.086,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Silicon"
+},
+"educational": {
+"level": "basic",
+"description": "Chất bán dẫn; thành phần chính của cát (SiO₂).",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:sodium",
+"name": "Sodium",
+"name_vi": "Natri",
+"formula": "Na",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Na]",
+"isomeric_smiles": "[Na]",
+"inchi": null,
+"inchikey": "KEAYESYHFKHZAL-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 22.99,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium"
+},
+"educational": {
+"level": "basic",
+"description": "Kim loại mềm, cắt được bằng dao; phản ứng mạnh với nước.",
+"tags": [
+"nguyên tố"
+],
+"safety": "Phản ứng mạnh với nước"
+}
+},
+{
+"id": "local:potassium",
+"name": "Potassium",
+"name_vi": "Kali",
+"formula": "K",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[K]",
+"isomeric_smiles": "[K]",
+"inchi": null,
+"inchikey": "ZLMJMSJWJFRBEC-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 39.098,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Potassium"
+},
+"educational": {
+"level": "basic",
+"description": "Kim loại kiềm, phản ứng mãnh liệt với nước.",
+"tags": [
+"nguyên tố"
+],
+"safety": "Phản ứng mạnh với nước"
+}
+},
+{
+"id": "local:lithium",
+"name": "Lithium",
+"name_vi": "Lithium",
+"formula": "Li",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Li]",
+"isomeric_smiles": "[Li]",
+"inchi": null,
+"inchikey": "WHXSMMKQMYFTQS-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 6.941,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Lithium"
+},
+"educational": {
+"level": "basic",
+"description": "Kim loại nhẹ nhất; dùng trong pin lithium-ion.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:magnesium",
+"name": "Magnesium",
+"name_vi": "Magnesium",
+"formula": "Mg",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Mg]",
+"isomeric_smiles": "[Mg]",
+"inchi": null,
+"inchikey": "FYYHWMGAXLPEAU-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 24.305,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Magnesium"
+},
+"educational": {
+"level": "basic",
+"description": "Cháy với ngọn lửa trắng chói.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:calcium",
+"name": "Calcium",
+"name_vi": "Calcium",
+"formula": "Ca",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Ca]",
+"isomeric_smiles": "[Ca]",
+"inchi": null,
+"inchikey": "OYPRJOBELJOOCE-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 40.078,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Calcium"
+},
+"educational": {
+"level": "basic",
+"description": "Kim loại kiềm thổ; có trong xương, đá vôi.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:barium",
+"name": "Barium",
+"name_vi": "Barium",
+"formula": "Ba",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Ba]",
+"isomeric_smiles": "[Ba]",
+"inchi": null,
+"inchikey": "DSAJWYNOEDNPEQ-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 137.328,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Barium"
+},
+"educational": {
+"level": "basic",
+"description": "Kim loại kiềm thổ hoạt động mạnh.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:aluminium",
+"name": "Aluminium",
+"name_vi": "Nhôm",
+"formula": "Al",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Al]",
+"isomeric_smiles": "[Al]",
+"inchi": null,
+"inchikey": "XAGFODPZIPBFFR-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 26.982,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Aluminium"
+},
+"educational": {
+"level": "basic",
+"description": "Kim loại nhẹ, dẫn điện tốt, bền nhờ lớp Al₂O₃.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:iron",
+"name": "Iron",
+"name_vi": "Sắt",
+"formula": "Fe",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Fe]",
+"isomeric_smiles": "[Fe]",
+"inchi": null,
+"inchikey": "XEEYBQQBJWHFJM-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 55.845,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Iron"
+},
+"educational": {
+"level": "basic",
+"description": "Kim loại phổ biến nhất trong xây dựng (gang, thép).",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:copper",
+"name": "Copper",
+"name_vi": "Đồng",
+"formula": "Cu",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Cu]",
+"isomeric_smiles": "[Cu]",
+"inchi": null,
+"inchikey": "RYGMFSIKBFXOCR-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 63.546,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Copper"
+},
+"educational": {
+"level": "basic",
+"description": "Kim loại màu đỏ, dẫn điện rất tốt.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:zinc",
+"name": "Zinc",
+"name_vi": "Kẽm",
+"formula": "Zn",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Zn]",
+"isomeric_smiles": "[Zn]",
+"inchi": null,
+"inchikey": "HCHKCACWOHOZIP-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 65.39,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Zinc"
+},
+"educational": {
+"level": "basic",
+"description": "Dùng mạ chống gỉ cho sắt (tôn).",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:silver",
+"name": "Silver",
+"name_vi": "Bạc",
+"formula": "Ag",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Ag]",
+"isomeric_smiles": "[Ag]",
+"inchi": null,
+"inchikey": "BQCADISMDOOEFD-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 107.868,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Silver"
+},
+"educational": {
+"level": "basic",
+"description": "Dẫn điện tốt nhất trong các kim loại.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:gold",
+"name": "Gold",
+"name_vi": "Vàng",
+"formula": "Au",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Au]",
+"isomeric_smiles": "[Au]",
+"inchi": null,
+"inchikey": "PCHJSUWPFVWCPO-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 196.967,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Gold"
+},
+"educational": {
+"level": "basic",
+"description": "Rất kém hoạt động, không bị gỉ.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:platinum",
+"name": "Platinum",
+"name_vi": "Platinum (bạch kim)",
+"formula": "Pt",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Pt]",
+"isomeric_smiles": "[Pt]",
+"inchi": null,
+"inchikey": "BASFCYQUMIYNBI-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 195.078,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Platinum"
+},
+"educational": {
+"level": "basic",
+"description": "Kim loại quý, làm chất xúc tác.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:tin",
+"name": "Tin",
+"name_vi": "Thiếc",
+"formula": "Sn",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Sn]",
+"isomeric_smiles": "[Sn]",
+"inchi": null,
+"inchikey": "ATJFFYVFTNAWJD-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 118.711,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Tin"
+},
+"educational": {
+"level": "basic",
+"description": "Dùng mạ sắt tây, hàn điện tử.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:lead",
+"name": "Lead",
+"name_vi": "Chì",
+"formula": "Pb",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Pb]",
+"isomeric_smiles": "[Pb]",
+"inchi": null,
+"inchikey": "WABPQHHGFIMREM-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 207.2,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Lead"
+},
+"educational": {
+"level": "basic",
+"description": "Kim loại nặng, dùng trong acquy.",
+"tags": [
+"nguyên tố"
+],
+"safety": "Độc"
+}
+},
+{
+"id": "local:mercury",
+"name": "Mercury",
+"name_vi": "Thủy ngân",
+"formula": "Hg",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Hg]",
+"isomeric_smiles": "[Hg]",
+"inchi": null,
+"inchikey": "QSHDDOUJBYECFT-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 200.59,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Mercury"
+},
+"educational": {
+"level": "basic",
+"description": "Kim loại duy nhất ở thể lỏng ở nhiệt độ thường.",
+"tags": [
+"nguyên tố"
+],
+"safety": "Độc"
+}
+},
+{
+"id": "local:nickel",
+"name": "Nickel",
+"name_vi": "Nickel",
+"formula": "Ni",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Ni]",
+"isomeric_smiles": "[Ni]",
+"inchi": null,
+"inchikey": "PXHVJJICTQNCMI-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 58.693,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Nickel"
+},
+"educational": {
+"level": "basic",
+"description": "Dùng mạ và làm hợp kim (inox).",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:chromium",
+"name": "Chromium",
+"name_vi": "Chromium",
+"formula": "Cr",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Cr]",
+"isomeric_smiles": "[Cr]",
+"inchi": null,
+"inchikey": "VYZAMTAEIAYCRO-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 51.996,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Chromium"
+},
+"educational": {
+"level": "basic",
+"description": "Kim loại cứng, dùng mạ sáng bóng.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:manganese",
+"name": "Manganese",
+"name_vi": "Manganese",
+"formula": "Mn",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"metal"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Mn]",
+"isomeric_smiles": "[Mn]",
+"inchi": null,
+"inchikey": "PWHULOQIROXLJO-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 54.938,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Manganese"
+},
+"educational": {
+"level": "basic",
+"description": "Thành phần của thép.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:helium",
+"name": "Helium",
+"name_vi": "Khí helium",
+"formula": "He",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"noble_gas"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[He]",
+"isomeric_smiles": "[He]",
+"inchi": null,
+"inchikey": "SWQJXJOGLNCZEY-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 4.003,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Helium"
+},
+"educational": {
+"level": "basic",
+"description": "Khí hiếm, nhẹ, dùng bơm bóng bay.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:neon",
+"name": "Neon",
+"name_vi": "Khí neon",
+"formula": "Ne",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"noble_gas"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Ne]",
+"isomeric_smiles": "[Ne]",
+"inchi": null,
+"inchikey": "GKAOGPIIYCISHV-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 20.18,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Neon"
+},
+"educational": {
+"level": "basic",
+"description": "Khí hiếm, phát sáng đỏ trong đèn quảng cáo.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+},
+{
+"id": "local:argon",
+"name": "Argon",
+"name_vi": "Khí argon",
+"formula": "Ar",
+"formula_display": null,
+"entity_type": "elemental_substance",
+"classification": [
+"element",
+"noble_gas"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Ar]",
+"isomeric_smiles": "[Ar]",
+"inchi": null,
+"inchikey": "XKRFYHLGVUSROY-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 39.948,
+"formal_charge": 0,
+"atom_count": 1,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Argon"
+},
+"educational": {
+"level": "basic",
+"description": "Khí hiếm chiếm gần 1 % không khí.",
+"tags": [
+"nguyên tố"
+],
+"safety": null
+}
+}
+]
+}

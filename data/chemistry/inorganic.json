@@ -1,0 +1,1060 @@
+{
+"category": "inorganic",
+"version": "1.0.0",
+"records": [
+{
+"id": "local:water",
+"name": "Water",
+"name_vi": "Nước",
+"formula": "H2O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O",
+"isomeric_smiles": "O",
+"inchi": null,
+"inchikey": "XLYOFNOQVPJJNP-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 18.015,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Water"
+},
+"educational": {
+"level": "basic",
+"description": "Hợp chất vô cơ phổ biến nhất; dung môi của sự sống.",
+"tags": [
+"dung môi",
+"phân tử phân cực"
+],
+"safety": null
+}
+},
+{
+"id": "local:hydrogen-peroxide",
+"name": "Hydrogen peroxide",
+"name_vi": "Hydrogen peroxide (oxy già)",
+"formula": "H2O2",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"peroxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "OO",
+"isomeric_smiles": "OO",
+"inchi": null,
+"inchikey": "MHAJPDPJQMAIIY-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 34.014,
+"formal_charge": 0,
+"atom_count": 4,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Hydrogen%20peroxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Dung dịch loãng dùng sát trùng vết thương.",
+"tags": [
+"sát khuẩn"
+],
+"safety": "Dung dịch đặc ăn mòn"
+}
+},
+{
+"id": "local:carbon-dioxide",
+"name": "Carbon dioxide",
+"name_vi": "Carbon dioxide",
+"formula": "CO2",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"oxide",
+"acidic_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=C=O",
+"isomeric_smiles": "O=C=O",
+"inchi": null,
+"inchikey": "CURLTUGMZLYLDI-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 44.009,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Carbon%20dioxide"
+},
+"educational": {
+"level": "basic",
+"description": "Khí gây hiệu ứng nhà kính; nguyên liệu của quang hợp; làm đục nước vôi trong.",
+"tags": [
+"khí nhà kính",
+"quang hợp"
+],
+"safety": null
+}
+},
+{
+"id": "local:carbon-monoxide",
+"name": "Carbon monoxide",
+"name_vi": "Carbon monoxide",
+"formula": "CO",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"oxide",
+"neutral_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[C-]#[O+]",
+"isomeric_smiles": "[C-]#[O+]",
+"inchi": null,
+"inchikey": "UGFAIRIUMAVXCW-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 28.01,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Carbon%20monoxide"
+},
+"educational": {
+"level": "basic",
+"description": "Khí không màu, không mùi, sinh ra khi đốt thiếu oxygen.",
+"tags": [
+"khí độc"
+],
+"safety": "Rất độc"
+}
+},
+{
+"id": "local:sulfur-dioxide",
+"name": "Sulfur dioxide",
+"name_vi": "Sulfur dioxide",
+"formula": "O2S",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"oxide",
+"acidic_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=S=O",
+"isomeric_smiles": "O=S=O",
+"inchi": null,
+"inchikey": "RAHZWNYVWXNFOC-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 64.065,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sulfur%20dioxide"
+},
+"educational": {
+"level": "basic",
+"description": "Khí mùi hắc, gây mưa acid.",
+"tags": [
+"mưa acid"
+],
+"safety": "Độc"
+}
+},
+{
+"id": "local:sulfur-trioxide",
+"name": "Sulfur trioxide",
+"name_vi": "Sulfur trioxide",
+"formula": "O3S",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"oxide",
+"acidic_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=S(=O)=O",
+"isomeric_smiles": "O=S(=O)=O",
+"inchi": null,
+"inchikey": "AKEJUJNQAAGONA-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 80.064,
+"formal_charge": 0,
+"atom_count": 4,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sulfur%20trioxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Tác dụng với nước tạo sulfuric acid.",
+"tags": [
+"sản xuất H₂SO₄"
+],
+"safety": "Ăn mòn"
+}
+},
+{
+"id": "local:nitrogen-dioxide",
+"name": "Nitrogen dioxide",
+"name_vi": "Nitrogen dioxide",
+"formula": "NO2",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[O]N=O",
+"isomeric_smiles": "[O]N=O",
+"inchi": null,
+"inchikey": "JCXJVPUVTGWSNB-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 46.005,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Nitrogen%20dioxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Khí màu nâu đỏ, gây ô nhiễm không khí.",
+"tags": [
+"khí nâu đỏ"
+],
+"safety": "Độc"
+}
+},
+{
+"id": "local:nitric-oxide",
+"name": "Nitric oxide",
+"name_vi": "Nitrogen monoxide",
+"formula": "NO",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"oxide",
+"neutral_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[N]=O",
+"isomeric_smiles": "[N]=O",
+"inchi": null,
+"inchikey": "MWUXSHHQAYIFBG-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 30.006,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Nitric%20oxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Khí không màu, hóa nâu trong không khí.",
+"tags": [
+"oxide trung tính"
+],
+"safety": null
+}
+},
+{
+"id": "local:dinitrogen-monoxide",
+"name": "Dinitrogen monoxide",
+"name_vi": "Dinitrogen monoxide (khí cười)",
+"formula": "N2O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[N-]=[N+]=O",
+"isomeric_smiles": "[N-]=[N+]=O",
+"inchi": null,
+"inchikey": "GQPLMRYTRLFLPF-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 44.013,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Dinitrogen%20monoxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Dùng gây mê nhẹ trong y khoa.",
+"tags": [
+"khí cười"
+],
+"safety": null
+}
+},
+{
+"id": "local:phosphorus-pentoxide",
+"name": "Phosphorus pentoxide",
+"name_vi": "Diphosphorus pentoxide",
+"formula": "O10P4",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"oxide",
+"acidic_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=P12OP3(=O)OP(=O)(O1)OP(=O)(O2)O3",
+"isomeric_smiles": "O=P12OP3(=O)OP(=O)(O1)OP(=O)(O2)O3",
+"inchi": null,
+"inchikey": "DLYUQMMRRRQYAE-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 283.886,
+"formal_charge": 0,
+"atom_count": 14,
+"heavy_atom_count": 14
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Phosphorus%20pentoxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Chất hút ẩm mạnh; tác dụng với nước tạo H₃PO₄ (công thức phân tử thực P₄O₁₀).",
+"tags": [
+"hút ẩm"
+],
+"safety": null
+}
+},
+{
+"id": "local:silicon-dioxide",
+"name": "Silicon dioxide",
+"name_vi": "Silicon dioxide (cát, thạch anh)",
+"formula": "O2Si",
+"formula_display": null,
+"entity_type": "crystal_structure",
+"classification": [
+"inorganic",
+"oxide",
+"acidic_oxide",
+"silicate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=[Si]=O",
+"isomeric_smiles": "O=[Si]=O",
+"inchi": null,
+"inchikey": "VYPSYNLAJGMNEJ-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 60.084,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Silicon%20dioxide"
+},
+"educational": {
+"level": "basic",
+"description": "Thành phần chính của cát; nguyên liệu sản xuất thủy tinh. (Tinh thể mạng, công thức đơn giản SiO₂.)",
+"tags": [
+"cát",
+"thủy tinh"
+],
+"safety": null
+}
+},
+{
+"id": "local:calcium-oxide",
+"name": "Calcium oxide",
+"name_vi": "Calcium oxide (vôi sống)",
+"formula": "CaO",
+"formula_display": "CaO",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"oxide",
+"basic_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Ca+2].[O-2]",
+"isomeric_smiles": "[Ca+2].[O-2]",
+"inchi": null,
+"inchikey": "BRPQOXSCLDDYGP-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 56.077,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Calcium%20oxide"
+},
+"educational": {
+"level": "basic",
+"description": "Tác dụng với nước tỏa nhiều nhiệt tạo vôi tôi.",
+"tags": [
+"vôi sống"
+],
+"safety": "Ăn mòn"
+}
+},
+{
+"id": "local:magnesium-oxide",
+"name": "Magnesium oxide",
+"name_vi": "Magnesium oxide",
+"formula": "MgO",
+"formula_display": "MgO",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"oxide",
+"basic_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Mg+2].[O-2]",
+"isomeric_smiles": "[Mg+2].[O-2]",
+"inchi": null,
+"inchikey": "AXZKOIWUVFPNLO-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 40.304,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Magnesium%20oxide"
+},
+"educational": {
+"level": "basic",
+"description": "Chất rắn trắng, tạo thành khi đốt magnesium.",
+"tags": [
+"oxide base"
+],
+"safety": null
+}
+},
+{
+"id": "local:sodium-oxide",
+"name": "Sodium oxide",
+"name_vi": "Sodium oxide",
+"formula": "Na2O",
+"formula_display": "Na₂O",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"oxide",
+"basic_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Na+].[Na+].[O-2]",
+"isomeric_smiles": "[Na+].[Na+].[O-2]",
+"inchi": null,
+"inchikey": "KKCBUQHMOMHUOY-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 61.979,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20oxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Tác dụng với nước tạo NaOH.",
+"tags": [
+"oxide base"
+],
+"safety": null
+}
+},
+{
+"id": "local:copper-ii-oxide",
+"name": "Copper(II) oxide",
+"name_vi": "Copper(II) oxide",
+"formula": "CuO",
+"formula_display": "CuO",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"oxide",
+"basic_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Cu+2].[O-2]",
+"isomeric_smiles": "[Cu+2].[O-2]",
+"inchi": null,
+"inchikey": "KKCXRELNMOYFLS-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 79.545,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Copper(II)%20oxide"
+},
+"educational": {
+"level": "basic",
+"description": "Chất rắn màu đen; bị H₂ khử thành đồng.",
+"tags": [
+"chất rắn đen"
+],
+"safety": null
+}
+},
+{
+"id": "local:zinc-oxide",
+"name": "Zinc oxide",
+"name_vi": "Zinc oxide",
+"formula": "OZn",
+"formula_display": "ZnO",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"oxide",
+"amphoteric_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[O-2].[Zn+2]",
+"isomeric_smiles": "[O-2].[Zn+2]",
+"inchi": null,
+"inchikey": "RNWHGQJWIACOKP-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 81.389,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Zinc%20oxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Bột trắng dùng trong kem chống nắng.",
+"tags": [
+"oxide lưỡng tính"
+],
+"safety": null
+}
+},
+{
+"id": "local:aluminium-oxide",
+"name": "Aluminium oxide",
+"name_vi": "Aluminium oxide",
+"formula": "Al2O3",
+"formula_display": "Al₂O₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"oxide",
+"amphoteric_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Al+3].[Al+3].[O-2].[O-2].[O-2]",
+"isomeric_smiles": "[Al+3].[Al+3].[O-2].[O-2].[O-2]",
+"inchi": null,
+"inchikey": "PNEYBMLMFCGWSK-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 101.961,
+"formal_charge": 0,
+"atom_count": 5,
+"heavy_atom_count": 5
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Aluminium%20oxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Lớp oxide bảo vệ nhôm; thành phần của quặng bauxite.",
+"tags": [
+"oxide lưỡng tính",
+"corundum"
+],
+"safety": null
+}
+},
+{
+"id": "local:iron-iii-oxide",
+"name": "Iron(III) oxide",
+"name_vi": "Iron(III) oxide (gỉ sắt)",
+"formula": "Fe2O3",
+"formula_display": "Fe₂O₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"oxide",
+"basic_oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Fe+3].[Fe+3].[O-2].[O-2].[O-2]",
+"isomeric_smiles": "[Fe+3].[Fe+3].[O-2].[O-2].[O-2]",
+"inchi": null,
+"inchikey": "LIKBJVNGSGBSGK-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 159.687,
+"formal_charge": 0,
+"atom_count": 5,
+"heavy_atom_count": 5
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Iron(III)%20oxide"
+},
+"educational": {
+"level": "basic",
+"description": "Thành phần chính của gỉ sắt và quặng hematite.",
+"tags": [
+"gỉ sắt",
+"hematite"
+],
+"safety": null
+}
+},
+{
+"id": "local:iron-ii-iii-oxide",
+"name": "Iron(II,III) oxide",
+"name_vi": "Oxide sắt từ",
+"formula": "Fe3O4",
+"formula_display": "Fe₃O₄",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"oxide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Fe+2].[Fe+3].[Fe+3].[O-2].[O-2].[O-2].[O-2]",
+"isomeric_smiles": "[Fe+2].[Fe+3].[Fe+3].[O-2].[O-2].[O-2].[O-2]",
+"inchi": null,
+"inchikey": "WTFXARWRTYJXII-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 231.531,
+"formal_charge": 0,
+"atom_count": 7,
+"heavy_atom_count": 7
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Iron(II,III)%20oxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Tạo thành khi đốt sắt trong oxygen; quặng magnetite.",
+"tags": [
+"magnetite"
+],
+"safety": null
+}
+},
+{
+"id": "local:ammonia",
+"name": "Ammonia",
+"name_vi": "Ammonia",
+"formula": "H3N",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"hydride"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "N",
+"isomeric_smiles": "N",
+"inchi": null,
+"inchikey": "QGZKDVFQNNGYKY-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 17.031,
+"formal_charge": 0,
+"atom_count": 4,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ammonia"
+},
+"educational": {
+"level": "basic",
+"description": "Khí mùi khai; nguyên liệu sản xuất phân đạm.",
+"tags": [
+"mùi khai",
+"phân đạm"
+],
+"safety": "Độc, kích ứng"
+}
+},
+{
+"id": "local:methane",
+"name": "Methane",
+"name_vi": "Methane",
+"formula": "CH4",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alkane"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "C",
+"isomeric_smiles": "C",
+"inchi": null,
+"inchikey": "VNWKTOKETHGBQD-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 16.043,
+"formal_charge": 0,
+"atom_count": 5,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Methane"
+},
+"educational": {
+"level": "basic",
+"description": "Thành phần chính của khí thiên nhiên, khí biogas.",
+"tags": [
+"khí thiên nhiên",
+"biogas"
+],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:hydrogen-sulfide",
+"name": "Hydrogen sulfide",
+"name_vi": "Hydrogen sulfide",
+"formula": "H2S",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"hydride"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "S",
+"isomeric_smiles": "S",
+"inchi": null,
+"inchikey": "RWSOTUBLDIXVET-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 34.083,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Hydrogen%20sulfide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Khí mùi trứng thối.",
+"tags": [
+"mùi trứng thối"
+],
+"safety": "Rất độc"
+}
+},
+{
+"id": "local:hydrogen-chloride",
+"name": "Hydrogen chloride",
+"name_vi": "Hydrogen chloride",
+"formula": "ClH",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"hydrogen_halide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "Cl",
+"isomeric_smiles": "Cl",
+"inchi": null,
+"inchikey": "VEXZGXHMUGYJMC-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 36.461,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Hydrogen%20chloride"
+},
+"educational": {
+"level": "basic",
+"description": "Khí tan rất nhiều trong nước tạo hydrochloric acid.",
+"tags": [
+"khí"
+],
+"safety": "Ăn mòn"
+}
+},
+{
+"id": "local:hydrogen-fluoride",
+"name": "Hydrogen fluoride",
+"name_vi": "Hydrogen fluoride",
+"formula": "FH",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"hydrogen_halide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "F",
+"isomeric_smiles": "F",
+"inchi": null,
+"inchikey": "KRHYYFGTRYWZRS-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 20.006,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Hydrogen%20fluoride"
+},
+"educational": {
+"level": "advanced",
+"description": "Dung dịch HF ăn mòn thủy tinh.",
+"tags": [
+"khắc thủy tinh"
+],
+"safety": "Rất độc, ăn mòn"
+}
+}
+]
+}

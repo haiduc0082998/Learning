@@ -1,0 +1,45 @@
+{
+ "dataset": "learning-chemistry",
+ "version": "1.0.0",
+ "generated": "2026-12-05",
+ "schema": "Learning chemical record v1 (PRD mục 4)",
+ "files": [
+  {
+   "file": "school-chemistry.json",
+   "category": "school-chemistry",
+   "title": "Đơn chất và chất cơ bản trong SGK",
+   "count": 34
+  },
+  {
+   "file": "inorganic.json",
+   "category": "inorganic",
+   "title": "Hợp chất vô cơ: oxide, hydride, khí",
+   "count": 24
+  },
+  {
+   "file": "acids-bases-salts.json",
+   "category": "acids-bases-salts",
+   "title": "Acid, base và muối",
+   "count": 39
+  },
+  {
+   "file": "organic.json",
+   "category": "organic",
+   "title": "Hợp chất hữu cơ",
+   "count": 42
+  },
+  {
+   "file": "biomolecules.json",
+   "category": "biomolecules",
+   "title": "Phân tử sinh học",
+   "count": 21
+  },
+  {
+   "file": "polymers.json",
+   "category": "polymers",
+   "title": "Polymer (lưu đơn vị lặp)",
+   "count": 9
+  }
+ ],
+ "total": 169
+}

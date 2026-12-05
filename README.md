@@ -25,8 +25,15 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `nguvan-kttx3.js` | Ngữ văn: cấu trúc KTTX 3, ghi nhớ lời dẫn – luận điểm, 4 đề mẫu có đáp án |
 | `ghinho.js` | Mục Ghi nhớ: thẻ lật theo môn; bảng công thức ghép tự động |
 | `game-hoa.js` | Trò chơi “Phòng thí nghiệm ảo”: ghép nguyên tố, dụng cụ, 61 chất, 67 phản ứng, 15 nhiệm vụ |
+| `hoachat.js` | Kho hóa chất + Ghép phân tử vô hạn (module riêng): tìm nội bộ → IndexedDB → PubChem PUG REST, vẽ 2D (SmilesDrawer) / 3D (3Dmol.js, dữ liệu PubChem), phân loại GHS, đốt cháy, phân tích, cân, cân bằng PTHH, lọc chất nguy hiểm |
+| `hoachat-data.js` | 169 chất nội bộ, sinh tự động từ `data/chemistry/*.json` |
 
-Hai mươi file phải nằm cùng một thư mục.
+Hai mươi hai file `.js`/`.html` phải nằm cùng một thư mục.
+
+### Dữ liệu hóa học
+- `data/chemistry/*.json`: bản gốc dữ liệu nội bộ (schema theo PRD), kèm `index.json`, `metadata.json`.
+- `tools/chem_build.py`: dựng lại dữ liệu bằng RDKit (`pip install rdkit`, rồi `python3 tools/chem_build.py`). Công thức, khối lượng mol được tính từ SMILES và đối chiếu tự động; CID PubChem để trống vì chưa xác minh.
+- Tra PubChem chỉ chạy khi mở trang trên GitHub Pages hoặc bản file; trong trình xem của Claude, kết nối ra ngoài bị chặn.
 
 ## Ghi chú
 

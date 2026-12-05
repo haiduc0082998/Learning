@@ -1,0 +1,420 @@
+{
+"category": "polymers",
+"version": "1.0.0",
+"records": [
+{
+"id": "local:polyethylene",
+"name": "Polyethylene",
+"name_vi": "Polyethylene (PE)",
+"formula": "(C2H4)n",
+"formula_display": "(C2H4)ₙ",
+"entity_type": "polymer",
+"classification": [
+"polymer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": null,
+"isomeric_smiles": "C=C",
+"inchi": null,
+"inchikey": null
+},
+"properties": {
+"molecular_weight": null,
+"formal_charge": null,
+"atom_count": null,
+"heavy_atom_count": null
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "curated",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Polyethylene"
+},
+"educational": {
+"level": "intermediate",
+"description": "Túi nilon, chai nhựa; trùng hợp từ ethylene.",
+"tags": [
+"polymer"
+],
+"safety": null
+},
+"polymer": {
+"repeat_unit": "(C2H4)n",
+"monomer_smiles": "C=C"
+}
+},
+{
+"id": "local:polypropylene",
+"name": "Polypropylene",
+"name_vi": "Polypropylene (PP)",
+"formula": "(C3H6)n",
+"formula_display": "(C3H6)ₙ",
+"entity_type": "polymer",
+"classification": [
+"polymer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": null,
+"isomeric_smiles": "C=CC",
+"inchi": null,
+"inchikey": null
+},
+"properties": {
+"molecular_weight": null,
+"formal_charge": null,
+"atom_count": null,
+"heavy_atom_count": null
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "curated",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Polypropylene"
+},
+"educational": {
+"level": "intermediate",
+"description": "Hộp nhựa, sợi; trùng hợp từ propylene.",
+"tags": [
+"polymer"
+],
+"safety": null
+},
+"polymer": {
+"repeat_unit": "(C3H6)n",
+"monomer_smiles": "CC=C"
+}
+},
+{
+"id": "local:polyvinyl-chloride",
+"name": "Polyvinyl chloride",
+"name_vi": "Poly(vinyl chloride) (PVC)",
+"formula": "(C2H3Cl)n",
+"formula_display": "(C2H3Cl)ₙ",
+"entity_type": "polymer",
+"classification": [
+"polymer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": null,
+"isomeric_smiles": "C=CCl",
+"inchi": null,
+"inchikey": null
+},
+"properties": {
+"molecular_weight": null,
+"formal_charge": null,
+"atom_count": null,
+"heavy_atom_count": null
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "curated",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Polyvinyl%20chloride"
+},
+"educational": {
+"level": "intermediate",
+"description": "Ống nước, vỏ dây điện.",
+"tags": [
+"polymer"
+],
+"safety": null
+},
+"polymer": {
+"repeat_unit": "(C2H3Cl)n",
+"monomer_smiles": "C=CCl"
+}
+},
+{
+"id": "local:polystyrene",
+"name": "Polystyrene",
+"name_vi": "Polystyrene (PS)",
+"formula": "(C8H8)n",
+"formula_display": "(C8H8)ₙ",
+"entity_type": "polymer",
+"classification": [
+"polymer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": null,
+"isomeric_smiles": "C=Cc1ccccc1",
+"inchi": null,
+"inchikey": null
+},
+"properties": {
+"molecular_weight": null,
+"formal_charge": null,
+"atom_count": null,
+"heavy_atom_count": null
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "curated",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Polystyrene"
+},
+"educational": {
+"level": "intermediate",
+"description": "Xốp cách nhiệt, hộp đựng thức ăn.",
+"tags": [
+"polymer"
+],
+"safety": null
+},
+"polymer": {
+"repeat_unit": "(C8H8)n",
+"monomer_smiles": "C=Cc1ccccc1"
+}
+},
+{
+"id": "local:teflon",
+"name": "Teflon",
+"name_vi": "Teflon (PTFE)",
+"formula": "(C2F4)n",
+"formula_display": "(C2F4)ₙ",
+"entity_type": "polymer",
+"classification": [
+"polymer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": null,
+"isomeric_smiles": "FC(F)=C(F)F",
+"inchi": null,
+"inchikey": null
+},
+"properties": {
+"molecular_weight": null,
+"formal_charge": null,
+"atom_count": null,
+"heavy_atom_count": null
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "curated",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Teflon"
+},
+"educational": {
+"level": "intermediate",
+"description": "Lớp chống dính chảo.",
+"tags": [
+"polymer"
+],
+"safety": null
+},
+"polymer": {
+"repeat_unit": "(C2F4)n",
+"monomer_smiles": "FC(F)=C(F)F"
+}
+},
+{
+"id": "local:nylon-6-6",
+"name": "Nylon-6,6",
+"name_vi": "Nylon-6,6",
+"formula": "(C12H22N2O2)n",
+"formula_display": "(C12H22N2O2)ₙ",
+"entity_type": "polymer",
+"classification": [
+"polymer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": null,
+"isomeric_smiles": "NCCCCCCN.O=C(O)CCCCC(=O)O",
+"inchi": null,
+"inchikey": null
+},
+"properties": {
+"molecular_weight": null,
+"formal_charge": null,
+"atom_count": null,
+"heavy_atom_count": null
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "curated",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Nylon-6,6"
+},
+"educational": {
+"level": "intermediate",
+"description": "Tơ tổng hợp; trùng ngưng từ adipic acid và hexamethylenediamine.",
+"tags": [
+"polymer"
+],
+"safety": null
+},
+"polymer": {
+"repeat_unit": "(C12H22N2O2)n",
+"monomer_smiles": "O=C(O)CCCCC(=O)O.NCCCCCCN"
+}
+},
+{
+"id": "local:natural-rubber",
+"name": "Natural rubber",
+"name_vi": "Cao su thiên nhiên",
+"formula": "(C5H8)n",
+"formula_display": "(C5H8)ₙ",
+"entity_type": "polymer",
+"classification": [
+"polymer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": null,
+"isomeric_smiles": "C=CC(=C)C",
+"inchi": null,
+"inchikey": null
+},
+"properties": {
+"molecular_weight": null,
+"formal_charge": null,
+"atom_count": null,
+"heavy_atom_count": null
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "curated",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Natural%20rubber"
+},
+"educational": {
+"level": "intermediate",
+"description": "Polymer của isoprene.",
+"tags": [
+"polymer"
+],
+"safety": null
+},
+"polymer": {
+"repeat_unit": "(C5H8)n",
+"monomer_smiles": "C=CC(C)=C"
+}
+},
+{
+"id": "local:starch",
+"name": "Starch",
+"name_vi": "Tinh bột",
+"formula": "(C6H10O5)n",
+"formula_display": "(C6H10O5)ₙ",
+"entity_type": "polymer",
+"classification": [
+"polymer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": null,
+"isomeric_smiles": "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+"inchi": null,
+"inchikey": null
+},
+"properties": {
+"molecular_weight": null,
+"formal_charge": null,
+"atom_count": null,
+"heavy_atom_count": null
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "curated",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Starch"
+},
+"educational": {
+"level": "intermediate",
+"description": "Polymer của glucose; iodine làm tinh bột hóa xanh tím.",
+"tags": [
+"polymer"
+],
+"safety": null
+},
+"polymer": {
+"repeat_unit": "(C6H10O5)n",
+"monomer_smiles": "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+}
+},
+{
+"id": "local:cellulose",
+"name": "Cellulose",
+"name_vi": "Cellulose",
+"formula": "(C6H10O5)n",
+"formula_display": "(C6H10O5)ₙ",
+"entity_type": "polymer",
+"classification": [
+"polymer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": null,
+"isomeric_smiles": "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+"inchi": null,
+"inchikey": null
+},
+"properties": {
+"molecular_weight": null,
+"formal_charge": null,
+"atom_count": null,
+"heavy_atom_count": null
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "curated",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Cellulose"
+},
+"educational": {
+"level": "intermediate",
+"description": "Thành phần chính của thành tế bào thực vật, gỗ, bông.",
+"tags": [
+"polymer"
+],
+"safety": null
+},
+"polymer": {
+"repeat_unit": "(C6H10O5)n",
+"monomer_smiles": "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+}
+}
+]
+}

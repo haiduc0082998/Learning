@@ -1,0 +1,17 @@
+{
+ "name": "Learning – Educational Chemical Knowledge Base",
+ "version": "1.0.0",
+ "layers": [
+  "local JSON",
+  "IndexedDB cache",
+  "PubChem PUG REST"
+ ],
+ "notes": [
+  "Công thức, khối lượng mol, điện tích, số nguyên tử và SMILES chuẩn được RDKit tính từ SMILES do người soạn nhập.",
+  "CID PubChem chưa được xác minh nên để null; liên kết nguồn là trang tìm kiếm PubChem.",
+  "NaCl và các chất ion được đánh dấu ionic_compound: ở thể rắn là tinh thể ion, không phải phân tử riêng lẻ.",
+  "Polymer lưu đơn vị lặp và monomer; không có khối lượng mol xác định."
+ ],
+ "rdkit": "2026.09.3",
+ "generated": "2026-12-05"
+}

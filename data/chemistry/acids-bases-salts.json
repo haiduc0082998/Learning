@@ -1,0 +1,1710 @@
+{
+"category": "acids-bases-salts",
+"version": "1.0.0",
+"records": [
+{
+"id": "local:hydrochloric-acid",
+"name": "Hydrochloric acid",
+"name_vi": "Hydrochloric acid (dung dịch HCl)",
+"formula": "ClH",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"acid"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "Cl",
+"isomeric_smiles": "Cl",
+"inchi": null,
+"inchikey": "VEXZGXHMUGYJMC-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 36.461,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 1
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Hydrochloric%20acid"
+},
+"educational": {
+"level": "basic",
+"description": "Acid mạnh; có trong dịch vị dạ dày.",
+"tags": [
+"acid mạnh",
+"dạ dày"
+],
+"safety": "Ăn mòn"
+}
+},
+{
+"id": "local:sulfuric-acid",
+"name": "Sulfuric acid",
+"name_vi": "Sulfuric acid",
+"formula": "H2O4S",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"acid"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=S(=O)(O)O",
+"isomeric_smiles": "O=S(=O)(O)O",
+"inchi": null,
+"inchikey": "QAOWNCQODCNURD-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 98.079,
+"formal_charge": 0,
+"atom_count": 7,
+"heavy_atom_count": 5
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sulfuric%20acid"
+},
+"educational": {
+"level": "basic",
+"description": "Acid mạnh, H₂SO₄ đặc háo nước; hóa chất quan trọng nhất của công nghiệp.",
+"tags": [
+"acid mạnh",
+"háo nước"
+],
+"safety": "Ăn mòn mạnh"
+}
+},
+{
+"id": "local:nitric-acid",
+"name": "Nitric acid",
+"name_vi": "Nitric acid",
+"formula": "HNO3",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"acid"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=[N+]([O-])O",
+"isomeric_smiles": "O=[N+]([O-])O",
+"inchi": null,
+"inchikey": "GRYLNZFGIOXLOG-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 63.012,
+"formal_charge": 0,
+"atom_count": 5,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Nitric%20acid"
+},
+"educational": {
+"level": "intermediate",
+"description": "Acid mạnh, có tính oxi hóa mạnh.",
+"tags": [
+"acid mạnh"
+],
+"safety": "Ăn mòn mạnh"
+}
+},
+{
+"id": "local:phosphoric-acid",
+"name": "Phosphoric acid",
+"name_vi": "Phosphoric acid",
+"formula": "H3O4P",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"acid"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=P(O)(O)O",
+"isomeric_smiles": "O=P(O)(O)O",
+"inchi": null,
+"inchikey": "NBIIXXVUZAFLBC-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 97.994,
+"formal_charge": 0,
+"atom_count": 8,
+"heavy_atom_count": 5
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Phosphoric%20acid"
+},
+"educational": {
+"level": "intermediate",
+"description": "Acid trung bình; dùng sản xuất phân lân, nước ngọt có ga.",
+"tags": [
+"phân lân"
+],
+"safety": null
+}
+},
+{
+"id": "local:carbonic-acid",
+"name": "Carbonic acid",
+"name_vi": "Carbonic acid",
+"formula": "CH2O3",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"acid"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=C(O)O",
+"isomeric_smiles": "O=C(O)O",
+"inchi": null,
+"inchikey": "BVKZGUZCCUSVTD-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 62.024,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Carbonic%20acid"
+},
+"educational": {
+"level": "basic",
+"description": "Acid yếu, kém bền, có trong nước có ga.",
+"tags": [
+"acid yếu",
+"nước có ga"
+],
+"safety": null
+}
+},
+{
+"id": "local:sulfurous-acid",
+"name": "Sulfurous acid",
+"name_vi": "Sulfurous acid",
+"formula": "H2O3S",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"inorganic",
+"acid"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=S(O)O",
+"isomeric_smiles": "O=S(O)O",
+"inchi": null,
+"inchikey": "LSNNMFCWUKXFEE-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 82.08,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sulfurous%20acid"
+},
+"educational": {
+"level": "intermediate",
+"description": "Acid yếu tạo từ SO₂ và nước.",
+"tags": [
+"mưa acid"
+],
+"safety": null
+}
+},
+{
+"id": "local:sodium-hydroxide",
+"name": "Sodium hydroxide",
+"name_vi": "Sodium hydroxide (xút)",
+"formula": "HNaO",
+"formula_display": "NaOH",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"base",
+"alkali"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Na+].[OH-]",
+"isomeric_smiles": "[Na+].[OH-]",
+"inchi": null,
+"inchikey": "HEMHJVSKTPXQMS-UHFFFAOYSA-M"
+},
+"properties": {
+"molecular_weight": 39.997,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20hydroxide"
+},
+"educational": {
+"level": "basic",
+"description": "Base mạnh (kiềm); dùng nấu xà phòng.",
+"tags": [
+"kiềm",
+"xà phòng"
+],
+"safety": "Ăn mòn mạnh"
+}
+},
+{
+"id": "local:potassium-hydroxide",
+"name": "Potassium hydroxide",
+"name_vi": "Potassium hydroxide",
+"formula": "HKO",
+"formula_display": "KOH",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"base",
+"alkali"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[K+].[OH-]",
+"isomeric_smiles": "[K+].[OH-]",
+"inchi": null,
+"inchikey": "KWYUFKZDYYNOTN-UHFFFAOYSA-M"
+},
+"properties": {
+"molecular_weight": 56.105,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Potassium%20hydroxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Base mạnh.",
+"tags": [
+"kiềm"
+],
+"safety": "Ăn mòn mạnh"
+}
+},
+{
+"id": "local:calcium-hydroxide",
+"name": "Calcium hydroxide",
+"name_vi": "Calcium hydroxide (vôi tôi, nước vôi)",
+"formula": "CaH2O2",
+"formula_display": "Ca(OH)₂",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"base"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Ca+2].[OH-].[OH-]",
+"isomeric_smiles": "[Ca+2].[OH-].[OH-]",
+"inchi": null,
+"inchikey": "AXCZMVOFGPJBDE-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 74.092,
+"formal_charge": 0,
+"atom_count": 5,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Calcium%20hydroxide"
+},
+"educational": {
+"level": "basic",
+"description": "Dung dịch (nước vôi trong) bị vẩn đục bởi CO₂.",
+"tags": [
+"nước vôi trong"
+],
+"safety": null
+}
+},
+{
+"id": "local:copper-ii-hydroxide",
+"name": "Copper(II) hydroxide",
+"name_vi": "Copper(II) hydroxide",
+"formula": "CuH2O2",
+"formula_display": "Cu(OH)₂",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"base"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Cu+2].[OH-].[OH-]",
+"isomeric_smiles": "[Cu+2].[OH-].[OH-]",
+"inchi": null,
+"inchikey": "JJLJMEJHUUYSSY-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 97.56,
+"formal_charge": 0,
+"atom_count": 5,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Copper(II)%20hydroxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Kết tủa màu xanh lam, không tan.",
+"tags": [
+"kết tủa xanh lam"
+],
+"safety": null
+}
+},
+{
+"id": "local:iron-iii-hydroxide",
+"name": "Iron(III) hydroxide",
+"name_vi": "Iron(III) hydroxide",
+"formula": "FeH3O3",
+"formula_display": "Fe(OH)₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"base"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Fe+3].[OH-].[OH-].[OH-]",
+"isomeric_smiles": "[Fe+3].[OH-].[OH-].[OH-]",
+"inchi": null,
+"inchikey": "MSNWSDPPULHLDL-UHFFFAOYSA-K"
+},
+"properties": {
+"molecular_weight": 106.866,
+"formal_charge": 0,
+"atom_count": 7,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Iron(III)%20hydroxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Kết tủa màu nâu đỏ.",
+"tags": [
+"kết tủa nâu đỏ"
+],
+"safety": null
+}
+},
+{
+"id": "local:aluminium-hydroxide",
+"name": "Aluminium hydroxide",
+"name_vi": "Aluminium hydroxide",
+"formula": "AlH3O3",
+"formula_display": "Al(OH)₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"base",
+"amphoteric"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Al+3].[OH-].[OH-].[OH-]",
+"isomeric_smiles": "[Al+3].[OH-].[OH-].[OH-]",
+"inchi": null,
+"inchikey": "WNROFYMDJYEPJX-UHFFFAOYSA-K"
+},
+"properties": {
+"molecular_weight": 78.003,
+"formal_charge": 0,
+"atom_count": 7,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Aluminium%20hydroxide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Hydroxide lưỡng tính, kết tủa keo trắng.",
+"tags": [
+"lưỡng tính"
+],
+"safety": null
+}
+},
+{
+"id": "local:sodium-chloride",
+"name": "Sodium chloride",
+"name_vi": "Sodium chloride (muối ăn)",
+"formula": "ClNa",
+"formula_display": "NaCl",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Cl-].[Na+]",
+"isomeric_smiles": "[Cl-].[Na+]",
+"inchi": null,
+"inchikey": "FAPWRFPIFSIZLT-UHFFFAOYSA-M"
+},
+"properties": {
+"molecular_weight": 58.443,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20chloride"
+},
+"educational": {
+"level": "basic",
+"description": "Muối ăn; ở thể rắn là tinh thể ion chứ không gồm các phân tử NaCl riêng lẻ.",
+"tags": [
+"muối ăn",
+"tinh thể ion"
+],
+"safety": null
+}
+},
+{
+"id": "local:potassium-chloride",
+"name": "Potassium chloride",
+"name_vi": "Potassium chloride",
+"formula": "ClK",
+"formula_display": "KCl",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Cl-].[K+]",
+"isomeric_smiles": "[Cl-].[K+]",
+"inchi": null,
+"inchikey": "WCUXLLCKKVVCTQ-UHFFFAOYSA-M"
+},
+"properties": {
+"molecular_weight": 74.551,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Potassium%20chloride"
+},
+"educational": {
+"level": "basic",
+"description": "Dùng làm phân kali.",
+"tags": [
+"phân kali"
+],
+"safety": null
+}
+},
+{
+"id": "local:calcium-carbonate",
+"name": "Calcium carbonate",
+"name_vi": "Calcium carbonate (đá vôi)",
+"formula": "CCaO3",
+"formula_display": "CaCO₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"carbonate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=C([O-])[O-].[Ca+2]",
+"isomeric_smiles": "O=C([O-])[O-].[Ca+2]",
+"inchi": null,
+"inchikey": "VTYYLEPIZMXCLO-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 100.086,
+"formal_charge": 0,
+"atom_count": 5,
+"heavy_atom_count": 5
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Calcium%20carbonate"
+},
+"educational": {
+"level": "basic",
+"description": "Thành phần chính của đá vôi, đá phấn, vỏ sò; nung tạo vôi sống.",
+"tags": [
+"đá vôi",
+"vỏ sò"
+],
+"safety": null
+}
+},
+{
+"id": "local:sodium-carbonate",
+"name": "Sodium carbonate",
+"name_vi": "Sodium carbonate (soda)",
+"formula": "CNa2O3",
+"formula_display": "Na₂CO₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"carbonate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=C([O-])[O-].[Na+].[Na+]",
+"isomeric_smiles": "O=C([O-])[O-].[Na+].[Na+]",
+"inchi": null,
+"inchikey": "CDBYLPFSWZWCQE-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 105.988,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 6
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20carbonate"
+},
+"educational": {
+"level": "intermediate",
+"description": "Dùng sản xuất thủy tinh, chất tẩy rửa.",
+"tags": [
+"soda"
+],
+"safety": null
+}
+},
+{
+"id": "local:sodium-bicarbonate",
+"name": "Sodium bicarbonate",
+"name_vi": "Sodium hydrogencarbonate (baking soda)",
+"formula": "CHNaO3",
+"formula_display": "NaHCO₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"carbonate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=C([O-])O.[Na+]",
+"isomeric_smiles": "O=C([O-])O.[Na+]",
+"inchi": null,
+"inchikey": "UIIMBOGNXHQVGW-UHFFFAOYSA-M"
+},
+"properties": {
+"molecular_weight": 84.006,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 5
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20bicarbonate"
+},
+"educational": {
+"level": "basic",
+"description": "Bột nở làm bánh; thuốc giảm đau dạ dày.",
+"tags": [
+"bột nở",
+"thuốc dạ dày"
+],
+"safety": null
+}
+},
+{
+"id": "local:copper-ii-sulfate",
+"name": "Copper(II) sulfate",
+"name_vi": "Copper(II) sulfate",
+"formula": "CuO4S",
+"formula_display": "CuSO₄",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"sulfate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=S(=O)([O-])[O-].[Cu+2]",
+"isomeric_smiles": "O=S(=O)([O-])[O-].[Cu+2]",
+"inchi": null,
+"inchikey": "ARUVKPQLZAKDPS-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 159.609,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 6
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Copper(II)%20sulfate"
+},
+"educational": {
+"level": "basic",
+"description": "Dung dịch màu xanh lam; dùng diệt nấm, mạ đồng.",
+"tags": [
+"dung dịch xanh lam"
+],
+"safety": null
+}
+},
+{
+"id": "local:iron-ii-sulfate",
+"name": "Iron(II) sulfate",
+"name_vi": "Iron(II) sulfate",
+"formula": "FeO4S",
+"formula_display": "FeSO₄",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"sulfate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=S(=O)([O-])[O-].[Fe+2]",
+"isomeric_smiles": "O=S(=O)([O-])[O-].[Fe+2]",
+"inchi": null,
+"inchikey": "BAUYGSIQEAFULO-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 151.908,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 6
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Iron(II)%20sulfate"
+},
+"educational": {
+"level": "intermediate",
+"description": "Muối sắt(II), dung dịch màu lục nhạt.",
+"tags": [
+"muối sắt"
+],
+"safety": null
+}
+},
+{
+"id": "local:zinc-sulfate",
+"name": "Zinc sulfate",
+"name_vi": "Zinc sulfate",
+"formula": "O4SZn",
+"formula_display": "ZnSO₄",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"sulfate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=S(=O)([O-])[O-].[Zn+2]",
+"isomeric_smiles": "O=S(=O)([O-])[O-].[Zn+2]",
+"inchi": null,
+"inchikey": "NWONKYPBYAMBJT-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 161.453,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 6
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Zinc%20sulfate"
+},
+"educational": {
+"level": "intermediate",
+"description": "Muối kẽm tan trong nước.",
+"tags": [
+"muối kẽm"
+],
+"safety": null
+}
+},
+{
+"id": "local:sodium-sulfate",
+"name": "Sodium sulfate",
+"name_vi": "Sodium sulfate",
+"formula": "Na2O4S",
+"formula_display": "Na₂SO₄",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"sulfate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=S(=O)([O-])[O-].[Na+].[Na+]",
+"isomeric_smiles": "O=S(=O)([O-])[O-].[Na+].[Na+]",
+"inchi": null,
+"inchikey": "PMZURENOXWZQFD-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 142.043,
+"formal_charge": 0,
+"atom_count": 7,
+"heavy_atom_count": 7
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20sulfate"
+},
+"educational": {
+"level": "intermediate",
+"description": "Muối trung hòa của NaOH và H₂SO₄.",
+"tags": [
+"muối"
+],
+"safety": null
+}
+},
+{
+"id": "local:barium-sulfate",
+"name": "Barium sulfate",
+"name_vi": "Barium sulfate",
+"formula": "BaO4S",
+"formula_display": "BaSO₄",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"sulfate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=S(=O)([O-])[O-].[Ba+2]",
+"isomeric_smiles": "O=S(=O)([O-])[O-].[Ba+2]",
+"inchi": null,
+"inchikey": "TZCXTZWJZNENPQ-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 233.391,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 6
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Barium%20sulfate"
+},
+"educational": {
+"level": "intermediate",
+"description": "Kết tủa trắng không tan; dùng chụp X-quang dạ dày.",
+"tags": [
+"kết tủa trắng"
+],
+"safety": null
+}
+},
+{
+"id": "local:barium-chloride",
+"name": "Barium chloride",
+"name_vi": "Barium chloride",
+"formula": "BaCl2",
+"formula_display": "BaCl₂",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Ba+2].[Cl-].[Cl-]",
+"isomeric_smiles": "[Ba+2].[Cl-].[Cl-]",
+"inchi": null,
+"inchikey": "WDIHJSXYQDMJHN-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 208.234,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Barium%20chloride"
+},
+"educational": {
+"level": "intermediate",
+"description": "Thuốc thử nhận biết gốc sulfate.",
+"tags": [
+"thuốc thử sulfate"
+],
+"safety": "Độc"
+}
+},
+{
+"id": "local:silver-nitrate",
+"name": "Silver nitrate",
+"name_vi": "Silver nitrate",
+"formula": "AgNO3",
+"formula_display": "AgNO₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"nitrate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=[N+]([O-])[O-].[Ag+]",
+"isomeric_smiles": "O=[N+]([O-])[O-].[Ag+]",
+"inchi": null,
+"inchikey": "SQGYOTSLMSWVJD-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 169.872,
+"formal_charge": 0,
+"atom_count": 5,
+"heavy_atom_count": 5
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Silver%20nitrate"
+},
+"educational": {
+"level": "intermediate",
+"description": "Tạo kết tủa trắng AgCl với gốc chloride.",
+"tags": [
+"thuốc thử chloride"
+],
+"safety": "Ăn mòn"
+}
+},
+{
+"id": "local:silver-chloride",
+"name": "Silver chloride",
+"name_vi": "Silver chloride",
+"formula": "AgCl",
+"formula_display": "AgCl",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Ag+].[Cl-]",
+"isomeric_smiles": "[Ag+].[Cl-]",
+"inchi": null,
+"inchikey": "HKZLPVFGJNLROG-UHFFFAOYSA-M"
+},
+"properties": {
+"molecular_weight": 143.321,
+"formal_charge": 0,
+"atom_count": 2,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Silver%20chloride"
+},
+"educational": {
+"level": "intermediate",
+"description": "Kết tủa trắng, hóa đen ngoài ánh sáng.",
+"tags": [
+"kết tủa trắng"
+],
+"safety": null
+}
+},
+{
+"id": "local:potassium-nitrate",
+"name": "Potassium nitrate",
+"name_vi": "Potassium nitrate",
+"formula": "KNO3",
+"formula_display": "KNO₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"nitrate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=[N+]([O-])[O-].[K+]",
+"isomeric_smiles": "O=[N+]([O-])[O-].[K+]",
+"inchi": null,
+"inchikey": "FGIUAXJPYTZDNR-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 101.102,
+"formal_charge": 0,
+"atom_count": 5,
+"heavy_atom_count": 5
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Potassium%20nitrate"
+},
+"educational": {
+"level": "intermediate",
+"description": "Dùng làm phân bón (đạm và kali).",
+"tags": [
+"phân bón"
+],
+"safety": null
+}
+},
+{
+"id": "local:ammonium-chloride",
+"name": "Ammonium chloride",
+"name_vi": "Ammonium chloride",
+"formula": "ClH4N",
+"formula_display": "NH₄Cl",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Cl-].[NH4+]",
+"isomeric_smiles": "[Cl-].[NH4+]",
+"inchi": null,
+"inchikey": "NLXLAEXVIDQMFP-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 53.492,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ammonium%20chloride"
+},
+"educational": {
+"level": "intermediate",
+"description": "Tạo thành khi khí NH₃ gặp khí HCl (“khói trắng”).",
+"tags": [
+"khói trắng"
+],
+"safety": null
+}
+},
+{
+"id": "local:ammonium-nitrate",
+"name": "Ammonium nitrate",
+"name_vi": "Ammonium nitrate (phân đạm)",
+"formula": "H4N2O3",
+"formula_display": "NH₄NO₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"nitrate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=[N+]([O-])[O-].[NH4+]",
+"isomeric_smiles": "O=[N+]([O-])[O-].[NH4+]",
+"inchi": null,
+"inchikey": "DVARTQFDIMZBAA-UHFFFAOYSA-O"
+},
+"properties": {
+"molecular_weight": 80.043,
+"formal_charge": 0,
+"atom_count": 9,
+"heavy_atom_count": 5
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ammonium%20nitrate"
+},
+"educational": {
+"level": "intermediate",
+"description": "Phân đạm hàm lượng nitrogen cao.",
+"tags": [
+"phân đạm"
+],
+"safety": "Chất oxi hóa – bảo quản theo quy định"
+}
+},
+{
+"id": "local:urea",
+"name": "Urea",
+"name_vi": "Urea (phân đạm)",
+"formula": "CH4N2O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"amide",
+"fertilizer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "NC(N)=O",
+"isomeric_smiles": "NC(N)=O",
+"inchi": null,
+"inchikey": "XSQUKJJJFZCRTK-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 60.056,
+"formal_charge": 0,
+"atom_count": 8,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Urea"
+},
+"educational": {
+"level": "basic",
+"description": "Phân đạm phổ biến nhất.",
+"tags": [
+"phân đạm"
+],
+"safety": null
+}
+},
+{
+"id": "local:calcium-sulfate",
+"name": "Calcium sulfate",
+"name_vi": "Calcium sulfate (thạch cao khan)",
+"formula": "CaO4S",
+"formula_display": "CaSO₄",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"sulfate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=S(=O)([O-])[O-].[Ca+2]",
+"isomeric_smiles": "O=S(=O)([O-])[O-].[Ca+2]",
+"inchi": null,
+"inchikey": "OSGAYBCDTDRGGQ-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 136.141,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 6
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Calcium%20sulfate"
+},
+"educational": {
+"level": "intermediate",
+"description": "Thạch cao dùng bó bột, đúc tượng.",
+"tags": [
+"thạch cao"
+],
+"safety": null
+}
+},
+{
+"id": "local:calcium-phosphate",
+"name": "Calcium phosphate",
+"name_vi": "Calcium phosphate",
+"formula": "Ca3O8P2",
+"formula_display": "Ca₃(PO₄)₂",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"phosphate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=P([O-])([O-])[O-].O=P([O-])([O-])[O-].[Ca+2].[Ca+2].[Ca+2]",
+"isomeric_smiles": "O=P([O-])([O-])[O-].O=P([O-])([O-])[O-].[Ca+2].[Ca+2].[Ca+2]",
+"inchi": null,
+"inchikey": "QORWJWZARLRLPR-UHFFFAOYSA-H"
+},
+"properties": {
+"molecular_weight": 310.174,
+"formal_charge": 0,
+"atom_count": 13,
+"heavy_atom_count": 13
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Calcium%20phosphate"
+},
+"educational": {
+"level": "intermediate",
+"description": "Thành phần khoáng của xương, quặng phosphorite.",
+"tags": [
+"xương",
+"quặng phosphorite"
+],
+"safety": null
+}
+},
+{
+"id": "local:sodium-silicate",
+"name": "Sodium silicate",
+"name_vi": "Sodium silicate",
+"formula": "Na2O3Si",
+"formula_display": "Na₂SiO₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt",
+"silicate"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=[Si]([O-])[O-].[Na+].[Na+]",
+"isomeric_smiles": "O=[Si]([O-])[O-].[Na+].[Na+]",
+"inchi": null,
+"inchikey": "NTHWMYGWWRZVTN-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 122.063,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 6
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20silicate"
+},
+"educational": {
+"level": "advanced",
+"description": "Dung dịch đặc gọi là thủy tinh lỏng.",
+"tags": [
+"thủy tinh lỏng"
+],
+"safety": null
+}
+},
+{
+"id": "local:iron-iii-chloride",
+"name": "Iron(III) chloride",
+"name_vi": "Iron(III) chloride",
+"formula": "Cl3Fe",
+"formula_display": "FeCl₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Cl-].[Cl-].[Cl-].[Fe+3]",
+"isomeric_smiles": "[Cl-].[Cl-].[Cl-].[Fe+3]",
+"inchi": null,
+"inchikey": "RBTARNINKXHZNM-UHFFFAOYSA-K"
+},
+"properties": {
+"molecular_weight": 162.204,
+"formal_charge": 0,
+"atom_count": 4,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Iron(III)%20chloride"
+},
+"educational": {
+"level": "intermediate",
+"description": "Tạo thành khi sắt cháy trong chlorine.",
+"tags": [
+"khói nâu đỏ"
+],
+"safety": null
+}
+},
+{
+"id": "local:iron-ii-chloride",
+"name": "Iron(II) chloride",
+"name_vi": "Iron(II) chloride",
+"formula": "Cl2Fe",
+"formula_display": "FeCl₂",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Cl-].[Cl-].[Fe+2]",
+"isomeric_smiles": "[Cl-].[Cl-].[Fe+2]",
+"inchi": null,
+"inchikey": "NMCUIPGRVMDVDB-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 126.751,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Iron(II)%20chloride"
+},
+"educational": {
+"level": "intermediate",
+"description": "Tạo thành khi sắt tác dụng với HCl.",
+"tags": [
+"muối sắt"
+],
+"safety": null
+}
+},
+{
+"id": "local:zinc-chloride",
+"name": "Zinc chloride",
+"name_vi": "Zinc chloride",
+"formula": "Cl2Zn",
+"formula_display": "ZnCl₂",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Cl-].[Cl-].[Zn+2]",
+"isomeric_smiles": "[Cl-].[Cl-].[Zn+2]",
+"inchi": null,
+"inchikey": "JIAARYAFYJHUJI-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 136.296,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Zinc%20chloride"
+},
+"educational": {
+"level": "intermediate",
+"description": "Tạo thành khi kẽm tác dụng với HCl.",
+"tags": [
+"muối kẽm"
+],
+"safety": null
+}
+},
+{
+"id": "local:magnesium-chloride",
+"name": "Magnesium chloride",
+"name_vi": "Magnesium chloride",
+"formula": "Cl2Mg",
+"formula_display": "MgCl₂",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Cl-].[Cl-].[Mg+2]",
+"isomeric_smiles": "[Cl-].[Cl-].[Mg+2]",
+"inchi": null,
+"inchikey": "TWRXJAOTZQYOKJ-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 95.211,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Magnesium%20chloride"
+},
+"educational": {
+"level": "intermediate",
+"description": "Có trong nước biển.",
+"tags": [
+"nước biển"
+],
+"safety": null
+}
+},
+{
+"id": "local:aluminium-chloride",
+"name": "Aluminium chloride",
+"name_vi": "Aluminium chloride",
+"formula": "AlCl3",
+"formula_display": "AlCl₃",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Al+3].[Cl-].[Cl-].[Cl-]",
+"isomeric_smiles": "[Al+3].[Cl-].[Cl-].[Cl-]",
+"inchi": null,
+"inchikey": "VSCWAEJMTAWNJL-UHFFFAOYSA-K"
+},
+"properties": {
+"molecular_weight": 133.341,
+"formal_charge": 0,
+"atom_count": 4,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Aluminium%20chloride"
+},
+"educational": {
+"level": "intermediate",
+"description": "Tạo thành khi nhôm tác dụng với HCl.",
+"tags": [
+"muối nhôm"
+],
+"safety": null
+}
+},
+{
+"id": "local:calcium-chloride",
+"name": "Calcium chloride",
+"name_vi": "Calcium chloride",
+"formula": "CaCl2",
+"formula_display": "CaCl₂",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Ca+2].[Cl-].[Cl-]",
+"isomeric_smiles": "[Ca+2].[Cl-].[Cl-]",
+"inchi": null,
+"inchikey": "UXVMQQNJUSDDNG-UHFFFAOYSA-L"
+},
+"properties": {
+"molecular_weight": 110.984,
+"formal_charge": 0,
+"atom_count": 3,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Calcium%20chloride"
+},
+"educational": {
+"level": "intermediate",
+"description": "Chất hút ẩm, làm tan băng.",
+"tags": [
+"hút ẩm"
+],
+"safety": null
+}
+},
+{
+"id": "local:potassium-permanganate",
+"name": "Potassium permanganate",
+"name_vi": "Potassium permanganate (thuốc tím)",
+"formula": "KMnO4",
+"formula_display": "KMnO₄",
+"entity_type": "ionic_compound",
+"classification": [
+"inorganic",
+"salt"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[K+].[O]=[Mn](=[O])(=[O])[O-]",
+"isomeric_smiles": "[K+].[O]=[Mn](=[O])(=[O])[O-]",
+"inchi": null,
+"inchikey": "VZJVWSHVAAUDKD-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 158.032,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 6
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Potassium%20permanganate"
+},
+"educational": {
+"level": "intermediate",
+"description": "Tinh thể tím đen, dung dịch màu tím; dùng sát trùng.",
+"tags": [
+"thuốc tím",
+"sát trùng"
+],
+"safety": "Chất oxi hóa"
+}
+}
+]
+}

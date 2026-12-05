@@ -1,0 +1,1741 @@
+{
+"category": "organic",
+"version": "1.0.0",
+"records": [
+{
+"id": "local:ethane",
+"name": "Ethane",
+"name_vi": "Ethane",
+"formula": "C2H6",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alkane"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CC",
+"isomeric_smiles": "CC",
+"inchi": null,
+"inchikey": "OTMSDBZUPAUEDD-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 30.07,
+"formal_charge": 0,
+"atom_count": 8,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ethane"
+},
+"educational": {
+"level": "basic",
+"description": "Alkane có 2 carbon, có trong khí thiên nhiên.",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:propane",
+"name": "Propane",
+"name_vi": "Propane",
+"formula": "C3H8",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alkane"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CCC",
+"isomeric_smiles": "CCC",
+"inchi": null,
+"inchikey": "ATUOYWHBWRKTHZ-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 44.097,
+"formal_charge": 0,
+"atom_count": 11,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Propane"
+},
+"educational": {
+"level": "basic",
+"description": "Thành phần của khí hóa lỏng (LPG).",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:butane",
+"name": "Butane",
+"name_vi": "Butane",
+"formula": "C4H10",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alkane"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CCCC",
+"isomeric_smiles": "CCCC",
+"inchi": null,
+"inchikey": "IJDNQMDRQITEOD-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 58.124,
+"formal_charge": 0,
+"atom_count": 14,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Butane"
+},
+"educational": {
+"level": "basic",
+"description": "Khí trong bật lửa, bình gas mini.",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:octane",
+"name": "Octane",
+"name_vi": "Octane",
+"formula": "C8H18",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alkane"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CCCCCCCC",
+"isomeric_smiles": "CCCCCCCC",
+"inchi": null,
+"inchikey": "TVMXDCGIABBOFY-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 114.232,
+"formal_charge": 0,
+"atom_count": 26,
+"heavy_atom_count": 8
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Octane"
+},
+"educational": {
+"level": "basic",
+"description": "Đại diện cho thành phần xăng.",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:ethylene",
+"name": "Ethylene",
+"name_vi": "Ethylene",
+"formula": "C2H4",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alkene"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "C=C",
+"isomeric_smiles": "C=C",
+"inchi": null,
+"inchikey": "VGGSQFUCUMXWEO-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 28.054,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ethylene"
+},
+"educational": {
+"level": "basic",
+"description": "Alkene đơn giản nhất; làm trái cây mau chín; trùng hợp tạo PE.",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:propylene",
+"name": "Propylene",
+"name_vi": "Propylene",
+"formula": "C3H6",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alkene"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "C=CC",
+"isomeric_smiles": "C=CC",
+"inchi": null,
+"inchikey": "QQONPFPTGQHPMA-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 42.081,
+"formal_charge": 0,
+"atom_count": 9,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Propylene"
+},
+"educational": {
+"level": "basic",
+"description": "Monomer tạo polypropylene (PP).",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:acetylene",
+"name": "Acetylene",
+"name_vi": "Acetylene",
+"formula": "C2H2",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alkyne"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "C#C",
+"isomeric_smiles": "C#C",
+"inchi": null,
+"inchikey": "HSFWRNGVRCDJHI-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 26.038,
+"formal_charge": 0,
+"atom_count": 4,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Acetylene"
+},
+"educational": {
+"level": "intermediate",
+"description": "Alkyne đơn giản nhất; dùng hàn cắt kim loại (đèn xì).",
+"tags": [],
+"safety": "Rất dễ cháy"
+}
+},
+{
+"id": "local:benzene",
+"name": "Benzene",
+"name_vi": "Benzene",
+"formula": "C6H6",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"aromatic"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "c1ccccc1",
+"isomeric_smiles": "c1ccccc1",
+"inchi": null,
+"inchikey": "UHOVQNZJYSORNB-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 78.114,
+"formal_charge": 0,
+"atom_count": 12,
+"heavy_atom_count": 6
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Benzene"
+},
+"educational": {
+"level": "intermediate",
+"description": "Hydrocarbon thơm đơn giản nhất, vòng 6 cạnh.",
+"tags": [],
+"safety": "Độc, gây ung thư"
+}
+},
+{
+"id": "local:toluene",
+"name": "Toluene",
+"name_vi": "Toluene",
+"formula": "C7H8",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"aromatic"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "Cc1ccccc1",
+"isomeric_smiles": "Cc1ccccc1",
+"inchi": null,
+"inchikey": "YXFVVABEGXRONW-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 92.141,
+"formal_charge": 0,
+"atom_count": 15,
+"heavy_atom_count": 7
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Toluene"
+},
+"educational": {
+"level": "intermediate",
+"description": "Dung môi hữu cơ.",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:naphthalene",
+"name": "Naphthalene",
+"name_vi": "Naphthalene (băng phiến)",
+"formula": "C10H8",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"aromatic",
+"fused_ring"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "c1ccc2ccccc2c1",
+"isomeric_smiles": "c1ccc2ccccc2c1",
+"inchi": null,
+"inchikey": "UFWIBTONFRDIAS-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 128.174,
+"formal_charge": 0,
+"atom_count": 18,
+"heavy_atom_count": 10
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Naphthalene"
+},
+"educational": {
+"level": "intermediate",
+"description": "Hai vòng benzene ngưng tụ; từng dùng làm băng phiến.",
+"tags": [],
+"safety": "Độc"
+}
+},
+{
+"id": "local:methanol",
+"name": "Methanol",
+"name_vi": "Methanol",
+"formula": "CH4O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alcohol"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CO",
+"isomeric_smiles": "CO",
+"inchi": null,
+"inchikey": "OKKJLVBELUTLKV-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 32.042,
+"formal_charge": 0,
+"atom_count": 6,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Methanol"
+},
+"educational": {
+"level": "basic",
+"description": "Alcohol đơn giản nhất.",
+"tags": [],
+"safety": "Rất độc – gây mù, tử vong nếu uống"
+}
+},
+{
+"id": "local:ethanol",
+"name": "Ethanol",
+"name_vi": "Ethylic alcohol (cồn)",
+"formula": "C2H6O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alcohol"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CCO",
+"isomeric_smiles": "CCO",
+"inchi": null,
+"inchikey": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 46.069,
+"formal_charge": 0,
+"atom_count": 9,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ethanol"
+},
+"educational": {
+"level": "basic",
+"description": "Có trong rượu, bia; dùng làm nhiên liệu, sát khuẩn.",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:glycerol",
+"name": "Glycerol",
+"name_vi": "Glycerol (glycerin)",
+"formula": "C3H8O3",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alcohol"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "OCC(O)CO",
+"isomeric_smiles": "OCC(O)CO",
+"inchi": null,
+"inchikey": "PEDCQBHIVMGVHV-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 92.094,
+"formal_charge": 0,
+"atom_count": 14,
+"heavy_atom_count": 6
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Glycerol"
+},
+"educational": {
+"level": "basic",
+"description": "Alcohol ba chức; thủy phân chất béo tạo glycerol.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:phenol",
+"name": "Phenol",
+"name_vi": "Phenol",
+"formula": "C6H6O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"phenol"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "Oc1ccccc1",
+"isomeric_smiles": "Oc1ccccc1",
+"inchi": null,
+"inchikey": "ISWSIDIOOBJBQZ-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 94.113,
+"formal_charge": 0,
+"atom_count": 13,
+"heavy_atom_count": 7
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Phenol"
+},
+"educational": {
+"level": "intermediate",
+"description": "Nhóm –OH gắn trực tiếp vào vòng benzene.",
+"tags": [],
+"safety": "Độc, ăn mòn"
+}
+},
+{
+"id": "local:formaldehyde",
+"name": "Formaldehyde",
+"name_vi": "Formaldehyde",
+"formula": "CH2O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"aldehyde"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "C=O",
+"isomeric_smiles": "C=O",
+"inchi": null,
+"inchikey": "WSFSSNUMVMOOMR-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 30.026,
+"formal_charge": 0,
+"atom_count": 4,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Formaldehyde"
+},
+"educational": {
+"level": "intermediate",
+"description": "Dung dịch 37 % gọi là formalin.",
+"tags": [],
+"safety": "Độc"
+}
+},
+{
+"id": "local:acetaldehyde",
+"name": "Acetaldehyde",
+"name_vi": "Acetaldehyde",
+"formula": "C2H4O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"aldehyde"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CC=O",
+"isomeric_smiles": "CC=O",
+"inchi": null,
+"inchikey": "IKHGUXGNUITLKF-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 44.053,
+"formal_charge": 0,
+"atom_count": 7,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Acetaldehyde"
+},
+"educational": {
+"level": "intermediate",
+"description": "Aldehyde tạo khi oxi hóa ethanol.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:acetone",
+"name": "Acetone",
+"name_vi": "Acetone",
+"formula": "C3H6O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"ketone"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CC(C)=O",
+"isomeric_smiles": "CC(C)=O",
+"inchi": null,
+"inchikey": "CSCPPACGZOOCGX-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 58.08,
+"formal_charge": 0,
+"atom_count": 10,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Acetone"
+},
+"educational": {
+"level": "intermediate",
+"description": "Dung môi tẩy sơn móng tay.",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:formic-acid",
+"name": "Formic acid",
+"name_vi": "Formic acid",
+"formula": "CH2O2",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"carboxylic_acid"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=CO",
+"isomeric_smiles": "O=CO",
+"inchi": null,
+"inchikey": "BDAGIHXWWSANSR-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 46.025,
+"formal_charge": 0,
+"atom_count": 5,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Formic%20acid"
+},
+"educational": {
+"level": "basic",
+"description": "Có trong nọc kiến.",
+"tags": [],
+"safety": "Ăn mòn"
+}
+},
+{
+"id": "local:acetic-acid",
+"name": "Acetic acid",
+"name_vi": "Acetic acid",
+"formula": "C2H4O2",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"carboxylic_acid"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CC(=O)O",
+"isomeric_smiles": "CC(=O)O",
+"inchi": null,
+"inchikey": "QTBSBXVTEAMEQO-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 60.052,
+"formal_charge": 0,
+"atom_count": 8,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Acetic%20acid"
+},
+"educational": {
+"level": "basic",
+"description": "Giấm ăn là dung dịch 2 – 5 %.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:ethyl-acetate",
+"name": "Ethyl acetate",
+"name_vi": "Ethyl acetate",
+"formula": "C4H8O2",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"ester"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CCOC(C)=O",
+"isomeric_smiles": "CCOC(C)=O",
+"inchi": null,
+"inchikey": "XEKOWRVHYACXOJ-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 88.106,
+"formal_charge": 0,
+"atom_count": 14,
+"heavy_atom_count": 6
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ethyl%20acetate"
+},
+"educational": {
+"level": "intermediate",
+"description": "Ester mùi thơm trái cây; tạo từ acetic acid và ethanol.",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:diethyl-ether",
+"name": "Diethyl ether",
+"name_vi": "Diethyl ether",
+"formula": "C4H10O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"ether"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CCOCC",
+"isomeric_smiles": "CCOCC",
+"inchi": null,
+"inchikey": "RTZKZFJDLAIYFH-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 74.123,
+"formal_charge": 0,
+"atom_count": 15,
+"heavy_atom_count": 5
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Diethyl%20ether"
+},
+"educational": {
+"level": "intermediate",
+"description": "Từng dùng gây mê.",
+"tags": [],
+"safety": "Rất dễ cháy"
+}
+},
+{
+"id": "local:methylamine",
+"name": "Methylamine",
+"name_vi": "Methylamine",
+"formula": "CH5N",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"amine"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CN",
+"isomeric_smiles": "CN",
+"inchi": null,
+"inchikey": "BAVYZALUXZFZLV-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 31.058,
+"formal_charge": 0,
+"atom_count": 7,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Methylamine"
+},
+"educational": {
+"level": "intermediate",
+"description": "Amine đơn giản nhất.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:aniline",
+"name": "Aniline",
+"name_vi": "Aniline",
+"formula": "C6H7N",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"amine",
+"aromatic"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "Nc1ccccc1",
+"isomeric_smiles": "Nc1ccccc1",
+"inchi": null,
+"inchikey": "PAYRUJLWNCNPSJ-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 93.129,
+"formal_charge": 0,
+"atom_count": 14,
+"heavy_atom_count": 7
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Aniline"
+},
+"educational": {
+"level": "intermediate",
+"description": "Amine thơm, nguyên liệu phẩm nhuộm.",
+"tags": [],
+"safety": "Độc"
+}
+},
+{
+"id": "local:chloromethane",
+"name": "Chloromethane",
+"name_vi": "Chloromethane",
+"formula": "CH3Cl",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"haloalkane"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CCl",
+"isomeric_smiles": "CCl",
+"inchi": null,
+"inchikey": "NEHMKBQYUWJMIP-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 50.488,
+"formal_charge": 0,
+"atom_count": 5,
+"heavy_atom_count": 2
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Chloromethane"
+},
+"educational": {
+"level": "intermediate",
+"description": "Dẫn xuất halogen của methane.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:chloroform",
+"name": "Chloroform",
+"name_vi": "Chloroform",
+"formula": "CHCl3",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"haloalkane"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "ClC(Cl)Cl",
+"isomeric_smiles": "ClC(Cl)Cl",
+"inchi": null,
+"inchikey": "HEDRZPFGACZZDS-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 119.378,
+"formal_charge": 0,
+"atom_count": 5,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Chloroform"
+},
+"educational": {
+"level": "intermediate",
+"description": "Dung môi; từng dùng gây mê.",
+"tags": [],
+"safety": "Độc"
+}
+},
+{
+"id": "local:ethanethiol",
+"name": "Ethanethiol",
+"name_vi": "Ethanethiol",
+"formula": "C2H6S",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"thiol"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CCS",
+"isomeric_smiles": "CCS",
+"inchi": null,
+"inchikey": "DNJIEGIFACGWOD-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 62.137,
+"formal_charge": 0,
+"atom_count": 9,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ethanethiol"
+},
+"educational": {
+"level": "intermediate",
+"description": "Chất tạo mùi cho gas để phát hiện rò rỉ.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:pyridine",
+"name": "Pyridine",
+"name_vi": "Pyridine",
+"formula": "C5H5N",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"heterocyclic"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "c1ccncc1",
+"isomeric_smiles": "c1ccncc1",
+"inchi": null,
+"inchikey": "JUJWROOIHBZHMG-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 79.102,
+"formal_charge": 0,
+"atom_count": 11,
+"heavy_atom_count": 6
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Pyridine"
+},
+"educational": {
+"level": "intermediate",
+"description": "Dị vòng thơm chứa nitrogen.",
+"tags": [],
+"safety": "Độc"
+}
+},
+{
+"id": "local:furan",
+"name": "Furan",
+"name_vi": "Furan",
+"formula": "C4H4O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"heterocyclic"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "c1ccoc1",
+"isomeric_smiles": "c1ccoc1",
+"inchi": null,
+"inchikey": "YLQBMQCUIZJEEH-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 68.075,
+"formal_charge": 0,
+"atom_count": 9,
+"heavy_atom_count": 5
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Furan"
+},
+"educational": {
+"level": "intermediate",
+"description": "Dị vòng 5 cạnh chứa oxygen.",
+"tags": [],
+"safety": "Độc"
+}
+},
+{
+"id": "local:acetamide",
+"name": "Acetamide",
+"name_vi": "Acetamide",
+"formula": "C2H5NO",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"amide"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CC(N)=O",
+"isomeric_smiles": "CC(N)=O",
+"inchi": null,
+"inchikey": "DLFVBJFMPXGRIB-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 59.068,
+"formal_charge": 0,
+"atom_count": 9,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Acetamide"
+},
+"educational": {
+"level": "intermediate",
+"description": "Amide đơn giản.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:aspirin",
+"name": "Aspirin",
+"name_vi": "Aspirin (acetylsalicylic acid)",
+"formula": "C9H8O4",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"ester",
+"carboxylic_acid",
+"drug"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+"isomeric_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+"inchi": null,
+"inchikey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 180.159,
+"formal_charge": 0,
+"atom_count": 21,
+"heavy_atom_count": 13
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Aspirin"
+},
+"educational": {
+"level": "intermediate",
+"description": "Thuốc giảm đau, hạ sốt.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:paracetamol",
+"name": "Paracetamol",
+"name_vi": "Paracetamol",
+"formula": "C8H9NO2",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"amide",
+"phenol",
+"drug"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CC(=O)Nc1ccc(O)cc1",
+"isomeric_smiles": "CC(=O)Nc1ccc(O)cc1",
+"inchi": null,
+"inchikey": "RZVAJINKPMORJF-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 151.165,
+"formal_charge": 0,
+"atom_count": 20,
+"heavy_atom_count": 11
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Paracetamol"
+},
+"educational": {
+"level": "intermediate",
+"description": "Thuốc hạ sốt, giảm đau phổ biến.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:caffeine",
+"name": "Caffeine",
+"name_vi": "Caffeine",
+"formula": "C8H10N4O2",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"heterocyclic",
+"alkaloid"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+"isomeric_smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+"inchi": null,
+"inchikey": "RYYVLZVUVIJVGH-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 194.194,
+"formal_charge": 0,
+"atom_count": 24,
+"heavy_atom_count": 14
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Caffeine"
+},
+"educational": {
+"level": "intermediate",
+"description": "Chất kích thích trong cà phê, trà.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:nicotine",
+"name": "Nicotine",
+"name_vi": "Nicotine",
+"formula": "C10H14N2",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"heterocyclic",
+"alkaloid"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CN1CCCC1c1cccnc1",
+"isomeric_smiles": "CN1CCC[C@H]1c1cccnc1",
+"inchi": null,
+"inchikey": "SNICXCGAKADSCV-JTQLQIEISA-N"
+},
+"properties": {
+"molecular_weight": 162.236,
+"formal_charge": 0,
+"atom_count": 26,
+"heavy_atom_count": 12
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Nicotine"
+},
+"educational": {
+"level": "intermediate",
+"description": "Alkaloid trong thuốc lá, gây nghiện.",
+"tags": [],
+"safety": "Độc"
+}
+},
+{
+"id": "local:menthol",
+"name": "Menthol",
+"name_vi": "Menthol",
+"formula": "C10H20O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alcohol"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CC1CCC(C(C)C)C(O)C1",
+"isomeric_smiles": "CC(C)[C@@H]1CC[C@@H](C)C[C@H]1O",
+"inchi": null,
+"inchikey": "NOOLISFMXDJSKH-KXUCPTDWSA-N"
+},
+"properties": {
+"molecular_weight": 156.269,
+"formal_charge": 0,
+"atom_count": 31,
+"heavy_atom_count": 11
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Menthol"
+},
+"educational": {
+"level": "basic",
+"description": "Tạo cảm giác mát của bạc hà.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:vanillin",
+"name": "Vanillin",
+"name_vi": "Vanillin",
+"formula": "C8H8O3",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"aldehyde",
+"phenol"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "COc1cc(C=O)ccc1O",
+"isomeric_smiles": "COc1cc(C=O)ccc1O",
+"inchi": null,
+"inchikey": "MWOOGOJBHIARFG-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 152.149,
+"formal_charge": 0,
+"atom_count": 19,
+"heavy_atom_count": 11
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Vanillin"
+},
+"educational": {
+"level": "intermediate",
+"description": "Hương vani.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:cinnamaldehyde",
+"name": "Cinnamaldehyde",
+"name_vi": "Cinnamaldehyde",
+"formula": "C9H8O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"aldehyde"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "O=CC=Cc1ccccc1",
+"isomeric_smiles": "O=C/C=C/c1ccccc1",
+"inchi": null,
+"inchikey": "KJPRLNWUNMBNBZ-QPJJXVBHSA-N"
+},
+"properties": {
+"molecular_weight": 132.162,
+"formal_charge": 0,
+"atom_count": 18,
+"heavy_atom_count": 10
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Cinnamaldehyde"
+},
+"educational": {
+"level": "intermediate",
+"description": "Mùi quế.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:limonene",
+"name": "Limonene",
+"name_vi": "Limonene",
+"formula": "C10H16",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"terpene"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "C=C(C)C1CC=C(C)CC1",
+"isomeric_smiles": "C=C(C)[C@H]1CC=C(C)CC1",
+"inchi": null,
+"inchikey": "XMGQYMWWDOXHJM-JTQLQIEISA-N"
+},
+"properties": {
+"molecular_weight": 136.238,
+"formal_charge": 0,
+"atom_count": 26,
+"heavy_atom_count": 10
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Limonene"
+},
+"educational": {
+"level": "intermediate",
+"description": "Mùi vỏ cam, chanh.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:ferrocene",
+"name": "Ferrocene",
+"name_vi": "Ferrocene",
+"formula": "C10H10Fe",
+"formula_display": null,
+"entity_type": "coordination_complex",
+"classification": [
+"organometallic",
+"coordination"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "[Fe+2].c1cc[cH-]c1.c1cc[cH-]c1",
+"isomeric_smiles": "[Fe+2].c1cc[cH-]c1.c1cc[cH-]c1",
+"inchi": null,
+"inchikey": "KTWOOEGAPBSYNW-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 186.035,
+"formal_charge": 0,
+"atom_count": 21,
+"heavy_atom_count": 11
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ferrocene"
+},
+"educational": {
+"level": "intermediate",
+"description": "Hợp chất cơ kim “bánh mì kẹp” kinh điển.",
+"tags": [],
+"safety": null
+}
+},
+{
+"id": "local:cis-2-butene",
+"name": "cis-2-Butene",
+"name_vi": "cis-But-2-ene",
+"formula": "C4H8",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alkene",
+"stereoisomer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CC=CC",
+"isomeric_smiles": "C/C=C\\C",
+"inchi": null,
+"inchikey": "IAQRGUVFOMOMEM-ARJAWSKDSA-N"
+},
+"properties": {
+"molecular_weight": 56.108,
+"formal_charge": 0,
+"atom_count": 12,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=cis-2-Butene"
+},
+"educational": {
+"level": "basic",
+"description": "Đồng phân hình học cis của but-2-ene.",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:trans-2-butene",
+"name": "trans-2-Butene",
+"name_vi": "trans-But-2-ene",
+"formula": "C4H8",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alkene",
+"stereoisomer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CC=CC",
+"isomeric_smiles": "C/C=C/C",
+"inchi": null,
+"inchikey": "IAQRGUVFOMOMEM-ONEGZZNKSA-N"
+},
+"properties": {
+"molecular_weight": 56.108,
+"formal_charge": 0,
+"atom_count": 12,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=trans-2-Butene"
+},
+"educational": {
+"level": "basic",
+"description": "Đồng phân hình học trans của but-2-ene.",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:isobutane",
+"name": "Isobutane",
+"name_vi": "Isobutane (2-methylpropane)",
+"formula": "C4H10",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"alkane",
+"constitutional_isomer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "CC(C)C",
+"isomeric_smiles": "CC(C)C",
+"inchi": null,
+"inchikey": "NNPPMTNAJDCUHE-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 58.124,
+"formal_charge": 0,
+"atom_count": 14,
+"heavy_atom_count": 4
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Isobutane"
+},
+"educational": {
+"level": "basic",
+"description": "Đồng phân cấu tạo của butane.",
+"tags": [],
+"safety": "Dễ cháy"
+}
+},
+{
+"id": "local:dimethyl-ether",
+"name": "Dimethyl ether",
+"name_vi": "Dimethyl ether",
+"formula": "C2H6O",
+"formula_display": null,
+"entity_type": "molecule",
+"classification": [
+"organic",
+"ether",
+"constitutional_isomer"
+],
+"identifiers": {
+"pubchem_cid": null,
+"canonical_smiles": "COC",
+"isomeric_smiles": "COC",
+"inchi": null,
+"inchikey": "LCGLNKUTAGEVQW-UHFFFAOYSA-N"
+},
+"properties": {
+"molecular_weight": 46.069,
+"formal_charge": 0,
+"atom_count": 9,
+"heavy_atom_count": 3
+},
+"structures": {
+"2d_available": true,
+"3d_available": null
+},
+"source": {
+"provider": "Sổ ôn tập (tự soạn)",
+"verified": "rdkit-computed",
+"retrieved_at": "2026-12-05",
+"source_url": "https://pubchem.ncbi.nlm.nih.gov/#query=Dimethyl%20ether"
+},
+"educational": {
+"level": "intermediate",
+"description": "Cùng công thức C₂H₆O với ethanol nhưng khác cấu tạo.",
+"tags": [],
+"safety": "Dễ cháy"
+}
+}
+]
+}
