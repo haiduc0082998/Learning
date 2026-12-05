@@ -229,6 +229,11 @@ h2.lop{font:800 26px/1.2 "Be Vietnam Pro",sans-serif;margin:30px 0 4px;padding-b
 .wc{margin:-4px 0 8px;text-align:right}
 @media(max-width:720px){.nlb{grid-template-columns:1fr}}
 .nvln{font-size:26px}
+.nomln{background:#3b2f1e}
+.nvdan{font-style:italic;color:var(--mut);text-indent:0!important}
+.poem{columns:2 300px;column-gap:40px;margin:8px 0 14px;font-size:16.5px;line-height:1.9}
+.poem span{display:block}.poem .pr{break-inside:avoid}
+.poem .b8{padding-left:0}.poem .b6{padding-left:1.6em}
 .nvtext{border:1px solid var(--line);border-radius:18px;padding:20px 24px}
 .nvtext>p{margin:0 0 12px;text-indent:1.5em;font-size:16.5px;line-height:1.75;max-width:75ch}
 .nvtext .nvsrc{text-indent:0;text-align:right;font-style:italic;color:var(--mut);font-size:14px;max-width:none}
@@ -240,6 +245,22 @@ h2.lop{font:800 26px/1.2 "Be Vietnam Pro",sans-serif;margin:30px 0 4px;padding-b
 .doc th{background:var(--soft);color:var(--ink);font-size:14px}
 .doc p{margin:5px 0}.doc blockquote{margin:8px 0 8px 18px;padding-left:12px;border-left:3px solid var(--acc)}
 .nvd{margin-bottom:14px}.nvd .doc{padding:0 16px 14px}
+.hoaln{background:#1e3346}
+.eqs{display:grid;gap:4px;margin-top:8px}
+.eq{font-family:"STIX Two Text",Georgia,serif;font-size:18px;background:var(--tint);border-radius:8px;padding:4px 12px}
+.arr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin:0 4px;vertical-align:middle}
+.arr sup{font-size:11px;order:-1;color:var(--mut)}
+.cmp td,.cmp th{min-width:120px}
+.sumq{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.q-ok{background:var(--tint);color:var(--okInk)}
+.q-wait{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--accInk)}
+.q-bad{background:color-mix(in srgb,#d9534f 18%,transparent);color:light-dark(#9b1c1c,#ff9b9b)}
+.q-none{background:var(--soft);color:var(--mut)}
+.st.q-ok,.st.q-wait,.st.q-bad,.st.q-none{padding:3px 10px}
+.hbr{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.hbr .bl{font-size:15px}
+.hnx{margin:4px 0 8px;font-size:15px;border-left:3px solid var(--acc);padding-left:10px}
+.sol2{font-family:"STIX Two Text",Georgia,serif;font-size:17px;line-height:1.8;white-space:pre-wrap}
 /* bài học */
 .lesson{border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .lh{padding:24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
@@ -356,7 +377,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <header class="top">
   <div class="tin">
     <div class="r1">
-      <a class="brand" href="#tong-quan">Sổ ôn tập <span>Toán · Văn · Anh</span></a>
+      <a class="brand" href="#tong-quan">Sổ ôn tập <span>Toán · Văn · Hóa · Anh</span></a>
       <div class="sf">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Tìm lý thuyết, bài học, bài tập… (phím /)" autocomplete="off" aria-label="Tìm kiếm">
@@ -374,6 +395,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
   <div class="view" id="bai-tap"></div>
   <div class="view" id="de-thi"></div>
   <div class="view" id="ngu-van"></div>
+  <div class="view" id="hoa-hoc"></div>
   <div class="view" id="tieng-anh"></div>
   <div class="view" id="ghi-chu">
     <div class="vh"><h1>Ghi chú</h1><p>Ghi âm và chuyển giọng nói thành chữ, nghe lại file ghi âm, ghi chú riêng của bạn.</p></div>
@@ -412,6 +434,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <script src="sgk-anh.js"></script>
 <script src="nguvan.js"></script>
 <script src="nguvan-pp.js"></script>
+<script src="nguvan-nom.js"></script>
+<script src="hoa.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -583,7 +607,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ================= NGỮ VĂN ================= */
-const NVK=window.NV_KT||[],NVP=window.NV_PHIEU||[],NVD=window.NV_DOCS||[];
+const NVK=window.NV_KT||[],NVP=window.NV_PHIEU||[],NVD=window.NV_DOCS||[],NOM=window.NV_PHIEU_NOM||[];
 const NCT=window.NV_CAU_TRUC||{de:[],muc:[],thoiGian:[]},NDH=window.NV_DH_DANG||[],NNL=window.NV_NL||[],NLV=window.NV_LUYEN_VIET||[];
 const nvDe=NVD.filter(d=>d.kind==='Đề kiểm tra'),nvKn=NVD.filter(d=>d.kind!=='Đề kiểm tra');
 const nvAns=(()=>{try{return JSON.parse(store.get('tlht-nvans')||'{}')}catch(e){return {}}})();
@@ -597,7 +621,7 @@ $('#ngu-van').innerHTML=`<div class="vh"><h1>Ngữ văn 9</h1><p>Chia theo bốn
 <div class="dang">${NDH.map((d,i)=>`<details class="gr s" id="nv-dang-${i+1}" data-cat="Ngữ văn · Đọc hiểu"><summary><span><span class="eyebrow">Dạng ${i+1} · ${esc(d.nhan)}</span><b>${esc(d.t)}</b></span></summary>
 <div class="grb"><div><div class="lbl2">Phương pháp giải</div><ol class="lto">${d.cach.map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div><div><div class="box ud"><div class="lbl2">Cấu trúc chấm</div><p>${esc(d.cham)}</p></div><div class="box vd" style="margin-top:10px"><div class="lbl2">Ví dụ trong đề</div><p>${esc(d.vd)}</p></div></div></div></details>`).join('')}</div>
 <h3 class="nvh3">Kiến thức cần nhớ</h3>
-<div class="memo">${NVK.filter(k=>KT_DH.includes(k.id)).map(k=>`<div class="mc s" id="${k.id}" data-cat="Ngữ văn · Kiến thức"><h3>${esc(k.t)}</h3><ul class="kt" style="margin-top:6px">${k.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="box ud" style="margin-top:10px"><div class="lbl2">Cách làm bài</div><p>${esc(k.tip)}</p></div></div>`).join('')}</div></section>
+<div class="memo">${NVK.filter(k=>KT_DH.includes(k.id)||k.dh).map(k=>`<div class="mc s" id="${k.id}" data-cat="Ngữ văn · Kiến thức"><h3>${esc(k.t)}</h3><ul class="kt" style="margin-top:6px">${k.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="box ud" style="margin-top:10px"><div class="lbl2">Cách làm bài</div><p>${esc(k.tip)}</p></div></div>`).join('')}</div></section>
 
 <section class="nvsec" id="nv-nghi-luan"><div class="nvh"><span>2</span><div><h2>Văn nghị luận</h2><p class="lead">Chiếm 4 – 6 điểm. Bốn kiểu bài thường gặp, mỗi kiểu có các bước làm, dàn ý và bảng chấm điểm.</p></div></div>
 ${NNL.map(n=>`<article class="nlk s" id="${n.id}" data-cat="Ngữ văn · Văn nghị luận"><div class="nlh"><h3>${esc(n.t)}</h3><span class="st ok">${esc(n.tong)} điểm</span></div><p class="note" style="margin-top:0">Ví dụ đề: ${esc(n.vd)}</p>
@@ -615,6 +639,8 @@ ${NNL.map(n=>`<article class="nlk s" id="${n.id}" data-cat="Ngữ văn · Văn n
 <div class="tiles entiles">${nvDe.map(d=>`<a class="tile" href="#${d.id}"><div class="tb"><div class="eyebrow">${esc(d.src)}</div><h3>${esc(d.t)}</h3><div class="tags">${d.tags.map(esc).join(' · ')}</div><span class="st ok">Có hướng dẫn chấm</span></div></a>`).join('')}</div></section>
 
 <section class="nvsec" id="nv-luyen-tap"><div class="nvh"><span>4</span><div><h2>Luyện tập</h2><p class="lead">Phiếu đọc hiểu có ô trả lời và gợi ý; đề luyện viết có gợi ý ý chính và liên kết tới bảng chấm điểm.</p></div></div>
+<h3 class="nvh3">Phiếu đọc hiểu truyện thơ Nôm</h3>
+<div class="tiles entiles">${NOM.map(p=>`<a class="tile entile" href="#${p.id}"><div class="ln nvln nomln">Đề ${esc(p.n)}</div><div class="tb"><div class="eyebrow">Truyện thơ Nôm · ${esc(p.au)} · ${p.q.length?p.q.length+" câu":"chưa có câu hỏi"}</div><h3>${esc(p.t)}</h3></div></a>`).join("")}</div>
 <h3 class="nvh3">Phiếu đọc hiểu văn bản nghị luận</h3>
 <div class="tiles entiles">${NVP.map(p=>`<a class="tile entile" href="#${p.id}"><div class="ln nvln">Đề ${esc(p.n)}</div><div class="tb"><div class="eyebrow">${esc(p.au)} · ${p.q.length} câu</div><h3>${esc(p.t)}</h3></div></a>`).join('')}</div>
 <h3 class="nvh3">Luyện viết</h3>
@@ -638,25 +664,63 @@ ${d.matrix?`<details class="qz nvd"><summary>Ma trận và bảng đặc tả</s
 <div class="doc docmain">${d.de}</div>
 ${d.da?`<details class="qz nvd"><summary>Hướng dẫn chấm, đáp án</summary><div class="doc">${d.da}</div></details>`:''}
 </div>`).join(''));
+$('main').insertAdjacentHTML('beforeend',NOM.map(p=>`<div class="view s detail" id="${p.id}" data-tab="ngu-van" data-cat="Ngữ văn · Truyện thơ Nôm">
+<a class="back" href="#nv-luyen-tap">← Luyện tập</a>
+<div class="dh"><div class="eyebrow">Phiếu đọc hiểu – Đề ${esc(p.n)} · Chuyên đề Truyện thơ Nôm</div><h1>${esc(p.t)}</h1><div class="tags">${esc(p.au)} · Xem <a href="#nv-doc-hieu">phương pháp giải đọc hiểu</a></div></div>
+<div class="nvtext"><div class="lbl2">Văn bản đọc hiểu</div><p class="nvdan">(Lược dẫn: ${esc(p.dan)})</p><div class="poem">${(()=>{const g=[];p.lines.forEach(l=>{const six=l.replace(/[“”"…\[\]]/g,'').trim().split(/\s+/).length<=6;if(six||!g.length||g[g.length-1].length>=2)g.push([]);g[g.length-1].push(`<span class="${six?'b6':'b8'}">${esc(l)}</span>`)});return g.map(x=>`<div class="pr">${x.join('')}</div>`).join('')})()}</div><p class="nvsrc">(${esc(p.src)})</p>
+<div class="box vd"><div class="lbl2">Chú thích</div><ul class="kt">${p.notes.map(n=>{const i=n.indexOf(':');return i>0&&i<40?`<li><b>${esc(n.slice(0,i))}</b>${esc(n.slice(i))}</li>`:`<li>${esc(n)}</li>`}).join('')}</ul></div></div>
+<h2 class="lg">Câu hỏi</h2>
+${p.q.length?p.q.map(([q,a],i)=>`<section class="cau"><div class="ch"><b>${i+1}</b><span>${esc(q)}</span></div>
+<textarea class="nvta" data-k="${p.id}-${i}" aria-label="Câu trả lời câu ${i+1}" placeholder="Viết câu trả lời của em…">${esc(nvAns[p.id+'-'+i]||'')}</textarea>
+<details class="qz"><summary>Gợi ý đáp án</summary><div class="dc"><p>${esc(a)}</p><p class="note">Gợi ý do Claude soạn, phiếu gốc không có đáp án; đối chiếu với thầy cô.</p></div></details></section>`).join(''):`<div class="wait-box">${esc(p.missing||'')}</div>`}
+</div>`).join(''));
 const wc=t=>{const n=(t.value.trim().match(/\S+/g)||[]).length;const el=document.querySelector(`[data-wc="${t.dataset.k}"]`);if(el)el.textContent=n?`${n} chữ`:''};
 document.querySelectorAll('.nvta[data-k^="lv-"]').forEach(wc);
 document.addEventListener('input',e=>{const t=e.target.closest('.nvta');if(!t)return;nvAns[t.dataset.k]=t.value;store.set('tlht-nvans',JSON.stringify(nvAns));wc(t)});
 
+/* ================= HÓA HỌC ================= */
+const HOA=window.HOA||[];
+const KQ={dung:['Đúng','ok'],thieu:['Còn thiếu','wait'],sai:['Có chỗ sai','bad'],chua:['Chưa làm','none']};
+const eqh=s=>esc(s).replace(/→\(([^)]*)\)/g,'<span class="arr">→<sup>$1</sup></span>');
+$('#hoa-hoc').innerHTML=`<div class="vh"><h1>Hóa học 9</h1><p>Lý thuyết từng bài, phương trình hóa học, công thức tính toán và bài tập có nhận xét bài làm của bạn.</p></div>
+<div class="tiles entiles">${HOA.map(b=>{const c={};b.bt.forEach(x=>c[x.kq]=(c[x.kq]||0)+1);return `<a class="tile entile" href="#${b.id}"><div class="ln hoaln">Bài ${esc(b.n)}</div><div class="tb"><div class="eyebrow">${b.bt.length} câu bài tập · đúng ${c.dung||0}, cần sửa ${(c.thieu||0)+(c.sai||0)}, chưa làm ${c.chua||0}</div><h3>${esc(b.t)}</h3></div></a>`}).join('')}</div>
+<h2 style="margin-top:28px">Phương pháp giải bài tập tính theo phương trình hóa học</h2>
+<div class="nlb"><div><ol class="lto">${(HOA[0]?HOA[0].pp:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+<div><table class="rub"><thead><tr><th>Đại lượng</th><th>Công thức</th></tr></thead><tbody>${(HOA[0]?HOA[0].ct:[]).map(([a,b])=>`<tr><td>${esc(a)}</td><td class="m">${esc(b)}</td></tr>`).join('')}</tbody></table></div></div>`;
+$('main').insertAdjacentHTML('beforeend',HOA.map(b=>{const c={};b.bt.forEach(x=>c[x.kq]=(c[x.kq]||0)+1);return `<div class="view s detail" id="${b.id}" data-tab="hoa-hoc" data-cat="Hóa học">
+<a class="back" href="#hoa-hoc">← Hóa học</a>
+<div class="dh"><div class="eyebrow">KHTN 9 · Hóa học · Bài ${esc(b.n)}</div><h1>${esc(b.t)}</h1>
+<div class="sumq">${Object.entries(KQ).map(([k,[l,cls]])=>c[k]?`<span class="st q-${cls}">${l}: ${c[k]}</span>`:'').join('')}</div></div>
+<nav class="nvnav"><a href="#${b.id}-lt"><b>A</b>Lý thuyết</a><a href="#${b.id}-bt"><b>B</b>Bài tập và nhận xét</a></nav>
+<section class="nvsec" id="${b.id}-lt"><div class="nvh"><span>A</span><div><h2>Hệ thống lý thuyết</h2></div></div>
+<div class="memo">${b.lt.map(x=>`<div class="mc"><h3>${esc(x.h)}</h3><ul class="kt" style="margin-top:6px">${x.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${x.eq?`<div class="eqs">${x.eq.map(e=>`<div class="eq">${eqh(e)}</div>`).join('')}</div>`:''}</div>`).join('')}</div>
+<h3 class="nvh3">So sánh nhôm, sắt, vàng</h3><div class="scroll"><table class="rub cmp"><thead><tr>${b.bang.cot.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.bang.dong.map(r=>`<tr>${r.map((x,i)=>i?`<td>${esc(x)}</td>`:`<td><b>${esc(x)}</b></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<h3 class="nvh3">Công thức tính toán</h3><table class="rub"><thead><tr><th>Đại lượng</th><th>Công thức</th><th>Chú thích</th></tr></thead><tbody>${b.ct.map(([a,f,g])=>`<tr><td>${esc(a)}</td><td class="m" style="white-space:nowrap">${esc(f)}</td><td>${esc(g)}</td></tr>`).join('')}</tbody></table>
+<p class="note">Lưu ý: tính theo phương trình hóa học, số mol các chất tỉ lệ với hệ số của chúng trong phương trình đã cân bằng.</p>
+${b.sua&&b.sua.length?`<div class="box ud"><div class="lbl2">Chỗ cần sửa trong phần ghi lý thuyết của bạn</div>${b.sua.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}</section>
+<section class="nvsec" id="${b.id}-bt"><div class="nvh"><span>B</span><div><h2>Bài tập và nhận xét bài làm</h2><p class="lead">Đối chiếu bài làm trong ảnh với đáp án. Mở “Đáp án chuẩn” để xem lời giải đầy đủ.</p></div></div>
+${b.bt.map(x=>`<article class="cau hb"><div class="ch"><b>${esc(x.c)}</b><span>${esc(x.de)}</span></div>
+<div class="hbr"><span class="st q-${KQ[x.kq][1]}">${KQ[x.kq][0]}</span>${x.bl?`<span class="bl"><span class="note">Bài làm của bạn:</span> ${esc(x.bl)}</span>`:''}</div>
+${x.nx?`<p class="hnx">${esc(x.nx)}</p>`:''}
+<details class="qz"><summary>Đáp án chuẩn</summary><div class="dc"><div class="sol2">${x.da.split('\n').map(l=>`<div>${eqh(l)}</div>`).join('')}</div></div></details></article>`).join('')}
+<p class="note">Đáp án và nhận xét do Claude soạn, đối chiếu lại với thầy cô.</p></section></div>`}).join(''));
+
 /* ================= TABS ================= */
-const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NVD.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-chu','Ghi chú']];
+const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','Hóa học',HOA.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-chu','Ghi chú']];
 $('#tabs').innerHTML=TABS.map(([id,t,n])=>`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`).join('');
 
 /* ================= TỔNG QUAN ================= */
 const solved=BAI.filter(b=>stOf(b)==='ok').length;
 $('#tong-quan').innerHTML=`<div class="hero"><div>
-<h1>Ôn tập Toán, Ngữ văn và Tiếng Anh</h1>
+<h1>Ôn tập Toán, Ngữ văn, Hóa học và Tiếng Anh</h1>
 <p>Lý thuyết đầy đủ lớp 6 đến lớp 9 kèm ví dụ thực tế, nội dung từng buổi học, bài tập có lời giải, đề ôn thi và từ vựng, ngữ pháp IELTS.</p>
 <div class="kpis">
 <a class="kpi" href="#ly-thuyet"><b>${TOPICS.length}</b><span>chủ đề lý thuyết</span></a>
 <a class="kpi" href="#bai-hoc"><b>${LESSONS.length}</b><span>buổi học</span></a>
 <a class="kpi" href="#bai-tap"><b>${solved}/${BAI.length}</b><span>bài có lời giải</span></a>
 <a class="kpi" href="#de-thi"><b>${DES.length}</b><span>đề ôn thi</span></a>
-<a class="kpi" href="#ngu-van"><b>${NVP.length+NVD.length}</b><span>tài liệu Ngữ văn</span></a>
+<a class="kpi" href="#ngu-van"><b>${NVP.length+NOM.length+NVD.length}</b><span>tài liệu Ngữ văn</span></a>
+<a class="kpi" href="#hoa-hoc"><b>${HOA.length}</b><span>bài Hóa học</span></a>
 <a class="kpi" href="#tieng-anh"><b>${vocabCount}</b><span>từ vựng IELTS</span></a></div>
 </div><div class="fig">${FIG_B5}</div></div>
 <div class="cols">
@@ -793,7 +857,7 @@ function route(){
 addEventListener('hashchange',route);
 
 /* ================= TÌM KIẾM ================= */
-const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi','ngu-van':'Ngữ văn','tieng-anh':'Tiếng Anh'};
+const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi','ngu-van':'Ngữ văn','hoa-hoc':'Hóa học','tieng-anh':'Tiếng Anh'};
 const hl=(s,q)=>{const f=foldStr(s);let out='',last=0,i=f.indexOf(q);while(i>=0){out+=esc(s.slice(last,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>';last=i+q.length;i=f.indexOf(q,last)}return out+esc(s.slice(last))};
 function search(){
  const raw=$('#q').value.trim(),q=foldStr(raw);
