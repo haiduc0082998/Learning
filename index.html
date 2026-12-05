@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ ôn tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* VOICE: sổ tay học tập chỉn chu như một ứng dụng học, rõ ràng, không rườm rà
+   IDEA: cuốn sổ ôn thi có mục lục: Lý thuyết, Bài học, Bài tập, Đề ôn thi, Ghi chú
+   PICTURE: hình vẽ hình học chính xác trên tấm bảng xanh nhỏ trong từng bài
+   COLOUR and TYPE: trắng + xanh bảng đen + vàng phấn; Be Vietnam Pro cho chữ, STIX Two cho công thức
+   LAYOUT: thanh trên có tìm kiếm và thẻ mục; mỗi mục là một trang riêng (định tuyến bằng #) */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1510);--ink:light-dark(#122019,#e4ebe6);--mut:light-dark(#5b6b62,#94a69b);
+--line:light-dark(#e4e9e6,#223128);--soft:light-dark(#f4f7f5,#121e17);--tint:light-dark(#eef4f0,#16251c);
+--board:#1c3528;--board2:#142a1f;--chalk:#eef3ee;--acc:#e8b740;--accInk:light-dark(#7a5800,#f0c860);--mark:light-dark(#fbe39a,#5e4c0e);
+--okInk:light-dark(#1c3528,#9fd3b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:130px}
+a{color:inherit}
+.m{font-family:"STIX Two Text",Georgia,serif}
+.top{position:sticky;top:0;z-index:10;background:var(--board);color:var(--chalk);box-shadow:0 1px 0 #0003}
+.tin{max-width:1180px;margin:0 auto;padding:12px max(4vw,16px) 0}
+.r1{display:flex;align-items:center;gap:18px}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.01em;white-space:nowrap;text-decoration:none}
+.brand span{color:var(--acc)}
+.sf{position:relative;flex:1;max-width:520px;margin-left:auto}
+.sf svg{position:absolute;left:12px;top:50%;translate:0 -50%;width:17px;height:17px;stroke:#b9cabf;fill:none;stroke-width:2}
+.sf input{width:100%;font:16px "Be Vietnam Pro",sans-serif;padding:10px 14px 10px 38px;border-radius:10px;border:1px solid #ffffff26;background:#ffffff14;color:var(--chalk);min-height:44px}
+.sf input::placeholder{color:#a9bcb0}
+.sf input:focus{outline:none;border-color:var(--acc);background:#0003}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+.tabs a{flex:none;text-decoration:none;padding:10px 14px 12px;font-weight:600;font-size:15px;color:#b9cabf;border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--chalk)}
+.tabs a[aria-current=page]{color:var(--chalk);border-color:var(--acc)}
+.tabs small{font-weight:500;color:#8fa699;margin-left:4px}
+main{max-width:1180px;margin:0 auto;padding:30px max(4vw,16px) 72px}
+.view{display:none}.view.on{display:block}
+.vh{margin-bottom:22px}
+.vh h1{font:800 clamp(28px,4vw,38px)/1.1 "Be Vietnam Pro",sans-serif;margin:0 0 6px;letter-spacing:-.02em}
+.vh p{margin:0;color:var(--mut);max-width:68ch}
+h2{font:700 20px/1.3 "Be Vietnam Pro",sans-serif;margin:0 0 12px;letter-spacing:-.01em}
+.eyebrow{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+/* tổng quan */
+.hero{background:var(--board);color:var(--chalk);border-radius:20px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;background-image:radial-gradient(#ffffff0c 1px,transparent 1px);background-size:20px 20px}
+.hero h1{font:800 clamp(30px,4.4vw,44px)/1.08 "Be Vietnam Pro",sans-serif;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{margin:0 0 18px;color:#c4d3c9}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.kpi{background:#ffffff10;border-radius:14px;padding:12px 14px;text-decoration:none}
+.kpi b{display:block;font:700 28px/1.1 "Be Vietnam Pro";color:var(--chalk)}
+.kpi span{font-size:13px;color:#b9cabf}
+.kpi:hover{background:#ffffff1c}
+.hero .fig{border-radius:14px;background:transparent;padding:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.panel h2{font-size:16px;margin-bottom:10px}
+.li{display:block;text-decoration:none;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0;padding-top:0}
+.li b{display:block;font-weight:600;line-height:1.35}
+.li span{font-size:13px;color:var(--mut)}
+.li:hover b{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
+/* lý thuyết */
+.thg{display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px}
+.toc{position:sticky;top:130px;align-self:start;font-size:14px}
+.toc a{display:block;text-decoration:none;padding:7px 10px;border-radius:8px;color:var(--ink)}
+.toc a:hover{background:var(--soft)}
+.toc .lbl{font-size:12px;color:var(--mut);margin:0 0 6px 10px}
+.topic{border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.topic.key{background:var(--board);color:var(--chalk);border-color:var(--board)}
+.topic.key .f{background:#ffffff12;color:var(--chalk)}.topic.key .f b{color:var(--acc)}
+.topic.key .it p,.topic.key .used{color:#c4d3c9}
+.topic h2{font-size:21px;margin-bottom:4px}
+.topic>p{margin:0 0 12px;color:var(--mut)}
+.its{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.it h3{margin:0;font-size:15px;font-weight:600}
+.it p{margin:4px 0;font-size:15px;color:var(--mut)}
+.it ul{margin:4px 0;padding-left:18px;font-size:15px;color:var(--mut)}
+.used{font-size:13px;color:var(--mut);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.topic.key .used{border-color:#ffffff22}
+.used a{font-weight:600;text-decoration-color:var(--acc);text-underline-offset:3px}
+.f{font-family:"STIX Two Text",Georgia,serif;font-size:19px;background:var(--tint);border-radius:10px;padding:8px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.f b{color:var(--accInk);font-weight:600}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15;font-size:.92em}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td:first-child,th:first-child{text-align:left}
+td .m{font-size:17px}
+/* lý thuyết */
+.ltf{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{font:600 14px "Be Vietnam Pro",sans-serif;border:0;background:transparent;color:var(--mut);padding:8px 14px;border-radius:9px;min-height:40px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--board);color:var(--chalk)}
+.seg button:focus-visible{outline:2px solid var(--acc)}
+.toc .tl{margin-bottom:14px}
+.toc{max-height:calc(100vh - 150px);overflow-y:auto}
+h2.lop{font:800 26px/1.2 "Be Vietnam Pro",sans-serif;margin:30px 0 4px;padding-bottom:10px;border-bottom:2px solid var(--board)}
+.chh{font-size:13px;font-weight:700;color:var(--okInk);margin:22px 0 10px}
+.chap,.tp{scroll-margin-top:130px}
+.tp{border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden}
+.tph{padding:16px 22px 0}.tph h3{margin:4px 0 0;font-size:19px;letter-spacing:-.01em}
+.tpb{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding:12px 22px 20px}
+.lbl2{font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+.kt{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.kt table{margin-top:6px}
+.tp .f{white-space:normal}
+.side{display:grid;gap:10px;align-content:start;margin-top:10px}
+.box{border-radius:12px;padding:10px 14px}.box p{margin:2px 0;font-size:15px}
+.box .lbl2{margin-top:0}
+.box.vd{background:var(--tint)}
+.box.ud{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.box.ud .lbl2{color:var(--accInk)}
+.used2{font-size:13px;margin-top:6px!important}.used2 a{font-weight:600;text-decoration-color:var(--acc);text-underline-offset:3px}
+.tp.key{background:var(--board);color:var(--chalk);border-color:var(--board)}
+.tp.key .eyebrow,.tp.key .lbl2,.tp.key .box .lbl2{color:var(--acc)}
+.tp.key .f{background:#ffffff12;color:var(--chalk)}.tp.key .f b{color:var(--acc)}
+.tp.key .box{background:#ffffff10}.tp.key .used2 a{color:var(--chalk)}
+@media(max-width:720px){.tpb{grid-template-columns:1fr;gap:0}.seg{overflow-x:auto;max-width:100%}}
+/* tiếng anh */
+.en{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:22px;scroll-margin-top:130px}
+.en .lh h2{font-size:22px;margin:6px 0 0}
+.ens{padding:20px 24px;border-top:1px solid var(--line);scroll-margin-top:130px}
+.enh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.enh h3{margin:0;font-size:18px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.vc{background:var(--soft);border-radius:14px;padding:14px 16px;cursor:default}
+.vw{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.vw b{font-size:19px;letter-spacing:-.01em}
+.pos{font-size:13px;color:var(--mut)}
+.say{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font:600 12px "Be Vietnam Pro",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 10px;min-height:32px;cursor:pointer}
+.say svg{width:14px;height:14px;fill:currentColor;stroke:currentColor;stroke-width:1.6}
+.say:focus-visible{outline:2px solid var(--acc)}
+.ipa{font-family:"STIX Two Text",Georgia,serif;color:var(--mut);font-size:16px}
+.vi{font-weight:600;color:var(--okInk);margin-top:6px}
+.vex{font-size:14px;color:var(--mut);font-style:italic;margin-top:4px}
+.masked .vc{cursor:pointer}
+.masked .vc:not(.peek) .vi,.masked .vc:not(.peek) .vex{filter:blur(6px);user-select:none}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+.gg .f{font-family:"Be Vietnam Pro",sans-serif;font-size:16px;white-space:normal}
+.qz{margin-top:14px;border:1px solid var(--line);border-radius:12px}
+.qz summary{padding:12px 16px;min-height:44px}
+.qz ol{margin:0;padding:0 16px 14px 36px;display:grid;gap:8px}
+.qz .btn{min-height:34px;padding:4px 10px;font-size:13px;margin-left:6px}
+.aok{color:var(--okInk);margin-left:6px}
+@media(max-width:720px){.gg{grid-template-columns:1fr}}
+.enk{display:flex;gap:28px;margin-bottom:20px;flex-wrap:wrap}
+.enk b{display:block;font:800 30px/1.1 "Be Vietnam Pro";color:var(--okInk)}.enk span{font-size:13px;color:var(--mut)}
+.engrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.tin2{width:100%;font:16px "Be Vietnam Pro",sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);min-height:44px}
+.tin2:focus{outline:none;border-color:var(--board);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.dict{margin-top:10px;max-height:360px;overflow-y:auto}
+.dr{display:flex;justify-content:space-between;gap:10px;align-items:start;padding:8px 2px;border-bottom:1px solid var(--line)}
+.dr .vi{margin-top:2px;font-size:15px}.dr .ipa{font-size:14px}
+.dl{flex:none;font-size:12px;font-weight:700;text-decoration:none;background:var(--tint);color:var(--okInk);border-radius:6px;padding:3px 8px}
+.qw{display:flex;align-items:center;gap:8px}.qw b{font-size:24px}
+.qo{display:grid;gap:8px;margin-top:12px}
+.opt{justify-content:flex-start;text-align:left;width:100%}
+.opt.right{background:var(--tint);border-color:var(--okInk);color:var(--okInk)}
+.opt.wrong{background:color-mix(in srgb,#d9534f 15%,transparent);border-color:#c9302c}
+.qzs{margin-top:12px;display:flex;gap:12px;align-items:center;font-weight:600}
+.ln{background:var(--board);color:var(--acc);font:800 34px/1 "Be Vietnam Pro";padding:22px 18px;display:grid;place-items:center;min-height:110px;letter-spacing:-.02em}
+.entiles{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.gidx{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.gidx a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.gidx a:hover{background:var(--soft)}.gidx span{flex:none;font-size:13px;color:var(--mut)}
+@media(max-width:720px){.engrid{grid-template-columns:1fr}}
+.grl{display:grid;gap:10px}
+.gr{border:1px solid var(--line);border-radius:14px;scroll-margin-top:130px}
+.gr[open]{border-color:color-mix(in srgb,var(--board) 40%,var(--line))}
+.gr summary{padding:12px 18px}.gr summary>span{display:grid}
+.gr summary b{font-size:16px}
+.grb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 18px 18px}
+.ft th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap;padding-right:12px;vertical-align:top}
+.ft td{text-align:left;font-family:"STIX Two Text",Georgia,serif;font-size:16px}
+.sig{margin:2px 0;font-size:15px;font-style:italic}
+.lto{margin:4px 0;padding-left:20px;display:grid;gap:8px;font-size:15px}
+.lto .btn,.sgk .btn{min-height:32px;padding:3px 10px;font-size:13px;margin-left:4px}
+.sgk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding:0 22px 20px}
+.sgk .ex{border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.sgk .ex p{margin:4px 0;font-size:15px}
+.tp.key .sgk .ex{border-color:#ffffff33}
+.relg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.relg a{font-size:13px;font-weight:600;text-decoration:none;background:var(--tint);color:var(--okInk);border-radius:99px;padding:4px 10px}
+@media(max-width:720px){.grb,.sgk{grid-template-columns:1fr}}
+.dictp{margin-bottom:16px}
+.dph{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.dctl{display:flex;gap:12px;align-items:center}
+.dst{display:inline-flex;align-items:center;gap:6px;font:600 15px "Be Vietnam Pro";color:var(--mut);font-variant-numeric:tabular-nums}
+.dst i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dst.on i{background:#d93a3a}
+@media(prefers-reduced-motion:no-preference){.dst.on i{animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.3}}}
+.btn.rec-btn{background:var(--board);color:#fff;border-color:var(--board);min-width:150px;justify-content:center}
+.btn.rec-btn:hover{background:var(--board2)}
+.btn.rec-btn.on{background:#c62f2f;border-color:#c62f2f}
+.rec-btn:disabled{opacity:.6;cursor:default}
+.dlive{min-height:26px;margin-top:12px;color:var(--mut);font-style:italic}
+.dlist{list-style:none;margin:6px 0 0;padding:0;max-height:320px;overflow-y:auto;display:grid;gap:6px}
+.dlist li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;background:var(--soft);border-radius:10px;padding:8px 12px}
+.dts{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;padding-top:2px}
+.dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* bài học */
+.lesson{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.lh{padding:24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.lh h2{font-size:22px;margin:6px 0}
+.date{background:var(--board);color:var(--chalk);border-radius:14px;padding:10px 14px;text-align:center;line-height:1.1}
+.date b{display:block;font-size:26px}.date span{font-size:12px;color:#b9cabf}
+.lb{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.lb>div{padding:22px 24px}
+.lb>div+div{border-left:1px solid var(--line);background:var(--soft)}
+.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+.flow li{counter-increment:s;position:relative;padding:0 0 18px 42px}
+.flow li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--okInk);display:grid;place-items:center;font-weight:700;font-size:14px}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:13.5px;top:32px;bottom:4px;width:1px;background:var(--line)}
+.flow b{display:block}
+.flow span{color:var(--mut);font-size:15px}
+/* bài tập */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.tile{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;background:var(--bg);transition:translate .15s,box-shadow .15s}
+.tile:hover{translate:0 -3px;box-shadow:0 12px 30px -12px #0003}
+.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tile .fig{min-height:0;height:230px;padding:12px}.tile .fig svg{height:100%;max-height:none}
+.tile .tb{padding:16px 18px 18px;display:grid;gap:4px;justify-items:start}
+.tile h3{margin:2px 0;font-size:17px;line-height:1.35}
+.back{display:inline-block;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;margin-bottom:14px;padding:6px 0}
+.back:hover{color:var(--ink)}
+.dh{margin-bottom:18px}.dh h1{font:800 clamp(26px,3.6vw,36px)/1.15 "Be Vietnam Pro",sans-serif;margin:6px 0;letter-spacing:-.02em}
+.lg{font-size:22px;margin:30px 0 14px}
+.cau{border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.ch{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:14px;font-weight:600}
+.ch b{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--board);color:var(--acc)}
+.sugg{margin-top:14px;border:1.5px dashed color-mix(in srgb,var(--acc) 60%,transparent);border-radius:16px;padding:14px}
+.sl{font-size:13px;font-weight:600;color:var(--accInk);margin:0 0 10px 4px}
+.mine0{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.pn a{text-decoration:none;font-weight:600;padding:10px 14px;border:1px solid var(--line);border-radius:12px}
+.pn a:hover{background:var(--soft)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.filters .sep{width:1px;height:24px;background:var(--line);margin:0 6px}
+.chip{flex:none;font:500 14px "Be Vietnam Pro",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 13px;min-height:38px;cursor:pointer}
+.chip small{color:var(--mut);margin-left:5px}
+.chip[aria-pressed=true]{background:var(--board);border-color:var(--board);color:var(--chalk)}
+.chip[aria-pressed=true] small{color:var(--acc)}
+.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.st{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.st.ok{background:var(--tint);color:var(--okInk)}
+.st.wait{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--accInk)}
+.bai{border:1px solid var(--line);border-radius:18px;margin-bottom:22px;overflow:hidden;background:var(--bg)}
+.btop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.bl{padding:22px 24px}
+.bai h3{margin:6px 0 4px;font-size:20px;line-height:1.3;letter-spacing:-.01em}
+.tags{font-size:13px;color:var(--mut);margin-bottom:6px}
+.tags a{text-decoration-color:var(--acc);text-underline-offset:3px}
+.tt{font-size:12px;font-weight:600;color:var(--mut);margin:14px 0 6px}
+.giv{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.giv li{padding-left:16px;position:relative}
+.giv li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.req{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.req li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px}
+.req b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--board);color:var(--chalk);font-size:13px}
+.fig{background:var(--board);background-image:radial-gradient(#ffffff0c 1px,transparent 1px);background-size:18px 18px;display:grid;place-items:center;padding:16px;min-height:300px}
+.fig svg{width:100%;height:auto;max-height:420px}
+.fig text{font:italic 17px "STIX Two Text",Georgia,serif;fill:var(--chalk)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 24px;font-weight:600;min-height:50px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);rotate:45deg;translate:0 -3px}
+details[open]>summary::after{rotate:225deg;translate:0 3px}
+summary:hover{background:var(--soft)}
+.dc{padding:0 24px 22px}
+.dc ol{margin:0;padding-left:22px}.dc li{margin:6px 0}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.step{background:var(--soft);border-radius:14px;padding:16px 18px}
+.step h4{margin:0 0 4px;font-size:15px}
+.step p{margin:4px 0;font-size:15px}
+.final{margin-top:12px;background:var(--board);color:var(--chalk);border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.final .m{font-size:22px;color:var(--acc)}
+.wait-box{border:1.5px dashed var(--line);border-radius:12px;padding:16px;color:var(--mut);font-size:15px}
+.mine{padding:12px 24px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:88px;height:66px;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block}
+.thumbs button{position:absolute;top:3px;right:3px;border:0;border-radius:6px;background:#000b;color:#fff;font-size:11px;padding:2px 6px;cursor:pointer}
+.btn{font:600 14px "Be Vietnam Pro",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{background:var(--soft)}
+.btn:focus-visible,textarea:focus-visible,summary:focus-visible,.tabs a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* đề */
+.de-card{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.de-card .lh{border-bottom:1px solid var(--line)}
+.de-card table td{text-align:left}
+.de-card td:last-child{text-align:right}
+/* ghi chú */
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
+textarea{width:100%;min-height:180px;font:16px/1.6 "Be Vietnam Pro",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);resize:vertical}
+audio{width:100%;margin-top:12px}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+/* tìm kiếm */
+.res a{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.res a:hover{background:var(--soft)}
+.res .cat{font-size:12px;font-weight:600;color:var(--okInk);background:var(--tint);border-radius:6px;padding:3px 8px;align-self:start;justify-self:start}
+.res b{display:block;font-weight:600}
+.res span{font-size:14px;color:var(--mut)}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.hide{display:none!important}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:14px}
+.zoom{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:20;padding:16px}
+.zoom.on{display:grid}.zoom img{max-width:100%;max-height:90vh;border-radius:8px}
+@media(max-width:960px){.cols{grid-template-columns:1fr 1fr}.thg{grid-template-columns:1fr}.toc{display:none}}
+@media(max-width:720px){.r1{flex-wrap:wrap}.sf{max-width:none;flex-basis:100%;margin:0}.hero,.btop,.lb,.rec,.its,.steps{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{order:-1;min-height:0}.hero .fig svg{max-height:240px}.lb>div+div{border-left:0;border-top:1px solid var(--line)}.res a{grid-template-columns:1fr;gap:4px}html{scroll-padding-top:170px}}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:in .25s ease-out}@keyframes in{from{opacity:0;translate:0 6px}}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="tin">
+    <div class="r1">
+      <a class="brand" href="#tong-quan">Sổ ôn tập <span>Toán · IELTS</span></a>
+      <div class="sf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Tìm lý thuyết, bài học, bài tập… (phím /)" autocomplete="off" aria-label="Tìm kiếm">
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Mục"></nav>
+  </div>
+</header>
+
+<main>
+  <div class="view" id="tim-kiem"><div class="vh"><h1>Kết quả tìm kiếm</h1><p id="rq"></p></div><div class="res" id="res"></div></div>
+  <div class="view" id="tong-quan"></div>
+  <div class="view" id="ly-thuyet"></div>
+  <div class="view" id="bai-hoc"></div>
+  <div class="view" id="bai-tap"></div>
+  <div class="view" id="de-thi"></div>
+  <div class="view" id="tieng-anh"></div>
+  <div class="view" id="ghi-chu">
+    <div class="vh"><h1>Ghi chú</h1><p>Ghi âm và chuyển giọng nói thành chữ, nghe lại file ghi âm, ghi chú riêng của bạn.</p></div>
+    <div class="panel dictp" id="dictPanel">
+      <div class="dph"><div><h2 style="margin:0">Ghi âm và chuyển thành chữ</h2><p class="note" style="margin:2px 0 0">Bấm ghi rồi nói; lời nói hiện ra thành chữ ngay. Bản ghi chữ tự lưu trên trình duyệt này.</p></div>
+      <div class="dctl"><span class="dst" id="dStat"><i></i><span id="dTime">00:00</span></span><button class="btn rec-btn" id="dBtn" type="button" disabled>Đang kiểm tra micro…</button></div></div>
+      <div class="dlive" id="dLive" aria-live="polite"></div>
+      <ol class="dlist" id="dList"></ol>
+      <p class="note" id="dMsg"></p>
+      <div class="dact"><button class="btn" id="dIns" type="button">Chèn vào ghi chú</button><button class="btn" id="dCopy" type="button">Sao chép</button><button class="btn" id="dClr" type="button">Xoá bản ghi</button></div>
+    </div>
+    <div class="rec">
+      <div class="panel">
+        <h2>Nghe lại file ghi âm</h2>
+        <button class="btn" id="aBtn" type="button">Chọn file ghi âm</button>
+        <input id="ain" type="file" accept="audio/*" hidden>
+        <div id="aName" class="note">Chưa có file ghi âm.</div>
+        <audio id="aud" controls class="hide"></audio>
+        <p class="note">File ghi âm không được lưu; mở lại trang thì chọn lại.</p>
+      </div>
+      <div class="panel">
+        <h2>Ghi chú của bạn</h2>
+        <textarea id="notes" aria-label="Ghi chú" placeholder="Ví dụ: 03:15 – thầy nhấn mạnh phải chứng minh OI ⊥ DE trước khi dùng tam giác vuông…"></textarea>
+        <p class="note" id="saved"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="zoom" id="zoom" role="dialog" aria-label="Xem ảnh"><img id="zimg" alt=""></div>
+<input id="pin" type="file" accept="image/*" multiple hidden>
+
+<script src="theory.js"></script>
+<script src="eng.js"></script>
+<script src="sgk-toan.js"></script>
+<script src="sgk-anh.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+
+/* ================= DỮ LIỆU ================= */
+const TOPICS=window.LT||[];
+const MACH=window.MACH||{};
+const fold=c=>c.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đĐ]/,'d').toLowerCase().charAt(0)||c;
+const foldStr=s=>Array.from(s).map(fold).join('');
+
+const dot=p=>p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2"/>`).join('');
+const FIG_B5=`<svg viewBox="0 20 290 370" role="img" aria-label="Hình bài 5">
+<g fill="none" stroke="#eef3ee" stroke-width="1.6" stroke-linecap="round">
+<polygon points="20,300 200,300 110,45.4" fill="#e8b74030" stroke="#e8b740" stroke-width="2"/>
+<circle cx="200" cy="300" r="60" opacity=".85"/>
+<line x1="20" y1="300" x2="180" y2="356.6"/><line x1="20" y1="300" x2="180" y2="243.4"/>
+<line x1="180" y1="356.6" x2="180" y2="243.4"/><line x1="180" y1="356.6" x2="220" y2="243.4"/>
+<line x1="40" y1="243.4" x2="220" y2="243.4"/><line x1="200" y1="300" x2="40" y2="243.4"/>
+<path d="M180 292h8v8" opacity=".7"/></g>
+<g fill="#eef3ee">${dot([[200,300],[20,300],[180,300],[180,356.6],[180,243.4],[220,243.4],[40,243.4],[110,45.4]])}</g>
+<text x="206" y="318">O</text><text x="2" y="306">M</text><text x="164" y="318">H</text><text x="184" y="376">A</text>
+<text x="168" y="236">B</text><text x="224" y="236">C</text><text x="22" y="238">K</text><text x="116" y="42">Q</text>
+<text x="60" y="380" style="font-size:14px;font-style:normal;fill:#e8b740">OM = 3R</text></svg>`;
+const FIG_C2=`<svg viewBox="10 20 400 300" role="img" aria-label="Hình bài KMO">
+<g fill="none" stroke="#eef3ee" stroke-width="1.6" stroke-linecap="round">
+<polygon points="52.2,50 121.4,290 260,170" fill="#e8b74030" stroke="#e8b740" stroke-width="2"/>
+<circle cx="260" cy="170" r="120" opacity=".85"/>
+<line x1="121.4" y1="290" x2="260" y2="290"/><line x1="121.4" y1="290" x2="141.2" y2="153"/>
+<line x1="260" y1="290" x2="52.2" y2="50"/><line x1="121.4" y1="290" x2="260" y2="170"/>
+<line x1="260" y1="290" x2="260" y2="50"/><line x1="121.4" y1="290" x2="260" y2="50"/>
+<line x1="260" y1="170" x2="52.2" y2="50"/></g>
+<g fill="#eef3ee">${dot([[260,170],[260,290],[260,50],[121.4,290],[141.2,153],[200.6,221.5],[156.1,230],[208,140],[52.2,50]])}</g>
+<text x="268" y="176">O</text><text x="266" y="310">A</text><text x="266" y="44">E</text><text x="98" y="306">M</text><text x="120" y="148">B</text><text x="196" y="246">H</text><text x="136" y="232">D</text><text x="212" y="134">I</text><text x="36" y="44">K</text>
+<text x="300" y="80" style="font-size:15px;font-style:normal;fill:#e8b740">∠AME = 60°</text></svg>`;
+
+/* Bài tập: thêm bài mới vào đầu mảng */
+const BAI=[
+ {id:'de-01-bai-5',t:'Bài 5 · Tiếp tuyến, đường kính AC, tính S(MOQ)',src:'Đề 01 · Đề ôn thi CK1',de:'de-01',lesson:'buoi-0212',
+  tags:['Tiếp tuyến','Hệ thức lượng','Song song','Tứ giác đặc biệt','Diện tích'],kt:['lt-tiep-tuyen','lt-goc-noi-tiep','lt-he-thuc-luong','lt8-pythagore','lt7-song-song','lt7-goc-dac-biet','lt7-tg-bang-nhau','lt7-tg-can','lt8-tu-giac','lt8-hang-dang-thuc','lt8-pt-bac-nhat','lt-dien-tich'],fig:FIG_B5,
+  giv:['MA, MB là tiếp tuyến của (O; R)','H là giao điểm của OM và AB','AC là đường kính của (O; R)','OK ⊥ AC tại O, K ∈ BC','Q là giao điểm của MK và OB'],
+  req:[['a','Chứng minh OM ⊥ AB và OH·OM = R²'],['b','Chứng minh OM ∥ KC và CB·CK = 2R²'],['c','Biết OM = 3R, tính S<sub>MOQ</sub> theo R']],
+  full:`<p>Từ điểm M nằm ngoài đường tròn (O; R), vẽ hai tiếp tuyến MA và MB của (O) (với A, B là các tiếp điểm). OM cắt AB tại H.</p>
+<ol type="a"><li>Chứng minh OM vuông góc với AB và OH·OM = R².</li>
+<li>Vẽ đường kính AC của (O). Qua O, vẽ đường thẳng vuông góc với AC và cắt BC tại K. Chứng minh OM song song với KC và KC·BC = 2R².</li>
+<li>Gọi Q là giao điểm của MK và OB. Biết OM = 3R, tính S<sub>ΔMOQ</sub> theo R.</li></ol>`,
+  status:'part',
+  sol:{a:null,b:null,c:`<div class="steps">
+<div class="step"><h4>1 · Tính MB</h4><p>ΔOBM vuông tại B (MB là tiếp tuyến), MB &gt; 0:</p><div class="f">MB = √(OM² − OB²) = √((3R)² − R²) = <b>2R√2</b></div></div>
+<div class="step"><h4>2 · ΔAOM = ΔOCK (g.c.g)</h4><p>∠MAO = ∠KOC = 90°; OA = OC (bán kính); ∠MOA = ∠KCO (đồng vị, OM ∥ KC).</p><div class="f">⇒ <b>OM = CK = 3R</b>, OK = AM = MB = 2R√2</div></div>
+<div class="step"><h4>3 · OMKC là hình bình hành</h4><p>Tứ giác OMKC có OM ∥ KC và OM = KC (cmt).</p><div class="f">⇒ OC ∥ MK, <b>MK = OC = R</b></div></div>
+<div class="step"><h4>4 · AMKO là hình chữ nhật</h4><p>OA ∥ MK (vì OC ∥ MK, A ∈ OC), OA = MK = R ⇒ AMKO là hình bình hành; mà ∠MAO = 90°.</p><div class="f">⇒ AMKO là hình chữ nhật ⇒ <b>∠MKO = 90°</b></div></div>
+<div class="step"><h4>5 · ΔQKB cân tại Q</h4><p>∠QKB = ∠QBK (= ∠OBC = ∠OCB): đồng vị do MK ∥ OC, đối đỉnh, và ΔOBC cân tại O.</p><div class="f">⇒ <b>QK = QB</b></div></div>
+<div class="step"><h4>6 · Tính BQ</h4><p>ΔOKQ vuông tại K:</p><div class="f">OQ² = OK² + KQ² ⇒ (OB + BQ)² = OK² + QB²</div><div class="f">R² + 2R·BQ = 8R² ⇒ <b>BQ = ${F('7R',2)}</b></div></div>
+<div class="step"><h4>7 · Diện tích MOQ</h4><p>OQ = OB + BQ = R + ${F('7R',2)} = ${F('9R',2)}. MB ⊥ OB tại B (tiếp tuyến) nên MB là đường cao ứng với cạnh OQ:</p><div class="f">S = ${F(1,2)}·MB·OQ = ${F(1,2)}·2R√2·${F('9R',2)} = <b>${F('9R²√2',2)}</b></div></div>
+</div>
+<p class="note" style="margin-top:12px">Cách khác: OK ⊥ MQ tại K nên S = ½·OK·MQ = ½·2R√2·(R + 7R/2), cũng ra 9R²√2/2.</p>
+<div class="final">Đáp số <span class="m">S<sub>MOQ</sub> = 9R²√2 / 2</span> (đvdt)</div>`}},
+ {id:'bai-kmo',t:'Ví dụ trên lớp · Đường kính AE, tính S(KMO)',src:'Bài học 02/12 · câu c2',lesson:'buoi-0212',
+  tags:['Tiếp tuyến','Đồng dạng','Hệ thức lượng','Tỉ số lượng giác','Diện tích'],kt:['lt-thay-dan','lt-tiep-tuyen','lt-day-cung','lt7-tong-goc','lt-dong-dang','lt-luong-giac','lt-he-thuc-luong','lt-dien-tich'],fig:FIG_C2,
+  giv:['MA, MB là tiếp tuyến của (O; R), AB cắt OM tại H','AE là đường kính, ME cắt (O) tại D','I là trung điểm DE, OI cắt AB tại K','Góc AME = 60°'],
+  req:[['c','Tính diện tích tam giác KMO theo R']],
+  full:`<p>Đề được dựng lại từ lời giải trên bảng; các câu trước câu c2 chưa có.</p>`,
+  status:'ok',
+  sol:{c:`<div class="steps">
+<div class="step"><h4>1 · Góc AEM và OI</h4><p>Tam giác AME vuông tại A nên ∠AEM = 90° − 60° = 30°. OI ⊥ DE nên ΔOIE vuông tại I:</p><div class="f">sin 30° = ${F('OI','OE')} ⇒ <b>OI = ${F('R',2)}</b></div></div>
+<div class="step"><h4>2 · Tính OK</h4><p>ΔOIM ∽ ΔOHK (g.g) ⇒ OI·OK = OH·OM = R²:</p><div class="f">${F('R',2)}·OK = R² ⇒ <b>OK = 2R</b></div></div>
+<div class="step"><h4>3 · Tính MI</h4><p>ME = AE : cos 30° = ${F('4R√3',3)}; ED·EM = 4R² ⇒ ED = R√3, IE = ${F('R√3',2)}.</p><div class="f">MI = ME − IE = <b>${F('5R√3',6)}</b></div></div>
+<div class="step"><h4>4 · Diện tích KMO</h4><p>MI ⊥ OK tại I nên MI là đường cao:</p><div class="f">S = ${F(1,2)}·${F('5R√3',6)}·2R = <b>${F('5R²√3',6)}</b></div></div>
+</div><div class="final">Kết luận <span class="m">S<sub>KMO</sub> = 5R²√3 / 6</span> (đvdt)</div>`}}
+];
+
+const LESSONS=[
+ {id:'buoi-0212',day:'02',mon:'Th 12',t:'Tiếp tuyến và hệ thức OH·OM = R²',sub:'Hình học 9 · Chương Đường tròn',
+  goal:'Biết dùng hai tiếp tuyến cắt nhau, trung điểm dây và tam giác đồng dạng để tính độ dài, rồi tính diện tích.',
+  flow:[
+   ['Ôn hai tiếp tuyến cắt nhau','OM ⊥ AB tại H, OH·OM = R².','lt-tiep-tuyen'],
+   ['Trung điểm dây và đồng dạng','I trung điểm DE ⇒ OI ⊥ DE; ΔOIM ∽ ΔOHK ⇒ OI·OK = R².','lt-thay-dan'],
+   ['Ví dụ: tính S(KMO)','Lần lượt tính OI = R/2, OK = 2R, MI = 5R√3/6.','bai-kmo'],
+   ['Chữa Đề 01 · Bài 5','Tóm tắt đề và vẽ hình; chờ lời giải.','de-01-bai-5']],
+  memo:'OH·OM = OI·OK = R²'}
+];
+
+const DES=[
+ {id:'de-01',t:'Đề 01 · Đề ôn thi cuối kì 1',sub:'Toán 9 · file ĐỀ ÔN THI CK1 01.pdf',
+  bai:[['Bài 5','Hai tiếp tuyến, đường kính AC, tính S(MOQ)','de-01-bai-5']]}
+];
+
+/* ================= TIỆN ÍCH ================= */
+const byId=Object.fromEntries([...TOPICS.map(x=>[x.id,{t:x.t,v:'ly-thuyet'}]),...BAI.map(x=>[x.id,{t:x.t.split(' · ')[0],v:'bai-tap'}]),...LESSONS.map(x=>[x.id,{t:'Bài học '+x.day+'/12',v:'bai-hoc'}]),...DES.map(x=>[x.id,{t:x.t,v:'de-thi'}])]);
+const link=id=>`<a href="#${id}">${esc(byId[id]?.t||id)}</a>`;
+const STL={ok:'Đã có lời giải',part:'Đang cập nhật lời giải',wait:'Chờ lời giải'};
+const stOf=b=>b.status||'wait';
+const status=b=>`<span class="st ${stOf(b)==='ok'?'ok':'wait'}">${STL[stOf(b)]}</span>`;
+
+/* ================= TIẾNG ANH – IELTS ================= */
+const ENG=(window.ENG||[]).map(l=>({...l,vocab:l.v.map(s=>{const [w,p,ipa,vi,ex]=s.split('|');return {w,p,ipa,vi,ex:ex||'',lid:l.id,ln:l.n}})}));
+const ALLV=ENG.flatMap(l=>l.vocab);
+const GR=window.ENG_GR||[];
+const SGKT=window.SGK_TOAN||{};
+const vocabCount=ALLV.length;
+const gCount=ENG.reduce((n,l)=>n+l.g.length,0);
+const sayBtn=w=>`<button class="say" type="button" data-say="${esc(w)}" aria-label="Nghe ${esc(w)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none"/></svg>Nghe</button>`;
+const lname=l=>'Lesson '+l.n;
+$('#tieng-anh').innerHTML=`<div class="vh"><h1>Tiếng Anh · IELTS Reading</h1><p>Từ vựng và ngữ pháp chép từ sổ Report the lesson (A+ English). Bấm vào một bài để xem chi tiết.</p></div>
+<div class="enk"><div><b>${ENG.length}</b><span>bài</span></div><div><b>${vocabCount}</b><span>từ vựng</span></div><div><b>${gCount}</b><span>cấu trúc ngữ pháp</span></div><div><b>${GR.length}</b><span>chủ điểm SGK</span></div></div>
+<div class="engrid">
+<section class="panel"><h2>Tra từ nhanh</h2><input class="tin2" id="dictQ" type="search" placeholder="Gõ từ tiếng Anh hoặc nghĩa tiếng Việt…" autocomplete="off" aria-label="Tra từ">
+<div class="dict" id="dict"></div></section>
+<section class="panel"><h2>Kiểm tra nhanh</h2><p class="note" style="margin-top:0">Chọn nghĩa đúng của từ. Câu hỏi lấy ngẫu nhiên từ tất cả các bài.</p><div id="qzBox"></div>
+<div class="qzs" id="qzScore"></div></section></div>
+<h2 style="margin-top:28px">Ngữ pháp THCS theo SGK</h2>
+<p class="note" style="margin-top:0">${GR.length} chủ điểm từ lớp 6 đến lớp 9. Mỗi chủ điểm có cách dùng, cấu trúc, dấu hiệu nhận biết, ví dụ, lưu ý và bài luyện tập.</p>
+<div class="seg" id="grLop" role="group" aria-label="Chọn lớp" style="margin-bottom:14px"><button type="button" data-l="" aria-pressed="true">Tất cả</button>${[6,7,8,9].map(l=>`<button type="button" data-l="${l}" aria-pressed="false">Lớp ${l}</button>`).join('')}</div>
+<div class="grl">${GR.map(g=>{const rel=g.ielts.filter(id=>ENG.some(l=>l.id===id));return `<details class="gr s" id="${g.id}" data-lop="${g.lop}" data-cat="Tiếng Anh · Ngữ pháp lớp ${g.lop}"><summary><span><span class="eyebrow">Lớp ${g.lop}</span><b>${esc(g.t)}</b></span></summary>
+<div class="grb"><div><div class="lbl2">Cách dùng</div><ul class="kt">${g.use.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>
+<div class="lbl2">Cấu trúc</div><table class="ft"><tbody>${g.form.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
+<div class="lbl2">Dấu hiệu nhận biết</div><p class="sig">${esc(g.sig)}</p></div>
+<div><div class="box vd"><div class="lbl2">Ví dụ</div><ul class="kt">${g.ex.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>
+<div class="box ud" style="margin-top:10px"><div class="lbl2">Lưu ý</div><p>${esc(g.note)}</p></div>
+<div class="lbl2">Luyện tập</div><ol class="lto">${g.lt.map(([q,a])=>`<li>${esc(q)} <button class="btn ans" type="button" data-a="${esc(a)}">Xem đáp án</button></li>`).join('')}</ol>
+${rel.length?`<p class="used2">Gặp trong IELTS: ${rel.map(id=>`<a href="#${id}">Lesson ${esc(ENG.find(l=>l.id===id).n)}</a>`).join(', ')}</p>`:''}</div></div></details>`}).join('')}</div>
+<h2 style="margin-top:28px">Các bài IELTS đã học</h2>
+<div class="tiles entiles">${ENG.map(l=>`<a class="tile entile" href="#${l.id}"><div class="ln">${esc(l.n)}</div><div class="tb"><div class="eyebrow">${l.date?esc(l.date)+' · ':''}${esc(l.type)}</div><h3>${esc(l.t.replace('Report the lesson','Lesson'))}</h3><div class="tags">${l.vocab.length} từ · ${l.g.map(g=>esc(g.t)).join(' · ')}</div></div></a>`).join('')}</div>
+<h2 style="margin-top:28px">Mục lục ngữ pháp</h2>
+<div class="gidx">${ENG.flatMap(l=>l.g.map(g=>`<a href="#${l.id}"><b>${esc(g.t)}</b><span>${esc(lname(l))}</span></a>`)).join('')}</div>`;
+
+/* trang chi tiết từng bài */
+$('main').insertAdjacentHTML('beforeend',ENG.map((l,i)=>{const prev=ENG[i+1],next=ENG[i-1];
+ return `<div class="view s detail" id="${l.id}" data-tab="tieng-anh" data-cat="Tiếng Anh">
+<a class="back" href="#tieng-anh">← Tiếng Anh</a>
+<div class="dh"><div class="eyebrow">IELTS Reading · ${esc(l.type)}${l.date?' · '+esc(l.date):''}${l.page?' · trang '+esc(l.page):''}</div><h1>${esc(l.t)}</h1><div class="tags">${l.vocab.length} từ vựng · ${l.g.length} cấu trúc</div>${(()=>{const r=GR.filter(g=>g.ielts.includes(l.id));return r.length?`<div class="relg"><span class="note" style="margin:0">Lý thuyết SGK:</span>${r.map(g=>`<a href="#${g.id}">${esc(g.t)}</a>`).join("")}</div>`:""})()}</div>
+<section class="en"><div class="ens"><div class="enh"><h3>Từ vựng</h3><button class="btn hidebtn" type="button" aria-pressed="false">Che nghĩa</button></div>
+<div class="vgrid">${l.vocab.map(v=>`<div class="vc"><div class="vw"><b>${esc(v.w)}</b><span class="pos">(${esc(v.p)})</span>${sayBtn(v.w)}</div><div class="ipa">${esc(v.ipa)}</div><div class="vi">${esc(v.vi)}</div>${v.ex?`<div class="vex">${esc(v.ex)}</div>`:''}</div>`).join('')}</div></div>
+${l.g.map(g=>`<div class="ens"><div class="enh"><h3>${esc(g.t)}</h3></div>
+<div class="gg"><div><div class="lbl2">Cấu trúc / Cách dùng</div>${g.r.map(r=>`<div class="f">${esc(r)}</div>`).join('')}</div>
+<div><div class="lbl2">Ví dụ</div><ul class="kt">${g.e.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>${g.note?`<div class="box ud" style="margin-top:12px"><div class="lbl2">Ghi chú của Claude</div><p>${esc(g.note)}</p></div>`:''}</div></div>
+${g.q?`<details class="qz"><summary>Luyện tập nhanh · ${g.q.length} câu</summary><ol>${g.q.map(([q,a])=>`<li>${esc(q)} <button class="btn ans" type="button" data-a="${esc(a)}">Xem đáp án</button></li>`).join('')}</ol></details>`:''}</div>`).join('')}
+</section>
+<div class="pn">${prev?`<a href="#${prev.id}">← ${esc(lname(prev))}</a>`:'<span></span>'}${next?`<a href="#${next.id}">${esc(lname(next))} →</a>`:''}</div>
+</div>`}).join(''));
+
+/* tra từ */
+function drawDict(){const q=foldStr($('#dictQ').value.trim());
+ const list=q?ALLV.filter(v=>foldStr(v.w+' '+v.vi).includes(q)):ALLV.slice(0,8);
+ $('#dict').innerHTML=(list.length?list.slice(0,40).map(v=>`<div class="dr"><div><b>${esc(v.w)}</b> <span class="pos">(${esc(v.p)})</span> <span class="ipa">${esc(v.ipa)}</span><div class="vi">${esc(v.vi)}</div></div><a href="#${v.lid}" class="dl">L${esc(v.ln)}</a></div>`).join(''):'<p class="note">Không có từ nào khớp.</p>')+(!q?`<p class="note">Đang hiện 8 từ đầu; gõ để tìm trong ${vocabCount} từ.</p>`:'')}
+$('#dictQ').addEventListener('input',drawDict);drawDict();
+
+/* kiểm tra nhanh */
+let qz={ok:0,n:0};
+function newQ(){const pick=()=>ALLV[Math.floor(Math.random()*ALLV.length)];const a=pick();const opts=new Set([a.vi]);let guard=0;while(opts.size<4&&guard++<50)opts.add(pick().vi);
+ const arr=[...opts].sort(()=>Math.random()-.5);
+ $('#qzBox').innerHTML=`<div class="qw"><b>${esc(a.w)}</b> <span class="pos">(${esc(a.p)})</span> ${sayBtn(a.w)}</div><div class="ipa">${esc(a.ipa)}</div><div class="qo">${arr.map(o=>`<button class="btn opt" type="button" data-ok="${o===a.vi}">${esc(o)}</button>`).join('')}</div>`}
+$('#qzBox').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.closest('.done'))return;const ok=b.dataset.ok==='true';qz.n++;if(ok)qz.ok++;
+ b.closest('.qo').classList.add('done');b.closest('.qo').querySelectorAll('.opt').forEach(x=>{if(x.dataset.ok==='true')x.classList.add('right')});if(!ok)b.classList.add('wrong');
+ $('#qzScore').innerHTML=`Đúng ${qz.ok}/${qz.n} <button class="btn" type="button" id="qzNext">Câu tiếp</button>`});
+$('#qzScore').addEventListener('click',e=>{if(e.target.id==='qzNext')newQ()});
+newQ();
+$('#grLop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#grLop').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.gr').forEach(g=>g.classList.toggle('hide',!!b.dataset.l&&g.dataset.lop!==b.dataset.l))});
+
+/* nghe, che nghĩa, đáp án (mọi trang) */
+document.addEventListener('click',e=>{
+ const h=e.target.closest('.hidebtn');if(h){const on=h.getAttribute('aria-pressed')!=='true';h.setAttribute('aria-pressed',String(on));h.textContent=on?'Hiện nghĩa':'Che nghĩa';h.closest('.ens').classList.toggle('masked',on);return}
+ const s=e.target.closest('.say');if(s){try{const u=new SpeechSynthesisUtterance(s.dataset.say);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(err){s.textContent='Không phát được'}return}
+ const v=e.target.closest('.vc');if(v&&v.closest('.masked')){v.classList.toggle('peek');return}
+ const a=e.target.closest('.ans');if(a){a.outerHTML=`<b class="aok">${esc(a.dataset.a)}</b>`}
+});
+
+/* ================= TABS ================= */
+const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-chu','Ghi chú']];
+$('#tabs').innerHTML=TABS.map(([id,t,n])=>`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`).join('');
+
+/* ================= TỔNG QUAN ================= */
+const solved=BAI.filter(b=>stOf(b)==='ok').length;
+$('#tong-quan').innerHTML=`<div class="hero"><div>
+<h1>Ôn tập Toán THCS và Tiếng Anh IELTS</h1>
+<p>Lý thuyết đầy đủ lớp 6 đến lớp 9 kèm ví dụ thực tế, nội dung từng buổi học, bài tập có lời giải, đề ôn thi và từ vựng, ngữ pháp IELTS.</p>
+<div class="kpis">
+<a class="kpi" href="#ly-thuyet"><b>${TOPICS.length}</b><span>chủ đề lý thuyết</span></a>
+<a class="kpi" href="#bai-hoc"><b>${LESSONS.length}</b><span>buổi học</span></a>
+<a class="kpi" href="#bai-tap"><b>${solved}/${BAI.length}</b><span>bài có lời giải</span></a>
+<a class="kpi" href="#de-thi"><b>${DES.length}</b><span>đề ôn thi</span></a>
+<a class="kpi" href="#tieng-anh"><b>${vocabCount}</b><span>từ vựng IELTS</span></a></div>
+</div><div class="fig">${FIG_B5}</div></div>
+<div class="cols">
+<div class="panel"><h2>Tiếng Anh gần nhất</h2>${ENG.slice(0,3).map(l=>`<a class="li" href="#${l.id}"><b>${esc(l.t)}</b><span>${l.date?esc(l.date)+" · ":""}${l.vocab.length} từ · ${l.g.map(g=>esc(g.t)).join(", ")}</span></a>`).join("")}</div>
+<div class="panel"><h2>Buổi học gần nhất</h2>${LESSONS.map(l=>`<a class="li" href="#${l.id}"><b>${esc(l.t)}</b><span>${l.day}/12 · ${l.flow.length} nội dung</span></a>`).join('')}</div>
+<div class="panel"><h2>Cần làm tiếp</h2>${BAI.filter(b=>stOf(b)!=='ok').map(b=>`<a class="li" href="#${b.id}"><b>${esc(b.t)}</b><span>${esc(b.src)} · ${STL[stOf(b)].toLowerCase()}</span></a>`).join('')||'<p class="note">Tất cả bài đã có lời giải.</p>'}</div>
+<div class="panel"><h2>Ghi nhớ quan trọng</h2><a class="li" href="#lt-thay-dan"><b class="m" style="font-size:19px">OH·OM = OI·OK = R²</b><span>I là trung điểm dây DE</span></a><a class="li" href="#lt-thay-dan"><b class="m" style="font-size:19px">ED·EM = AE² = 4R²</b><span>Đường kính và cát tuyến</span></a></div>
+</div>`;
+
+/* ================= LÝ THUYẾT ================= */
+const usedBy=id=>BAI.filter(b=>b.kt.includes(id));
+const LOPS=[6,7,8,9];
+const chapters=lop=>[...new Set(TOPICS.filter(t=>t.lop===lop&&!t.key).map(t=>t.ch))];
+const slug=s=>foldStr(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const card=t=>{const u=usedBy(t.id);return `<article class="tp s${t.key?' key':''}" id="${t.id}" data-lop="${t.lop}" data-mach="${t.mach}" data-cat="Lý thuyết · ${t.key?'Ghi nhớ':'Lớp '+t.lop}">
+<div class="tph"><div class="eyebrow">${t.key?'Thầy dặn ghi nhớ':'Lớp '+t.lop+' · '+esc(MACH[t.mach]||'')}</div><h3>${esc(t.t)}</h3></div>
+<div class="tpb"><div><div class="lbl2">Định nghĩa – Tính chất</div><ul class="kt">${t.pts.map(p=>`<li>${p}</li>`).join('')}</ul>${t.f.length?`<div class="lbl2">Công thức</div>${t.f.map(f=>`<div class="f">${f}</div>`).join('')}`:''}</div>
+<div class="side"><div class="box vd"><div class="lbl2">Ví dụ thực tế</div><p>${t.vd}</p></div><div class="box ud"><div class="lbl2">Ứng dụng trong bài tập</div><p>${t.ud}</p>${u.length?`<p class="used2">Có trong: ${u.map(b=>link(b.id)).join(', ')}</p>`:''}</div></div></div>${(()=>{const k=SGKT[t.id];return k?`<div class="sgk"><div class="ex"><div class="lbl2">Ví dụ (có lời giải)</div><p><b>Đề.</b> ${k.vd[0]}</p><p><b>Giải.</b> ${k.vd[1]}</p></div><div><div class="lbl2">Luyện tập</div><ol class="lto">${k.lt.map(([q,a])=>`<li>${q} <button class="btn ans" type="button" data-a="${esc(a)}">Xem đáp án</button></li>`).join('')}</ol></div></div>`:''})()}</article>`};
+$('#ly-thuyet').innerHTML=`<div class="vh"><h1>Lý thuyết Toán THCS</h1><p>${TOPICS.length} chủ đề từ lớp 6 đến lớp 9 theo chương trình mới. Trình bày như SGK: định nghĩa – tính chất, công thức, ví dụ có lời giải, luyện tập; kèm ví dụ thực tế và cách dùng trong bài tập.</p></div>
+<div class="ltf"><div class="seg" id="segLop" role="group" aria-label="Chọn lớp"><button type="button" data-l="" aria-pressed="true">Tất cả</button>${LOPS.map(l=>`<button type="button" data-l="${l}" aria-pressed="false">Lớp ${l}</button>`).join('')}</div>
+<div class="filters" id="segMach" style="margin:0"><button class="chip" type="button" data-m="" aria-pressed="true">Mọi mạch</button>${Object.entries(MACH).map(([k,v])=>`<button class="chip" type="button" data-m="${k}" aria-pressed="false">${esc(v)}</button>`).join('')}</div></div>
+<div class="thg"><nav class="toc" id="ltToc">${LOPS.map(l=>`<div class="tl" data-lop="${l}"><div class="lbl">Lớp ${l}</div>${chapters(l).map(c=>`<a href="#ch-${l}-${slug(c)}">${esc(c)}</a>`).join('')}</div>`).join('')}</nav>
+<div>${TOPICS.filter(t=>t.key).map(card).join('')}
+${LOPS.map(l=>`<section class="lopsec" data-lop="${l}"><h2 class="lop">Lớp ${l}</h2>${chapters(l).map(c=>`<div class="chap" id="ch-${l}-${slug(c)}"><h3 class="chh">${esc(c)}</h3>${TOPICS.filter(t=>t.lop===l&&!t.key&&t.ch===c).map(card).join('')}</div>`).join('')}</section>`).join('')}
+<div class="empty hide" id="ltEmpty">Không có chủ đề nào khớp bộ lọc.</div></div></div>`;
+let fLop='',fMach='';
+function applyLT(){
+ let n=0;
+ document.querySelectorAll('#ly-thuyet .tp').forEach(t=>{const ok=(t.classList.contains('key')?(!fLop||fLop==='9'):(!fLop||t.dataset.lop===fLop))&&(!fMach||t.dataset.mach===fMach);t.classList.toggle('hide',!ok);if(ok)n++});
+ document.querySelectorAll('#ly-thuyet .chap,#ly-thuyet .lopsec').forEach(c=>c.classList.toggle('hide',!c.querySelector('.tp:not(.hide)')));
+ document.querySelectorAll('#ltToc .tl').forEach(c=>c.classList.toggle('hide',!!fLop&&c.dataset.lop!==fLop));
+ $('#ltEmpty').classList.toggle('hide',n>0);
+}
+function resetLT(){fLop='';fMach='';document.querySelectorAll('#segLop button,#segMach button').forEach(b=>b.setAttribute('aria-pressed',String(!b.dataset.l&&!b.dataset.m)));applyLT()}
+$('#segLop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fLop=b.dataset.l;$('#segLop').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyLT()});
+$('#segMach').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fMach=b.dataset.m;$('#segMach').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyLT()});
+
+/* ================= BÀI HỌC ================= */
+$('#bai-hoc').innerHTML=`<div class="vh"><h1>Bài học</h1><p>Nội dung từng buổi học trên lớp, theo đúng thứ tự thầy giảng.</p></div>
+${LESSONS.map(l=>`<article class="lesson s" id="${l.id}">
+<div class="lh"><div><div class="eyebrow">${esc(l.sub)}</div><h2>${esc(l.t)}</h2><p style="margin:0;color:var(--mut)">${esc(l.goal)}</p></div><div class="date"><b>${l.day}</b><span>${l.mon}</span></div></div>
+<div class="lb"><div><h2 style="font-size:16px">Nội dung buổi học</h2><ol class="flow">${l.flow.map(([a,b,r])=>`<li><b>${esc(a)}</b><span>${esc(b)} </span>${r?`<span>· ${link(r)}</span>`:''}</li>`).join('')}</ol></div>
+<div><h2 style="font-size:16px">Ghi nhớ của buổi</h2><div class="f"><b>${esc(l.memo)}</b></div>
+<p class="note">Ghi âm và ghi chú của buổi này nằm ở mục <a href="#ghi-chu">Ghi chú</a>.</p>
+<h2 style="font-size:16px;margin-top:18px">Bài tập liên quan</h2>${BAI.filter(b=>b.lesson===l.id).map(b=>`<a class="li" href="#${b.id}"><b>${esc(b.t)}</b><span>${STL[stOf(b)]}</span></a>`).join('')}</div></div>
+</article>`).join('')}`;
+
+/* ================= BÀI TẬP ================= */
+const cnt={};BAI.forEach(b=>b.tags.forEach(t=>cnt[t]=(cnt[t]||0)+1));
+const tagList=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+$('#bai-tap').innerHTML=`<div class="vh"><h1>Bài tập</h1><p>Bấm vào một bài để mở trang lời giải chi tiết.</p></div>
+<div class="filters" id="filt"><button class="chip" data-t="" aria-pressed="true" type="button">Tất cả<small>${BAI.length}</small></button>${tagList.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="false" type="button">${esc(t)}<small>${cnt[t]}</small></button>`).join('')}<span class="sep"></span><button class="chip" data-s="1" aria-pressed="false" type="button">Chưa xong</button></div>
+<div class="tiles" id="list">${BAI.map(b=>`<a class="tile" href="#${b.id}" data-tags="${esc(b.tags.join('|'))}" data-st="${stOf(b)}">
+<div class="fig">${b.fig||''}</div><div class="tb"><div class="eyebrow">${esc(b.src)}</div><h3>${esc(b.t)}</h3><div class="tags">${b.tags.map(esc).join(' · ')}</div>${status(b)}</div></a>`).join('')}</div>
+<div class="empty hide" id="lempty">Không có bài nào khớp bộ lọc.</div>`;
+let fTag=null,fWait=false;
+$('#filt').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
+ if('s' in c.dataset){fWait=!fWait;c.setAttribute('aria-pressed',String(fWait))}
+ else{fTag=c.dataset.t||null;$('#filt').querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',String(x===c)))}
+ let n=0;document.querySelectorAll('#list .tile').forEach(b=>{const ok=(!fTag||b.dataset.tags.split('|').includes(fTag))&&(!fWait||b.dataset.st!=='ok');b.classList.toggle('hide',!ok);if(ok)n++});
+ $('#lempty').classList.toggle('hide',n>0)});
+
+/* trang chi tiết: mỗi bài một trang (#id) */
+const waitBox='<div class="wait-box">Chưa có lời giải câu này. Chụp bài giải gửi lên là phần này sẽ được cập nhật.</div>';
+$('main').insertAdjacentHTML('beforeend',BAI.map((b,i)=>{
+ const prev=BAI[i-1],next=BAI[i+1];
+ return `<div class="view s detail" id="${b.id}" data-cat="Bài tập">
+<a class="back" href="#bai-tap">← Bài tập</a>
+<div class="dh"><div class="eyebrow">${esc(b.src)} ${status(b)}</div><h1>${esc(b.t)}</h1><div class="tags">${b.tags.map(esc).join(' · ')}</div></div>
+<div class="bai"><div class="btop"><div class="bl">
+<div class="tt">Cho</div><ul class="giv">${b.giv.map(g=>`<li>${g}</li>`).join('')}</ul>
+<div class="tt">Yêu cầu</div><ol class="req">${b.req.map(([k,r])=>`<li><b>${k}</b><span>${r}</span></li>`).join('')}</ol>
+<div class="tt">Kiến thức dùng</div><div class="tags">${b.kt.map(link).join(' · ')}</div>
+</div><div class="fig">${b.fig||''}</div></div>
+<details><summary>Đề đầy đủ</summary><div class="dc">${b.full}</div></details></div>
+<h2 class="lg">Lời giải chi tiết</h2>
+${b.req.map(([k,r])=>`<section class="cau"><div class="ch"><b>${k}</b><span>${r}</span></div>${(b.sol||{})[k]||waitBox}</section>`).join('')}
+<div class="panel"><h2>Ảnh của bạn</h2><div class="mine0"><button class="btn" type="button" data-add="${b.id}">Thêm ảnh</button><div class="thumbs" data-th="${b.id}"></div></div></div>
+<div class="pn">${prev?`<a href="#${prev.id}">← ${esc(prev.t.split(' · ')[0])}</a>`:'<span></span>'}${next?`<a href="#${next.id}">${esc(next.t.split(' · ')[0])} →</a>`:''}</div>
+</div>`}).join(''));
+
+/* ================= ĐỀ ÔN THI ================= */
+$('#de-thi').innerHTML=`<div class="vh"><h1>Đề ôn thi</h1><p>Danh sách đề và các bài đã nhập. Bài nào chưa nhập thì chụp gửi lên để bổ sung.</p></div>
+${DES.map(d=>`<article class="de-card s" id="${d.id}"><div class="lh"><div><div class="eyebrow">${esc(d.sub)}</div><h2>${esc(d.t)}</h2></div><span class="st wait">${d.bai.length} bài đã nhập</span></div>
+<div style="padding:8px 24px 18px"><table><thead><tr><th>Bài</th><th>Nội dung</th><th>Trạng thái</th></tr></thead><tbody>
+${d.bai.map(([s,t,r])=>{const b=BAI.find(x=>x.id===r);return `<tr><td><a href="#${r}">${esc(s)}</a></td><td>${esc(t)}</td><td>${status(b)}</td></tr>`}).join('')}
+</tbody></table></div></article>`).join('')}`;
+
+/* ================= GHI ÂM → CHỮ ================= */
+{
+ let D=null,state='idle',t0=0,tick=null,lines=[];
+ try{lines=JSON.parse(store.get('tlht-trans')||'[]')}catch(e){lines=[]}
+ const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+ const draw=()=>{$('#dList').innerHTML=lines.map(l=>`<li><span class="dts">${esc(l.at)}</span><span>${esc(l.text)}</span></li>`).join('');$('#dList').classList.toggle('hide',!lines.length)};
+ const save=()=>store.set('tlht-trans',JSON.stringify(lines));
+ const setBtn=()=>{const on=state==='listening';$('#dBtn').textContent=on?'Dừng ghi':'Bắt đầu ghi';$('#dBtn').classList.toggle('on',on);$('#dStat').classList.toggle('on',on)};
+ draw();
+ const unavailable=()=>{$('#dBtn').textContent='Không dùng được ở đây';$('#dMsg').textContent='Chức năng chuyển giọng nói thành chữ chỉ chạy khi mở trang trên claude.ai bằng Chrome (hoặc Edge) hay trong ứng dụng Claude trên máy tính. Bản file tải về không dùng được; bạn vẫn gõ ghi chú hoặc mở file ghi âm bên dưới.'};
+ (async()=>{
+  if(!(window.claude&&typeof window.claude.use==='function')){unavailable();return}
+  try{D=await window.claude.use('dictation')}catch(e){D=null}
+  if(!D){unavailable();return}
+  $('#dBtn').disabled=false;setBtn();
+  D.onPartial(({text})=>{$('#dLive').textContent=text||''});
+  D.onFinal(({text})=>{if(!text)return;lines.push({at:fmt((Date.now()-t0)/1000),text});save();draw();$('#dLive').textContent=''});
+  D.onState(({state:s,reason})=>{state=s;setBtn();
+   if(s==='listening'){if(!t0)t0=Date.now();clearInterval(tick);tick=setInterval(()=>{$('#dTime').textContent=fmt((Date.now()-t0)/1000)},500);$('#dMsg').textContent='Đang nghe… nói rõ, gần micro.'}
+   else{clearInterval(tick);$('#dLive').textContent='';$('#dMsg').textContent=reason==='hidden'?'Đã dừng vì trang bị ẩn.':''}});
+ })();
+ $('#dBtn').addEventListener('click',()=>{if(!D)return;
+  if(state==='listening'){D.stop().catch(()=>{});return}
+  if(!lines.length)t0=0;else if(!t0)t0=Date.now();
+  D.start().catch(err=>{const r=String(err&&(err.reason||err.message||err));
+   $('#dMsg').textContent=/not_granted/.test(r)?'Bạn chưa cho phép dùng micro, nên không ghi được. Vẫn có thể gõ ghi chú.':/dismissed/.test(r)?'Bạn đã đóng hộp xin quyền micro. Bấm lại để thử lần nữa.':'Không bắt đầu ghi được: '+r})});
+ $('#dIns').addEventListener('click',()=>{if(!lines.length)return;const nt=$('#notes');const d=new Date().toLocaleDateString('vi-VN');nt.value=(nt.value?nt.value+'\n\n':'')+`[Ghi âm ${d}]\n`+lines.map(l=>`${l.at} ${l.text}`).join('\n');nt.dispatchEvent(new Event('input'));$('#dMsg').textContent='Đã chèn vào ô ghi chú.'});
+ $('#dCopy').addEventListener('click',()=>{const txt=lines.map(l=>`${l.at} ${l.text}`).join('\n');if(!txt)return;navigator.clipboard.writeText(txt).then(()=>{$('#dMsg').textContent='Đã sao chép.'},()=>{$('#dMsg').textContent='Trình duyệt không cho sao chép; hãy bôi đen để chép.'})});
+ $('#dClr').addEventListener('click',()=>{if(!lines.length)return;if($('#dClr').dataset.sure!=='1'){$('#dClr').dataset.sure='1';$('#dClr').textContent='Bấm lần nữa để xoá';setTimeout(()=>{$('#dClr').dataset.sure='';$('#dClr').textContent='Xoá bản ghi'},3000);return}
+  lines=[];t0=0;save();draw();$('#dTime').textContent='00:00';$('#dClr').dataset.sure='';$('#dClr').textContent='Xoá bản ghi'});
+}
+
+/* ================= ĐỊNH TUYẾN ================= */
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));
+ const ve=document.getElementById(v);const tv=ve?.dataset.tab||(ve?.classList.contains('detail')?'bai-tap':v);
+ document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.v===tv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1))||'tong-quan';
+ const v=document.getElementById(h);
+ if(v&&v.classList.contains('view')){show(h);scrollTo(0,0);return}
+ if(v){const pv=v.closest('.view');if(pv){if(pv.id==='ly-thuyet'&&v.closest('.hide'))resetLT();if(v.tagName==='DETAILS'){v.open=true;v.classList.remove('hide')}if($('#q').value){$('#q').value=''}show(pv.id);
+  if(v.matches('.bai'))v.classList.remove('hide');
+  requestAnimationFrame(()=>v.scrollIntoView({block:'start'}))}return}
+ show('tong-quan');
+}
+addEventListener('hashchange',route);
+
+/* ================= TÌM KIẾM ================= */
+const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi'};
+const hl=(s,q)=>{const f=foldStr(s);let out='',last=0,i=f.indexOf(q);while(i>=0){out+=esc(s.slice(last,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>';last=i+q.length;i=f.indexOf(q,last)}return out+esc(s.slice(last))};
+function search(){
+ const raw=$('#q').value.trim(),q=foldStr(raw);
+ if(!q){route();return}
+ const out=[];
+ document.querySelectorAll('.s').forEach(el=>{
+  const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let parts=[],n;while(n=tw.nextNode())if(!n.parentNode.closest('svg'))parts.push(n.nodeValue);const txt=parts.join(' ').replace(/\s+/g,' ').trim();const f=foldStr(txt);const i=f.indexOf(q);if(i<0)return;
+  const title=(el.querySelector('h1,h2,h3')||{}).textContent||'';
+  const a=Math.max(0,i-60);const snip=(a?'…':'')+txt.slice(a,i+q.length+90)+'…';
+  out.push(`<a href="#${el.id}"><span class="cat">${el.dataset.cat||CAT[el.closest('.view').id]||''}</span><div><b>${hl(title,q)}</b><span>${hl(snip,q)}</span></div></a>`)});
+ const notes=$('#notes').value;if(foldStr(notes).includes(q))out.push(`<a href="#ghi-chu"><span class="cat">Ghi chú</span><div><b>Ghi chú của bạn</b><span>${hl(notes.slice(0,160),q)}</span></div></a>`);
+ $('#rq').textContent=`${out.length} kết quả cho “${raw}”`;
+ $('#res').innerHTML=out.join('')||'<div class="empty">Không tìm thấy. Thử từ khác, ví dụ “tiếp tuyến”, “R²”, “đồng dạng”.</div>';
+ show('tim-kiem');
+}
+let tm;$('#q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(search,180)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#q').value='';route()}});
+$('#res').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;$('#q').value='';if(location.hash===a.getAttribute('href')){e.preventDefault();route()}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
+
+/* ================= ẢNH CỦA BẠN ================= */
+let pics={};try{pics=JSON.parse(store.get('tlht-pics')||'{}')}catch(e){pics={}}
+let target=null;
+function drawPics(id){const box=document.querySelector(`[data-th="${id}"]`);if(!box)return;
+ box.innerHTML=(pics[id]||[]).map((u,i)=>`<figure><img src="${esc(u)}" alt="Ảnh ${i+1}"><button type="button" data-rm="${i}" aria-label="Xoá ảnh">Xoá</button></figure>`).join('')}
+BAI.forEach(b=>drawPics(b.id));
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');if(a){target=a.dataset.add;$('#pin').click();return}
+ const r=e.target.closest('[data-rm]');if(r){const id=r.closest('[data-th]').dataset.th;pics[id].splice(+r.dataset.rm,1);store.set('tlht-pics',JSON.stringify(pics));drawPics(id);return}
+ const im=e.target.closest('.thumbs img');if(im){$('#zimg').src=im.src;$('#zoom').classList.add('on')}
+});
+function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1400/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};img.src=URL.createObjectURL(file)})}
+$('#pin').addEventListener('change',async()=>{
+ const id=target;if(!id)return;pics[id]=pics[id]||[];
+ for(const f of $('#pin').files){pics[id].push(await shrink(f))}
+ if(!store.set('tlht-pics',JSON.stringify(pics))){const p=document.createElement('p');p.className='note';p.textContent='Bộ nhớ trình duyệt đã đầy: ảnh chỉ hiện trong lần mở này.';document.querySelector(`[data-th="${id}"]`).after(p)}
+ drawPics(id);$('#pin').value='';
+});
+$('#zoom').addEventListener('click',()=>$('#zoom').classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#zoom').classList.remove('on')});
+
+/* ================= GHI ÂM + GHI CHÚ ================= */
+$('#aBtn').addEventListener('click',()=>$('#ain').click());
+$('#ain').addEventListener('change',()=>{const f=$('#ain').files[0];if(!f)return;const a=$('#aud');a.src=URL.createObjectURL(f);a.classList.remove('hide');$('#aName').textContent=f.name});
+const nt=$('#notes');nt.value=store.get('tlht-notes')||'';
+nt.addEventListener('input',()=>{$('#saved').textContent=store.set('tlht-notes',nt.value)?'Đã lưu trên trình duyệt này.':'Trình duyệt không cho lưu; hãy sao chép ghi chú ra ngoài.'});
+
+route();
+}
+</script>
+</body>
+</html>
