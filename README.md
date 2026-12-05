@@ -18,7 +18,7 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `nguvan-nom.js` | Ngữ văn: 6 phiếu đọc hiểu truyện thơ Nôm (Đề 01, 02, 04, 05, 06, 07, 09, 10), dạng câu hỏi thể loại, ngôi kể, điển tích |
 | `nguvan-nl.js` | Ngữ văn: phiếu đọc hiểu văn bản nghị luận Đề 01 – 06 |
 | `nguvan-ts10.js` | Ngữ văn: đề minh họa tuyển sinh lớp 10 TP.HCM 2026 – 2027 và đáp án |
-| `hoa.js` | Hóa học 9: Bài 18 Tính chất chung của kim loại – lý thuyết, phương trình, công thức, bài tập có nhận xét bài làm |
+| `hoa.js` | KHTN 9: Bài 18, đề ôn Chương VI, đề ôn cuối kì I (Lý + Hóa) có chấm bài; bảng hóa trị và gốc acid |
 
 Mười một file phải nằm cùng một thư mục.
 

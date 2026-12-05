@@ -377,7 +377,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <header class="top">
   <div class="tin">
     <div class="r1">
-      <a class="brand" href="#tong-quan">Sổ ôn tập <span>Toán · Văn · Hóa · Anh</span></a>
+      <a class="brand" href="#tong-quan">Sổ ôn tập <span>Toán · Văn · KHTN · Anh</span></a>
       <div class="sf">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Tìm lý thuyết, bài học, bài tập… (phím /)" autocomplete="off" aria-label="Tìm kiếm">
@@ -686,13 +686,18 @@ document.addEventListener('input',e=>{const t=e.target.closest('.nvta');if(!t)re
 /* ================= HÓA HỌC ================= */
 const HOA=window.HOA||[];
 const eqh=s=>esc(s).replace(/→\(([^)]*)\)/g,'<span class="arr">→<sup>$1</sup></span>');
-$('#hoa-hoc').innerHTML=`<div class="vh"><h1>Hóa học 9</h1><p>Lý thuyết từng bài, phương trình hóa học, công thức tính toán và bài tập có nhận xét bài làm của bạn.</p></div>
+$('#hoa-hoc').innerHTML=`<div class="vh"><h1>Khoa học tự nhiên 9</h1><p>Hóa học và Vật lí: lý thuyết từng bài, phương trình, công thức, đề ôn và bài tập có nhận xét bài làm của bạn. Bảng hóa trị ở cuối trang.</p></div>
 <div class="tiles entiles">${HOA.map(b=>{const c={};b.bt.forEach(x=>c[x.kq]=(c[x.kq]||0)+1);return `<a class="tile entile" href="#${b.id}"><div class="ln hoaln">${esc(b.lab||"Bài "+b.n)}</div><div class="tb"><div class="eyebrow">${esc(b.kind||"Bài học")} · ${b.bt.length} câu · đúng ${c.dung||0}, cần sửa ${(c.thieu||0)+(c.sai||0)}, chưa làm ${c.chua||0}</div><h3>${esc(b.t)}</h3></div></a>`}).join('')}</div>
 <h2 style="margin-top:28px">Phương pháp giải bài tập tính theo phương trình hóa học</h2>
 <div class="nlb"><div><ol class="lto">${(HOA[0]?HOA[0].pp:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
-<div><table class="rub"><thead><tr><th>Đại lượng</th><th>Công thức</th></tr></thead><tbody>${(HOA[0]?HOA[0].ct:[]).map(([a,b])=>`<tr><td>${esc(a)}</td><td class="m">${esc(b)}</td></tr>`).join('')}</tbody></table></div></div>`;
-$('main').insertAdjacentHTML('beforeend',HOA.map(b=>{const c={};b.bt.forEach(x=>c[x.kq]=(c[x.kq]||0)+1);return `<div class="view s detail" id="${b.id}" data-tab="hoa-hoc" data-cat="Hóa học">
-<a class="back" href="#hoa-hoc">← Hóa học</a>
+<div><table class="rub"><thead><tr><th>Đại lượng</th><th>Công thức</th></tr></thead><tbody>${(HOA[0]?HOA[0].ct:[]).map(([a,b])=>`<tr><td>${esc(a)}</td><td class="m">${esc(b)}</td></tr>`).join('')}</tbody></table></div></div>
+${(()=>{const B=window.HOA_BANG;if(!B)return '';const T=(h,rows)=>`<table class="rub"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;return `<section class="s" id="hoa-bang-hoa-tri" data-cat="KHTN · Tra cứu"><h2 style="margin-top:32px">Bảng hóa trị và gốc acid thường gặp</h2>
+<div class="nlb"><div><h3 class="nvh3">1. Hóa trị nguyên tố</h3>${T(['Nguyên tố','KHHH','Hóa trị'],B.nt)}<ul class="kt">${B.nho.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<div><h3 class="nvh3">2. Hóa trị nhóm nguyên tử</h3>${T(['Nhóm','Tên gọi','HT'],B.nhom)}<h3 class="nvh3">4. Một số gốc acid khác</h3>${T(['Acid','Tên acid','Gốc','Tên gốc','HT'],B.khac)}</div></div>
+<h3 class="nvh3">3. Oxide acid – acid tương ứng – gốc acid</h3><div class="scroll">${T(['Oxide acid','Tên oxide','Acid','Tên acid','Gốc acid','Tên gốc acid','HT'],B.oxit)}</div>
+<p class="note">Mẹo lập công thức: hóa trị của nguyên tố này là chỉ số của nguyên tố kia (Al hóa trị III, =SO₄ hóa trị II ⇒ Al₂(SO₄)₃).</p></section>`})()}`;
+$('main').insertAdjacentHTML('beforeend',HOA.map(b=>{const c={};b.bt.forEach(x=>c[x.kq]=(c[x.kq]||0)+1);return `<div class="view s detail" id="${b.id}" data-tab="hoa-hoc" data-cat="KHTN">
+<a class="back" href="#hoa-hoc">← KHTN</a>
 <div class="dh"><div class="eyebrow">${esc(b.src||"KHTN 9 · Hóa học · Bài "+b.n)}</div>${b.ghi?`<p class="note" style="margin-top:6px">${esc(b.ghi)}</p>`:""}<h1>${esc(b.t)}</h1>
 <div class="sumq">${Object.entries(KQ).map(([k,[l,cls]])=>c[k]?`<span class="st q-${cls}">${l}: ${c[k]}</span>`:'').join('')}</div></div>
 <nav class="nvnav"><a href="#${b.id}-lt"><b>A</b>Lý thuyết</a><a href="#${b.id}-bt"><b>B</b>Bài tập và nhận xét</a></nav>
@@ -710,13 +715,13 @@ ${x.nx?`<p class="hnx">${esc(x.nx)}</p>`:''}
 <p class="note">Đáp án và nhận xét do Claude soạn, đối chiếu lại với thầy cô.</p></section></div>`}).join(''));
 
 /* ================= TABS ================= */
-const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','Hóa học',HOA.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-chu','Ghi chú']];
+const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',HOA.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-chu','Ghi chú']];
 $('#tabs').innerHTML=TABS.map(([id,t,n])=>`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`).join('');
 
 /* ================= TỔNG QUAN ================= */
 const solved=BAI.filter(b=>stOf(b)==='ok').length;
 $('#tong-quan').innerHTML=`<div class="hero"><div>
-<h1>Ôn tập Toán, Ngữ văn, Hóa học và Tiếng Anh</h1>
+<h1>Ôn tập Toán, Ngữ văn, KHTN và Tiếng Anh</h1>
 <p>Lý thuyết đầy đủ lớp 6 đến lớp 9 kèm ví dụ thực tế, nội dung từng buổi học, bài tập có lời giải, đề ôn thi và từ vựng, ngữ pháp IELTS.</p>
 <div class="kpis">
 <a class="kpi" href="#ly-thuyet"><b>${TOPICS.length}</b><span>chủ đề lý thuyết</span></a>
@@ -724,7 +729,7 @@ $('#tong-quan').innerHTML=`<div class="hero"><div>
 <a class="kpi" href="#bai-tap"><b>${solved}/${BAI.length}</b><span>bài có lời giải</span></a>
 <a class="kpi" href="#de-thi"><b>${DES.length}</b><span>đề ôn thi</span></a>
 <a class="kpi" href="#ngu-van"><b>${NVP.length+NOM.length+NVD.length}</b><span>tài liệu Ngữ văn</span></a>
-<a class="kpi" href="#hoa-hoc"><b>${HOA.length}</b><span>bài và đề Hóa học</span></a>
+<a class="kpi" href="#hoa-hoc"><b>${HOA.length}</b><span>bài và đề KHTN</span></a>
 <a class="kpi" href="#tieng-anh"><b>${vocabCount}</b><span>từ vựng IELTS</span></a></div>
 </div><div class="fig">${FIG_B5}</div></div>
 <div class="cols">
@@ -861,7 +866,7 @@ function route(){
 addEventListener('hashchange',route);
 
 /* ================= TÌM KIẾM ================= */
-const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi','ngu-van':'Ngữ văn','hoa-hoc':'Hóa học','tieng-anh':'Tiếng Anh'};
+const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi','ngu-van':'Ngữ văn','hoa-hoc':'KHTN','tieng-anh':'Tiếng Anh'};
 const hl=(s,q)=>{const f=foldStr(s);let out='',last=0,i=f.indexOf(q);while(i>=0){out+=esc(s.slice(last,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>';last=i+q.length;i=f.indexOf(q,last)}return out+esc(s.slice(last))};
 function search(){
  const raw=$('#q').value.trim(),q=foldStr(raw);
