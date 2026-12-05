@@ -203,6 +203,23 @@ h2.lop{font:800 26px/1.2 "Be Vietnam Pro",sans-serif;margin:30px 0 4px;padding-b
 .dlist li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;background:var(--soft);border-radius:10px;padding:8px 12px}
 .dts{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;padding-top:2px}
 .dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.memo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mc{border:1px solid var(--line);border-radius:14px;padding:16px 18px;scroll-margin-top:130px}
+.mc h3{margin:0;font-size:16px}
+.mc .kt{font-size:15px}
+@media(max-width:720px){.memo{grid-template-columns:1fr}}
+.nvln{font-size:26px}
+.nvtext{border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.nvtext>p{margin:0 0 12px;text-indent:1.5em;font-size:16.5px;line-height:1.75;max-width:75ch}
+.nvtext .nvsrc{text-indent:0;text-align:right;font-style:italic;color:var(--mut);font-size:14px;max-width:none}
+.nvta{min-height:110px;margin-bottom:10px}
+.doc{overflow-x:auto;font-size:15.5px;line-height:1.65}
+.docmain{border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:14px}
+.doc table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+.doc th{background:var(--soft);color:var(--ink);font-size:14px}
+.doc p{margin:5px 0}.doc blockquote{margin:8px 0 8px 18px;padding-left:12px;border-left:3px solid var(--acc)}
+.nvd{margin-bottom:14px}.nvd .doc{padding:0 16px 14px}
 /* bài học */
 .lesson{border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .lh{padding:24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
@@ -319,7 +336,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <header class="top">
   <div class="tin">
     <div class="r1">
-      <a class="brand" href="#tong-quan">Sổ ôn tập <span>Toán · IELTS</span></a>
+      <a class="brand" href="#tong-quan">Sổ ôn tập <span>Toán · Văn · Anh</span></a>
       <div class="sf">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Tìm lý thuyết, bài học, bài tập… (phím /)" autocomplete="off" aria-label="Tìm kiếm">
@@ -336,6 +353,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
   <div class="view" id="bai-hoc"></div>
   <div class="view" id="bai-tap"></div>
   <div class="view" id="de-thi"></div>
+  <div class="view" id="ngu-van"></div>
   <div class="view" id="tieng-anh"></div>
   <div class="view" id="ghi-chu">
     <div class="vh"><h1>Ghi chú</h1><p>Ghi âm và chuyển giọng nói thành chữ, nghe lại file ghi âm, ghi chú riêng của bạn.</p></div>
@@ -372,6 +390,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <script src="eng.js"></script>
 <script src="sgk-toan.js"></script>
 <script src="sgk-anh.js"></script>
+<script src="nguvan.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -542,20 +561,53 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('.ans');if(a){a.outerHTML=`<b class="aok">${esc(a.dataset.a)}</b>`}
 });
 
+/* ================= NGỮ VĂN ================= */
+const NVK=window.NV_KT||[],NVP=window.NV_PHIEU||[],NVD=window.NV_DOCS||[];
+const nvDe=NVD.filter(d=>d.kind==='Đề kiểm tra'),nvKn=NVD.filter(d=>d.kind!=='Đề kiểm tra');
+$('#ngu-van').innerHTML=`<div class="vh"><h1>Ngữ văn 9</h1><p>Kiến thức đọc hiểu và viết, phiếu đọc hiểu văn bản nghị luận, đề kiểm tra kèm hướng dẫn chấm và tài liệu kĩ năng viết.</p></div>
+<div class="enk"><div><b>${NVK.length}</b><span>kiến thức cần nhớ</span></div><div><b>${NVP.length}</b><span>phiếu đọc hiểu</span></div><div><b>${nvDe.length}</b><span>đề kiểm tra</span></div><div><b>${nvKn.length}</b><span>tài liệu kĩ năng</span></div></div>
+<h2>Phiếu đọc hiểu văn bản nghị luận</h2>
+<div class="tiles entiles">${NVP.map(p=>`<a class="tile entile" href="#${p.id}"><div class="ln nvln">Đề ${esc(p.n)}</div><div class="tb"><div class="eyebrow">${esc(p.au)} · ${p.q.length} câu</div><h3>${esc(p.t)}</h3></div></a>`).join('')}</div>
+<h2 style="margin-top:28px">Đề kiểm tra</h2>
+<div class="tiles entiles">${nvDe.map(d=>`<a class="tile" href="#${d.id}"><div class="tb"><div class="eyebrow">${esc(d.src)}</div><h3>${esc(d.t)}</h3><div class="tags">${d.tags.map(esc).join(' · ')}</div><span class="st ok">Có hướng dẫn chấm</span></div></a>`).join('')}</div>
+<h2 style="margin-top:28px">Kĩ năng viết</h2>
+<div class="tiles entiles">${nvKn.map(d=>`<a class="tile" href="#${d.id}"><div class="tb"><div class="eyebrow">${esc(d.kind)}</div><h3>${esc(d.t)}</h3><div class="tags">${esc(d.src)}</div></div></a>`).join('')}</div>
+<h2 style="margin-top:28px">Kiến thức cần nhớ</h2>
+<div class="memo">${NVK.map(k=>`<div class="mc s" id="${k.id}" data-cat="Ngữ văn · Kiến thức"><h3>${esc(k.t)}</h3><ul class="kt" style="margin-top:6px">${k.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="box ud" style="margin-top:10px"><div class="lbl2">Cách làm bài</div><p>${esc(k.tip)}</p></div></div>`).join('')}</div>`;
+const nvAns=(()=>{try{return JSON.parse(store.get('tlht-nvans')||'{}')}catch(e){return {}}})();
+$('main').insertAdjacentHTML('beforeend',NVP.map(p=>`<div class="view s detail" id="${p.id}" data-tab="ngu-van" data-cat="Ngữ văn · Phiếu đọc hiểu">
+<a class="back" href="#ngu-van">← Ngữ văn</a>
+<div class="dh"><div class="eyebrow">Phiếu đọc hiểu – Đề ${esc(p.n)} · Văn bản nghị luận</div><h1>${esc(p.t)}</h1><div class="tags">${esc(p.au)}</div></div>
+<div class="nvtext"><div class="lbl2">Văn bản đọc hiểu</div>${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="nvsrc">(${esc(p.au)}, “${esc(p.t)}”, ${esc(p.src)})</p>
+<div class="box vd"><div class="lbl2">Chú thích</div><ul class="kt">${p.notes.map(n=>{const i=n.indexOf(':');return `<li><b>${esc(n.slice(0,i))}</b>${esc(n.slice(i))}</li>`}).join('')}</ul></div></div>
+<h2 class="lg">Câu hỏi</h2>
+${p.q.map(([q,a],i)=>`<section class="cau"><div class="ch"><b>${i+1}</b><span>${esc(q)}</span></div>
+<textarea class="nvta" data-k="${p.id}-${i}" aria-label="Câu trả lời câu ${i+1}" placeholder="Viết câu trả lời của em…">${esc(nvAns[p.id+'-'+i]||'')}</textarea>
+<details class="qz"><summary>Gợi ý đáp án</summary><div class="dc"><p>${esc(a)}</p><p class="note">Gợi ý do Claude soạn, phiếu gốc không có đáp án; đối chiếu với thầy cô.</p></div></details></section>`).join('')}
+</div>`).join('')+NVD.map(d=>`<div class="view s detail" id="${d.id}" data-tab="ngu-van" data-cat="Ngữ văn · ${esc(d.kind)}">
+<a class="back" href="#ngu-van">← Ngữ văn</a>
+<div class="dh"><div class="eyebrow">${esc(d.kind)} · ${esc(d.src)}</div><h1>${esc(d.t)}</h1><div class="tags">${d.tags.map(esc).join(' · ')}</div></div>
+${d.matrix?`<details class="qz nvd"><summary>Ma trận và bảng đặc tả</summary><div class="doc">${d.matrix}</div></details>`:''}
+<div class="doc docmain">${d.de}</div>
+${d.da?`<details class="qz nvd"><summary>Hướng dẫn chấm, đáp án</summary><div class="doc">${d.da}</div></details>`:''}
+</div>`).join(''));
+document.addEventListener('input',e=>{const t=e.target.closest('.nvta');if(!t)return;nvAns[t.dataset.k]=t.value;store.set('tlht-nvans',JSON.stringify(nvAns))});
+
 /* ================= TABS ================= */
-const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-chu','Ghi chú']];
+const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NVD.length],['tieng-anh','Tiếng Anh',ENG.length],['ghi-chu','Ghi chú']];
 $('#tabs').innerHTML=TABS.map(([id,t,n])=>`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`).join('');
 
 /* ================= TỔNG QUAN ================= */
 const solved=BAI.filter(b=>stOf(b)==='ok').length;
 $('#tong-quan').innerHTML=`<div class="hero"><div>
-<h1>Ôn tập Toán THCS và Tiếng Anh IELTS</h1>
+<h1>Ôn tập Toán, Ngữ văn và Tiếng Anh</h1>
 <p>Lý thuyết đầy đủ lớp 6 đến lớp 9 kèm ví dụ thực tế, nội dung từng buổi học, bài tập có lời giải, đề ôn thi và từ vựng, ngữ pháp IELTS.</p>
 <div class="kpis">
 <a class="kpi" href="#ly-thuyet"><b>${TOPICS.length}</b><span>chủ đề lý thuyết</span></a>
 <a class="kpi" href="#bai-hoc"><b>${LESSONS.length}</b><span>buổi học</span></a>
 <a class="kpi" href="#bai-tap"><b>${solved}/${BAI.length}</b><span>bài có lời giải</span></a>
 <a class="kpi" href="#de-thi"><b>${DES.length}</b><span>đề ôn thi</span></a>
+<a class="kpi" href="#ngu-van"><b>${NVP.length+NVD.length}</b><span>tài liệu Ngữ văn</span></a>
 <a class="kpi" href="#tieng-anh"><b>${vocabCount}</b><span>từ vựng IELTS</span></a></div>
 </div><div class="fig">${FIG_B5}</div></div>
 <div class="cols">
@@ -692,7 +744,7 @@ function route(){
 addEventListener('hashchange',route);
 
 /* ================= TÌM KIẾM ================= */
-const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi'};
+const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi','ngu-van':'Ngữ văn','tieng-anh':'Tiếng Anh'};
 const hl=(s,q)=>{const f=foldStr(s);let out='',last=0,i=f.indexOf(q);while(i>=0){out+=esc(s.slice(last,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>';last=i+q.length;i=f.indexOf(q,last)}return out+esc(s.slice(last))};
 function search(){
  const raw=$('#q').value.trim(),q=foldStr(raw);
