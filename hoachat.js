@@ -152,10 +152,36 @@ async function draw2D(el,smi){try{await lib('sd');const SD=window.SmilesDrawer;e
   await new Promise((ok,no)=>SD.parse(smi,tree=>{try{new SD.SvgDrawer({width:360,height:260,compactDrawing:false}).draw(tree,svg,dark()?'dark':'light');ok()}catch(e){no(e)}},no))}
  catch(e){el.innerHTML='<p class="note">Chưa vẽ được cấu trúc 2D ('+esc(e&&e.message||'lỗi phân tích SMILES')+').</p>'}}
 
+/* ---------- từ khóa đời thường → chất ---------- */
+const ALIAS={'nuoc':['local:water'],'nuoc da':['local:water'],'hoi nuoc':['local:water'],'khong khi':['mix:khong-khi'],'muoi':['local:sodium-chloride'],'muoi an':['local:sodium-chloride'],'nuoc muoi':['mix:nuoc-muoi'],
+ 'duong':['local:sucrose','local:glucose','local:fructose'],'duong mia':['local:sucrose'],'duong nho':['local:glucose'],'giam':['mix:giam','local:acetic-acid'],'con':['local:ethanol'],'ruou':['local:ethanol'],
+ 'xang':['mix:xang','local:octane'],'gas':['mix:gas','local:propane','local:butane'],'bat lua':['local:butane'],'khi thien nhien':['local:methane'],'biogas':['local:methane'],
+ 'da voi':['local:calcium-carbonate'],'voi song':['local:calcium-oxide'],'voi toi':['local:calcium-hydroxide'],'nuoc voi':['mix:nuoc-voi-trong','local:calcium-hydroxide'],'nuoc voi trong':['mix:nuoc-voi-trong'],
+ 'thuoc tim':['local:potassium-permanganate'],'baking soda':['local:sodium-bicarbonate'],'bot no':['local:sodium-bicarbonate'],'xut':['local:sodium-hydroxide'],'soda':['local:sodium-carbonate'],
+ 'oxy gia':['local:hydrogen-peroxide'],'khi cuoi':['local:dinitrogen-monoxide'],'phan dam':['local:urea','local:ammonium-nitrate'],'cat':['local:silicon-dioxide'],'thuy tinh':['local:silicon-dioxide'],'gi sat':['local:iron-iii-oxide'],
+ 'than':['local:carbon'],'kim cuong':['local:carbon'],'than chi':['local:carbon'],'thuy ngan':['local:mercury'],'vang':['local:gold'],'bac':['local:silver'],'sat':['local:iron'],'dong':['local:copper'],'nhom':['local:aluminium'],
+ 'kim loai':['local:sodium','local:potassium','local:magnesium','local:calcium','local:aluminium','local:iron','local:copper','local:zinc','local:silver','local:gold','local:mercury'],
+ 'axit':['local:hydrochloric-acid','local:sulfuric-acid','local:nitric-acid','local:acetic-acid','local:phosphoric-acid','local:carbonic-acid'],'acid':['local:hydrochloric-acid','local:sulfuric-acid','local:nitric-acid','local:acetic-acid'],
+ 'bazo':['local:sodium-hydroxide','local:potassium-hydroxide','local:calcium-hydroxide','local:copper-ii-hydroxide','local:iron-iii-hydroxide'],'kiem':['local:sodium-hydroxide','local:potassium-hydroxide'],
+ 'khi':['local:hydrogen','local:oxygen','local:nitrogen','local:carbon-dioxide','local:chlorine','local:methane','local:ammonia','mix:khong-khi'],'khi doc':['local:carbon-monoxide','local:chlorine','local:hydrogen-sulfide','local:sulfur-dioxide','local:nitrogen-dioxide','local:ammonia'],
+ 'khi hiem':['local:helium','local:neon','local:argon'],'nhien lieu':['local:methane','local:propane','local:butane','local:octane','local:ethanol','local:hydrogen','mix:xang','mix:gas'],
+ 'nhua':['local:polyethylene','local:polypropylene','local:polyvinyl-chloride','local:polystyrene'],'tui nilon':['local:polyethylene'],'xop':['local:polystyrene'],'cao su':['local:natural-rubber'],'tinh bot':['local:starch'],'giay':['local:cellulose'],'bong':['local:cellulose'],
+ 'thuoc':['local:aspirin','local:paracetamol'],'ca phe':['local:caffeine'],'vitamin':['local:ascorbic-acid','local:retinol'],'chat beo':['local:tripalmitin'],'dau an':['local:tripalmitin','local:oleic-acid'],'bot ngot':['local:glutamic-acid'],
+ 'thuoc no':['@expl'],'chat no':['@expl']};
+const aliasIds=q=>{const f=fold(q);return ALIAS[f]||null};
+/* hỗn hợp quen thuộc (không phải một chất) */
+const MIX={'mix:khong-khi':{name:'Không khí',f:'N₂ + O₂ + …',st:'k',parts:[['local:nitrogen','≈ 78 %'],['local:oxygen','≈ 21 %'],['local:argon','≈ 0,9 %'],['local:carbon-dioxide','≈ 0,04 %']],d:'Hỗn hợp khí; thành phần chính là nitrogen và oxygen, có thêm hơi nước, khí hiếm, carbon dioxide.'},
+ 'mix:nuoc-muoi':{name:'Nước muối (dung dịch NaCl)',f:'NaCl + H₂O',st:'l',parts:[['local:sodium-chloride','chất tan'],['local:water','dung môi']],d:'Dung dịch muối ăn trong nước; dẫn điện được vì có ion Na⁺ và Cl⁻.'},
+ 'mix:giam':{name:'Giấm ăn',f:'CH₃COOH + H₂O',st:'l',parts:[['local:acetic-acid','≈ 2 – 5 %'],['local:water','phần còn lại']],d:'Dung dịch acetic acid loãng.'},
+ 'mix:xang':{name:'Xăng',f:'≈ C₅ – C₁₂',st:'l',parts:[['local:octane','đại diện'],['local:toluene','một phần']],d:'Hỗn hợp nhiều hydrocarbon; trong trò chơi dùng octane làm đại diện.'},
+ 'mix:gas':{name:'Khí gas (LPG)',f:'C₃H₈ + C₄H₁₀',st:'k',parts:[['local:propane',''],['local:butane','']],d:'Khí dầu mỏ hóa lỏng: chủ yếu propane và butane, nén thành lỏng trong bình.'},
+ 'mix:nuoc-voi-trong':{name:'Nước vôi trong',f:'Ca(OH)₂ + H₂O',st:'l',parts:[['local:calcium-hydroxide','chất tan'],['local:water','dung môi']],d:'Dung dịch Ca(OH)₂ trong suốt; bị vẩn đục khi gặp CO₂.'}};
+
 /* ---------- tìm kiếm theo thứ tự ưu tiên ---------- */
-function rank(list,q){const fq=fold(q),a=looksF(q)?parseF(q):null,s=a&&sig(a);const out=[];
+function rank(list,q){const al=aliasIds(q)||[],fq=fold(q),a=looksF(q)?parseF(q):null,s=a&&sig(a);const out=[];
  for(const r of list){let sc=0;if(s&&r._sig===s)sc=100;else if(isKey(q)&&r.identifiers.inchikey===q)sc=100;else if(/^\d+$/.test(q)&&String(r.identifiers.pubchem_cid)===q)sc=100;
   else{const nm=fold(r.name),vi=fold(r.name_vi);if(nm===fq||vi===fq)sc=90;else if(nm.startsWith(fq)||vi.startsWith(fq))sc=70;else if(fq.length>1&&r._f.includes(fq))sc=fq.length>2?45:25}
+  const ai=al.indexOf(r.id);if(ai>=0)sc=Math.max(sc,120-ai);
   if(sc)out.push([sc,r])}
  return out.sort((x,y)=>y[0]-x[0]||(x[1].properties.molecular_weight||1e9)-(y[1].properties.molecular_weight||1e9)).map(x=>x[1])}
 const dedupe=L=>{const ids=new Set(),keys=new Map();const out=[];for(const r of L){if(ids.has(r.id))continue;ids.add(r.id);const k=r.identifiers.inchikey;
@@ -422,16 +448,16 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 const GAMES=[['khtn-game','🧪 Phòng thí nghiệm ảo','phản ứng thật'],['khtn-craft','🔗 Ghép phân tử vô hạn','kiểu Infinite Craft'],['kho-hoa-chat','📚 Kho hóa chất','tra cứu']];
 let hub=$('#tro-choi');if(!hub){$('main').insertAdjacentHTML('beforeend','<div class="view" id="tro-choi"></div>');hub=$('#tro-choi')}
-hub.innerHTML=`<div class="vh"><h1>Trò chơi khám phá</h1><p>Ba trò chơi hóa học ở cùng một chỗ: làm phản ứng trong phòng thí nghiệm ảo, ghép tự do ra phân tử có thật, và tra cứu mọi chất đã tạo trong kho. Các chất bạn khám phá được lưu lại và dùng chung giữa các trò.</p></div>
+hub.innerHTML=`<div class="vh"><h1>Trò chơi khám phá</h1><p>Bốn trò chơi hóa học ở cùng một chỗ: làm phản ứng trong phòng thí nghiệm ảo, ghép tự do ra phân tử có thật, tra cứu mọi chất trong kho, và đem chất đã tìm ra đi đốt, ném, thả nước ở sân thử nghiệm. Các chất bạn khám phá được lưu lại và dùng chung giữa các trò.</p></div>
 <nav class="tcseg" aria-label="Chọn trò chơi">${GAMES.map(([id,t,d])=>`<a href="#${id}" data-g="${id}">${t}<small>${d}</small></a>`).join('')}</nav><div id="tc-panels"></div>`;
 for(const [id] of GAMES){const el=$('#'+id);if(!el)continue;el.classList.remove('view','detail','on');el.classList.add('tcp');el.dataset.tab='tro-choi';el.querySelector(':scope > a.back')?.remove();$('#tc-panels').appendChild(el)}
-let curG='khtn-game';try{const v=localStorage.getItem('tlht-tc');if(GAMES.some(g=>g[0]===v))curG=v}catch(e){}
-function pickG(id){curG=id;$$('.tcp').forEach(p=>p.classList.toggle('on',p.id===id));$$('.tcseg a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.g===id)));try{localStorage.setItem('tlht-tc',id)}catch(e){}}
+let curG='khtn-game';try{const v=localStorage.getItem('tlht-tc');if(v)curG=v}catch(e){}
+function pickG(id){if(!document.getElementById(id)||!document.getElementById(id).classList.contains('tcp'))id='khtn-game';curG=id;$$('.tcp').forEach(p=>p.classList.toggle('on',p.id===id));$$('.tcseg a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.g===id)));try{localStorage.setItem('tlht-tc',id)}catch(e){}}
 function syncG(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const el=document.getElementById(h);const p=el&&(el.classList.contains('tcp')?el:el.closest('.tcp'));
  if(p){pickG(p.id);if(p===el&&typeof show==='function'){show('tro-choi');requestAnimationFrame(()=>scrollTo(0,0))}}else if(h==='tro-choi')pickG(curG)}
 addEventListener('hashchange',syncG);
 $$('#hoa-hoc .gamecall').forEach(x=>x.remove());
-const call=`<a class="gamecall" href="#tro-choi"><span class="gc-b">${['H','O','C','N','Na'].map(x=>`<i style="background:${MAU[x]};color:${ink(x)}">${x}</i>`).join('')}</span><span><b>Trò chơi khám phá</b><small>Phòng thí nghiệm ảo · Ghép phân tử vô hạn · Kho hóa chất – làm phản ứng, ghép mọi phân tử có thật và lưu lại để dùng tiếp.</small></span><em>Chơi ngay →</em></a>`;
+const call=`<a class="gamecall" href="#tro-choi"><span class="gc-b">${['H','O','C','N','Na'].map(x=>`<i style="background:${MAU[x]};color:${ink(x)}">${x}</i>`).join('')}</span><span><b>Trò chơi khám phá</b><small>Phòng thí nghiệm ảo · Ghép phân tử vô hạn · Kho hóa chất · Sân thử nghiệm – làm phản ứng, ghép mọi phân tử có thật và lưu lại để dùng tiếp.</small></span><em>Chơi ngay →</em></a>`;
 {const k=$('#hoa-hoc #khtn-cong-thuc');if(k)k.insertAdjacentHTML('afterend',call);else $('#hoa-hoc')?.insertAdjacentHTML('beforeend',call)}
 $('#khtn-game .dh')?.insertAdjacentHTML('beforeend','<p class="note">Muốn ghép tự do mọi phân tử? Chuyển sang <a href="#khtn-craft">Ghép phân tử vô hạn</a>.</p>');
 // sửa đường dẫn “← KHTN” và lời dẫn cũ trỏ sang trò khác
@@ -442,5 +468,7 @@ drawBench();drawSaved();drawRecent();
 document.addEventListener('change',e=>{if(!e.target.classList||!e.target.classList.contains('labck'))return;LAB=e.target.checked;try{localStorage.setItem('tlht-chem-lab',LAB?'1':'0')}catch(er){}
  $$('.labck').forEach(x=>x.checked=LAB);if(cur)openRec(cur.id,false);if($('#kho-q').value)doSearch($('#kho-q').value)});
 if(typeof route==='function'&&location.hash.length>1)route();syncG();
-window.HOACHAT={parseF,hill,sig,mass,balance,hazard,blocked,clean,rank:(q)=>rank(LOCAL,q),IDB,NET};// để kiểm thử
+function addGame(id,t,d){const el=$('#'+id);if(!el)return;el.classList.remove('view','detail','on');el.classList.add('tcp');el.dataset.tab='tro-choi';$('#tc-panels').appendChild(el);
+ $('.tcseg').insertAdjacentHTML('beforeend',`<a href="#${id}" data-g="${id}">${t}<small>${d}</small></a>`);let v='';try{v=localStorage.getItem('tlht-tc')||''}catch(e){}pickG(v===id?id:curG);syncG()}
+window.HOACHAT={addGame,ALIAS,aliasIds,MIX,LOCAL,byId,savedList,findById,fDisp,fH,atomsBalls,eqH,MAU,ink,esc,fold,isLab:()=>LAB,save,parseF,hill,sig,mass,balance,hazard,blocked,clean,rank:(q)=>rank(LOCAL,q),IDB,NET};// để kiểm thử
 })();
