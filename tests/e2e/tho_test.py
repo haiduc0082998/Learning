@@ -23,6 +23,7 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8765/index.html#nv-tho-02');pg.wait_for_timeout(200);ok('Bác Dương thôi đã thôi rồi' in pg.inner_text('#nv-tho-02 .thopoem'),'Khóc Dương Khuê có văn bản')
     pg.goto('http://localhost:8765/index.html#nv-tho-mh');pg.wait_for_timeout(200);body=pg.inner_text('#nv-tho-mh');ok('Rơm vàng bọc tôi' not in body and 'Tôi gõ cửa ngôi nhà tranh' not in body and pg.locator('#nv-tho-mh .thopoem').count()==0,'không chép thơ còn bản quyền')
     pg.fill('#nv-tho-mh textarea[data-k="nv-tho-mh-1"]','Thơ tự do');pg.reload();pg.wait_for_timeout(500);ok(pg.input_value('#nv-tho-mh textarea[data-k="nv-tho-mh-1"]')=='Thơ tự do','bài làm tự lưu')
+    pg.fill('#nv-tho-mh .thomine','dòng thơ của tôi');pg.reload();pg.wait_for_timeout(500);ok(pg.input_value('#nv-tho-mh .thomine')=='dòng thơ của tôi','ô văn bản của bạn tự lưu');ok(pg.locator('#nv-tho-02 .thomine').count()==0,'đề có sẵn văn bản không có ô')
     pg.click('#nv-tho-mh section.cau >> nth=0 >> summary');ok('Thể thơ tự do' in pg.inner_text('#nv-tho-mh section.cau >> nth=0'),'gợi ý trả lời')
     # tìm kiếm
     pg.keyboard.press('/');pg.keyboard.type('noi giam noi tranh');pg.wait_for_timeout(400);ok('Nói giảm nói tránh' in pg.inner_text('#cmdl'),'tìm thấy qua bảng lệnh');pg.keyboard.press('Escape')

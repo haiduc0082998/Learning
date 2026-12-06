@@ -50,7 +50,7 @@ T.dienTich=['Điển tích: câu chuyện trong sách xưa, được dẫn lại
 T.loiDan=['Dẫn trực tiếp: dùng nguyên văn từ ngữ, câu, đoạn của văn bản gốc, đặt trong ngoặc kép.','Dẫn gián tiếp: diễn đạt lại ý của người khác bằng lời của mình nhưng trung thành với ý gốc; không đặt trong ngoặc kép.','Chuyển trực tiếp → gián tiếp: bỏ ngoặc kép và dấu hai chấm, diễn đạt lại nội dung (đổi ngôi xưng, từ chỉ thời gian, nơi chốn cho phù hợp).'];
 
 /* ---------- ĐỀ LUYỆN ---------- */
-const PAPER='Văn bản là bài thơ còn bản quyền nên trang không chép lại – hãy đọc trong tập phiếu giấy của em.';
+const PAPER='Bài thơ còn bản quyền nên trang không chép lại. Bạn có thể tự gõ hoặc dán bài thơ từ phiếu vào ô bên dưới để làm bài ngay cạnh câu hỏi.';
 T.de=[
  {id:'nv-tho-mh',n:'Minh họa',t:'Hơi ấm ổ rơm',au:'Nguyễn Duy',src:'In trong tập “Cát trắng”, NXB Quân đội nhân dân, 1973',info:'Bài thơ tự do, 3 khổ: người lính lỡ đường gõ cửa nhà tranh ven đồng chiêm xin ngủ nhờ; bà mẹ nghèo lót ổ rơm cho anh nằm; hơi ấm của rơm và tình người khiến anh thao thức. Chú thích trong phiếu: “mê” = nhiều.',
   q:[['1','Xác định thể thơ của bài thơ.','Thể thơ tự do.'],
@@ -145,6 +145,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .thopaper{padding:12px 14px;border-radius:12px;border:1px dashed var(--line);background:var(--tint);font-size:14.5px}
 .thotool textarea{width:100%;min-height:150px;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);box-sizing:border-box}
 .thotool table{border-collapse:collapse;font-size:14px;margin-top:8px}.thotool td,.thotool th{border:1px solid var(--line);padding:4px 8px;text-align:left}.thotool .rh{font-weight:700}
+.thomine{width:100%;min-height:220px;font:inherit;font-size:16px;line-height:1.8;padding:12px 16px;border-radius:12px;border:1px solid var(--line);border-left:3px solid var(--acc);background:var(--soft);color:var(--ink);box-sizing:border-box}
 .thores{margin-top:10px;padding:12px 14px;border-radius:12px;background:#2c9c6a14;border:1px solid #2c9c6a55}
 </style>`);
 const gnav=`<nav class="nvnav"><a href="#tho-a"><b>A</b>20 dạng câu hỏi</a><a href="#tho-b"><b>B</b>Biện pháp tu từ</a><a href="#tho-c"><b>C</b>Nhận diện thể thơ</a><a href="#tho-d"><b>D</b>Đề luyện (${T.de.length})</a><a href="#tho-e"><b>E</b>Nghị luận: vấn đề cần giải quyết</a></nav>`;
@@ -166,7 +167,7 @@ main.insertAdjacentHTML('beforeend',`<div class="view s detail" id="nv-tho" data
 </div>`+T.de.map(d=>`<div class="view s detail" id="${d.id}" data-tab="ngu-van" data-cat="Ngữ văn · Đọc hiểu thơ">
 <a class="back" href="#tho-d" data-go="nv-tho">← Đọc hiểu thơ</a>
 <div class="dh"><div class="eyebrow">Đọc hiểu thơ · ${d.n==='Minh họa'?'Văn bản minh họa':'Đề số '+esc(d.n)}</div><h1>${esc(d.t)}</h1><div class="tags">${esc(d.au)} · ${esc(d.src)}</div></div>
-${d.text?`<div class="thopoem">${d.text.map(esc).join('\n')}</div>`:`<div class="thopaper">📄 ${esc(d.paper)}<br><span class="note">Tóm tắt nội dung: ${esc(d.info)}</span></div>`}
+${d.text?`<div class="thopoem">${d.text.map(esc).join('\n')}</div>`:`<div class="thopaper">📄 ${esc(d.paper)}<br><span class="note">Tóm tắt nội dung: ${esc(d.info)}</span></div><label class="lbl2" style="display:block;margin-top:12px">Văn bản bài thơ của bạn</label><textarea class="nvta thomine" data-k="${d.id}-vanban" aria-label="Văn bản bài thơ" placeholder="Gõ hoặc dán bài thơ từ phiếu của bạn vào đây (có thể dùng OCR trong tab Thư viện để lấy chữ từ ảnh). Chỉ lưu trên máy này.">${esc(A[d.id+'-vanban']||'')}</textarea>`}
 ${d.text&&d.info?`<p class="note">${esc(d.info)}</p>`:''}${d.note?`<p class="note">⚠ ${esc(d.note)}</p>`:''}
 ${d.q.map(([k,q,a])=>`<section class="cau"><div class="lbl2">Câu ${esc(k)}</div><p><b>${esc(q)}</b></p><textarea class="nvta" data-k="${d.id}-${esc(k)}" aria-label="Câu trả lời câu ${esc(k)}" placeholder="Viết câu trả lời của em…">${esc(A[d.id+'-'+k]||'')}</textarea><details class="qz"><summary>Gợi ý trả lời (theo phiếu)</summary><div class="dc"><p>${br(a)}</p></div></details></section>`).join('')}
 <p class="note">Xem lại <a href="#tho-a" data-go="nv-tho">kĩ năng 20 dạng câu hỏi</a> · <a href="#tho-b" data-go="nv-tho">biện pháp tu từ</a>.</p></div>`).join(''));
