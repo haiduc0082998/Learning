@@ -34,12 +34,21 @@ a{color:inherit}
 .sf input::placeholder{color:#a9bcb0}
 .sf input:focus{outline:none;border-color:var(--acc);background:#0003}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
-@media(min-width:900px){.tabs{flex-wrap:wrap;overflow:visible}}
-@media(max-width:899px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.tabs.end{-webkit-mask-image:none;mask-image:none}}
+@media(max-width:899px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.tabs.end,.tabs.khopen{-webkit-mask-image:none;mask-image:none}}
 .tabs a{flex:none;text-decoration:none;padding:10px 14px 12px;font-weight:600;font-size:15px;color:#b9cabf;border-bottom:3px solid transparent}
 .tabs a:hover{color:var(--chalk)}
 .tabs a[aria-current=page]{color:var(--chalk);border-color:var(--acc)}
 .tabs small{font-weight:500;color:#8fa699;margin-left:4px}
+.kh{flex:none;display:flex}
+.khbtn{display:inline-flex;align-items:center;gap:4px;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px 12px;font-family:inherit;font-weight:600;font-size:15px;color:#b9cabf;cursor:pointer;white-space:nowrap}
+.khbtn:hover,.khbtn[aria-expanded=true]{color:var(--chalk)}.khbtn.on{color:var(--chalk);border-color:var(--acc)}
+.khbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;transition:transform .15s}.khbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.khcur{color:var(--acc)}
+.khmenu{position:fixed;z-index:60;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px 14px;padding:14px;border-radius:16px;background:#183126;border:1px solid #ffffff22;box-shadow:0 18px 40px #0008}
+.khmenu[hidden]{display:none}
+.khg{display:flex;flex-direction:column}.khh{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);padding:4px 10px}
+.khmenu a{padding:8px 10px;border:0;border-radius:10px;font-size:15px}.khmenu a:hover,.khmenu a:focus-visible{background:#ffffff14}.khmenu a[aria-current=page]{background:#ffffff1f;border:0}
+.khbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 main{max-width:1180px;margin:0 auto;padding:30px max(4vw,16px) 72px}
 .view{display:none}.view.on{display:block}
 .vh{margin-bottom:22px}
@@ -983,7 +992,21 @@ drawJar();drawFound();}}
 
 /* ================= TABS ================= */
 const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',(window.KHTN_NBAI||0)+HOA.length],['tro-choi','Trò chơi',4],['lich-su-dia-li','Sử – Địa',window.LSDL_N||0],['tieng-anh','Tiếng Anh',ENG.length],['cpp','C++',window.CPP_N||0],['ghi-nho','Ghi nhớ',(window.GHI_NHO||[]).reduce((a,g)=>a+g.the.length,0)],['thu-vien','Thư viện'],['ghi-chu','Ghi chú']];
-$('#tabs').innerHTML=TABS.map(([id,t,n])=>`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`).join('');
+/* Khóa học: các môn gom vào một cửa sổ thả xuống; các mục chung giữ trên thanh tab */
+const KHOA=[['Toán',['ly-thuyet','bai-hoc','bai-tap','de-thi']],['Ngữ văn',['ngu-van']],['KHTN',['hoa-hoc']],['Sử – Địa',['lich-su-dia-li']],['Tiếng Anh',['tieng-anh']],['C++',['cpp']]];
+const TAB1=Object.fromEntries(TABS.map(x=>[x[0],x]));const KIDS=new Set(KHOA.flatMap(k=>k[1]));
+const tabA=id=>{const [,t,n]=TAB1[id];return`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`};
+$('#tabs').innerHTML=tabA('tong-quan')+`<div class="kh"><button type="button" class="khbtn" id="khbtn" aria-haspopup="true" aria-expanded="false" aria-controls="khmenu">Khóa học<span class="khcur" id="khcur"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="khmenu" id="khmenu" role="menu" hidden>${KHOA.map(([g,L])=>`<div class="khg"><div class="khh">${g}</div>${L.map(tabA).join('')}</div>`).join('')}</div></div>`+TABS.filter(x=>x[0]!=='tong-quan'&&!KIDS.has(x[0])).map(x=>tabA(x[0])).join('');
+{const btn=$('#khbtn'),menu=$('#khmenu');
+ const place=()=>{const r=btn.getBoundingClientRect();const w=Math.min(560,innerWidth-16);menu.style.width=w+'px';menu.style.top=(r.bottom+6)+'px';menu.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px'};
+ const open=o=>{menu.hidden=!o;btn.setAttribute('aria-expanded',o);$('#tabs').classList.toggle('khopen',o);if(o){place();(menu.querySelector('[aria-current=page]')||menu.querySelector('a')).focus({preventScroll:true})}};
+ btn.addEventListener('click',e=>{e.stopPropagation();open(menu.hidden)});
+ menu.addEventListener('click',e=>{if(e.target.closest('a'))open(false)});
+ document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#khmenu'))open(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);btn.focus()}});
+ addEventListener('resize',()=>{if(!menu.hidden)place()});addEventListener('scroll',()=>{if(!menu.hidden)place()},{passive:true});
+ $('#tabs').addEventListener('scroll',()=>{if(!menu.hidden)place()},{passive:true});}
+function khMark(){const c=$('#khmenu [aria-current=page]');const g=c&&c.closest('.khg');$('#khcur').textContent=g?': '+g.querySelector('.khh').textContent+(g.querySelectorAll('a').length>1?' · '+c.childNodes[0].textContent:''):'';$('#khbtn').classList.toggle('on',!!c)}
 
 /* ================= TỔNG QUAN ================= */
 const solved=BAI.filter(b=>stOf(b)==='ok').length;
@@ -1120,7 +1143,7 @@ ${d.bai.map(([s,t,r])=>{const b=BAI.find(x=>x.id===r);return `<tr><td><a href="#
 /* ================= ĐỊNH TUYẾN ================= */
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));
  const ve=document.getElementById(v);const tv=ve?.dataset.tab||(ve?.classList.contains('detail')?'bai-tap':v);
- document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.v===tv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+ document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.v===tv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});typeof khMark==='function'&&khMark()}
 function route(){
  const h=decodeURIComponent(location.hash.slice(1))||'tong-quan';
  const v=document.getElementById(h);

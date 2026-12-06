@@ -15,6 +15,8 @@ with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1200,'height':1000});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.route('https://**',lambda r:r.abort())
     pg.goto('http://localhost:8766/index.html#tong-quan');pg.wait_for_timeout(800)
     ok(pg.locator('nav a[href="#cpp"]').count()>=1,'có tab C++')
+    pg.click('#khbtn');ok(pg.is_visible('#khmenu'),'mở cửa sổ Khóa học');pg.click('#khmenu a[data-v="cpp"]');pg.wait_for_timeout(300);ok(pg.is_visible('#cpp') and not pg.is_visible('#khmenu') and 'C++' in pg.inner_text('#khbtn'),'chọn C++ từ Khóa học')
+    pg.click('#khbtn');pg.keyboard.press('Escape');ok(not pg.is_visible('#khmenu'),'Esc đóng cửa sổ')
     pg.goto('http://localhost:8766/index.html#cpp');pg.wait_for_timeout(300);ok(pg.is_visible('#cpp') and 'Chặt nhị phân' in pg.inner_text('#cpp'),'mở tab C++')
     ok(pg.locator('#cpp .cppcode .kw').count()>10,'tô màu code')
     pg.click('#cppgo');t=pg.inner_text('#cppout');ok('x = 200' in t,'ví dụ 802 743 457 539, K=11 → 200')
