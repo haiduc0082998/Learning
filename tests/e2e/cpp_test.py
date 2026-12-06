@@ -3,6 +3,7 @@ import os,sys,subprocess,time
 sys.path.insert(0,os.path.dirname(__file__))
 from common import ROOT,OUT
 from playwright.sync_api import sync_playwright
+import random;random.seed(3)
 srv=subprocess.Popen(['python3','-m','http.server','8766','-d',ROOT],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 F=[]
 def ok(c,m):print(('PASS ' if c else 'FAIL ')+m);(None if c else F.append(m))
@@ -20,20 +21,41 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8766/index.html#cpp');pg.wait_for_timeout(300);ok(pg.is_visible('#cpp') and 'Cắt dây điện' in pg.inner_text('#cpp'),'mở tab C++')
     pg.click('#cpp a.cppcard[href="#cpp-cat-day-dien"]');pg.wait_for_timeout(300);ok(pg.is_visible('#cpp-cat-day-dien') and 'Cắt dây điện' in pg.inner_text('#cpp-cat-day-dien h1'),'mở trang bài Cắt dây điện');ok('C++' in pg.inner_text('#khbtn'),'vẫn ở khóa C++')
     ok(pg.locator('#cpp-cat-day-dien .cppcode .kw').count()>10,'tô màu code');ok('Check(long long x)' in pg.inner_text('#cpp-cat-day-dien-ban'),'có code của bạn');ok('547' in pg.inner_text('#cpp-cat-day-dien-de'),'đề đúng ví dụ 547')
-    pg.click('#cppgo');t=pg.inner_text('#cppout');ok('x = 200' in t,'ví dụ 802 743 547 539, K=11 → 200')
-    pg.click('#cppex');t=pg.inner_text('#cppout');ok('x = 5' in t and pg.locator('#cpp-cat-day-dien .cppstrip i').count()==6,'ví dụ nhỏ → 5, dải 6 ô')
-    import random;random.seed(3);bad=0
+    pg.click('#cpp-cat-day-dien-go');t=pg.inner_text('#cpp-cat-day-dien-out');ok('x = 200' in t,'ví dụ 802 743 547 539, K=11 → 200')
+    pg.click('#cpp-cat-day-dien-ex');t=pg.inner_text('#cpp-cat-day-dien-out');ok('x = 5' in t and pg.locator('#cpp-cat-day-dien .cppstrip i').count()==6,'ví dụ nhỏ → 5, dải 6 ô')
+    bad=0
     for _ in range(60):
         a=[random.randint(1,300) for _ in range(random.randint(1,8))];K=random.randint(1,40)
         got=pg.evaluate('([K,a])=>{const h=window.CPP_run(K,a);return +(/Đáp án: x = (\\d+)/.exec(h.replace(/<[^>]+>/g,""))[1])}',[K,a])
         if got!=brute(K,a):bad+=1;print('  sai',K,a,got,brute(K,a))
     ok(bad==0,'60 bộ ngẫu nhiên khớp vét cạn')
-    pg.fill('#cppK','5');pg.fill('#cppA','1 1');pg.click('#cppgo');ok('x = 0' in pg.inner_text('#cppout'),'tổng < K → 0')
-    pg.fill('#cppK','3');pg.fill('#cppA','1000000000 999999999 123456789');pg.click('#cppgo');t=pg.inner_text('#cppout');ok('quá nhiều' in t and 'x = 500000000' in t,'số lớn: chỉ chạy chặt nhị phân')
+    pg.fill('#cpp-cat-day-dien-K','5');pg.fill('#cpp-cat-day-dien-A','1 1');pg.click('#cpp-cat-day-dien-go');ok('x = 0' in pg.inner_text('#cpp-cat-day-dien-out'),'tổng < K → 0')
+    pg.fill('#cpp-cat-day-dien-K','3');pg.fill('#cpp-cat-day-dien-A','1000000000 999999999 123456789');pg.click('#cpp-cat-day-dien-go');t=pg.inner_text('#cpp-cat-day-dien-out');ok('quá nhiều' in t and 'x = 500000000' in t,'số lớn: chỉ chạy chặt nhị phân')
+    # bài 2: xếp trứng
+    pg.goto('http://localhost:8766/index.html#cpp');pg.wait_for_timeout(200);ok(pg.locator('#cpp a.cppcard').count()==2,'danh sách có 2 bài')
+    pg.click('#cpp a.cppcard[href="#cpp-xep-trung"]');pg.wait_for_timeout(300);ok(pg.is_visible('#cpp-xep-trung') and 'Bài 2' in pg.inner_text('#cpp-xep-trung .eyebrow'),'mở bài Xếp trứng')
+    ok('if (Check(x))' in pg.inner_text('#cpp-xep-trung-ban') and '6' in pg.inner_text('#cpp-xep-trung-de pre'),'đề + code của bạn')
+    pg.click('#cpp-xep-trung-go');t=pg.inner_text('#cpp-xep-trung-out');ok('K = 12' in t and '6 + 5 = 11' in t and '4 + 8 = 12' in t,'ví dụ → 12, vẽ thùng')
+    ok(pg.locator('#cpp-xep-trung-out .egg.over').count()==1,'K = 11 thừa một thùng tô đỏ')
+    bad=0
+    def cnt(a,K):
+        c,cur=1,0
+        for v in a:
+            if cur+v>K:c+=1;cur=v
+            else:cur+=v
+        return c
+    for _ in range(60):
+        a=[random.randint(1,50) for _ in range(random.randint(1,9))];M=random.randint(1,6);K=max(a)
+        while cnt(a,K)>M:K+=1
+        got=pg.evaluate('([M,a])=>{const h=window.CPP_run2(M,a);return +(/Đáp án: K = (\\d+)/.exec(h.replace(/<[^>]+>/g,""))[1])}',[M,a])
+        if got!=K:bad+=1;print('  sai',M,a,got,K)
+    ok(bad==0,'xếp trứng: 60 bộ ngẫu nhiên khớp vét cạn')
+    pg.click('#cpp-xep-trung-ex');ok('Đáp án: K' in pg.inner_text('#cpp-xep-trung-out'),'ví dụ khác')
+    pg.goto('http://localhost:8766/index.html#cpp-cat-day-dien');pg.wait_for_timeout(200)
     pg.fill('#cpp-cat-day-dien textarea[data-k="cpp-cat-day-dien-1"]','true');pg.reload();pg.wait_for_timeout(500);ok(pg.input_value('#cpp-cat-day-dien textarea[data-k="cpp-cat-day-dien-1"]')=='true','câu trả lời tự lưu')
     pg.keyboard.press('/');pg.keyboard.type('chat nhi phan');pg.wait_for_timeout(400);ok('nhị phân' in pg.inner_text('#cmdl'),'tìm qua bảng lệnh');pg.keyboard.press('Escape')
     pg.goto('http://localhost:8766/index.html#ghi-nho');pg.wait_for_timeout(300);ok('mid an toàn' in pg.inner_text('#ghi-nho'),'thẻ ghi nhớ C++')
-    pg.set_viewport_size({'width':390,'height':844});pg.goto('http://localhost:8766/index.html#cpp-cat-day-dien');pg.reload();pg.wait_for_timeout(500);pg.click('#cppgo');w=pg.evaluate('document.documentElement.scrollWidth');ok(w==390,f'điện thoại {w}')
+    pg.set_viewport_size({'width':390,'height':844});pg.goto('http://localhost:8766/index.html#cpp-cat-day-dien');pg.reload();pg.wait_for_timeout(500);pg.click('#cpp-cat-day-dien-go');w=pg.evaluate('document.documentElement.scrollWidth');ok(w==390,f'điện thoại {w}')
     pg.screenshot(path=os.path.join(OUT,'cpp-phone.png'),full_page=False)
     ok(not errs,f'errors {errs}')
     b.close()

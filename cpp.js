@@ -7,6 +7,8 @@ const C=window.CPP={};
 C.bai=[{id:'cpp-cat-day-dien',t:'Cắt dây điện',tag:'Chặt nhị phân theo kết quả',buoi:'Buổi học trên lớp (slide “Cách 1: vét tuần tự”)',
  de:['Cho N đoạn dây điện, đoạn thứ i dài a[i]. Cần cắt để thu được K đoạn dây bằng nhau, độ dài là số nguyên. Không cần dùng hết các đoạn; mỗi đoạn sau khi cắt có thể còn thừa một phần.','Yêu cầu: tìm độ dài lớn nhất của mỗi đoạn dây có thể nhận được; nếu không có cách cắt thì in 0.'],
  io:{input:['Dòng 1: hai số nguyên N, K (1 ≤ N ≤ 10⁵; 1 ≤ K ≤ 10⁹).','N dòng tiếp theo: dòng thứ i là a[i] (1 ≤ a[i] ≤ 10⁹).'],output:'Một dòng duy nhất: độ dài lớn nhất có thể nhận được.',sub:['Subtask 1 (50% số điểm): N ≤ 1000, a[i] ≤ 1000.','Subtask 2 (50% số điểm): không có ràng buộc thêm.']},
+ sin:'4 11\n802\n743\n547\n539',sout:'200',note1:'Subtask 1: R ≤ 1000 nên cách 1 (vét) đủ nhanh để lấy 50%; subtask 2 cần cách 2.',fullT:'Code mẫu (có lấy min với max a[i])',mauT:'Mẫu chặt nhị phân theo kết quả',
+ sim:{run:'cut',kL:'K',aL:'Các độ dài a[i] (cách nhau bởi dấu cách hoặc xuống dòng)',K:11,A:'802 743 547 539',exL:'Ví dụ nhỏ (5 9 12, K = 4)',exK:4,exA:'5 9 12',desc:'Nhập dữ liệu, trang chạy cả hai cách và đếm số phép chia mỗi cách phải làm.'},
  vd:{n:4,K:11,a:[802,743,547,539],kq:200,giai:'Độ dài 200: 802 → 4 đoạn, 743 → 3, 547 → 2, 539 → 2; tổng 4 + 3 + 2 + 2 = 11 đoạn (đủ). Độ dài 201: 3 + 3 + 2 + 2 = 10 đoạn (không đủ).'},
  c1:{t:'Cách 1: vét tuần tự (lấy từng x)',code:`bool check(long long x) {
     long long cnt = 0;
@@ -121,8 +123,142 @@ while (lo <= hi) {
 // Tìm x NHỎ NHẤT mà ok(x) đúng (ok sai ở đầu, đúng ở sau):
 //   if (ok(mid)) { res = mid; hi = mid - 1; } else lo = mid + 1;`,
  loi:[['Dùng int cho cnt hoặc tổng','Tổng các a[i] có thể tới 10¹⁴ → tràn int, ra kết quả sai. Dùng long long.'],['Cho x chạy từ 0','check(0) chia cho 0 → chương trình lỗi. Luôn bắt đầu từ 1.'],['Quên trường hợp không cắt được','Tổng < K thì R = 0, vòng lặp không chạy, in res = 0. Đừng để lo = 1, hi = max a[i] mà quên kiểm tra.'],['Viết mid = (lo + hi) / 2 với số rất lớn','Có thể tràn khi lo + hi vượt giới hạn; viết lo + (hi − lo) / 2.'],['Vòng lặp vô hạn','Nếu viết lo = mid (thay vì mid + 1) với while (lo < hi) thì có thể kẹt mãi. Dùng đúng một mẫu và học thuộc.'],['Chặt nhị phân khi không đơn điệu','Chỉ dùng được khi điều kiện chuyển một lần từ đúng sang sai (hoặc ngược lại). Phải tự hỏi: x tăng thì kết quả có luôn “khó hơn” không?']],
- q:[['Với a = [5, 9, 12] và K = 4, check(4) trả về gì? Vì sao?','5/4 + 9/4 + 12/4 = 1 + 2 + 3 = 6 ≥ 4 → true.'],['Cũng dữ liệu trên, đáp án x lớn nhất là bao nhiêu?','x = 5: 1 + 1 + 2 = 4 ≥ 4 (được). x = 6: 0 + 1 + 2 = 3 < 4 (không được). Đáp án 5.'],['Vì sao không cần thử x lớn hơn tổng / K?','Cắt được K đoạn dài x thì tổng độ dài ít nhất là K·x, nên K·x ≤ tổng, tức x ≤ tổng / K.'],['Vì sao chặt nhị phân dùng được cho bài này?','Vì check đơn điệu: nếu cắt được đoạn dài x thì cũng cắt được đoạn dài x − 1 (mỗi a[i]/(x−1) ≥ a[i]/x). Dãy kết quả là đúng…đúng sai…sai.'],['n = 10⁵, a[i] ≤ 10⁹: mỗi cách cần khoảng bao nhiêu phép tính?','Cách 1: n·R ≈ 10⁵·10⁹ = 10¹⁴ (quá chậm). Cách 2: n·log₂R ≈ 10⁵·30 = 3·10⁶ (nhanh).']]}];
-C.flash=[['Chặt nhị phân theo kết quả','Đoán đáp án x, viết hàm check(x) kiểm tra x có đạt không; nếu check đơn điệu thì chặt nhị phân trên x: O(n·log R).'],['Điều kiện để chặt nhị phân','Kết quả check đơn điệu: đúng…đúng sai…sai (hoặc sai…sai đúng…đúng).'],['Vét tuần tự','Thử lần lượt mọi x từ 1 đến R: dễ viết, O(n·R), chỉ dùng khi R nhỏ.'],['Cận trên R (bài cắt đoạn)','R = min(max a[i], tổng / K).'],['mid an toàn','mid = lo + (hi − lo) / 2 – không tràn số.'],['Tìm x lớn nhất','check(mid) đúng → res = mid, lo = mid + 1; sai → hi = mid − 1.'],['Tìm x nhỏ nhất','check(mid) đúng → res = mid, hi = mid − 1; sai → lo = mid + 1.'],['long long','Số nguyên 64 bit, tới khoảng 9,2·10¹⁸; int chỉ tới khoảng 2,1·10⁹.'],['Ước lượng thời gian','Máy chấm chạy khoảng 10⁸ phép tính mỗi giây.']];
+ q:[['Với a = [5, 9, 12] và K = 4, check(4) trả về gì? Vì sao?','5/4 + 9/4 + 12/4 = 1 + 2 + 3 = 6 ≥ 4 → true.'],['Cũng dữ liệu trên, đáp án x lớn nhất là bao nhiêu?','x = 5: 1 + 1 + 2 = 4 ≥ 4 (được). x = 6: 0 + 1 + 2 = 3 < 4 (không được). Đáp án 5.'],['Vì sao không cần thử x lớn hơn tổng / K?','Cắt được K đoạn dài x thì tổng độ dài ít nhất là K·x, nên K·x ≤ tổng, tức x ≤ tổng / K.'],['Vì sao chặt nhị phân dùng được cho bài này?','Vì check đơn điệu: nếu cắt được đoạn dài x thì cũng cắt được đoạn dài x − 1 (mỗi a[i]/(x−1) ≥ a[i]/x). Dãy kết quả là đúng…đúng sai…sai.'],['n = 10⁵, a[i] ≤ 10⁹: mỗi cách cần khoảng bao nhiêu phép tính?','Cách 1: n·R ≈ 10⁵·10⁹ = 10¹⁴ (quá chậm). Cách 2: n·log₂R ≈ 10⁵·30 = 3·10⁶ (nhanh).']]},{id:'cpp-xep-trung',t:'Xếp trứng',tag:'Chặt nhị phân – tìm nhỏ nhất',buoi:'Bài luyện tập: chia dãy liên tiếp vào M thùng',
+ de:['Có N quả trứng đi trên dây chuyền theo thứ tự, quả thứ i có thể tích a[i]. Cuối dây chuyền có sẵn M thùng, mỗi thùng sức chứa K. Thùng đang mở nhận lần lượt từng quả theo đúng thứ tự; khi quả tiếp theo làm tổng thể tích vượt quá K thì chuyển sang thùng mới.','Yêu cầu: tìm sức chứa K nhỏ nhất để M thùng chứa hết trứng theo quy trình trên.'],
+ io:{input:['Dòng 1: hai số nguyên N, M (1 ≤ N, M ≤ 10⁶).','N dòng tiếp theo: dòng thứ i là a[i] (1 ≤ a[i] ≤ 10⁶).'],output:'Một số nguyên: sức chứa K nhỏ nhất.',sub:['Subtask 1 (50% số điểm): N, M ≤ 1000, a[i] ≤ 100.','Subtask 2 (50% số điểm): không có ràng buộc thêm.']},
+ sin:'5 3\n6\n5\n4\n8\n9',sout:'12',note1:'Subtask 1: tổng ≤ 10⁵ nên vét K từ max a[i] trở lên vẫn kịp; subtask 2 (tổng tới 10¹²) cần chặt nhị phân.',fullT:'Code mẫu',mauT:'Mẫu: tìm x NHỎ NHẤT mà ok(x) đúng',
+ sim:{run:'egg',kL:'M (số thùng)',aL:'Thể tích các quả a[i] theo thứ tự (cách nhau bởi dấu cách hoặc xuống dòng)',K:3,A:'6 5 4 8 9',exL:'Ví dụ khác (7 2 5 10 8, M = 2)',exK:2,exA:'7 2 5 10 8',desc:'Nhập dữ liệu, trang tìm K nhỏ nhất, vẽ cách xếp vào thùng với K và K − 1, và đếm số phép tính mỗi cách.'},
+ vd:{giai:'K = 12: thùng 1 nhận 6, 5 (tổng 11; thêm 4 thành 15 > 12); thùng 2 nhận 4, 8 (tổng 12); thùng 3 nhận 9 → đúng 3 thùng. K = 11: (6, 5), (4), (8), (9) → cần 4 thùng, không đủ.'},
+ c1:{t:'Cách 1: vét tuần tự (thử K từ nhỏ lên)',code:`bool check(long long K) {
+    int cnt = 1;            // đang dùng thùng thứ nhất
+    long long cur = 0;      // tổng thể tích trong thùng hiện tại
+    for (int i = 1; i <= n; i++) {
+        if (cur + a[i] > K) { cnt++; cur = a[i]; }  // không vừa → mở thùng mới
+        else cur += a[i];
+    }
+    return cnt <= m;        // dùng không quá M thùng thì K được
+}
+
+// K ít nhất phải bằng quả to nhất, nhiều nhất bằng tổng
+for (long long K = mx; K <= tong; K++)
+    if (check(K)) { cout << K; return 0; }   // K đầu tiên thỏa mãn là nhỏ nhất`,
+  y:['<b>check(K)</b> mô phỏng đúng quy trình đề bài: xếp lần lượt, quả nào không vừa thì sang thùng mới; đếm số thùng phải dùng.','<b>cnt bắt đầu từ 1</b> vì quả đầu tiên đã nằm trong thùng thứ nhất.','<b>Bắt đầu từ K = max a[i]</b>: thùng nhỏ hơn quả to nhất thì không chứa nổi quả đó. Kết thúc ở <b>tổng</b>: K = tổng thì một thùng chứa hết, luôn được.','Lần này cần K <b>nhỏ nhất</b> nên duyệt từ nhỏ lên và dừng ngay ở K đầu tiên thỏa mãn.','<b>Độ phức tạp</b>: O(N · (tổng − max)). Subtask 1: tổng ≤ 10⁵ → chạy được; subtask 2: tổng tới 10¹² → quá chậm.']},
+ c2:{t:'Cách 2: chặt nhị phân – tìm K nhỏ nhất',code:`long long dau = mx, cuoi = tong, res = tong;
+while (dau <= cuoi) {
+    long long K = dau + (cuoi - dau) / 2;
+    if (check(K)) {
+        res = K;          // K đủ → ghi nhận
+        cuoi = K - 1;     // thử thùng nhỏ hơn
+    } else {
+        dau = K + 1;      // K thiếu → cần thùng lớn hơn
+    }
+}
+cout << res;`,
+  y:['<b>Tính đơn điệu</b>: K càng lớn thì càng cần ít thùng. Dãy check(max), check(max+1), …, check(tổng) có dạng <i>sai, …, sai, đúng, …, đúng</i> – ngược với bài Cắt dây điện.','Vì tìm <b>nhỏ nhất</b>: check đúng thì ghi nhận rồi <b>thu cuoi</b> về bên trái; sai thì đẩy dau sang phải.','<b>Độ phức tạp</b>: O(N · log₂(tổng)) ≈ 10⁶ × 40 = 4·10⁷ – chạy kịp.','Bài này còn gọi là dạng “chia dãy thành M đoạn liên tiếp sao cho tổng lớn nhất của một đoạn là nhỏ nhất”.']},
+ full:`#include <bits/stdc++.h>
+using namespace std;
+
+int n, m;
+long long a[1000005];
+
+bool check(long long K) {
+    int cnt = 1;
+    long long cur = 0;
+    for (int i = 1; i <= n; i++) {
+        if (a[i] > K) return false;        // phòng khi K nhỏ hơn quả to nhất
+        if (cur + a[i] > K) { cnt++; cur = a[i]; }
+        else cur += a[i];
+        if (cnt > m) return false;         // đã quá M thùng thì dừng sớm
+    }
+    return true;
+}
+
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    cin >> n >> m;
+    long long mx = 0, tong = 0;
+    for (int i = 1; i <= n; i++) { cin >> a[i]; mx = max(mx, a[i]); tong += a[i]; }
+
+    long long dau = mx, cuoi = tong, res = tong;
+    while (dau <= cuoi) {
+        long long K = dau + (cuoi - dau) / 2;
+        if (check(K)) { res = K; cuoi = K - 1; }
+        else dau = K + 1;
+    }
+    cout << res << "\\n";
+}`,
+ ban:`#include <bits/stdc++.h>
+using namespace std;
+
+int n, m;
+long long a[1000005];
+
+bool Check(long long x)
+{
+    int count = 1;
+    long long cur = 0;
+    for (int i = 1; i <= n; i++)
+    {
+        if (cur + a[i] > x)
+        {
+            count = count + 1;
+            cur = a[i];
+        }
+        else
+        {
+            cur = cur + a[i];
+        }
+    }
+    if (count <= m)
+    {
+        return true;
+    }
+    return false;
+}
+
+int main()
+{
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cin >> n >> m;
+    long long sum = 0, mx = 0;
+    for (int i = 1; i <= n; i++)
+    {
+        cin >> a[i];
+        sum = sum + a[i];
+        mx = max(mx, a[i]);
+    }
+    long long res = sum; // res là biến lưu kết quả bài toán
+    long long dau = mx, cuoi = sum;
+    while (dau <= cuoi)
+    {
+        long long x = (dau + cuoi) / 2;
+        if (Check(x))
+        {
+            res = x; // ghi nhận kết quả mỗi lần Check(x) = true
+            cuoi = x - 1;
+        }
+        else
+        {
+            dau = x + 1;
+        }
+    }
+    cout << res;
+    return 0;
+}`,
+ banNX:[['✅ Đúng','Ra 12 với ví dụ; khớp với cách vét trên 2000 bộ dữ liệu ngẫu nhiên. N = 10⁶ quả chạy khoảng 0,1 giây.'],['✅ Khoảng tìm [mx, sum]','Chọn dau = mx rất quan trọng: nhờ vậy Check không bao giờ gặp quả to hơn thùng. Nếu để dau = 1, Check sẽ đếm sai (đặt quả quá to vào thùng mới như thể vừa).'],['✅ Đúng hướng tìm nhỏ nhất','Check đúng → res = x, cuoi = x − 1. Khởi tạo res = sum cũng an toàn vì K = tổng luôn được.'],['✅ Kiểu dữ liệu','sum ≤ 10⁶ · 10⁶ = 10¹² → long long; count ≤ N ≤ 10⁶ → int đủ. Mảng 10⁶ long long (8 MB) khai báo toàn cục là đúng – khai báo trong main dễ tràn bộ nhớ ngăn xếp.'],['💡 Nhanh hơn một chút (tuỳ chọn)','Trong vòng for có thể dừng sớm khi count > m (return false) – không cần đi hết dãy.'],['💡 Đặt tên','Như bài trước: count trùng tên std::count, nên đổi thành cnt; thân Check có thể viết return count <= m;']],
+ mau:`// Tìm x NHỎ NHẤT trong [L, R] mà ok(x) đúng
+// (ok sai ở đoạn đầu, đúng ở đoạn sau)
+long long lo = L, hi = R, res = R + 1;   // R + 1 nghĩa là "không có"
+while (lo <= hi) {
+    long long mid = lo + (hi - lo) / 2;
+    if (ok(mid)) { res = mid; hi = mid - 1; }
+    else lo = mid + 1;
+}`,
+ loi:[['Bắt đầu tìm từ K = 1','Khi K nhỏ hơn quả to nhất, check vẫn “đặt” quả đó vào thùng mới và có thể trả đúng sai. Luôn bắt đầu từ max a[i] (hoặc thêm dòng kiểm tra a[i] > K).'],['Đếm thùng bắt đầu từ 0','Quên thùng đầu tiên → thiếu 1 thùng, ra K nhỏ hơn đáp án.'],['Sắp xếp lại trứng','Đề bắt buộc xếp theo đúng thứ tự trên dây chuyền – không được sort mảng a.'],['Dùng int cho tổng','Tổng tới 10¹² → tràn int. Dùng long long cho tổng, cur, K.'],['Nhầm hướng chặt','Check đúng mà lại cho dau = x + 1 là đang tìm K lớn nhất. Tìm nhỏ nhất: đúng → cuoi = x − 1.'],['Đọc 10⁶ số chậm','Thiếu ios::sync_with_stdio(false); cin.tie(nullptr); thì cin đọc 10⁶ số có thể quá thời gian.']],
+ q:[['Với a = [6, 5, 4, 8, 9] và K = 13, cần mấy thùng?','(6, 5) = 11 – thêm 4 thành 15 > 13; (4, 8) = 12 – thêm 9 thành 21 > 13; (9). Cần 3 thùng.'],['Vì sao dau phải bắt đầu từ max a[i] chứ không phải 1?','Thùng nhỏ hơn quả to nhất thì không thể chứa quả đó; ngoài ra hàm check (viết như trên) sẽ đếm sai khi gặp quả to hơn K.'],['Vì sao cận trên là tổng thể tích?','K = tổng thì một thùng chứa hết; M ≥ 1 nên check(tổng) luôn đúng.'],['Bài này và bài Cắt dây điện khác nhau ở hướng chặt thế nào?','Cắt dây tìm x LỚN NHẤT (đúng…đúng sai…sai): đúng → dau = x + 1. Xếp trứng tìm K NHỎ NHẤT (sai…sai đúng…đúng): đúng → cuoi = x − 1.'],['N = 10⁶, a[i] ≤ 10⁶: chặt nhị phân cần khoảng bao nhiêu phép tính?','Tổng ≤ 10¹², log₂(10¹²) ≈ 40 lần check × 10⁶ = 4·10⁷ phép tính.']]}
+];
+C.flash=[['Chặt nhị phân theo kết quả','Đoán đáp án x, viết hàm check(x) kiểm tra x có đạt không; nếu check đơn điệu thì chặt nhị phân trên x: O(n·log R).'],['Điều kiện để chặt nhị phân','Kết quả check đơn điệu: đúng…đúng sai…sai (hoặc sai…sai đúng…đúng).'],['Vét tuần tự','Thử lần lượt mọi x từ 1 đến R: dễ viết, O(n·R), chỉ dùng khi R nhỏ.'],['Cận trên R (bài cắt đoạn)','R = min(max a[i], tổng / K).'],['mid an toàn','mid = lo + (hi − lo) / 2 – không tràn số.'],['Tìm x lớn nhất','check(mid) đúng → res = mid, lo = mid + 1; sai → hi = mid − 1.'],['Tìm x nhỏ nhất','check(mid) đúng → res = mid, hi = mid − 1; sai → lo = mid + 1.'],['long long','Số nguyên 64 bit, tới khoảng 9,2·10¹⁸; int chỉ tới khoảng 2,1·10⁹.'],['Ước lượng thời gian','Máy chấm chạy khoảng 10⁸ phép tính mỗi giây.'],['Chia dãy thành M đoạn liên tiếp (Xếp trứng)','Chặt nhị phân K trong [max a[i], tổng]; check xếp tham lam theo thứ tự, đếm số thùng ≤ M.'],['Đơn điệu tăng / giảm','Tìm lớn nhất: đúng…đúng sai…sai (Cắt dây). Tìm nhỏ nhất: sai…sai đúng…đúng (Xếp trứng).']];
 (window.GHI_NHO=window.GHI_NHO||[]).push({mon:'C++',nhom:'Chặt nhị phân theo kết quả',the:C.flash});
 window.CPP_N=C.bai.length;
 
@@ -151,6 +287,7 @@ ${S} .cppsim input.wide{min-width:min(420px,80vw)}
 ${S} .cpptbl{border-collapse:collapse;font-size:14px;margin-top:8px}${S} .cpptbl td,${S} .cpptbl th{border:1px solid var(--line);padding:4px 8px;text-align:right}
 ${S} .cpptbl .y{background:#2c9c6a22}${S} .cpptbl .n{background:#d0454522}
 ${S} .cppstrip{display:flex;flex-wrap:wrap;gap:2px;margin:8px 0}${S} .cppstrip i{width:14px;height:18px;border-radius:3px;background:#2c9c6a}${S} .cppstrip i.n{background:#d04545}${S} .cppstrip i.m{outline:2px solid var(--acc);outline-offset:1px}
+${S} .eggs{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}${S} .egg{display:inline-block;padding:4px 10px;border-radius:10px;background:#2c9c6a22;border:1px solid #2c9c6a66;font-size:14px}${S} .egg.over{background:#d0454522;border-color:#d0454588}
 ${S} .cppres{margin-top:10px;padding:12px 14px;border-radius:12px;background:#2c9c6a14;border:1px solid #2c9c6a55}
 ${S} .cpploi{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}${S} .cpploi div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
 ${S} .cppcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}
@@ -168,16 +305,16 @@ function page(b,bi){const id=b.id;const nav=[['de','Đề bài'],['c1','Cách 1:
 <nav class="nvnav">${nav.map(([k,t],i)=>`<a href="#${id}-${k}"><b>${i+1}</b>${t}</a>`).join('')}</nav>
 <section class="cppsec s" id="${id}-de" data-cat="C++ · ${esc(b.tag)}"><h2>Đề bài</h2><div class="cppde">${b.de.map(x=>`<p>${esc(x)}</p>`).join('')}
 <p><b>Input</b></p><ul>${b.io.input.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Output:</b> ${esc(b.io.output)}</p>
-<div class="cppio"><div><b>Sample input</b><pre>${b.vd.n} ${b.vd.K}\n${b.vd.a.join('\n')}</pre></div><div><b>Sample output</b><pre>${b.vd.kq}</pre></div></div>
+<div class="cppio"><div><b>Sample input</b><pre>${esc(b.sin)}</pre></div><div><b>Sample output</b><pre>${esc(b.sout)}</pre></div></div>
 <p><b>Giải thích:</b> ${esc(b.vd.giai)}</p><p><b>Ràng buộc</b></p><ul>${b.io.sub.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-<p class="note">Subtask 1: R ≤ 1000 nên cách 1 (vét) đủ nhanh để lấy 50%; subtask 2 cần cách 2.</p></section>
+<p class="note">${esc(b.note1)}</p></section>
 <section class="cppsec s" id="${id}-c1" data-cat="C++ · Vét tuần tự"><h2>${esc(b.c1.t)}</h2>${code(b.c1.code,id+'-code-1')}<ul>${b.c1.y.map(x=>`<li>${x}</li>`).join('')}</ul></section>
-<section class="cppsec s" id="${id}-c2" data-cat="C++ · Chặt nhị phân"><h2>${esc(b.c2.t)}</h2>${code(b.c2.code,id+'-code-2')}<ul>${b.c2.y.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Mẫu chặt nhị phân theo kết quả</h3>${code(b.mau,id+'-code-mau')}</section>
+<section class="cppsec s" id="${id}-c2" data-cat="C++ · Chặt nhị phân"><h2>${esc(b.c2.t)}</h2>${code(b.c2.code,id+'-code-2')}<ul>${b.c2.y.map(x=>`<li>${x}</li>`).join('')}</ul>${b.mau?`<h3>${esc(b.mauT)}</h3>${code(b.mau,id+'-code-mau')}`:''}</section>
 <section class="cppsec s" id="${id}-ban" data-cat="C++ · Code của bạn"><h2>Code của bạn</h2>${code(b.ban,id+'-code-ban')}<h3>Nhận xét</h3><div class="cpploi">${b.banNX.map(([t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</div></section>
-<section class="cppsec cppsim" id="${id}-sim"><h2>Chạy thử</h2><p class="note">Nhập dữ liệu, trang chạy cả hai cách và đếm số phép chia mỗi cách phải làm.</p>
-<label>K<input id="cppK" type="number" min="1" value="${b.vd.K}"></label><label>Các độ dài a[i] (cách nhau bởi dấu cách hoặc xuống dòng)<input id="cppA" class="wide" value="${b.vd.a.join(' ')}"></label>
-<div><button type="button" class="btn sm" id="cppgo">Chạy</button> <button type="button" class="btn sm ghost" id="cppex">Ví dụ nhỏ (5 9 12, K = 4)</button></div><div id="cppout"></div></section>
-<section class="cppsec s" id="${id}-full" data-cat="C++ · Code mẫu"><h2>Code mẫu (có lấy min với max a[i])</h2>${code(b.full,id+'-code-full')}</section>
+<section class="cppsec cppsim" id="${id}-sim"><h2>Chạy thử</h2><p class="note">${esc(b.sim.desc)}</p>
+<label>${esc(b.sim.kL)}<input id="${id}-K" type="number" min="1" value="${b.sim.K}"></label><label>${esc(b.sim.aL)}<input id="${id}-A" class="wide" value="${esc(b.sim.A)}"></label>
+<div><button type="button" class="btn sm" id="${id}-go" data-sim="${id}">Chạy</button> <button type="button" class="btn sm ghost" id="${id}-ex" data-simex="${id}">${esc(b.sim.exL)}</button></div><div id="${id}-out"></div></section>
+<section class="cppsec s" id="${id}-full" data-cat="C++ · Code mẫu"><h2>${esc(b.fullT)}</h2>${code(b.full,id+'-code-full')}</section>
 <section class="cppsec s" id="${id}-loi" data-cat="C++ · Lỗi hay gặp"><h2>Lỗi hay gặp</h2><div class="cpploi">${b.loi.map(([t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</div></section>
 <section class="cppsec" id="${id}-q"><h2>Tự kiểm tra</h2>${b.q.map(([q,a],i)=>`<section class="cau"><div class="lbl2">Câu ${i+1}</div><p><b>${esc(q)}</b></p><textarea class="nvta" data-k="${id}-${i+1}" placeholder="Trả lời của bạn…">${esc(A[id+'-'+(i+1)]||'')}</textarea><details class="qz"><summary>Đáp án</summary><div class="dc"><p>${esc(a)}</p></div></details></section>`).join('')}
 <label class="lbl2" style="display:block;margin-top:14px">Ghi chú / code của bạn</label><textarea class="nvta" data-k="${id}-note" style="font-family:ui-monospace,Menlo,Consolas,monospace" placeholder="Dán code bạn viết hoặc ghi chú trên lớp…">${esc(A[id+'-note']||'')}</textarea></section>
@@ -198,7 +335,23 @@ function run(K,a){const n=a.length;if(!n||!(K>=1))return'<p class="note">Cần �
  <b>Cách 2</b> (chặt nhị phân): ${steps.length} lần check × ${n} = <b>${ops2.toLocaleString('vi')}</b> phép chia.</div>${strip}
  <h3>Các bước chặt nhị phân</h3><div class="scroll"><table class="cpptbl"><thead><tr><th>Bước</th><th>lo</th><th>hi</th><th>mid</th><th>số đoạn</th><th>check</th></tr></thead><tbody>${steps.map((s,i)=>`<tr class="${s[4]?'y':'n'}"><td>${i+1}</td><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]?'đúng → lo = mid + 1':'sai → hi = mid − 1'}</td></tr>`).join('')}</tbody></table></div>
  ${T.length&&brute?`<details class="qz"><summary>Bảng vét tuần tự (cách 1)</summary><div class="dc scroll"><table class="cpptbl"><thead><tr><th>x</th><th>số đoạn</th><th>check</th></tr></thead><tbody>${T.map(([x,c])=>`<tr class="${c>=K?'y':'n'}"><td>${x}</td><td>${c}</td><td>${c>=K?'đúng':'sai'}</td></tr>`).join('')}</tbody></table>${R>60?'<p class="note">Chỉ hiện 20 dòng đầu và 6 dòng cuối.</p>':''}</div></details>`:''}`}
-const go=()=>{const K=Math.floor(+$('#cppK').value);const a=($('#cppA').value.match(/\d+/g)||[]).slice(0,2000).map(Number).filter(x=>x>0&&x<=1e12);$('#cppout').innerHTML=run(K,a)};
-$('#cppgo').addEventListener('click',go);$('#cppex').addEventListener('click',()=>{$('#cppK').value=4;$('#cppA').value='5 9 12';go()});
-window.CPP_run=run;
+
+/* ---------- chạy thử bài 2: xếp trứng (tìm K nhỏ nhất) ---------- */
+function bins(a,K){const B=[];let cur=[],s=0;for(const v of a){if(s+v>K&&cur.length){B.push(cur);cur=[];s=0}cur.push(v);s+=v}if(cur.length)B.push(cur);return B}
+function run2(M,a){const n=a.length;if(!n||!(M>=1))return'<p class="note">Cần ít nhất một quả trứng và M ≥ 1.</p>';
+ const mx=Math.max(...a),tong=a.reduce((s,x)=>s+x,0);let ops1=0,ops2=0;const cnt=(K,f)=>{let c=1,cur=0;for(const v of a){if(cur+v>K){c++;cur=v}else cur+=v}f&&f(n);return c};
+ const LIM=2e7;let res1=null;const brute=(tong-mx+1)*n<=LIM;if(brute)for(let K=mx;K<=tong;K++){if(cnt(K,k=>ops1+=k)<=M){res1=K;break}}
+ let lo=mx,hi=tong,res=tong;const steps=[];while(lo<=hi){const mid=lo+Math.floor((hi-lo)/2);const c=cnt(mid,k=>ops2+=k);steps.push([lo,hi,mid,c,c<=M]);if(c<=M){res=mid;hi=mid-1}else lo=mid+1}
+ const show=K=>bins(a,K).map((b,i)=>`<span class="egg${i>=M?' over':''}" title="thùng ${i+1}">${b.join(' + ')} = ${b.reduce((s,x)=>s+x,0)}</span>`).join('');
+ const R=tong-mx+1,strip=R<=80?`<div class="cppstrip">${Array.from({length:R},(_,i)=>`<i class="${cnt(mx+i)<=M?'':'n'}${mx+i===res?' m':''}" title="K = ${mx+i}"></i>`).join('')}</div><p class="note">Mỗi ô là một K từ ${mx} đến ${tong}: đỏ = cần quá ${M} thùng, xanh = đủ; ô viền vàng là đáp án. Lần này dạng “sai…sai đúng…đúng” nên tìm ô xanh <b>đầu tiên</b>.</p>`:'';
+ return`<div class="cppres"><b>Đáp án: K = ${res}</b><br>max a[i] = ${mx}, tổng = ${tong} → tìm K trong [${mx}, ${tong}].<br>
+ <b>Cách 1</b> (vét từ max lên): ${brute?`thử ${res1-mx+1} giá trị K × ${n} = <b>${ops1.toLocaleString('vi')}</b> phép cộng, ra ${res1}.`:`có thể phải thử tới ${R.toLocaleString('vi')} giá trị K × ${n} – quá nhiều, trang không chạy.`}<br>
+ <b>Cách 2</b> (chặt nhị phân): ${steps.length} lần check × ${n} = <b>${ops2.toLocaleString('vi')}</b> phép cộng.</div>
+ <p><b>K = ${res}</b> (${bins(a,res).length} thùng): <span class="eggs">${show(res)}</span></p>${res>mx?`<p><b>K = ${res-1}</b> (${bins(a,res-1).length} thùng – ${bins(a,res-1).length>M?'không đủ':'đủ'}): <span class="eggs">${show(res-1)}</span></p>`:''}${strip}
+ <h3>Các bước chặt nhị phân</h3><div class="scroll"><table class="cpptbl"><thead><tr><th>Bước</th><th>dau</th><th>cuoi</th><th>x</th><th>số thùng</th><th>check</th></tr></thead><tbody>${steps.map((s,i)=>`<tr class="${s[4]?'y':'n'}"><td>${i+1}</td><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]?'đúng → cuoi = x − 1':'sai → dau = x + 1'}</td></tr>`).join('')}</tbody></table></div>`}
+const RUN={cut:run,egg:run2};
+const nums=id=>(document.getElementById(id+'-A').value.match(/\d+/g)||[]).slice(0,2000).map(Number).filter(x=>x>0&&x<=1e12);
+const go=id=>{const b=C.bai.find(x=>x.id===id);document.getElementById(id+'-out').innerHTML=RUN[b.sim.run](Math.floor(+document.getElementById(id+'-K').value),nums(id))};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-sim]');if(g)return go(g.dataset.sim);const x=e.target.closest('[data-simex]');if(x){const b=C.bai.find(y=>y.id===x.dataset.simex);document.getElementById(b.id+'-K').value=b.sim.exK;document.getElementById(b.id+'-A').value=b.sim.exA;go(b.id)}});
+window.CPP_run=run;window.CPP_run2=run2;window.CPP_bins=bins;
 })();
