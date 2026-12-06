@@ -27,6 +27,7 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `game-hoa.js` | Trò chơi “Phòng thí nghiệm ảo”: ghép nguyên tố, dụng cụ, 61 chất, 67 phản ứng, 15 nhiệm vụ |
 | `kttx3-plus.js` | Nâng cấp KTTX 3: kiểm tra nhanh câu 1–3, đếm câu câu 4, tự chấm theo thang điểm, chế độ thi thật có đồng hồ, tô màu luận điểm/lí lẽ/bằng chứng, từ khóa ăn điểm, thẻ lật theo đề |
 | `lsdl.js` | Lịch sử và Địa lí 9: hướng dẫn ôn tập cuối kì I có đáp án, Đúng – Sai tự chấm, biểu đồ GRDP mẫu, nhận xét bài làm, thẻ ghi nhớ |
+| `nguvan-tho.js` | Ngữ văn 9 – Đọc hiểu thơ: 20 dạng câu hỏi theo cấp độ, 12 biện pháp tu từ, công cụ nhận diện thể thơ (đếm tiếng, nhịp, vần), 7 đề luyện có gợi ý trả lời theo phiếu, dàn ý nghị luận “vấn đề cần giải quyết” |
 | `hoachat.js` | Kho hóa chất + Ghép phân tử vô hạn (module riêng): tìm nội bộ → IndexedDB → PubChem PUG REST, vẽ 2D (SmilesDrawer) / 3D (3Dmol.js, dữ liệu PubChem), phân loại GHS, đốt cháy, phân tích, cân, cân bằng PTHH, lọc chất nguy hiểm |
 | `santhunghiem.js` | Sân thử nghiệm: đốt, đun, ném, thả nước, quỳ tím, điện phân… với chất đã khám phá; tìm theo từ khóa đời thường; mọi phương trình tự kiểm tra cân bằng |
 | `hoachat-data.js` | 169 chất nội bộ, sinh tự động từ `data/chemistry/*.json` |
