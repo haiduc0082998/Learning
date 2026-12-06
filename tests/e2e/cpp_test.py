@@ -1,0 +1,37 @@
+"""E2E: tab C++ – bài cắt đoạn (chặt nhị phân), chạy thử, chép code, tự lưu."""
+import os,sys,subprocess,time
+sys.path.insert(0,os.path.dirname(__file__))
+from common import ROOT,OUT
+from playwright.sync_api import sync_playwright
+srv=subprocess.Popen(['python3','-m','http.server','8766','-d',ROOT],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+F=[]
+def ok(c,m):print(('PASS ' if c else 'FAIL ')+m);(None if c else F.append(m))
+def brute(K,a):
+    R=min(max(a),sum(a)//K);r=0
+    for x in range(1,R+1):
+        if sum(v//x for v in a)>=K:r=x
+    return r
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':1200,'height':1000});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.route('https://**',lambda r:r.abort())
+    pg.goto('http://localhost:8766/index.html#tong-quan');pg.wait_for_timeout(800)
+    ok(pg.locator('nav a[href="#cpp"]').count()>=1,'có tab C++')
+    pg.goto('http://localhost:8766/index.html#cpp');pg.wait_for_timeout(300);ok(pg.is_visible('#cpp') and 'Chặt nhị phân' in pg.inner_text('#cpp'),'mở tab C++')
+    ok(pg.locator('#cpp .cppcode .kw').count()>10,'tô màu code')
+    pg.click('#cppgo');t=pg.inner_text('#cppout');ok('x = 200' in t,'ví dụ 802 743 457 539, K=11 → 200')
+    pg.click('#cppex');t=pg.inner_text('#cppout');ok('x = 5' in t and pg.locator('#cpp .cppstrip i').count()==6,'ví dụ nhỏ → 5, dải 6 ô')
+    import random;random.seed(3);bad=0
+    for _ in range(60):
+        a=[random.randint(1,300) for _ in range(random.randint(1,8))];K=random.randint(1,40)
+        got=pg.evaluate('([K,a])=>{const h=window.CPP_run(K,a);return +(/Đáp án: x = (\\d+)/.exec(h.replace(/<[^>]+>/g,""))[1])}',[K,a])
+        if got!=brute(K,a):bad+=1;print('  sai',K,a,got,brute(K,a))
+    ok(bad==0,'60 bộ ngẫu nhiên khớp vét cạn')
+    pg.fill('#cppK','5');pg.fill('#cppA','1 1');pg.click('#cppgo');ok('x = 0' in pg.inner_text('#cppout'),'tổng < K → 0')
+    pg.fill('#cppK','3');pg.fill('#cppA','1000000000 999999999 123456789');pg.click('#cppgo');t=pg.inner_text('#cppout');ok('quá nhiều' in t and 'x = 500000000' in t,'số lớn: chỉ chạy chặt nhị phân')
+    pg.fill('#cpp textarea[data-k="cpp-cat-doan-1"]','true');pg.reload();pg.wait_for_timeout(500);ok(pg.input_value('#cpp textarea[data-k="cpp-cat-doan-1"]')=='true','câu trả lời tự lưu')
+    pg.keyboard.press('/');pg.keyboard.type('chat nhi phan');pg.wait_for_timeout(400);ok('nhị phân' in pg.inner_text('#cmdl'),'tìm qua bảng lệnh');pg.keyboard.press('Escape')
+    pg.goto('http://localhost:8766/index.html#ghi-nho');pg.wait_for_timeout(300);ok('mid an toàn' in pg.inner_text('#ghi-nho'),'thẻ ghi nhớ C++')
+    pg.set_viewport_size({'width':390,'height':844});pg.goto('http://localhost:8766/index.html#cpp');pg.reload();pg.wait_for_timeout(500);pg.click('#cppgo');w=pg.evaluate('document.documentElement.scrollWidth');ok(w==390,f'điện thoại {w}')
+    pg.screenshot(path=os.path.join(OUT,'cpp-phone.png'),full_page=False)
+    ok(not errs,f'errors {errs}')
+    b.close()
+srv.kill();print('FAILS',F);sys.exit(1 if F else 0)

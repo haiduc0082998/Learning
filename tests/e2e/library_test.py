@@ -53,7 +53,7 @@ with sync_playwright() as p:
     pg.click('#lbwarn [data-tab="orph"]');pg.click('[data-keep]');pg.wait_for_timeout(300);ok('Không có ghi chú mồ côi' in pg.inner_text('#lbmain'),'giữ ghi chú thành ghi chú riêng')
     pg.click('.lbtabs [data-tab="trash"]');pg.click('[data-hard]');pg.wait_for_timeout(300);ok('không hoàn tác' in pg.inner_text('#lbmain'),'xóa vĩnh viễn cần bấm xác nhận lần 2');pg.click('[data-hardyes]');pg.wait_for_timeout(300);ok('Trống' in pg.inner_text('#lbmain'),'đã xóa vĩnh viễn')
     # ảnh theo bài → IndexedDB
-    pg.goto('http://localhost:8765/index.html#bai-tap');pg.wait_for_timeout(500);th=pg.evaluate("document.querySelector('[data-th]').dataset.th")
+    pg.goto('http://localhost:8765/index.html#bai-tap');pg.wait_for_timeout(500);th=pg.evaluate("[...document.querySelectorAll('[data-th]')].find(x=>document.getElementById(x.dataset.th)).dataset.th")
     pg.evaluate("th=>document.querySelector(`[data-add=\"${th}\"]`).click()",th);pg.set_input_files('#pin',[{'name':'vo.png','mimeType':'image/png','buffer':img2}]);pg.wait_for_timeout(800)
     ok(pg.locator(f'[data-th="{th}"] img').count()==1 and pg.evaluate("localStorage.getItem('tlht-pics')") in (None,'{}'),'ảnh bài lưu vào IndexedDB, không vào localStorage')
     pg.goto(f'http://localhost:8765/index.html#{th}');pg.reload();pg.wait_for_timeout(1500);ok(pg.locator(f'[data-th="{th}"] img').count()==1,'ảnh còn sau khi tải lại')
