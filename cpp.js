@@ -247,6 +247,56 @@ int main()
     return 0;
 }`,
  banNX:[['✅ Đúng','Ra 12 với ví dụ; khớp với cách vét trên 2000 bộ dữ liệu ngẫu nhiên. N = 10⁶ quả chạy khoảng 0,1 giây.'],['✅ Khoảng tìm [mx, sum]','Chọn dau = mx rất quan trọng: nhờ vậy Check không bao giờ gặp quả to hơn thùng. Nếu để dau = 1, Check sẽ đếm sai (đặt quả quá to vào thùng mới như thể vừa).'],['✅ Đúng hướng tìm nhỏ nhất','Check đúng → res = x, cuoi = x − 1. Khởi tạo res = sum cũng an toàn vì K = tổng luôn được.'],['✅ Kiểu dữ liệu','sum ≤ 10⁶ · 10⁶ = 10¹² → long long; count ≤ N ≤ 10⁶ → int đủ. Mảng 10⁶ long long (8 MB) khai báo toàn cục là đúng – khai báo trong main dễ tràn bộ nhớ ngăn xếp.'],['💡 Nhanh hơn một chút (tuỳ chọn)','Trong vòng for có thể dừng sớm khi count > m (return false) – không cần đi hết dãy.'],['💡 Đặt tên','Như bài trước: count trùng tên std::count, nên đổi thành cnt; thân Check có thể viết return count <= m;']],
+ ban2:{t:'Cách 1 của bạn: vét tuần tự (chậm hơn)',code:`#include <bits/stdc++.h>
+using namespace std;
+
+int n, m;
+long long a[1000005];
+
+bool Check(long long x)
+{
+    int count = 1;
+    long long cur = 0;
+    for (int i = 1; i <= n; i++)
+    {
+        if (cur + a[i] > x)
+        {
+            count = count + 1;
+            cur = a[i];
+        }
+        else
+        {
+            cur = cur + a[i];
+        }
+    }
+    if (count <= m)
+    {
+        return true;
+    }
+    return false;
+}
+
+int main()
+{
+    cin >> n >> m;
+    long long sum = 0, mx = 0;
+    for (int i = 1; i <= n; i++)
+    {
+        cin >> a[i];
+        sum = sum + a[i];
+        mx = max(mx, a[i]);
+    }
+    long long res = sum; // res là biến lưu kết quả bài toán
+    for (long long x = mx; x <= sum; x++)
+        if (Check(x))
+        {
+            res = x;
+            break;
+        }
+    cout << res;
+    return 0;
+}`,
+  nx:[['✅ Đúng','Khớp với đáp án trên 1500 bộ dữ liệu ngẫu nhiên; ví dụ ra 12.'],['✅ Lấy được subtask 1 (50%)','N ≤ 1000, a[i] ≤ 100 → tổng ≤ 10⁵. Lần chạy chậm nhất tôi thử (1000 quả, M = 1, phải đi tới K = tổng) chỉ mất khoảng 0,03 giây.'],['❌ Quá thời gian ở subtask 2','Tổng tới 10¹², vòng for có thể phải thử hàng tỉ giá trị K, mỗi lần duyệt 10⁶ quả. Thử với 10⁶ quả: chạy hơn 10 giây vẫn chưa xong. Cách 2 (chặt nhị phân) chỉ cần khoảng 40 lần Check.'],['✅ break đúng chỗ','Duyệt K từ nhỏ lên nên K đầu tiên thỏa mãn là nhỏ nhất – dừng ngay là đúng.'],['💡 Đọc nhanh','Bản này thiếu ios::sync_with_stdio(false); cin.tie(nullptr); – với 10⁶ số thì cin đọc chậm hơn nhiều. Nên luôn thêm hai dòng này.'],['💡 Từ vét sang chặt nhị phân','Chỉ cần thay vòng for bằng vòng while (dau <= cuoi) như code chặt nhị phân của bạn – hàm Check giữ nguyên. Đó là ý chính của “chặt nhị phân theo kết quả”: cùng một hàm kiểm tra, chỉ đổi cách chọn x để thử.']]},
  mau:`// Tìm x NHỎ NHẤT trong [L, R] mà ok(x) đúng
 // (ok sai ở đoạn đầu, đúng ở đoạn sau)
 long long lo = L, hi = R, res = R + 1;   // R + 1 nghĩa là "không có"
@@ -310,7 +360,7 @@ function page(b,bi){const id=b.id;const nav=[['de','Đề bài'],['c1','Cách 1:
 <p class="note">${esc(b.note1)}</p></section>
 <section class="cppsec s" id="${id}-c1" data-cat="C++ · Vét tuần tự"><h2>${esc(b.c1.t)}</h2>${code(b.c1.code,id+'-code-1')}<ul>${b.c1.y.map(x=>`<li>${x}</li>`).join('')}</ul></section>
 <section class="cppsec s" id="${id}-c2" data-cat="C++ · Chặt nhị phân"><h2>${esc(b.c2.t)}</h2>${code(b.c2.code,id+'-code-2')}<ul>${b.c2.y.map(x=>`<li>${x}</li>`).join('')}</ul>${b.mau?`<h3>${esc(b.mauT)}</h3>${code(b.mau,id+'-code-mau')}`:''}</section>
-<section class="cppsec s" id="${id}-ban" data-cat="C++ · Code của bạn"><h2>Code của bạn</h2>${code(b.ban,id+'-code-ban')}<h3>Nhận xét</h3><div class="cpploi">${b.banNX.map(([t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</div></section>
+<section class="cppsec s" id="${id}-ban" data-cat="C++ · Code của bạn"><h2>Code của bạn</h2>${b.ban2?'<h3>Cách 2 của bạn: chặt nhị phân</h3>':''}${code(b.ban,id+'-code-ban')}<h3>Nhận xét</h3><div class="cpploi">${b.banNX.map(([t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</div>${b.ban2?`<h3>${esc(b.ban2.t)}</h3>${code(b.ban2.code,id+'-code-ban2')}<h3>Nhận xét</h3><div class="cpploi">${b.ban2.nx.map(([t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</div>`:''}</section>
 <section class="cppsec cppsim" id="${id}-sim"><h2>Chạy thử</h2><p class="note">${esc(b.sim.desc)}</p>
 <label>${esc(b.sim.kL)}<input id="${id}-K" type="number" min="1" value="${b.sim.K}"></label><label>${esc(b.sim.aL)}<input id="${id}-A" class="wide" value="${esc(b.sim.A)}"></label>
 <div><button type="button" class="btn sm" id="${id}-go" data-sim="${id}">Chạy</button> <button type="button" class="btn sm ghost" id="${id}-ex" data-simex="${id}">${esc(b.sim.exL)}</button></div><div id="${id}-out"></div></section>

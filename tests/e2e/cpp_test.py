@@ -35,6 +35,7 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8766/index.html#cpp');pg.wait_for_timeout(200);ok(pg.locator('#cpp a.cppcard').count()==2,'danh sách có 2 bài')
     pg.click('#cpp a.cppcard[href="#cpp-xep-trung"]');pg.wait_for_timeout(300);ok(pg.is_visible('#cpp-xep-trung') and 'Bài 2' in pg.inner_text('#cpp-xep-trung .eyebrow'),'mở bài Xếp trứng')
     ok('if (Check(x))' in pg.inner_text('#cpp-xep-trung-ban') and '6' in pg.inner_text('#cpp-xep-trung-de pre'),'đề + code của bạn')
+    ok(pg.locator('#cpp-xep-trung-code-ban2').count()==1 and 'break;' in pg.inner_text('#cpp-xep-trung-code-ban2') and 'Quá thời gian' in pg.inner_text('#cpp-xep-trung-ban'),'có cách vét của bạn + nhận xét')
     pg.click('#cpp-xep-trung-go');t=pg.inner_text('#cpp-xep-trung-out');ok('K = 12' in t and '6 + 5 = 11' in t and '4 + 8 = 12' in t,'ví dụ → 12, vẽ thùng')
     ok(pg.locator('#cpp-xep-trung-out .egg.over').count()==1,'K = 11 thừa một thùng tô đỏ')
     bad=0
