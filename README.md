@@ -25,10 +25,11 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `nguvan-kttx3.js` | Ngữ văn: cấu trúc KTTX 3, ghi nhớ lời dẫn – luận điểm, 4 đề mẫu có đáp án |
 | `ghinho.js` | Mục Ghi nhớ: thẻ lật theo môn; bảng công thức ghép tự động |
 | `game-hoa.js` | Trò chơi “Phòng thí nghiệm ảo”: ghép nguyên tố, dụng cụ, 61 chất, 67 phản ứng, 15 nhiệm vụ |
+| `lsdl.js` | Lịch sử và Địa lí 9: hướng dẫn ôn tập cuối kì I có đáp án, Đúng – Sai tự chấm, biểu đồ GRDP mẫu, nhận xét bài làm, thẻ ghi nhớ |
 | `hoachat.js` | Kho hóa chất + Ghép phân tử vô hạn (module riêng): tìm nội bộ → IndexedDB → PubChem PUG REST, vẽ 2D (SmilesDrawer) / 3D (3Dmol.js, dữ liệu PubChem), phân loại GHS, đốt cháy, phân tích, cân, cân bằng PTHH, lọc chất nguy hiểm |
 | `hoachat-data.js` | 169 chất nội bộ, sinh tự động từ `data/chemistry/*.json` |
 
-Hai mươi hai file `.js`/`.html` phải nằm cùng một thư mục.
+Hai mươi ba file `.js`/`.html` phải nằm cùng một thư mục.
 
 ### Dữ liệu hóa học
 - `data/chemistry/*.json`: bản gốc dữ liệu nội bộ (schema theo PRD), kèm `index.json`, `metadata.json`.
