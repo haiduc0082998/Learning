@@ -45,3 +45,30 @@ Hai mươi lăm file `.js`/`.html` phải nằm cùng một thư mục.
 
 
 **Mô phỏng PhET** (phet.colorado.edu) chạy ngay trong trang khi mở bằng trình duyệt hoặc GitHub Pages; trong khung xem của Claude thì mở ở tab mới.
+
+
+## Kiến trúc Learning 2.0 – Phase 1 (nền móng dữ liệu)
+
+Theo `TECHNICAL_ARCHITECTURE_SPEC.md`. Web vẫn là trang tĩnh, **không cần build**; mọi thứ dưới đây chỉ thêm vào, không bỏ tính năng nào.
+
+| Đường dẫn | Vai trò |
+|---|---|
+| `vendor/dexie.min.js` | Dexie 4.4.7 (Apache-2.0), đóng gói kèm để chạy cả khi không có mạng và trong trình xem Claude |
+| `core/db.js` | Schema IndexedDB v1 (`learning2`): documents, documentVersions, attachments, attachmentBlobs, notes, answers, aiArtifacts, exams, questions, examAttempts, flashcards, appMeta; `uuid`, phân loại lỗi lưu trữ, `diagnose()` tìm tham chiếu treo |
+| `core/migrate.js` | Sao dữ liệu cũ từ localStorage sang IndexedDB: ảnh Base64 → Blob + SHA-256, ghi chú, ghi âm, bài làm. Chạy lặp lại an toàn, **không xóa localStorage** |
+| `core/hash.js` | SHA-256 (Web Crypto, có bản JS dự phòng), giải mã data URL không qua mạng |
+| `core/text.js` | Chuẩn hóa tiếng Việt cho tìm kiếm |
+| `core/backup-contract.js` | Hợp đồng sao lưu `.l2backup`: dựng/kiểm tra `manifest.json`, chặn đường dẫn nguy hiểm, schema tương lai |
+| `core/boot.js` | Mở DB, chạy chuyển dữ liệu lúc rảnh, hiện trạng thái ở mục Ghi chú |
+| `tools/build_single.py` | Dựng bản 1 file `so-on-tap.html` |
+
+Giao diện hiện tại **vẫn đọc dữ liệu từ localStorage**; IndexedDB đang là bản sao được đồng bộ. Phase 2 mới chuyển giao diện sang đọc IndexedDB.
+
+### Kiểm thử
+
+```bash
+npm install            # chỉ cho môi trường phát triển
+npm test               # Vitest + fake-indexeddb (tests/unit)
+pip install playwright && playwright install chromium
+npm run test:e2e       # kiểm thử trình duyệt toàn trang (tests/e2e)
+```
