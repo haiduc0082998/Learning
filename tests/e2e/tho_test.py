@@ -28,6 +28,10 @@ with sync_playwright() as p:
     with pg.expect_file_chooser() as fc: pg.click('#nv-tho-mh [data-add="nv-tho-mh"]')
     fc.value.set_files(png);pg.wait_for_timeout(1200);ok(pg.locator('#nv-tho-mh [data-th] img').count()==1,'thêm ảnh vào đề')
     pg.reload();pg.wait_for_timeout(1500);ok(pg.locator('#nv-tho-mh [data-th] img').count()==1,'ảnh còn sau khi tải lại')
+    pg.select_option('#nv-tho-mh figure select.thopos','c3');pg.wait_for_timeout(200);ok(pg.locator('#nv-tho-mh .thoslot[data-slot="c3"] img').count()==1,'chuyển ảnh xuống dưới câu 3')
+    pg.reload();pg.wait_for_timeout(1500);ok(pg.locator('#nv-tho-mh .thoslot[data-slot="c3"] img').count()==1,'vị trí ảnh được nhớ')
+    pg.select_option('#nv-tho-mh figure select.thopos','top');pg.wait_for_timeout(200);ok(pg.locator('#nv-tho-mh .thoslot[data-slot="top"] img').count()==1 and pg.locator('#nv-tho-mh .thoslot[data-slot="c3"] img').count()==0,'chuyển ảnh lên đầu bài')
+    pg.click('#nv-tho-mh .thoslot[data-slot="top"] [data-rm2]');pg.wait_for_timeout(800);ok(pg.locator('#nv-tho-mh img').count()==0,'xoá ảnh đã dời chỗ')
     pg.click('#nv-tho-mh section.cau >> nth=0 >> summary');ok('Thể thơ tự do' in pg.inner_text('#nv-tho-mh section.cau >> nth=0'),'gợi ý trả lời')
     # tìm kiếm
     pg.keyboard.press('/');pg.keyboard.type('noi giam noi tranh');pg.wait_for_timeout(400);ok('Nói giảm nói tránh' in pg.inner_text('#cmdl'),'tìm thấy qua bảng lệnh');pg.keyboard.press('Escape')

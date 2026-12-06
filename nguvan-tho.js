@@ -146,6 +146,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .thotool textarea{width:100%;min-height:150px;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);box-sizing:border-box}
 .thotool table{border-collapse:collapse;font-size:14px;margin-top:8px}.thotool td,.thotool th{border:1px solid var(--line);padding:4px 8px;text-align:left}.thotool .rh{font-weight:700}
 .thomine{width:100%;min-height:220px;font:inherit;font-size:16px;line-height:1.8;padding:12px 16px;border-radius:12px;border:1px solid var(--line);border-left:3px solid var(--acc);background:var(--soft);color:var(--ink);box-sizing:border-box}
+.thoslot:empty{display:none}.thoslot{margin:8px 0}.thumbs figure select.thopos{display:block;width:100%;margin-top:4px;font:inherit;font-size:13px;padding:3px 4px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
 .thores{margin-top:10px;padding:12px 14px;border-radius:12px;background:#2c9c6a14;border:1px solid #2c9c6a55}
 </style>`);
 const gnav=`<nav class="nvnav"><a href="#tho-a"><b>A</b>20 dạng câu hỏi</a><a href="#tho-b"><b>B</b>Biện pháp tu từ</a><a href="#tho-c"><b>C</b>Nhận diện thể thơ</a><a href="#tho-d"><b>D</b>Đề luyện (${T.de.length})</a><a href="#tho-e"><b>E</b>Nghị luận: vấn đề cần giải quyết</a></nav>`;
@@ -167,10 +168,11 @@ main.insertAdjacentHTML('beforeend',`<div class="view s detail" id="nv-tho" data
 </div>`+T.de.map(d=>`<div class="view s detail" id="${d.id}" data-tab="ngu-van" data-cat="Ngữ văn · Đọc hiểu thơ">
 <a class="back" href="#tho-d" data-go="nv-tho">← Đọc hiểu thơ</a>
 <div class="dh"><div class="eyebrow">Đọc hiểu thơ · ${d.n==='Minh họa'?'Văn bản minh họa':'Đề số '+esc(d.n)}</div><h1>${esc(d.t)}</h1><div class="tags">${esc(d.au)} · ${esc(d.src)}</div></div>
+<div class="thumbs thoslot" data-slot="top" data-own="${d.id}"></div>
 ${d.text?`<div class="thopoem">${d.text.map(esc).join('\n')}</div>`:`<div class="thopaper">📄 ${esc(d.paper)}<br><span class="note">Tóm tắt nội dung: ${esc(d.info)}</span></div><label class="lbl2" style="display:block;margin-top:12px">Văn bản bài thơ của bạn</label><textarea class="nvta thomine" data-k="${d.id}-vanban" aria-label="Văn bản bài thơ" placeholder="Gõ hoặc dán bài thơ từ phiếu của bạn vào đây (có thể dùng OCR trong tab Thư viện để lấy chữ từ ảnh). Chỉ lưu trên máy này.">${esc(A[d.id+'-vanban']||'')}</textarea>`}
-<div class="panel thopics"><h2>Ảnh bài của bạn</h2><p class="note">Chụp trang phiếu, bài làm trên giấy hay chữ cô chữa rồi thêm vào đây. Ảnh chỉ lưu trên máy này; bấm vào ảnh để phóng to.</p><div class="mine0"><button class="btn" type="button" data-add="${d.id}">Thêm ảnh</button><div class="thumbs" data-th="${d.id}"></div></div></div>
+<div class="panel thopics"><h2>Ảnh bài của bạn</h2><p class="note">Chụp trang phiếu, bài làm trên giấy hay chữ cô chữa rồi thêm vào đây. Ảnh chỉ lưu trên máy này; bấm vào ảnh để phóng to. Dùng ô “Vị trí” dưới mỗi ảnh để đặt ảnh ở đầu bài hoặc ngay dưới một câu hỏi.</p><div class="mine0"><button class="btn" type="button" data-add="${d.id}">Thêm ảnh</button><div class="thumbs" data-th="${d.id}"></div></div></div>
 ${d.text&&d.info?`<p class="note">${esc(d.info)}</p>`:''}${d.note?`<p class="note">⚠ ${esc(d.note)}</p>`:''}
-${d.q.map(([k,q,a])=>`<section class="cau"><div class="lbl2">Câu ${esc(k)}</div><p><b>${esc(q)}</b></p><textarea class="nvta" data-k="${d.id}-${esc(k)}" aria-label="Câu trả lời câu ${esc(k)}" placeholder="Viết câu trả lời của em…">${esc(A[d.id+'-'+k]||'')}</textarea><details class="qz"><summary>Gợi ý trả lời (theo phiếu)</summary><div class="dc"><p>${br(a)}</p></div></details></section>`).join('')}
+${d.q.map(([k,q,a])=>`<section class="cau"><div class="lbl2">Câu ${esc(k)}</div><p><b>${esc(q)}</b></p><textarea class="nvta" data-k="${d.id}-${esc(k)}" aria-label="Câu trả lời câu ${esc(k)}" placeholder="Viết câu trả lời của bạn…">${esc(A[d.id+'-'+k]||'')}</textarea><div class="thumbs thoslot" data-slot="c${esc(k)}" data-own="${d.id}"></div><details class="qz"><summary>Gợi ý trả lời (theo phiếu)</summary><div class="dc"><p>${br(a)}</p></div></details></section>`).join('')}
 <p class="note">Xem lại <a href="#tho-a" data-go="nv-tho">kĩ năng 20 dạng câu hỏi</a> · <a href="#tho-b" data-go="nv-tho">biện pháp tu từ</a>.</p></div>`).join(''));
 // lối vào trong tab Ngữ văn
 const call=`<a class="thocard" href="#nv-tho"><b>Đọc hiểu thơ</b><span>20 dạng câu hỏi · 12 biện pháp tu từ · nhận diện thể thơ · ${T.de.length} đề luyện · dàn ý nghị luận</span><em>Ôn ngay →</em></a>`;
@@ -204,6 +206,29 @@ function analyse(txt){const L=txt.split(/\n/).map(s=>s.trim()).filter(Boolean).m
 $('#thogo').addEventListener('click',()=>{$('#thoout').innerHTML=analyse($('#thoin').value)});
 $('#thoex').addEventListener('click',()=>{$('#thoin').value=T.de.find(d=>d.id==='nv-tho-02').text.filter(Boolean).slice(0,10).join('\n');$('#thoout').innerHTML=analyse($('#thoin').value)});
 window.NV_THO_analyse=analyse;
+/* ---------- chọn vị trí ảnh trong đề ---------- */
+const PK='tlht-tho-picpos';let POS={};try{POS=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
+const keyOf=(f,i)=>{const b=f.querySelector('[data-rm2]');return b?b.dataset.rm2:'i'+i};
+function place(d){const v=document.getElementById(d.id),box=v&&v.querySelector(`[data-th="${d.id}"]`);if(!box)return;
+ const ob=box._thoObs;ob&&ob.disconnect();
+ const figs=[...box.querySelectorAll(':scope > figure')];
+ if(figs.length){v.querySelectorAll('.thoslot').forEach(x=>x.innerHTML='');
+  const opts=[['box','Khung ảnh'],['top','Đầu bài (trên văn bản)'],...d.q.map(q=>['c'+q[0],'Dưới câu '+q[0]])];
+  figs.forEach((f,i)=>{const k=keyOf(f,i);f.dataset.pk=d.id+'|'+k;let sel=f.querySelector('select.thopos');
+   if(!sel){sel=document.createElement('select');sel.className='thopos';sel.setAttribute('aria-label','Vị trí ảnh');sel.innerHTML=opts.map(([val,t])=>`<option value="${val}">${esc(t)}</option>`).join('');f.appendChild(sel)}
+   const want=POS[d.id+'|'+k]||'box';sel.value=opts.some(o=>o[0]===want)?want:'box';
+   const slot=sel.value==='box'?null:v.querySelector(`.thoslot[data-slot="${sel.value}"]`);if(slot)slot.appendChild(f)})}
+ if(!box._thoObs)box._thoObs=new MutationObserver(()=>place(d));
+ box._thoObs.observe(box,{childList:true})}
+T.de.forEach(place);
+document.addEventListener('change',e=>{const sel=e.target.closest('select.thopos');if(!sel)return;const f=sel.closest('figure');const [id]=f.dataset.pk.split('|');
+ POS[f.dataset.pk]=sel.value;try{localStorage.setItem(PK,JSON.stringify(POS))}catch(_){}
+ const d=T.de.find(x=>x.id===id),v=document.getElementById(id),box=v.querySelector(`[data-th="${id}"]`);
+ box._thoObs.disconnect();v.querySelectorAll('.thoslot figure').forEach(x=>box.appendChild(x));place(d);
+ (sel.value==='box'?box:v.querySelector(`.thoslot[data-slot="${sel.value}"]`)).scrollIntoView({block:'nearest',behavior:'smooth'})});
+// nút Xoá của ảnh đã dời chỗ: đưa ảnh về khung gốc trước để mã xoá tìm đúng bài
+window.addEventListener('click',e=>{const b=e.target.closest('.thoslot [data-rm2],.thoslot [data-rm]');if(!b)return;const f=b.closest('figure'),id=f.closest('.thoslot').dataset.own;const box=document.querySelector(`[data-th="${id}"]`);box._thoObs&&box._thoObs.disconnect();box.appendChild(f);box._thoObs&&box._thoObs.observe(box,{childList:true})},true);
+
 // khi IndexedDB không dùng được, ảnh cũ (localStorage) được vẽ bằng hàm của trang
 if(typeof window.drawPics==='function'&&!window.L2Ready)T.de.forEach(d=>window.drawPics(d.id));
 // trang đã định tuyến trước khi các view này được chèn → định tuyến lại khi mở thẳng bằng liên kết
