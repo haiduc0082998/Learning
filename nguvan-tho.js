@@ -168,6 +168,7 @@ main.insertAdjacentHTML('beforeend',`<div class="view s detail" id="nv-tho" data
 <a class="back" href="#tho-d" data-go="nv-tho">← Đọc hiểu thơ</a>
 <div class="dh"><div class="eyebrow">Đọc hiểu thơ · ${d.n==='Minh họa'?'Văn bản minh họa':'Đề số '+esc(d.n)}</div><h1>${esc(d.t)}</h1><div class="tags">${esc(d.au)} · ${esc(d.src)}</div></div>
 ${d.text?`<div class="thopoem">${d.text.map(esc).join('\n')}</div>`:`<div class="thopaper">📄 ${esc(d.paper)}<br><span class="note">Tóm tắt nội dung: ${esc(d.info)}</span></div><label class="lbl2" style="display:block;margin-top:12px">Văn bản bài thơ của bạn</label><textarea class="nvta thomine" data-k="${d.id}-vanban" aria-label="Văn bản bài thơ" placeholder="Gõ hoặc dán bài thơ từ phiếu của bạn vào đây (có thể dùng OCR trong tab Thư viện để lấy chữ từ ảnh). Chỉ lưu trên máy này.">${esc(A[d.id+'-vanban']||'')}</textarea>`}
+<div class="panel thopics"><h2>Ảnh bài của bạn</h2><p class="note">Chụp trang phiếu, bài làm trên giấy hay chữ cô chữa rồi thêm vào đây. Ảnh chỉ lưu trên máy này; bấm vào ảnh để phóng to.</p><div class="mine0"><button class="btn" type="button" data-add="${d.id}">Thêm ảnh</button><div class="thumbs" data-th="${d.id}"></div></div></div>
 ${d.text&&d.info?`<p class="note">${esc(d.info)}</p>`:''}${d.note?`<p class="note">⚠ ${esc(d.note)}</p>`:''}
 ${d.q.map(([k,q,a])=>`<section class="cau"><div class="lbl2">Câu ${esc(k)}</div><p><b>${esc(q)}</b></p><textarea class="nvta" data-k="${d.id}-${esc(k)}" aria-label="Câu trả lời câu ${esc(k)}" placeholder="Viết câu trả lời của em…">${esc(A[d.id+'-'+k]||'')}</textarea><details class="qz"><summary>Gợi ý trả lời (theo phiếu)</summary><div class="dc"><p>${br(a)}</p></div></details></section>`).join('')}
 <p class="note">Xem lại <a href="#tho-a" data-go="nv-tho">kĩ năng 20 dạng câu hỏi</a> · <a href="#tho-b" data-go="nv-tho">biện pháp tu từ</a>.</p></div>`).join(''));
@@ -203,6 +204,8 @@ function analyse(txt){const L=txt.split(/\n/).map(s=>s.trim()).filter(Boolean).m
 $('#thogo').addEventListener('click',()=>{$('#thoout').innerHTML=analyse($('#thoin').value)});
 $('#thoex').addEventListener('click',()=>{$('#thoin').value=T.de.find(d=>d.id==='nv-tho-02').text.filter(Boolean).slice(0,10).join('\n');$('#thoout').innerHTML=analyse($('#thoin').value)});
 window.NV_THO_analyse=analyse;
+// khi IndexedDB không dùng được, ảnh cũ (localStorage) được vẽ bằng hàm của trang
+if(typeof window.drawPics==='function'&&!window.L2Ready)T.de.forEach(d=>window.drawPics(d.id));
 // trang đã định tuyến trước khi các view này được chèn → định tuyến lại khi mở thẳng bằng liên kết
 const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getElementById(h).closest('#nv-tho,[id^="nv-tho-"]')&&typeof window.route==='function')window.route();
 });
