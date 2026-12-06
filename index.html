@@ -34,6 +34,8 @@ a{color:inherit}
 .sf input::placeholder{color:#a9bcb0}
 .sf input:focus{outline:none;border-color:var(--acc);background:#0003}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+@media(min-width:900px){.tabs{flex-wrap:wrap;overflow:visible}}
+@media(max-width:899px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.tabs.end{-webkit-mask-image:none;mask-image:none}}
 .tabs a{flex:none;text-decoration:none;padding:10px 14px 12px;font-weight:600;font-size:15px;color:#b9cabf;border-bottom:3px solid transparent}
 .tabs a:hover{color:var(--chalk)}
 .tabs a[aria-current=page]{color:var(--chalk);border-color:var(--acc)}
@@ -986,7 +988,7 @@ $('#tabs').innerHTML=TABS.map(([id,t,n])=>`<a href="#${id}" data-v="${id}">${t}$
 /* ================= TỔNG QUAN ================= */
 const solved=BAI.filter(b=>stOf(b)==='ok').length;
 $('#tong-quan').innerHTML=`<div class="hero"><div>
-<h1>Ôn tập Toán, Ngữ văn, KHTN, Sử – Địa và Tiếng Anh</h1>
+<h1>Ôn tập Toán, Ngữ văn, KHTN, Sử – Địa, Tiếng Anh và C++</h1>
 <p>Lý thuyết đầy đủ lớp 6 đến lớp 9 kèm ví dụ thực tế, nội dung từng buổi học, bài tập có lời giải, đề ôn thi và từ vựng, ngữ pháp IELTS.</p>
 <div class="kpis">
 <a class="kpi" href="#ly-thuyet"><b>${TOPICS.length}</b><span>chủ đề lý thuyết</span></a>
@@ -1129,6 +1131,7 @@ function route(){
  show('tong-quan');
 }
 addEventListener('hashchange',route);
+{const tb=$('#tabs');const upd=()=>tb.classList.toggle('end',tb.scrollLeft+tb.clientWidth>=tb.scrollWidth-4);tb.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);tb.addEventListener('wheel',e=>{if(tb.scrollWidth>tb.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){tb.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});const vis=()=>{const c=tb.querySelector('[aria-current=page]');if(c&&tb.scrollWidth>tb.clientWidth){const l=c.offsetLeft-tb.offsetLeft;if(l<tb.scrollLeft||l+c.offsetWidth>tb.scrollLeft+tb.clientWidth)tb.scrollLeft=l-16}upd()};addEventListener('hashchange',()=>setTimeout(vis,0));setTimeout(vis,0)}
 
 /* ================= TÌM KIẾM ================= */
 const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi','ngu-van':'Ngữ văn','hoa-hoc':'KHTN','tro-choi':'Trò chơi','lich-su-dia-li':'Sử – Địa','tieng-anh':'Tiếng Anh','cpp':'C++','ghi-nho':'Ghi nhớ','thu-vien':'Thư viện'};
