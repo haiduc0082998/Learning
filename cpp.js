@@ -306,10 +306,69 @@ while (lo <= hi) {
     else lo = mid + 1;
 }`,
  loi:[['Bắt đầu tìm từ K = 1','Khi K nhỏ hơn quả to nhất, check vẫn “đặt” quả đó vào thùng mới và có thể trả đúng sai. Luôn bắt đầu từ max a[i] (hoặc thêm dòng kiểm tra a[i] > K).'],['Đếm thùng bắt đầu từ 0','Quên thùng đầu tiên → thiếu 1 thùng, ra K nhỏ hơn đáp án.'],['Sắp xếp lại trứng','Đề bắt buộc xếp theo đúng thứ tự trên dây chuyền – không được sort mảng a.'],['Dùng int cho tổng','Tổng tới 10¹² → tràn int. Dùng long long cho tổng, cur, K.'],['Nhầm hướng chặt','Check đúng mà lại cho dau = x + 1 là đang tìm K lớn nhất. Tìm nhỏ nhất: đúng → cuoi = x − 1.'],['Đọc 10⁶ số chậm','Thiếu ios::sync_with_stdio(false); cin.tie(nullptr); thì cin đọc 10⁶ số có thể quá thời gian.']],
- q:[['Với a = [6, 5, 4, 8, 9] và K = 13, cần mấy thùng?','(6, 5) = 11 – thêm 4 thành 15 > 13; (4, 8) = 12 – thêm 9 thành 21 > 13; (9). Cần 3 thùng.'],['Vì sao dau phải bắt đầu từ max a[i] chứ không phải 1?','Thùng nhỏ hơn quả to nhất thì không thể chứa quả đó; ngoài ra hàm check (viết như trên) sẽ đếm sai khi gặp quả to hơn K.'],['Vì sao cận trên là tổng thể tích?','K = tổng thì một thùng chứa hết; M ≥ 1 nên check(tổng) luôn đúng.'],['Bài này và bài Cắt dây điện khác nhau ở hướng chặt thế nào?','Cắt dây tìm x LỚN NHẤT (đúng…đúng sai…sai): đúng → dau = x + 1. Xếp trứng tìm K NHỎ NHẤT (sai…sai đúng…đúng): đúng → cuoi = x − 1.'],['N = 10⁶, a[i] ≤ 10⁶: chặt nhị phân cần khoảng bao nhiêu phép tính?','Tổng ≤ 10¹², log₂(10¹²) ≈ 40 lần check × 10⁶ = 4·10⁷ phép tính.']]}
+ q:[['Với a = [6, 5, 4, 8, 9] và K = 13, cần mấy thùng?','(6, 5) = 11 – thêm 4 thành 15 > 13; (4, 8) = 12 – thêm 9 thành 21 > 13; (9). Cần 3 thùng.'],['Vì sao dau phải bắt đầu từ max a[i] chứ không phải 1?','Thùng nhỏ hơn quả to nhất thì không thể chứa quả đó; ngoài ra hàm check (viết như trên) sẽ đếm sai khi gặp quả to hơn K.'],['Vì sao cận trên là tổng thể tích?','K = tổng thì một thùng chứa hết; M ≥ 1 nên check(tổng) luôn đúng.'],['Bài này và bài Cắt dây điện khác nhau ở hướng chặt thế nào?','Cắt dây tìm x LỚN NHẤT (đúng…đúng sai…sai): đúng → dau = x + 1. Xếp trứng tìm K NHỎ NHẤT (sai…sai đúng…đúng): đúng → cuoi = x − 1.'],['N = 10⁶, a[i] ≤ 10⁶: chặt nhị phân cần khoảng bao nhiêu phép tính?','Tổng ≤ 10¹², log₂(10¹²) ≈ 40 lần check × 10⁶ = 4·10⁷ phép tính.']]},{id:'cpp-cap-chia-het',t:'Đếm cặp có tổng chia hết cho k',tag:'Đếm theo nhóm – tổ hợp',buoi:'Slide trên lớp: “Chia hai nhóm chẵn – lẻ” (subtask k = 2)',
+ navL:{c1:'Cách 1: vét cặp',c2:'Cách 2: chẵn – lẻ (k = 2)',c3:'Mở rộng: k bất kì'},
+ de:['Cho n số nguyên a[1..n] và số k. Đếm số cặp chỉ số (i, j) với i < j sao cho a[i] + a[j] chia hết cho k.','Slide trên lớp giải subtask k = 2 bằng cách chia các số thành hai nhóm chẵn – lẻ.'],
+ io:{input:['Dòng 1: n và k.','Tiếp theo: n số a[i].'],output:'Số cặp thỏa mãn.'},
+ sin:'5 2\n1 2 3 4 5',sout:'4',note1:'Đề bài suy ra từ code trên slide (chưa có ảnh đề gốc) – bạn gửi ảnh đề thì tôi sửa lại cho đúng giới hạn và subtask.',
+ sim:{run:'pair',kL:'k',aL:'Các số a[i] (cách nhau bởi dấu cách hoặc xuống dòng)',K:2,A:'1 2 3 4 5',exL:'Ví dụ k = 3 (1 2 3 4 5 6)',exK:3,exA:'1 2 3 4 5 6',desc:'Nhập k và dãy số: trang đếm bằng cả hai cách (vét từng cặp và đếm theo nhóm) rồi so kết quả, kèm số phép tính.'},
+ vd:{giai:'Chẵn: 2, 4 → 2·1/2 = 1 cặp (2, 4). Lẻ: 1, 3, 5 → 3·2/2 = 3 cặp (1, 3), (1, 5), (3, 5). Tổng 4 cặp.'},
+ c1:{t:'Cách 1: vét mọi cặp',code:`long long dem = 0;
+for (int i = 1; i <= n; i++)
+    for (int j = i + 1; j <= n; j++)      // j bắt đầu từ i + 1: mỗi cặp đếm đúng một lần
+        if ((a[i] + a[j]) % k == 0) dem++;
+cout << dem;`,
+  y:['Hai vòng lặp lồng nhau thử mọi cặp (i, j) với i < j.','<b>j = i + 1</b>: không ghép một số với chính nó và không đếm (i, j), (j, i) hai lần.','<b>Độ phức tạp</b>: khoảng n²/2 cặp. n = 10⁵ → 5·10⁹ phép tính – quá chậm; chỉ dùng khi n nhỏ (vài nghìn).']},
+ c2:{t:'Cách 2: chia hai nhóm chẵn – lẻ (k = 2)',code:`#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n, k;
+    cin >> n >> k;                       // subtask 2: k = 2
+    long long chan = 0, le = 0;
+    for (int i = 1; i <= n; i++) {
+        long long x; cin >> x;
+        if (x % 2 == 0) chan++; else le++;
+    }
+    // chẵn + chẵn, lẻ + lẻ đều chia hết cho 2
+    cout << chan * (chan - 1) / 2 + le * (le - 1) / 2;
+}`,
+  y:['<b>Nhận xét</b>: tổng hai số chia hết cho 2 khi và chỉ khi hai số <i>cùng</i> chẵn hoặc <i>cùng</i> lẻ (chẵn + lẻ = lẻ).','Vì vậy không cần biết từng số là gì – chỉ cần <b>đếm</b> có bao nhiêu số chẵn, bao nhiêu số lẻ.','<b>Số cặp trong một nhóm c phần tử</b> = c·(c − 1)/2: mỗi số ghép với c − 1 số còn lại, chia 2 vì mỗi cặp bị đếm hai lần. Như cô viết trên bảng: nhóm 5 số có 5·(5 − 1)/2 = 10 cặp.','<b>long long</b>: n = 10⁵ thì chan·(chan − 1) có thể tới 10¹⁰ – tràn int.','<b>Độ phức tạp</b>: O(n) – chỉ đọc qua dãy một lần.']},
+ c3:{t:'Mở rộng: k bất kì – đếm theo số dư',code:`vector<long long> cnt(k, 0);             // cnt[r] = số lượng số có a[i] % k == r
+for (int i = 1; i <= n; i++) {
+    long long x; cin >> x;
+    cnt[((x % k) + k) % k]++;              // cộng k rồi % k để số âm cũng ra dư không âm
+}
+long long dem = cnt[0] * (cnt[0] - 1) / 2;                  // dư 0 ghép với dư 0
+for (int r = 1; r < k - r; r++) dem += cnt[r] * cnt[k - r];  // dư r ghép với dư k − r
+if (k % 2 == 0) dem += cnt[k / 2] * (cnt[k / 2] - 1) / 2;   // k chẵn: dư k/2 ghép với nhau
+cout << dem;`,
+  y:['Đây là phần tôi soạn thêm (không có trên slide) để làm được khi k không phải 2.','a[i] + a[j] chia hết cho k ⇔ (a[i] % k) + (a[j] % k) bằng 0 hoặc bằng k.','Nhóm theo số dư: dư r chỉ ghép được với dư k − r. Hai nhóm khác nhau → nhân số lượng cnt[r]·cnt[k − r]; trong cùng một nhóm (dư 0, hoặc dư k/2 khi k chẵn) → c·(c − 1)/2.','Với k = 2 công thức này đúng bằng cách chẵn – lẻ của cô: dư 0 là chẵn, dư 1 = k/2 là lẻ.','<b>Độ phức tạp</b>: O(n + k). Nếu k rất lớn (tới 10⁹) thì dùng map thay cho vector.']},
+ full:`#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; long long k;
+    cin >> n >> k;
+    map<long long, long long> cnt;          // map: dùng được cả khi k rất lớn
+    for (int i = 1; i <= n; i++) {
+        long long x; cin >> x;
+        cnt[((x % k) + k) % k]++;
+    }
+    long long dem = 0;
+    for (auto [r, c] : cnt) {
+        long long r2 = (k - r) % k;          // số dư cần ghép
+        if (r == r2) dem += c * (c - 1) / 2; // cùng nhóm: dư 0 hoặc dư k/2
+        else if (r < r2 && cnt.count(r2)) dem += c * cnt[r2];  // r < r2: mỗi cặp nhóm tính một lần
+    }
+    cout << dem << "\\n";
+}`,
+ loi:[['Tính chan * (chan − 1) bằng int','n = 10⁵ → tích tới 10¹⁰, tràn int. Khai báo chan, le là long long (như slide).'],['Quên chia 2','c·(c − 1) đếm mỗi cặp hai lần (i, j) và (j, i). Phải chia 2.'],['Vòng j bắt đầu từ 1 hoặc từ i','Đếm cả cặp (i, i) và đếm trùng. Vét cặp phải cho j chạy từ i + 1.'],['Số âm % k','Trong C++, −3 % 2 = −1 chứ không phải 1. Nếu dữ liệu có số âm, dùng ((x % k) + k) % k; riêng k = 2 thì kiểm tra x % 2 == 0 vẫn đúng.'],['Quên nhóm dư k/2','k chẵn: các số dư k/2 ghép được với nhau (ví dụ k = 4: 2 + 6 = 8). Phải tính riêng c·(c − 1)/2.'],['Đếm cặp dư r và k − r hai lần','Duyệt r từ 1 đến khi r < k − r để mỗi cặp nhóm chỉ cộng một lần.']],
+ q:[['Dãy 2, 4, 6, 1, 3 với k = 2 có bao nhiêu cặp?','Chẵn 3 số → 3·2/2 = 3; lẻ 2 số → 2·1/2 = 1. Tổng 4 cặp.'],['Vì sao tổng một số chẵn và một số lẻ không chia hết cho 2?','Chẵn + lẻ luôn là số lẻ.'],['Nhóm có 5 số thì có bao nhiêu cặp? Giải thích công thức.','5·(5 − 1)/2 = 10: mỗi số ghép với 4 số còn lại được 5·4 = 20, nhưng mỗi cặp bị đếm hai lần nên chia 2.'],['Với k = 3, số dư 1 ghép với số dư nào?','Dư 2 (1 + 2 = 3). Dư 0 ghép với dư 0.'],['n = 10⁵: cách vét và cách đếm nhóm cần khoảng bao nhiêu phép tính?','Vét: n²/2 ≈ 5·10⁹ (quá chậm). Đếm nhóm: khoảng 10⁵ (rất nhanh).']]}
+
 ];
-C.flash=[['Chặt nhị phân theo kết quả','Đoán đáp án x, viết hàm check(x) kiểm tra x có đạt không; nếu check đơn điệu thì chặt nhị phân trên x: O(n·log R).'],['Điều kiện để chặt nhị phân','Kết quả check đơn điệu: đúng…đúng sai…sai (hoặc sai…sai đúng…đúng).'],['Vét tuần tự','Thử lần lượt mọi x từ 1 đến R: dễ viết, O(n·R), chỉ dùng khi R nhỏ.'],['Cận trên R (bài cắt đoạn)','R = min(max a[i], tổng / K).'],['mid an toàn','mid = lo + (hi − lo) / 2 – không tràn số.'],['Tìm x lớn nhất','check(mid) đúng → res = mid, lo = mid + 1; sai → hi = mid − 1.'],['Tìm x nhỏ nhất','check(mid) đúng → res = mid, hi = mid − 1; sai → lo = mid + 1.'],['long long','Số nguyên 64 bit, tới khoảng 9,2·10¹⁸; int chỉ tới khoảng 2,1·10⁹.'],['Ước lượng thời gian','Máy chấm chạy khoảng 10⁸ phép tính mỗi giây.'],['Chia dãy thành M đoạn liên tiếp (Xếp trứng)','Chặt nhị phân K trong [max a[i], tổng]; check xếp tham lam theo thứ tự, đếm số thùng ≤ M.'],['Đơn điệu tăng / giảm','Tìm lớn nhất: đúng…đúng sai…sai (Cắt dây). Tìm nhỏ nhất: sai…sai đúng…đúng (Xếp trứng).']];
-(window.GHI_NHO=window.GHI_NHO||[]).push({mon:'C++',nhom:'Chặt nhị phân theo kết quả',the:C.flash});
+C.flash=[['Chặt nhị phân theo kết quả','Đoán đáp án x, viết hàm check(x) kiểm tra x có đạt không; nếu check đơn điệu thì chặt nhị phân trên x: O(n·log R).'],['Điều kiện để chặt nhị phân','Kết quả check đơn điệu: đúng…đúng sai…sai (hoặc sai…sai đúng…đúng).'],['Vét tuần tự','Thử lần lượt mọi x từ 1 đến R: dễ viết, O(n·R), chỉ dùng khi R nhỏ.'],['Cận trên R (bài cắt đoạn)','R = min(max a[i], tổng / K).'],['mid an toàn','mid = lo + (hi − lo) / 2 – không tràn số.'],['Tìm x lớn nhất','check(mid) đúng → res = mid, lo = mid + 1; sai → hi = mid − 1.'],['Tìm x nhỏ nhất','check(mid) đúng → res = mid, hi = mid − 1; sai → lo = mid + 1.'],['long long','Số nguyên 64 bit, tới khoảng 9,2·10¹⁸; int chỉ tới khoảng 2,1·10⁹.'],['Ước lượng thời gian','Máy chấm chạy khoảng 10⁸ phép tính mỗi giây.'],['Chia dãy thành M đoạn liên tiếp (Xếp trứng)','Chặt nhị phân K trong [max a[i], tổng]; check xếp tham lam theo thứ tự, đếm số thùng ≤ M.'],['Số cặp trong nhóm c phần tử','c·(c − 1)/2 – ví dụ 5 số có 5·4/2 = 10 cặp.'],['Tổng chia hết cho 2','Chẵn + chẵn hoặc lẻ + lẻ. Đáp án = chẵn·(chẵn − 1)/2 + lẻ·(lẻ − 1)/2.'],['Tổng chia hết cho k','Đếm theo số dư: dư r ghép với dư k − r; dư 0 (và dư k/2 nếu k chẵn) ghép trong nhóm.'],['Đơn điệu tăng / giảm','Tìm lớn nhất: đúng…đúng sai…sai (Cắt dây). Tìm nhỏ nhất: sai…sai đúng…đúng (Xếp trứng).']];
+(window.GHI_NHO=window.GHI_NHO||[]).push({mon:'C++',nhom:'Chặt nhị phân, đếm cặp',the:C.flash});
 window.CPP_N=C.bai.length;
 
 /* ---------- hiển thị ---------- */
@@ -349,18 +408,19 @@ view.innerHTML=`<div class="vh"><h1>C++ · Lập trình thi đấu</h1><p>Mỗi 
 <section class="cppsec"><h2>Bài trên lớp <small>${C.bai.length}</small></h2><div class="cppcards">${C.bai.map((b,i)=>`<a class="cppcard s" href="#${b.id}" data-cat="C++"><div class="k">Bài ${i+1} · ${esc(b.tag)}</div><h3>${esc(b.t)}</h3><small>${esc(b.buoi)}</small></a>`).join('')}</div></section>
 <div class="mineslot"></div>`;
 
-function page(b,bi){const id=b.id;const nav=[['de','Đề bài'],['c1','Cách 1: vét'],['c2','Cách 2: chặt nhị phân'],['ban','Code của bạn'],['sim','Chạy thử'],['full','Code mẫu'],['loi','Lỗi hay gặp'],['q','Tự kiểm tra']];
+function page(b,bi){const id=b.id;const L=b.navL||{};const nav=[['de','Đề bài'],['c1',L.c1||'Cách 1: vét'],['c2',L.c2||'Cách 2: chặt nhị phân'],['c3',L.c3],['ban','Code của bạn'],['sim','Chạy thử'],['full','Code mẫu'],['loi','Lỗi hay gặp'],['q','Tự kiểm tra']].filter(([k])=>k==='de'||k==='sim'||b[k]||(k==='full'&&b.full));
  return`<div class="view s detail cppv" id="${id}" data-tab="cpp" data-cat="C++ · ${esc(b.tag)}"><a class="back" href="#cpp">← C++</a>
 <div class="dh"><div class="eyebrow">C++ · Bài ${bi+1} · ${esc(b.tag)}</div><h1>${esc(b.t)}</h1><div class="tags">${esc(b.buoi)}</div></div>
 <nav class="nvnav">${nav.map(([k,t],i)=>`<a href="#${id}-${k}"><b>${i+1}</b>${t}</a>`).join('')}</nav>
 <section class="cppsec s" id="${id}-de" data-cat="C++ · ${esc(b.tag)}"><h2>Đề bài</h2><div class="cppde">${b.de.map(x=>`<p>${esc(x)}</p>`).join('')}
 <p><b>Input</b></p><ul>${b.io.input.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Output:</b> ${esc(b.io.output)}</p>
 <div class="cppio"><div><b>Sample input</b><pre>${esc(b.sin)}</pre></div><div><b>Sample output</b><pre>${esc(b.sout)}</pre></div></div>
-<p><b>Giải thích:</b> ${esc(b.vd.giai)}</p><p><b>Ràng buộc</b></p><ul>${b.io.sub.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<p><b>Giải thích:</b> ${esc(b.vd.giai)}</p>${b.io.sub?`<p><b>Ràng buộc</b></p><ul>${b.io.sub.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
 <p class="note">${esc(b.note1)}</p></section>
 <section class="cppsec s" id="${id}-c1" data-cat="C++ · Vét tuần tự"><h2>${esc(b.c1.t)}</h2>${code(b.c1.code,id+'-code-1')}<ul>${b.c1.y.map(x=>`<li>${x}</li>`).join('')}</ul></section>
 <section class="cppsec s" id="${id}-c2" data-cat="C++ · Chặt nhị phân"><h2>${esc(b.c2.t)}</h2>${code(b.c2.code,id+'-code-2')}<ul>${b.c2.y.map(x=>`<li>${x}</li>`).join('')}</ul>${b.mau?`<h3>${esc(b.mauT)}</h3>${code(b.mau,id+'-code-mau')}`:''}</section>
-<section class="cppsec s" id="${id}-ban" data-cat="C++ · Code của bạn"><h2>Code của bạn</h2>${b.ban2?'<h3>Cách 2 của bạn: chặt nhị phân</h3>':''}${code(b.ban,id+'-code-ban')}<h3>Nhận xét</h3><div class="cpploi">${b.banNX.map(([t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</div>${b.ban2?`<h3>${esc(b.ban2.t)}</h3>${code(b.ban2.code,id+'-code-ban2')}<h3>Nhận xét</h3><div class="cpploi">${b.ban2.nx.map(([t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</div>`:''}</section>
+${b.c3?`<section class="cppsec s" id="${id}-c3" data-cat="C++ · ${esc(b.tag)}"><h2>${esc(b.c3.t)}</h2>${code(b.c3.code,id+'-code-3')}<ul>${b.c3.y.map(x=>`<li>${x}</li>`).join('')}</ul></section>`:''}
+${b.ban?`<section class="cppsec s" id="${id}-ban" data-cat="C++ · Code của bạn"><h2>Code của bạn</h2>${b.ban2?'<h3>Cách 2 của bạn: chặt nhị phân</h3>':''}${code(b.ban,id+'-code-ban')}<h3>Nhận xét</h3><div class="cpploi">${b.banNX.map(([t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</div>${b.ban2?`<h3>${esc(b.ban2.t)}</h3>${code(b.ban2.code,id+'-code-ban2')}<h3>Nhận xét</h3><div class="cpploi">${b.ban2.nx.map(([t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</div>`:''}</section>`:''}
 <section class="cppsec cppsim" id="${id}-sim"><h2>Chạy thử</h2><p class="note">${esc(b.sim.desc)}</p>
 <label>${esc(b.sim.kL)}<input id="${id}-K" type="number" min="1" value="${b.sim.K}"></label><label>${esc(b.sim.aL)}<input id="${id}-A" class="wide" value="${esc(b.sim.A)}"></label>
 <div><button type="button" class="btn sm" id="${id}-go" data-sim="${id}">Chạy</button> <button type="button" class="btn sm ghost" id="${id}-ex" data-simex="${id}">${esc(b.sim.exL)}</button></div><div id="${id}-out"></div></section>
@@ -399,8 +459,17 @@ function run2(M,a){const n=a.length;if(!n||!(M>=1))return'<p class="note">Cần 
  <b>Cách 2</b> (chặt nhị phân): ${steps.length} lần check × ${n} = <b>${ops2.toLocaleString('vi')}</b> phép cộng.</div>
  <p><b>K = ${res}</b> (${bins(a,res).length} thùng): <span class="eggs">${show(res)}</span></p>${res>mx?`<p><b>K = ${res-1}</b> (${bins(a,res-1).length} thùng – ${bins(a,res-1).length>M?'không đủ':'đủ'}): <span class="eggs">${show(res-1)}</span></p>`:''}${strip}
  <h3>Các bước chặt nhị phân</h3><div class="scroll"><table class="cpptbl"><thead><tr><th>Bước</th><th>dau</th><th>cuoi</th><th>x</th><th>số thùng</th><th>check</th></tr></thead><tbody>${steps.map((s,i)=>`<tr class="${s[4]?'y':'n'}"><td>${i+1}</td><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]?'đúng → cuoi = x − 1':'sai → dau = x + 1'}</td></tr>`).join('')}</tbody></table></div>`}
-const RUN={cut:run,egg:run2};
-const nums=id=>(document.getElementById(id+'-A').value.match(/\d+/g)||[]).slice(0,2000).map(Number).filter(x=>x>0&&x<=1e12);
+/* ---------- chạy thử bài 3: đếm cặp chia hết cho k ---------- */
+function run3(k,a){const n=a.length;if(!n||!(k>=1))return'<p class="note">Cần ít nhất một số và k ≥ 1.</p>';
+ let brute=null,ops1=0;if(n<=3000){brute=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){ops1++;if((a[i]+a[j])%k===0)brute++}}
+ const cnt=new Map();for(const x of a){const r=((x%k)+k)%k;cnt.set(r,(cnt.get(r)||0)+1)}
+ let dem=0;const rows=[];for(const [r,c] of [...cnt].sort((x,y)=>x[0]-y[0])){const r2=(k-r)%k;if(r===r2){const v=c*(c-1)/2;dem+=v;rows.push([`dư ${r} với dư ${r}`,`${c}·(${c} − 1)/2`,v])}else if(r<r2&&cnt.has(r2)){const v=c*cnt.get(r2);dem+=v;rows.push([`dư ${r} với dư ${r2}`,`${c}·${cnt.get(r2)}`,v])}}
+ const mem=r=>a.filter(x=>((x%k)+k)%k===r);
+ const grp=[...cnt].sort((x,y)=>x[0]-y[0]).map(([r])=>{const M=mem(r);return`<span class="egg">dư ${r}${k===2?(r?' (lẻ)':' (chẵn)'):''}: ${M.slice(0,30).join(', ')}${M.length>30?', …':''}</span>`}).join('');
+ return`<div class="cppres"><b>Số cặp: ${dem}</b><br><b>Cách 1</b> (vét cặp): ${brute===null?`n = ${n} → khoảng ${(n*(n-1)/2).toExponential(1)} cặp – trang không chạy.`:`${ops1.toLocaleString('vi')} cặp phải thử, ra ${brute}${brute===dem?' ✓ khớp':' ✗ lệch'}.`}<br><b>Cách 2</b> (đếm theo nhóm số dư): đọc ${n} số một lần + ${rows.length} phép tính công thức.</div>
+ <p><b>Các nhóm:</b> <span class="eggs">${grp}</span></p><div class="scroll"><table class="cpptbl"><thead><tr><th>Ghép</th><th>Công thức</th><th>Số cặp</th></tr></thead><tbody>${rows.map(r=>`<tr><td style="text-align:left">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}<tr><td style="text-align:left"><b>Tổng</b></td><td></td><td><b>${dem}</b></td></tr></tbody></table></div>`}
+const RUN={cut:run,egg:run2,pair:run3};window.CPP_run3=run3;
+const nums=id=>{const b=C.bai.find(x=>x.id===id),P=b.sim.run==='pair';return(document.getElementById(id+'-A').value.match(P?/-?\d+/g:/\d+/g)||[]).slice(0,P?100000:2000).map(Number).filter(x=>P?Math.abs(x)<=1e12:x>0&&x<=1e12)};
 const go=id=>{const b=C.bai.find(x=>x.id===id);document.getElementById(id+'-out').innerHTML=RUN[b.sim.run](Math.floor(+document.getElementById(id+'-K').value),nums(id))};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-sim]');if(g)return go(g.dataset.sim);const x=e.target.closest('[data-simex]');if(x){const b=C.bai.find(y=>y.id===x.dataset.simex);document.getElementById(b.id+'-K').value=b.sim.exK;document.getElementById(b.id+'-A').value=b.sim.exA;go(b.id)}});
 window.CPP_run=run;window.CPP_run2=run2;window.CPP_bins=bins;
