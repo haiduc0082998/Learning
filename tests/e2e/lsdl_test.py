@@ -23,7 +23,7 @@ with sync_playwright() as p:
     c=pg.inner_text('#ld-grdp-c');ok('4,8 lần' in c and '1049,9' in c and '12,2 điểm %' in c,'nhận xét: '+c[:150].replace('\n',' '))
     ok(pg.locator('#ld-grdp-b svg.ldpies path').count()==8,'pie paths')
     pg.locator('#ld-p4-3').screenshot(path=os.path.join(OUT,'grdp.png'))
-    pg.fill('#q','Ga-ga-rin');pg.wait_for_timeout(600);ok('Ga-ga-rin' in pg.inner_text('#res'),'global search finds')
+    pg.click('#q');pg.fill('#cmdq','Ga-ga-rin');pg.wait_for_timeout(600);ok('Ga-ga-rin' in pg.inner_text('#cmdl'),'global search finds (bảng lệnh)');pg.keyboard.press('Escape')
     pg.goto('http://localhost:8765/index.html#ld-p1-10');pg.wait_for_timeout(500);ok(pg.is_visible('#ld-p1-10 .an'),'deep link opens')
     pg.goto('http://localhost:8765/index.html#ghi-nho');pg.wait_for_timeout(400);ok('Sử – Địa' in pg.inner_text('#ghi-nho'),'flashcards subject')
     pg.set_viewport_size({'width':390,'height':844})

@@ -65,6 +65,8 @@ Theo `TECHNICAL_ARCHITECTURE_SPEC.md`. Web vẫn là trang tĩnh, **không cần
 | `core/backup.js` + `vendor/jszip.min.js` | Xuất `.l2backup` (ZIP, kiểm hash từng tệp) và nhập: kiểm tra toàn bộ trong bộ nhớ trước, ghi bằng một giao dịch, chế độ Gộp / Thay thế (cần xác nhận) |
 | `core/ocr.js` | Quy trình OCR có trạng thái (kho `jobs`, schema v2), Tesseract.js tải khi cần, phát hiện việc bị gián đoạn, sửa tay giữ bản máy đọc |
 | `ui/library.js` | Tab **Thư viện**: tài liệu, lịch sử phiên bản, đính kèm/dán ảnh, OCR, thùng rác, ghi chú mồ côi, sao lưu & bộ nhớ |
+| `core/search.js` | **Phase 3** – SearchService: chuẩn hóa tiếng Việt tự viết (giữ độ dài để tô sáng đúng), khớp theo đầu âm tiết, xếp hạng tiêu đề > thẻ > nội dung, cụm từ, ghép từ (“vi et” ↔ “Viète”), sửa lỗi gõ bằng Damerau–Levenshtein trên vốn từ tiêu đề/thẻ. Đã đo ~700 mục / 500 KB: quét < 1 ms nên không dùng thư viện chỉ mục |
+| `ui/palette.js` | Bảng lệnh: `/` hoặc Ctrl/⌘+K (không bắt `/` khi đang gõ trong input, textarea, select, contenteditable), ↑↓ Enter Esc, khung xem trước, lọc (nội dung / thư viện / lệnh), tìm cả tài liệu, ghi chú, chữ OCR; “Xem tất cả kết quả” dùng chung SearchService |
 | `ui/photos.js` | “Ảnh của bạn” theo bài đọc/ghi IndexedDB (ảnh gốc, không Base64); xóa → thùng rác |
 
 Từ Phase 2: ảnh theo bài và Thư viện đọc/ghi IndexedDB. Ghi chú, bài làm vẫn ghi localStorage và được đồng bộ sang IndexedDB. OCR cần mạng (tải Tesseract.js từ jsDelivr) nên không chạy trong trình xem Claude.
