@@ -15,6 +15,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 /* ---------- hành động ---------- */
 const ACT=[['dot','🔥','Đốt'],['dun','♨️','Đun nóng'],['lanh','🧊','Làm lạnh'],['nuoc','💧','Thả vào nước'],['nem','🤾','Ném / đập'],['quy','🟣','Quỳ tím'],['axit','🧪','Nhỏ HCl'],['co2','🫧','Sục CO₂'],['dien','⚡','Điện phân'],['dan','💡','Thử dẫn điện'],['cham','🧲','Nam châm']];
 
+const SBT=[['tay','✋','Cầm / ném'],['dot','🔥','Đốt'],['dun','♨️','Đun'],['lanh','🧊','Làm lạnh'],['as','☀️','Chiếu sáng'],['dien','⚡','Điện phân'],['cham','🧲','Nam châm'],['quy','🟣','Quỳ tím'],['xoa','🧹','Xóa']];
 /* ---------- dữ liệu soạn sẵn: id → {st, a:{hành động:[hiệu ứng, lời, phương trình?]}} ----------
    hiệu ứng: fire boom splash bubble steam frost spark glow float sink shatter dissolve color:#hex none magnet melt */
 const D={
@@ -211,18 +212,38 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .snout{border-radius:14px;padding:12px 14px;border:1px solid var(--line);min-height:48px}.snout .eqbal{font-size:17px}
 .snpred{font-size:12px;padding:1px 8px;border-radius:99px;background:#e8b74033;color:var(--accInk);margin-left:6px}
 .snlog{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--mut);max-height:200px;overflow:auto}
+.snmode{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+.sbtools{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.sbx{position:relative;height:440px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,light-dark(#eaf3ff,#122033),light-dark(#f7fbff,#0f1a14));touch-action:none;user-select:none}
+@media(max-width:600px){.sbx{height:380px}}
+.sbx .pool{position:absolute;right:0;bottom:0;width:38%;height:26%;background:linear-gradient(#5ab4ff88,#1f6fd8aa);border-top:2px solid #5ab4ff}
+.sbx .pool span{position:absolute;right:8px;top:4px;font-size:12px;color:#fff;opacity:.85}
+.sbx .sbempty{position:absolute;left:0;right:0;top:40%;text-align:center}
+.bd{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 13px/1.1 system-ui;text-shadow:0 1px 2px #000a;box-shadow:inset -4px -6px 10px #0005;cursor:grab;will-change:transform;text-align:center}
+.bd small{display:block;font:600 9px system-ui;opacity:.9;max-width:64px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bd.k{opacity:.8;box-shadow:0 0 18px 6px currentColor}.bd.l{border-radius:50% 50% 46% 46%/58% 58% 42% 42%}.bd.hot{outline:3px solid #ff6a00;outline-offset:2px}
+.bd.cold{outline:3px solid #8fd3ff;outline-offset:2px}
+.sbfx{position:absolute;pointer-events:none;font-size:24px;animation:fxu 1.2s ease-out forwards;transform:translate(-50%,0)}
+.sbboom{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(#fff,#ffd23f 40%,#ff6a00 70%,#0000 72%);animation:boom .9s ease-out forwards;pointer-events:none}
+.mch .src{font-size:10px;padding:0 6px;border-radius:99px;background:var(--tint);color:var(--mut)}
 .sninfo{padding:10px 12px;border-radius:12px;background:#c0392b14;border:1px solid #c0392b44;font-size:14px;margin:8px 0}
 </style>`);
 const KW=['nước','không khí','muối ăn','nước muối','đường','giấm','cồn','xăng','gas','đá vôi','vôi sống','nước vôi trong','baking soda','thuốc tím','kim loại','axit','bazơ','khí độc','khí hiếm','nhựa','thuốc nổ'];
 $('#tc-panels').insertAdjacentHTML('beforeend',`<div class="s" id="khtn-san" data-cat="KHTN · Trò chơi">
 <div class="dh"><div class="eyebrow">Trò chơi · thí nghiệm tự do</div><h1>Sân thử nghiệm</h1>
 <p class="note" style="margin-top:6px">Chọn một chất – từ kho đã khám phá hoặc gõ từ khóa đời thường – rồi thử đủ trò: đốt, đun, ném, thả vào nước, nhỏ quỳ tím… Hiện tượng của chất quen thuộc theo SGK; chất lạ chỉ có <b>dự đoán theo loại chất</b> và được ghi rõ. Mọi phương trình đều được kiểm tra cân bằng tự động. <b>Chỉ là mô phỏng – đừng làm thử ở nhà.</b></p></div>
-<div class="sn"><section><h3>Chọn chất</h3>
+<div class="snmode" role="group" aria-label="Chế độ"><button type="button" class="chip on" data-mode="one">🔬 Thí nghiệm từng chất</button><button type="button" class="chip" data-mode="sbx">🧪 Sandbox – thả nhiều chất</button></div>
+<div class="sn"><section><h3>Chọn chất <span class="note" id="snhint"></span></h3>
 <div class="balin"><input id="snq" type="search" placeholder="Gõ: nước, không khí, xăng, sắt, H2SO4…" autocomplete="off" aria-label="Tìm chất để thử nghiệm"></div>
 <div class="snkw">${KW.map(k=>`<button type="button" data-kw="${k}"${k==='thuốc nổ'?' class="hz"':''}>${k}</button>`).join('')}</div>
 <div id="sninfo"></div><div class="snres" id="snres"></div>
 <h3 style="margin-top:14px">Chất của tôi</h3><div class="snres" id="snmine"></div></section>
-<section><h3 id="snname">Sân thí nghiệm</h3>
+<section class="sbx-wrap" hidden><h3>Sandbox <span class="note">– kéo thả, ném, cho các chất va vào nhau</span></h3>
+<div class="sbtools" role="group" aria-label="Công cụ sandbox">${SBT.map(([k,e,t],i)=>`<button type="button" class="chip${i?'':' on'}" data-sbt="${k}">${e} ${t}</button>`).join('')}</div>
+<div class="sbx" id="sbx"><div class="pool"><span>nước</span></div><p class="sbempty note">Bấm một chất bên trái để thả vào đây.</p></div>
+<div class="snout" id="sbout" aria-live="polite"><span class="note">Mẹo: dùng ✋ kéo rồi vung tay để ném; thả chất vào bể nước; cho hai chất chạm nhau để xem có phản ứng không; dùng 🔥 bấm vào chất để đun nóng rồi cho chạm chất khác.</span></div>
+<div class="kbtns" style="display:flex;gap:8px;margin-top:8px"><button class="btn sm ghost" type="button" id="sbclr">Dọn sạch</button></div></section>
+<section class="one-wrap"><h3 id="snname">Sân thí nghiệm</h3>
 <div class="stage" id="snstage"><div class="water"></div><div class="sobj st-q" id="snobj" style="background:#8a8f98">?<small>chọn chất</small></div><div class="fx" id="snfx"></div></div>
 <div class="snacts">${ACT.map(([k,e,t])=>`<button type="button" data-sa="${k}" disabled>${e} ${t}</button>`).join('')}</div>
 <div class="snout" id="snout" aria-live="polite"><span class="note">Chọn một chất bên trái để bắt đầu.</span></div>
@@ -230,7 +251,7 @@ $('#tc-panels').insertAdjacentHTML('beforeend',`<div class="s" id="khtn-san" dat
 
 let cur=null,log=[];
 function mixRec(id){const m=MIX[id];return{id,name:m.name,name_vi:m.name,formula:null,formula_display:m.f,entity_type:'mixture',classification:['mixture'],identifiers:{},properties:{},educational:{description:m.d},_a:null,_src:'local',_mix:m}}
-const chip=r=>`<button type="button" class="mch${hazard(r)?' hz':''}" data-sp="${esc(r.id)}">${r._a?atomsBalls(r._a):'🌫️'}<b>${r._mix?esc(r._mix.f):fDisp(r)}</b><small>${esc(r.name_vi||r.name)}</small></button>`;
+const chip=(r,src)=>`<button type="button" class="mch${hazard(r)?' hz':''}" data-sp="${esc(r.id)}">${r._a?atomsBalls(r._a):'🌫️'}<b>${r._mix?esc(r._mix.f):fDisp(r)}</b><small>${esc(r.name_vi||r.name)}</small>${src?`<span class="src">${src}</span>`:''}</button>`;
 const usable=r=>r&&!blocked(r);
 function search(q){q=q.trim();$('#sninfo').innerHTML='';if(!q){$('#snres').innerHTML='';return}
  const al=H.aliasIds(q);
@@ -243,9 +264,10 @@ async function showExpl(){const lab=H.isLab();const all=[...(await H.savedList()
  const seen=new Set(),L=all.filter(r=>!seen.has(r.id)&&seen.add(r.id));
  $('#sninfo').innerHTML=`<div class="sninfo"><b>Thuốc nổ</b> là chất hoặc hỗn hợp có thể phân hủy cực nhanh, giải phóng rất nhiều khí nóng và năng lượng trong chớp mắt. Chúng chỉ được sản xuất, vận chuyển và sử dụng bởi đơn vị được cấp phép (khai thác mỏ, xây dựng, quân sự). Trang chỉ cho <b>xem hiệu ứng nổ mô phỏng</b>, không có cách điều chế hay sử dụng.${lab?'':'<br>➜ Bật <b>Chế độ thử nghiệm</b> trong Kho hóa chất hoặc Ghép phân tử để dùng chất nổ ở đây.'}${lab&&!L.length?'<br>➜ Chưa có chất nổ nào trong kho. Tra ví dụ “TNT” trong <a href="#kho-hoa-chat">Kho hóa chất</a> (cần mạng) và bấm Lưu vào kho.':''}</div>`;
  $('#snres').innerHTML=lab?L.map(chip).join(''):''}
-async function drawMine(){const L=(await H.savedList()).filter(usable);$('#snmine').innerHTML=L.length?L.map(chip).join(''):'<p class="note">Chưa có – khám phá chất ở <a href="#khtn-craft">Ghép phân tử</a> hoặc lưu từ <a href="#kho-hoa-chat">Kho hóa chất</a>.</p>'}
+async function drawMine(){const L=await mineList();$('#snmine').innerHTML=L.length?L.map(r=>chip(r,r._from)).join(''):'<p class="note">Chưa có – khám phá chất ở <a href="#khtn-craft">Ghép phân tử</a> hoặc lưu từ <a href="#kho-hoa-chat">Kho hóa chất</a>.</p>'}
 function colorOf(r){if(r._mix)return'#7aa7d9';const a=r._a||{};const ks=Object.keys(a).filter(k=>k!=='H');const k=ks.sort((x,y)=>a[y]-a[x])[0]||'H';return MAU[k]||'#8a8f98'}
-async function pick(id){let r=MIX[id]?mixRec(id):byId.get(id);if(!r)r=await H.findById(id).catch(()=>null);if(!usable(r))return;cur=r;
+async function getRec(id){if(MIX[id])return mixRec(id);if(byId.has(id))return byId.get(id);if(FREC.has(id))return FREC.get(id);return await H.findById(id).catch(()=>null)}
+async function pick(id){let r=await getRec(id);if(!usable(r))return;cur=r;
  const st=stateOf(r),o=$('#snobj');o.className='sobj st-'+(st==='?'?'q':st);o.style.background=colorOf(r);o.style.color=colorOf(r);o.innerHTML=`<span style="color:#fff">${r._mix?esc(r._mix.f):fDisp(r)}<small>${{r:'rắn',l:'lỏng',k:'khí','?':'chưa rõ thể'}[st]}</small></span>`;
  $('#snname').innerHTML=esc(r.name_vi||r.name)+(hazard(r)?' <span class="snpred" style="background:#c0392b26;color:light-dark(#9b2c1f,#ffb1a6)">⚠ chất nổ</span>':'');$('#snstage').classList.remove('wet');
  $$('[data-sa]').forEach(b=>b.disabled=false);
@@ -268,10 +290,115 @@ function doAct(act){if(!cur)return;const [fx,txt,eq,pred]=result(cur,act);play(f
 let tq=0;
 $('#snq').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(()=>search($('#snq').value),160)});
 $('#khtn-san').addEventListener('click',e=>{const k=e.target.closest('[data-kw]');if(k){$('#snq').value=k.dataset.kw;search(k.dataset.kw);return}
- const p=e.target.closest('[data-sp]');if(p){pick(p.dataset.sp);return}
+ const md=e.target.closest('[data-mode]');if(md){MODE=md.dataset.mode;$$('#khtn-san [data-mode]').forEach(x=>x.classList.toggle('on',x===md));$('#khtn-san .sbx-wrap').hidden=MODE!=='sbx';$('#khtn-san .one-wrap').hidden=MODE==='sbx';$('#snhint').textContent=MODE==='sbx'?'(bấm để thả vào sandbox)':'';if(MODE==='sbx')start();return}
+ const p=e.target.closest('[data-sp]');if(p){if(MODE==='sbx')getRec(p.dataset.sp).then(r=>r&&spawn(r));else pick(p.dataset.sp);return}
  const a=e.target.closest('[data-sa]');if(a&&!a.disabled)doAct(a.dataset.sa)});
 addEventListener('hashchange',()=>{if(location.hash==='#khtn-san')drawMine()});
 document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('labck')){drawMine();if($('#snq').value)search($('#snq').value)}});
+/* ================= CHẤT CỦA TÔI: gộp kho + Phòng thí nghiệm ảo ================= */
+let MODE='one';
+const G=window.GAME_HOA;
+const bySig=new Map();for(const r of LOCAL){if(r._sig&&!bySig.has(r._sig))bySig.set(r._sig,r)}
+for(const id of ['local:hydrochloric-acid','local:glucose','local:ethanol']){const r=byId.get(id);if(r)bySig.set(r._sig,r)}
+const FREC=new Map();
+function recOfFormula(f,nm){const a=parseF(f);if(!a)return null;const sg=H.sig(a);const r=bySig.get(sg);if(r)return r;const id='f:'+H.hill(a);if(FREC.has(id))return FREC.get(id);
+ const o={id,name:nm||H.hill(a),name_vi:nm||null,formula:H.hill(a),entity_type:'molecule',classification:[],identifiers:{},properties:{molecular_weight:mass(a)},educational:{},_a:a,_sig:sg,_src:'local'};FREC.set(id,o);return o}
+const GK={},GSIG={};if(G)for(const k in G.chat){const a=parseF(G.chat[k][2]);if(!a)continue;GSIG[k]=H.sig(a);if(!G.nguyento.includes(k))GK[k]=recOfFormula(G.chat[k][2],G.chat[k][1])}
+function keysOf(r){if(!G||!r||!r._sig)return[];const out=Object.keys(GSIG).filter(k=>GSIG[k]===r._sig&&!G.nguyento.includes(k));const ks=Object.keys(r._a||{});
+ if(ks.length===1){out.push(ks[0]);if(ks[0]==='Na')out.push('Nacut')}return out}
+async function mineList(){const L=(await H.savedList()).filter(usable).map(r=>Object.assign(r,{_from:r.discovered?'Ghép':'Kho'}));let f=[];try{f=(JSON.parse(localStorage.getItem('tlht-game')||'{}').found)||[]}catch(e){}
+ for(const k of f){const r=GK[k]||(k==='Nacut'?byId.get('local:sodium'):null);if(r&&!L.some(x=>x.id===r.id))L.push(Object.assign(Object.create(r),{_from:'Phòng TN ảo'}))}
+ return L}
+
+/* ================= SANDBOX ================= */
+const box=$('#sbx');const SB={b:[],raf:0,tool:'tay',drag:null,pairs:new Map()};let uid=0;
+const now=()=>performance.now();
+const dims=()=>({w:box.clientWidth,h:box.clientHeight});
+const poolR=()=>{const {w,h}=dims();return{x:w*.62,y:h*.74}};
+const sbmsg=(h)=>{const o=$('#sbout');o.innerHTML=h+(o.dataset.hist?`<ol class="snlog" style="margin-top:8px">${o.dataset.hist}</ol>`:'');};
+const sblog=(t)=>{const o=$('#sbout');const L=(o.dataset.hist||'').split('</li>').filter(Boolean).slice(0,5);o.dataset.hist=`<li>${t}</li>`+L.map(x=>x+'</li>').join('')};
+const nm=r=>r._mix?r._mix.f:(r.formula_display||(r.formula||'').replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d])||r.name);
+function spawn(rec,x,y,vx=0,vy=0){if(!usable(rec))return null;if(SB.b.length>=24)kill(SB.b[0]);const st=stateOf(rec);const n=rec._a?Object.values(rec._a).reduce((a,b)=>a+b,0):4;const r=Math.round(Math.max(22,Math.min(38,17+Math.sqrt(n)*4.5)));
+ const el=document.createElement('div');el.className='bd '+(st==='?'?'r':st);const c=colorOf(rec);el.style.cssText=`width:${2*r}px;height:${2*r}px;background:${c};color:${c}`;
+ el.innerHTML=`<span style="color:#fff">${rec._mix?esc(rec._mix.f):fDisp(rec)}<small>${esc(rec.name_vi||rec.name)}</small></span>`;const {w}=dims();
+ const b={id:++uid,rec,st,r,el,x:x??(w*.15+Math.random()*w*.4),y:y??r+4,vx:vx||(Math.random()-.5)*80,vy,hot:0,cold:0,lit:0,wet:false,thrown:false,floaty:st==='k'};
+ el.dataset.b=b.id;box.appendChild(el);SB.b.push(b);box.querySelector('.sbempty')?.remove();start();return b}
+let tDisc=0;async function disc(r){if(!r||!byId.has(r.id)||blocked(r))return;if(await H.IDB.get('saved',r.id))return;await H.save(r,{discovered:true,recipe:'Sandbox'});clearTimeout(tDisc);tDisc=setTimeout(drawMine,300)}
+const spawnP=(r,...a)=>{disc(r);return spawn(r,...a)};
+function kill(b){b.el.remove();SB.b=SB.b.filter(x=>x!==b)}
+const isLight=b=>{const M=(b.rec.properties&&b.rec.properties.molecular_weight)||mass(b.rec._a||{})||29;return M<29};
+function burst(x,y,fx){let col=null;if(fx&&fx.startsWith('color:')){col=fx.slice(6);fx='glow'}
+ if(fx==='boom'){const e=document.createElement('div');e.className='sbboom';e.style.left=x+'px';e.style.top=y+'px';box.appendChild(e);setTimeout(()=>e.remove(),1000);box.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,3px)'},{transform:'translate(5px,-2px)'},{transform:'translate(0,0)'}],{duration:400})}
+ const em=EMO[fx]||(col?['✨']:[]);for(let i=0;i<7&&em.length;i++){const e=document.createElement('i');e.className='sbfx';e.textContent=em[i%em.length];e.style.left=x+'px';e.style.top=(y-10)+'px';e.style.setProperty('--dx',(Math.random()*120-60)+'px');e.style.animationDelay=(i*.06)+'s';if(col)e.style.color=col;box.appendChild(e);setTimeout(()=>e.remove(),1600)}}
+function speciesOf(side){return side.split(' + ').map(x=>x.trim().replace(/^\d+\s*/,''))}
+function transform(eq,bodies,x,y){const [L,R]=eq.split('→');const ls=new Set(speciesOf(L).map(f=>{const a=parseF(f);return a&&H.sig(a)}));
+ bodies.filter(b=>ls.has(b.rec._sig)).forEach(kill);
+ speciesOf(R).forEach((f,i)=>{const r=recOfFormula(f);if(r)spawnP(r,x+(i-0.5)*40,y-10,(Math.random()-.5)*160,-160)})}
+function showRes(b,a,res,extra=''){const A=[...ACT,...SBT].find(z=>z[0]===a)||['','',''];const [fx,txt,eq,pred]=res;
+ sbmsg(`<b>${A[1]} ${esc(nm(b.rec))} – ${A[2]}:</b> ${esc(txt)}${pred?'<span class="snpred">dự đoán</span>':''}${eqOk(eq)?`<div class="eqbal">${esc(eq).replace(/([A-Za-z)])(\d+)/g,'$1<sub>$2</sub>')}</div>`:''}${extra}`);sblog(`${A[1]} ${esc(nm(b.rec))}: ${esc(txt.slice(0,70))}${txt.length>70?'…':''}`)}
+function act(b,a){let res;
+ if(a==='as'){b.lit=now();res=b.rec.id==='local:silver-chloride'?['color:#666666','Dưới ánh sáng, AgCl hóa xám đen dần.',null,false]:['glow','Đã chiếu sáng chất này. Ánh sáng cần cho một số phản ứng: H₂ + Cl₂ (nổ), CO₂ + H₂O (quang hợp) – hãy cho chúng chạm nhau.',null,false]}
+ else res=result(b.rec,a);
+ const [fx,,eq]=res;burst(b.x,b.y,fx);showRes(b,a,res);
+ if(a==='dot'||a==='dun'){b.hot=now();b.cold=0}if(a==='lanh'){b.cold=now();b.hot=0}
+ if(fx==='boom'){explode(b);return}
+ if(eqOk(eq)&&['dot','dun','dien'].includes(a)){const [L]=eq.split('→');if(speciesOf(L).some(f=>{const x=parseF(f);return x&&H.sig(x)===b.rec._sig}))transform(eq,[b],b.x,b.y)}
+ if(fx==='float'&&b.st==='k')b.vy=-300}
+function explode(b){burst(b.x,b.y,'boom');for(const o of SB.b){if(o===b)continue;const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy)||1;if(d<200){const k=(1-d/200)*1100;o.vx+=dx/d*k;o.vy+=dy/d*k-200}}kill(b)}
+const HOT=b=>now()-b.hot<8000,LIT=b=>now()-b.lit<8000;
+const TOOLN={t:'đun nóng (🔥/♨️ vào một chất trước)',as:'ánh sáng (☀️ vào một chất trước)',xt:'xúc tác',dp:'điện phân',men:'men rượu',dao:'dao cắt'};
+function touch(a,b){const key=Math.min(a.id,b.id)+'-'+Math.max(a.id,b.id);const t=SB.pairs.get(key);if(t&&now()-t<1500)return;SB.pairs.set(key,now());
+ const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+ if(hazard(a.rec)==='expl'||hazard(b.rec)==='expl'){const e=hazard(a.rec)==='expl'?a:b;if(Math.hypot(a.vx-b.vx,a.vy-b.vy)>500){act(e,'nem');return}}
+ if(G){const ka=keysOf(a.rec),kb=keysOf(b.rec);let need=null;
+  for(const p of G.pu){const ks=Object.keys(p.r);if(ks.length!==2)continue;if(!((ka.includes(ks[0])&&kb.includes(ks[1]))||(ka.includes(ks[1])&&kb.includes(ks[0]))))continue;
+   const okd=!p.d||(p.d==='t'&&(HOT(a)||HOT(b)))||(p.d==='as'&&(LIT(a)||LIT(b)));if(!okd){need=need||p.d;continue}
+   kill(a);kill(b);burst(mx,my,p.d==='t'?'fire':p.d==='as'&&p.p.includes('HCl')?'boom':'bubble');
+   p.p.forEach((k,i)=>{const r=GK[k]||(k==='Cu'?byId.get('local:copper'):null);if(r)spawnP(r,mx+(i-0.5)*44,my-10,(Math.random()-.5)*160,-140)});
+   sbmsg(`<b>⚗️ Phản ứng!</b><div class="eqbal">${esc(p.e)}</div>${esc(p.h)}`);sblog(`⚗️ ${esc(p.e)}`);return}
+  if(need&&!(t)){sbmsg(`<b>Gần đúng rồi!</b> ${esc(nm(a.rec))} và ${esc(nm(b.rec))} phản ứng được nếu có ${esc(TOOLN[need]||need)}.`);return}}
+ const pairs=[['local:hydrochloric-acid','axit'],['local:hydrogen-chloride','axit'],['local:water','nuoc'],['local:carbon-dioxide','co2']];
+ for(const [rid,ac] of pairs){const [s1,o]=a.rec.id===rid?[a,b]:b.rec.id===rid?[b,a]:[null,null];if(!s1||o.rec.id===rid)continue;
+  const res=result(o.rec,ac);if(res[3])continue;const [fx,,eq]=res;if(fx==='none'&&!eqOk(eq))continue;burst(mx,my,fx);showRes(o,ac,res,` <span class="note">(chạm với ${esc(nm(s1.rec))})</span>`);
+  if(fx==='boom'){explode(o);return}if(eqOk(eq))transform(eq,[s1,o],mx,my);return}}
+function onWater(b){if(b.rec.id==='local:water')return;let res=b.rec.id in MIXST?result(b.rec,'nuoc'):result(b.rec,'nuoc');const [fx,,eq,pred]=res;
+ b.floaty=fx==='float'||b.st==='k'||(fx!=='sink'&&!!(b.rec._a&&b.rec._a.C&&b.rec._a.H&&!b.rec._a.O&&!b.rec._a.N));
+ burst(b.x,b.y,fx==='none'?'splash':fx);showRes(b,'nuoc',res);if(fx==='boom'&&hazard(b.rec)){explode(b);return}
+ if(G){const ka=keysOf(b.rec);const p=G.pu.find(p=>{const ks=Object.keys(p.r);return ks.length===2&&!p.d&&ks.includes('H2O')&&ka.includes(ks.find(k=>k!=='H2O'))});
+  if(p){const x=b.x,y=b.y;kill(b);p.p.forEach((k,i)=>{const r=GK[k];if(r){const nb=spawnP(r,x+(i-0.5)*40,y,(Math.random()-.5)*100,-120);if(nb)nb.wet=true}});sbmsg(`<b>💧 Thả vào nước:</b><div class="eqbal">${esc(p.e)}</div>${esc(res[1])}`);sblog(`💧 ${esc(p.e)}`);return}}
+ if(eqOk(eq)&&!pred){const x=b.x,y=b.y;const [L]=eq.split('→');if(speciesOf(L).some(f=>{const z=parseF(f);return z&&H.sig(z)===b.rec._sig})){kill(b);speciesOf(eq.split('→')[1]).forEach((f,i)=>{const r=recOfFormula(f);if(r){const nb=spawnP(r,x+(i-0.5)*40,y,0,-60);if(nb)nb.wet=true}})}}}
+function step(dt){const {w,h}=dims(),P=poolR();
+ for(const b of SB.b){if(SB.drag&&SB.drag.b===b)continue;
+  let g=b.st==='k'?(isLight(b)?-140:160):900;const inP=b.x>P.x&&b.y+b.r*.2>P.y;
+  if(inP){if(!b.wet){b.wet=true;onWater(b);if(!SB.b.includes(b))continue}g=b.floaty?-700:(b.st==='k'?-300:260);b.vx*=.95;b.vy*=.95}
+  if(b.st==='k'){b.vx*=.99;b.vy*=.99}
+  b.vy+=g*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
+  if(b.x<b.r){hit(b,Math.abs(b.vx));b.x=b.r;b.vx=-b.vx*.5}if(b.x>w-b.r){hit(b,Math.abs(b.vx));b.x=w-b.r;b.vx=-b.vx*.5}
+  if(b.y>h-b.r){hit(b,Math.abs(b.vy));b.y=h-b.r;b.vy=-b.vy*(b.st==='l'?.1:.35);b.vx*=.88}if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)*.3}
+  if(Math.abs(b.vx)<4&&b.y>=h-b.r-1)b.vx=0}
+ const B=SB.b;for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],c=B[j];if(!a||!c)continue;const dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy),m=a.r+c.r;if(d>0&&d<m){const nx=dx/d,ny=dy/d,o=(m-d)/2;a.x-=nx*o;a.y-=ny*o;c.x+=nx*o;c.y+=ny*o;
+  const rv=(c.vx-a.vx)*nx+(c.vy-a.vy)*ny;if(rv<0){const imp=-1.35*rv/2;a.vx-=imp*nx;a.vy-=imp*ny;c.vx+=imp*nx;c.vy+=imp*ny}touch(a,c);if(!SB.b.includes(a)||!SB.b.includes(c))return}}
+ for(const b of SB.b){b.el.style.transform=`translate(${(b.x-b.r).toFixed(1)}px,${(b.y-b.r).toFixed(1)}px)`;b.el.classList.toggle('hot',HOT(b));b.el.classList.toggle('cold',now()-b.cold<8000)}}
+function hit(b,sp){if(b.thrown&&sp>650){b.thrown=false;act(b,'nem')}else if(sp>200)b.thrown=false}
+let lastT=0;function loop(t){const dt=Math.min(.033,(t-(lastT||t))/1000);lastT=t;if(!box.offsetParent||!SB.b.length){SB.raf=0;lastT=0;return}step(dt);SB.raf=requestAnimationFrame(loop)}
+function start(){if(!SB.raf&&box.offsetParent&&SB.b.length)SB.raf=requestAnimationFrame(loop)}
+const bodyAt=e=>{const el=e.target.closest('.bd');return el&&SB.b.find(b=>b.id==+el.dataset.b)};
+const pt=e=>{const r=box.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+box.addEventListener('pointerdown',e=>{const b=bodyAt(e),p=pt(e);const T=SB.tool;
+ if(T==='cham'){for(const o of SB.b){const r=result(o.rec,'cham');if(r[0]==='magnet'){const dx=p.x-o.x,dy=p.y-o.y,d=Math.hypot(dx,dy)||1;o.vx=dx/d*700;o.vy=dy/d*700-100;burst(o.x,o.y,'magnet')}}
+  sbmsg(SB.b.some(o=>result(o.rec,'cham')[0]==='magnet')?'🧲 Các chất có từ tính (sắt, nickel, oxide sắt từ) bị hút về phía nam châm.':'🧲 Không có chất nào bị nam châm hút.');return}
+ if(!b)return;
+ if(T==='tay'){SB.drag={b,h:[[now(),p.x,p.y]]};box.setPointerCapture(e.pointerId);b.el.style.cursor='grabbing';return}
+ if(T==='xoa'){kill(b);return}
+ act(b,T)});
+box.addEventListener('pointermove',e=>{const D=SB.drag;if(!D)return;const p=pt(e);D.b.x=p.x;D.b.y=p.y;D.b.vx=D.b.vy=0;D.h.push([now(),p.x,p.y]);if(D.h.length>8)D.h.shift();D.b.el.style.transform=`translate(${p.x-D.b.r}px,${p.y-D.b.r}px)`;start()});
+const endDrag=()=>{const D=SB.drag;if(!D)return;SB.drag=null;D.b.el.style.cursor='';const h=D.h;const a=h[0],z=h[h.length-1];const dt=Math.max(16,z[0]-a[0])/1000;let vx=(z[1]-a[1])/dt,vy=(z[2]-a[2])/dt;const sp=Math.hypot(vx,vy);if(sp>2200){vx*=2200/sp;vy*=2200/sp}D.b.vx=vx;D.b.vy=vy;D.b.thrown=sp>700;start()};
+box.addEventListener('pointerup',endDrag);box.addEventListener('pointercancel',endDrag);
+$('#khtn-san').addEventListener('click',e=>{const t=e.target.closest('[data-sbt]');if(t){SB.tool=t.dataset.sbt;$$('#khtn-san [data-sbt]').forEach(x=>x.classList.toggle('on',x===t));box.style.cursor=SB.tool==='tay'?'':'crosshair'}
+ if(e.target.closest('#sbclr')){[...SB.b].forEach(kill);$('#sbout').dataset.hist='';sbmsg('<span class="note">Đã dọn sạch.</span>')}});
+addEventListener('hashchange',()=>setTimeout(start,50));
+window.SANTN.sb=SB;window.SANTN.spawn=id=>getRec(id).then(r=>r&&spawn(r));window.SANTN.mine=mineList;
+
 H.addGame('khtn-san','💥 Sân thử nghiệm','đốt, ném, thả…');
 drawMine();
 })();
