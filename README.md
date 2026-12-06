@@ -61,8 +61,13 @@ Theo `TECHNICAL_ARCHITECTURE_SPEC.md`. Web vẫn là trang tĩnh, **không cần
 | `core/backup-contract.js` | Hợp đồng sao lưu `.l2backup`: dựng/kiểm tra `manifest.json`, chặn đường dẫn nguy hiểm, schema tương lai |
 | `core/boot.js` | Mở DB, chạy chuyển dữ liệu lúc rảnh, hiện trạng thái ở mục Ghi chú |
 | `tools/build_single.py` | Dựng bản 1 file `so-on-tap.html` |
+| `core/library.js` | **Phase 2** – DocumentService: tài liệu, phiên bản (hash nội dung chuẩn hóa), tệp đính kèm Blob + SHA-256, phát hiện trùng (không tự gộp), xóa mềm / khôi phục / xóa hẳn có xác nhận, ghi chú gắn tài liệu, ghi chú mồ côi, đánh dấu tạo phẩm AI `source_outdated` / `source_missing` |
+| `core/backup.js` + `vendor/jszip.min.js` | Xuất `.l2backup` (ZIP, kiểm hash từng tệp) và nhập: kiểm tra toàn bộ trong bộ nhớ trước, ghi bằng một giao dịch, chế độ Gộp / Thay thế (cần xác nhận) |
+| `core/ocr.js` | Quy trình OCR có trạng thái (kho `jobs`, schema v2), Tesseract.js tải khi cần, phát hiện việc bị gián đoạn, sửa tay giữ bản máy đọc |
+| `ui/library.js` | Tab **Thư viện**: tài liệu, lịch sử phiên bản, đính kèm/dán ảnh, OCR, thùng rác, ghi chú mồ côi, sao lưu & bộ nhớ |
+| `ui/photos.js` | “Ảnh của bạn” theo bài đọc/ghi IndexedDB (ảnh gốc, không Base64); xóa → thùng rác |
 
-Giao diện hiện tại **vẫn đọc dữ liệu từ localStorage**; IndexedDB đang là bản sao được đồng bộ. Phase 2 mới chuyển giao diện sang đọc IndexedDB.
+Từ Phase 2: ảnh theo bài và Thư viện đọc/ghi IndexedDB. Ghi chú, bài làm vẫn ghi localStorage và được đồng bộ sang IndexedDB. OCR cần mạng (tải Tesseract.js từ jsDelivr) nên không chạy trong trình xem Claude.
 
 ### Kiểm thử
 

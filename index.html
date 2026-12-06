@@ -491,6 +491,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
   <div class="view" id="lich-su-dia-li"></div>
   <div class="view" id="tieng-anh"></div>
   <div class="view" id="ghi-nho"></div>
+  <div class="view" id="thu-vien"></div>
   <div class="view" id="ghi-chu">
     <div class="vh"><h1>Ghi chú</h1><p>Ghi âm và chuyển giọng nói thành chữ, nghe lại file ghi âm, ghi chú riêng của bạn.</p></div>
     <div class="panel dictp" id="dictPanel">
@@ -976,7 +977,7 @@ $('#khtn-game').addEventListener('click',e=>{const a=e.target.closest('[data-add
 drawJar();drawFound();}}
 
 /* ================= TABS ================= */
-const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',(window.KHTN_NBAI||0)+HOA.length],['tro-choi','Trò chơi',4],['lich-su-dia-li','Sử – Địa',window.LSDL_N||0],['tieng-anh','Tiếng Anh',ENG.length],['ghi-nho','Ghi nhớ',(window.GHI_NHO||[]).reduce((a,g)=>a+g.the.length,0)],['ghi-chu','Ghi chú']];
+const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',(window.KHTN_NBAI||0)+HOA.length],['tro-choi','Trò chơi',4],['lich-su-dia-li','Sử – Địa',window.LSDL_N||0],['tieng-anh','Tiếng Anh',ENG.length],['ghi-nho','Ghi nhớ',(window.GHI_NHO||[]).reduce((a,g)=>a+g.the.length,0)],['thu-vien','Thư viện'],['ghi-chu','Ghi chú']];
 $('#tabs').innerHTML=TABS.map(([id,t,n])=>`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`).join('');
 
 /* ================= TỔNG QUAN ================= */
@@ -1127,7 +1128,7 @@ function route(){
 addEventListener('hashchange',route);
 
 /* ================= TÌM KIẾM ================= */
-const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi','ngu-van':'Ngữ văn','hoa-hoc':'KHTN','tro-choi':'Trò chơi','lich-su-dia-li':'Sử – Địa','tieng-anh':'Tiếng Anh','ghi-nho':'Ghi nhớ'};
+const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi','ngu-van':'Ngữ văn','hoa-hoc':'KHTN','tro-choi':'Trò chơi','lich-su-dia-li':'Sử – Địa','tieng-anh':'Tiếng Anh','ghi-nho':'Ghi nhớ','thu-vien':'Thư viện'};
 const hl=(s,q)=>{const f=foldStr(s);let out='',last=0,i=f.indexOf(q);while(i>=0){out+=esc(s.slice(last,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>';last=i+q.length;i=f.indexOf(q,last)}return out+esc(s.slice(last))};
 function search(){
  const raw=$('#q').value.trim(),q=foldStr(raw);
@@ -1187,6 +1188,12 @@ route();
 <script src="core/db.js"></script>
 <script src="core/migrate.js"></script>
 <script src="core/backup-contract.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="core/library.js"></script>
+<script src="core/backup.js"></script>
+<script src="core/ocr.js"></script>
 <script src="core/boot.js"></script>
+<script src="ui/photos.js"></script>
+<script src="ui/library.js"></script>
 </body>
 </html>
