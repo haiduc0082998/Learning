@@ -411,15 +411,36 @@ function doBal(){const v=unsub($('#beq').value).replace(/\s+/g,' ').trim();const
  const badF=sp.flat().filter(x=>!parseF(x));if(badF.length)return out.innerHTML=`<p class="note">Không đọc được công thức: ${badF.map(esc).join(', ')}. Viết hoa đúng kí hiệu nguyên tố (vd: Fe, O2, H2SO4).</p>`;
  const R=balance(sp[0],sp[1]);out.innerHTML=R?`<div class="eqbal">${eqH(R)}</div><p class="note">Chỉ cân bằng số nguyên tử của mỗi nguyên tố; không kiểm tra phản ứng có xảy ra trong thực tế hay không.</p>`:'<p class="note">Không cân bằng được: phương trình thiếu/thừa nguyên tố ở một vế, hoặc có nhiều cách cân bằng (cần tách thành các phản ứng riêng).</p>'}
 
-/* ---------- lối vào từ tab KHTN ---------- */
-const call=`<a class="gamecall" href="#khtn-craft"><span class="gc-b">${['C','H','N','O'].map(x=>`<i style="background:${MAU[x]};color:${ink(x)}">${x}</i>`).join('')}</span><span><b>Ghép phân tử vô hạn</b><small>Ghép tự do mọi nguyên tố, tìm chất có thật trên PubChem, lưu vào kho và ghép tiếp – kèm đốt cháy, phân tích, cân, cân bằng PTHH.</small></span><em>Chơi →</em></a>
-<a class="gamecall" href="#kho-hoa-chat" style="background:linear-gradient(120deg,#2a2440,#1c3528)"><span class="gc-b">${['Na','Cl','S','Fe'].map(x=>`<i style="background:${MAU[x]};color:${ink(x)}">${x}</i>`).join('')}</span><span><b>Kho hóa chất</b><small>${nLocal} chất nội bộ + tra PubChem theo tên, công thức, CID, SMILES; xem cấu trúc 2D/3D và phân loại an toàn.</small></span><em>Mở →</em></a>`;
-const gc=$('#hoa-hoc .gamecall');if(gc)gc.insertAdjacentHTML('afterend',call);else{const k=$('#hoa-hoc #khtn-cong-thuc')||$('#hoa-hoc');if(k)k.insertAdjacentHTML(k.id==='hoa-hoc'?'beforeend':'afterend',call)}
-$('#khtn-game .dh')?.insertAdjacentHTML('beforeend','<p class="note">Muốn ghép tự do mọi phân tử? Thử <a href="#khtn-craft">Ghép phân tử vô hạn</a>.</p>');
+/* ---------- gộp 3 trò chơi vào một chỗ: “Trò chơi khám phá” ---------- */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.tcseg{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px;padding:4px 0 12px;border-bottom:1px solid var(--line)}
+.tcseg a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:inherit;font-weight:600;font-size:15px}
+.tcseg a small{font-weight:500;color:var(--mut);font-size:12.5px}
+.tcseg a[aria-current=true]{background:var(--board,#1c3528);color:#fff;border-color:transparent}.tcseg a[aria-current=true] small{color:#fffb}
+.tcp{display:none}.tcp.on{display:block}.tcp .dh h1{font-size:26px}
+@media(max-width:600px){.tcseg a{flex:1 1 auto;justify-content:center;padding:8px 10px;font-size:14px}.tcseg a small{display:none}}
+</style>`);
+const GAMES=[['khtn-game','🧪 Phòng thí nghiệm ảo','phản ứng thật'],['khtn-craft','🔗 Ghép phân tử vô hạn','kiểu Infinite Craft'],['kho-hoa-chat','📚 Kho hóa chất','tra cứu']];
+let hub=$('#tro-choi');if(!hub){$('main').insertAdjacentHTML('beforeend','<div class="view" id="tro-choi"></div>');hub=$('#tro-choi')}
+hub.innerHTML=`<div class="vh"><h1>Trò chơi khám phá</h1><p>Ba trò chơi hóa học ở cùng một chỗ: làm phản ứng trong phòng thí nghiệm ảo, ghép tự do ra phân tử có thật, và tra cứu mọi chất đã tạo trong kho. Các chất bạn khám phá được lưu lại và dùng chung giữa các trò.</p></div>
+<nav class="tcseg" aria-label="Chọn trò chơi">${GAMES.map(([id,t,d])=>`<a href="#${id}" data-g="${id}">${t}<small>${d}</small></a>`).join('')}</nav><div id="tc-panels"></div>`;
+for(const [id] of GAMES){const el=$('#'+id);if(!el)continue;el.classList.remove('view','detail','on');el.classList.add('tcp');el.dataset.tab='tro-choi';el.querySelector(':scope > a.back')?.remove();$('#tc-panels').appendChild(el)}
+let curG='khtn-game';try{const v=localStorage.getItem('tlht-tc');if(GAMES.some(g=>g[0]===v))curG=v}catch(e){}
+function pickG(id){curG=id;$$('.tcp').forEach(p=>p.classList.toggle('on',p.id===id));$$('.tcseg a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.g===id)));try{localStorage.setItem('tlht-tc',id)}catch(e){}}
+function syncG(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const el=document.getElementById(h);const p=el&&(el.classList.contains('tcp')?el:el.closest('.tcp'));
+ if(p){pickG(p.id);if(p===el&&typeof show==='function'){show('tro-choi');requestAnimationFrame(()=>scrollTo(0,0))}}else if(h==='tro-choi')pickG(curG)}
+addEventListener('hashchange',syncG);
+$$('#hoa-hoc .gamecall').forEach(x=>x.remove());
+const call=`<a class="gamecall" href="#tro-choi"><span class="gc-b">${['H','O','C','N','Na'].map(x=>`<i style="background:${MAU[x]};color:${ink(x)}">${x}</i>`).join('')}</span><span><b>Trò chơi khám phá</b><small>Phòng thí nghiệm ảo · Ghép phân tử vô hạn · Kho hóa chất – làm phản ứng, ghép mọi phân tử có thật và lưu lại để dùng tiếp.</small></span><em>Chơi ngay →</em></a>`;
+{const k=$('#hoa-hoc #khtn-cong-thuc');if(k)k.insertAdjacentHTML('afterend',call);else $('#hoa-hoc')?.insertAdjacentHTML('beforeend',call)}
+$('#khtn-game .dh')?.insertAdjacentHTML('beforeend','<p class="note">Muốn ghép tự do mọi phân tử? Chuyển sang <a href="#khtn-craft">Ghép phân tử vô hạn</a>.</p>');
+// sửa đường dẫn “← KHTN” và lời dẫn cũ trỏ sang trò khác
+$$('#khtn-craft a[href="#khtn-game"]').forEach(a=>a.textContent='Phòng thí nghiệm ảo');
+pickG(curG);
 
 drawBench();drawSaved();drawRecent();
 document.addEventListener('change',e=>{if(!e.target.classList||!e.target.classList.contains('labck'))return;LAB=e.target.checked;try{localStorage.setItem('tlht-chem-lab',LAB?'1':'0')}catch(er){}
  $$('.labck').forEach(x=>x.checked=LAB);if(cur)openRec(cur.id,false);if($('#kho-q').value)doSearch($('#kho-q').value)});
-if(typeof route==='function'&&/^#(kho-hoa-chat|khtn-craft)$/.test(location.hash))route();
+if(typeof route==='function'&&location.hash.length>1)route();syncG();
 window.HOACHAT={parseF,hill,sig,mass,balance,hazard,blocked,clean,rank:(q)=>rank(LOCAL,q),IDB,NET};// để kiểm thử
 })();
