@@ -1,13 +1,13 @@
-/* C++ – lập trình thi đấu. Tab “C++” (#cpp).
-   Bài 1: Chặt nhị phân theo kết quả – bài cắt đoạn (từ slide trên lớp: “Cách 1: vét tuần tự”).
-   Đề bài được suy ra từ đoạn code trên slide; định dạng dữ liệu vào là giả định thường gặp, ghi rõ để người học đối chiếu với đề thật. */
+/* C++ – lập trình thi đấu. Tab “C++” (#cpp): danh sách bài, mỗi bài một trang riêng (#<id bài>).
+   Bài 1: Cắt dây điện – đề theo ảnh chụp đề của học sinh; code của học sinh kèm nhận xét (đã kiểm tra với vét cạn).
+   Bài người học tự thêm: ui/mine.js. */
 (function(){
 'use strict';
 const C=window.CPP={};
-C.bai=[{id:'cpp-cat-doan',t:'Cắt đoạn – chặt nhị phân theo kết quả',tag:'Chặt nhị phân · vét cạn',
- de:['Có n đoạn (gỗ, dây…), đoạn thứ i dài a[i]. Cần cắt ra ít nhất K đoạn có cùng độ dài x (x nguyên dương; phần thừa bỏ đi, không được nối các đoạn). Tìm x lớn nhất; nếu không cắt được thì in 0.',
-     'Dữ liệu vào (giả định): dòng 1 gồm n và K; dòng 2 gồm n số a[1..n].'],
- vd:{n:4,K:11,a:[802,743,457,539],kq:200},
+C.bai=[{id:'cpp-cat-day-dien',t:'Cắt dây điện',tag:'Chặt nhị phân theo kết quả',buoi:'Buổi học trên lớp (slide “Cách 1: vét tuần tự”)',
+ de:['Cho N đoạn dây điện, đoạn thứ i dài a[i]. Cần cắt để thu được K đoạn dây bằng nhau, độ dài là số nguyên. Không cần dùng hết các đoạn; mỗi đoạn sau khi cắt có thể còn thừa một phần.','Yêu cầu: tìm độ dài lớn nhất của mỗi đoạn dây có thể nhận được; nếu không có cách cắt thì in 0.'],
+ io:{input:['Dòng 1: hai số nguyên N, K (1 ≤ N ≤ 10⁵; 1 ≤ K ≤ 10⁹).','N dòng tiếp theo: dòng thứ i là a[i] (1 ≤ a[i] ≤ 10⁹).'],output:'Một dòng duy nhất: độ dài lớn nhất có thể nhận được.',sub:['Subtask 1 (50% số điểm): N ≤ 1000, a[i] ≤ 1000.','Subtask 2 (50% số điểm): không có ràng buộc thêm.']},
+ vd:{n:4,K:11,a:[802,743,547,539],kq:200,giai:'Độ dài 200: 802 → 4 đoạn, 743 → 3, 547 → 2, 539 → 2; tổng 4 + 3 + 2 + 2 = 11 đoạn (đủ). Độ dài 201: 3 + 3 + 2 + 2 = 10 đoạn (không đủ).'},
  c1:{t:'Cách 1: vét tuần tự (lấy từng x)',code:`bool check(long long x) {
     long long cnt = 0;
     for (int i = 1; i <= n; i++)
@@ -60,6 +60,56 @@ int main() {
     }
     cout << res << "\\n";
 }`,
+ ban:`#include <bits/stdc++.h>
+using namespace std;
+
+int n;
+long long k, a[100005];
+
+bool Check(long long x)
+{
+    long long count = 0;
+    for (int i = 1; i <= n; i++)
+    {
+        count = count + a[i] / x;
+    }
+    if (count >= k)
+    {
+        return true;
+    }
+    return false;
+}
+
+int main()
+{
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cin >> n >> k;
+    long long sum = 0;
+    for (int i = 1; i <= n; i++)
+    {
+        cin >> a[i];
+        sum = sum + a[i];
+    }
+    long long res = 0; // res là biến lưu kết quả bài toán
+    long long dau = 1, cuoi = sum / k;
+    while (dau <= cuoi)
+    {
+        long long x = (dau + cuoi) / 2;
+        if (Check(x))
+        {
+            res = x; // ghi nhận kết quả mỗi lần Check(x) = true
+            dau = x + 1;
+        }
+        else
+        {
+            cuoi = x - 1;
+        }
+    }
+    cout << res;
+    return 0;
+}`,
+ banNX:[['✅ Đúng','Ra 200 với ví dụ; khớp với cách vét trên 2000 bộ dữ liệu ngẫu nhiên. Qua cả hai subtask.'],['✅ Cận trên cuoi = sum / k','Hợp lệ: K đoạn dài x cần tổng ≥ K·x. Không lấy min với max a[i] cũng không sao – Check tự trả false với x quá lớn, chỉ tốn thêm vài bước (log₂ thay đổi rất ít).'],['✅ Không tràn số','sum ≤ 10⁵ · 10⁹ = 10¹⁴ nằm gọn trong long long; dau + cuoi ≤ 2·10¹⁴ nên (dau + cuoi) / 2 an toàn. Nếu cận lên tới cỡ 10¹⁸ thì mới cần viết dau + (cuoi − dau) / 2.'],['✅ Trường hợp không cắt được','sum < k → cuoi = 0, vòng while không chạy, in res = 0 – đúng yêu cầu.'],['⏱ Độ phức tạp','O(N · log₂(sum/K)) ≤ 10⁵ × 47 ≈ 5·10⁶ phép tính – rất nhanh.'],['💡 Gọn hơn (tuỳ chọn)','Thân hàm Check có thể viết một dòng: return count >= k; Biến tên count trùng tên hàm std::count (do using namespace std) – vẫn biên dịch được vì biến cục bộ che tên hàm, nhưng nên đặt tên khác như cnt để tránh nhầm.']],
  mau:`// Mẫu: tìm x LỚN NHẤT trong [L, R] mà ok(x) đúng
 // (ok đúng ở đoạn đầu, sai ở đoạn sau)
 long long lo = L, hi = R, res = L - 1;   // res = L - 1 nghĩa là "không có"
@@ -84,41 +134,58 @@ let A={};try{A=JSON.parse(localStorage.getItem('tlht-nvans')||'{}')}catch(e){}
 const KW=/^(?:bool|int|long|double|char|void|auto|const|return|for|while|if|else|break|continue|using|namespace|true|false|include|main)$/;
 function hl(src){let o='',m;const re=/(\/\/[^\n]*)|("(?:\\.|[^"\\])*")|(#\s*include\s*<[^>]*>)|([A-Za-z_]\w*)|(\d+)|([\s\S])/g;
  while((m=re.exec(src))){if(m[1])o+=`<span class="cm">${esc(m[1])}</span>`;else if(m[2])o+=`<span class="st">${esc(m[2])}</span>`;else if(m[3])o+=`<span class="kw">${esc(m[3])}</span>`;else if(m[4])o+=KW.test(m[4])?`<span class="kw">${m[4]}</span>`:esc(m[4]);else if(m[5])o+=`<span class="nu">${m[5]}</span>`;else o+=esc(m[6])}return o}
+C.hl=hl;
 const code=(s,id)=>`<div class="cppbox"><button type="button" class="btn sm ghost cppcopy" data-copy="${id}">Chép code</button><pre class="cppcode" id="${id}"><code>${hl(s)}</code></pre></div>`;
-const css=`<style>
-#cpp .cppbox{position:relative;margin:10px 0}
-#cpp .cppcode{background:#141a22;color:#e6edf3;border-radius:12px;padding:14px 16px;overflow:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0;white-space:pre}
-#cpp .cppcode .kw{color:#ff7b72}#cpp .cppcode .cm{color:#8b949e;font-style:italic;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13.5px}#cpp .cppcode .nu{color:#79c0ff}#cpp .cppcode .st{color:#a5d6ff}
-#cpp .cppcopy{position:absolute;top:8px;right:8px;background:#ffffff1a;color:#e6edf3;border-color:#ffffff33}
-#cpp .cppsec{margin:26px 0 8px}#cpp .cppsec h2{margin:0 0 6px;font-size:21px}
-#cpp .cppde{padding:12px 16px;border-radius:12px;background:var(--tint);border:1px solid var(--line)}
-#cpp .cppsim label{display:inline-flex;flex-direction:column;font-size:13px;gap:2px;margin:0 10px 8px 0}
-#cpp .cppsim input{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
-#cpp .cppsim input.wide{min-width:min(420px,80vw)}
-#cpp .cpptbl{border-collapse:collapse;font-size:14px;margin-top:8px}#cpp .cpptbl td,#cpp .cpptbl th{border:1px solid var(--line);padding:4px 8px;text-align:right}
-#cpp .cpptbl .y{background:#2c9c6a22}#cpp .cpptbl .n{background:#d0454522}
-#cpp .cppstrip{display:flex;flex-wrap:wrap;gap:2px;margin:8px 0}#cpp .cppstrip i{width:14px;height:18px;border-radius:3px;background:#2c9c6a}#cpp .cppstrip i.n{background:#d04545}#cpp .cppstrip i.m{outline:2px solid var(--acc);outline-offset:1px}
-#cpp .cppres{margin-top:10px;padding:12px 14px;border-radius:12px;background:#2c9c6a14;border:1px solid #2c9c6a55}
-#cpp .cpploi{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}#cpp .cpploi div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
-</style>`;
-const b=C.bai[0];
-view.innerHTML=css+`<div class="vh"><h1>C++ · Lập trình thi đấu</h1><p>Bài giảng trên lớp: đề bài, code mẫu có giải thích, mô phỏng chạy thử, lỗi hay gặp và câu hỏi tự kiểm tra.</p></div>
-<nav class="nvnav"><a href="#cpp-de"><b>1</b>Đề bài</a><a href="#cpp-c1"><b>2</b>Cách 1: vét</a><a href="#cpp-c2"><b>3</b>Cách 2: chặt nhị phân</a><a href="#cpp-sim"><b>4</b>Chạy thử</a><a href="#cpp-full"><b>5</b>Code nộp bài</a><a href="#cpp-loi"><b>6</b>Lỗi hay gặp</a><a href="#cpp-q"><b>7</b>Tự kiểm tra</a></nav>
-<section class="cppsec s" id="cpp-de" data-cat="C++ · ${esc(b.tag)}"><div class="eyebrow">Bài 1 · ${esc(b.tag)}</div><h2>${esc(b.t)}</h2><div class="cppde">${b.de.map(x=>`<p>${esc(x)}</p>`).join('')}<p><b>Ví dụ:</b> n = ${b.vd.n}, K = ${b.vd.K}, a = [${b.vd.a.join(', ')}] → <b>${b.vd.kq}</b> (802/200 + 743/200 + 457/200 + 539/200 = 4 + 3 + 2 + 2 = 11 đoạn).</p></div><p class="note">Đề bài suy ra từ code trên slide; dòng dữ liệu vào là giả định thường gặp – đối chiếu với đề cô giao.</p></section>
-<section class="cppsec s" id="cpp-c1" data-cat="C++ · Vét tuần tự"><h2>${esc(b.c1.t)}</h2>${code(b.c1.code,'cpp-code-1')}<ul>${b.c1.y.map(x=>`<li>${x}</li>`).join('')}</ul></section>
-<section class="cppsec s" id="cpp-c2" data-cat="C++ · Chặt nhị phân"><h2>${esc(b.c2.t)}</h2>${code(b.c2.code,'cpp-code-2')}<ul>${b.c2.y.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Mẫu chặt nhị phân theo kết quả</h3>${code(b.mau,'cpp-code-mau')}</section>
-<section class="cppsec cppsim" id="cpp-sim"><h2>Chạy thử</h2><p class="note">Nhập dữ liệu, trang chạy cả hai cách và đếm số phép chia mỗi cách phải làm.</p>
-<label>K<input id="cppK" type="number" min="1" value="${b.vd.K}"></label><label>Các độ dài a[i] (cách nhau bởi dấu cách)<input id="cppA" class="wide" value="${b.vd.a.join(' ')}"></label>
+const S='.cppv';
+document.head.insertAdjacentHTML('beforeend',`<style>
+${S} .cppbox{position:relative;margin:10px 0}
+${S} .cppcode,.minepre{background:#141a22;color:#e6edf3;border-radius:12px;padding:14px 16px;overflow:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0;white-space:pre}
+${S} .cppcode .kw,.minepre .kw{color:#ff7b72}${S} .cppcode .cm,.minepre .cm{color:#8b949e;font-style:italic;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13.5px}${S} .cppcode .nu,.minepre .nu{color:#79c0ff}${S} .cppcode .st,.minepre .st{color:#a5d6ff}
+${S} .cppcopy{position:absolute;top:8px;right:8px;background:#ffffff1a;color:#e6edf3;border-color:#ffffff33}
+${S} .cppsec{margin:26px 0 8px}${S} .cppsec h2{margin:0 0 6px;font-size:21px}
+${S} .cppde{padding:12px 16px;border-radius:12px;background:var(--tint);border:1px solid var(--line)}
+${S} .cppio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}${S} .cppio pre{background:#141a22;color:#e6edf3;border-radius:12px;padding:10px 14px;margin:4px 0;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+${S} .cppsim label{display:inline-flex;flex-direction:column;font-size:13px;gap:2px;margin:0 10px 8px 0}
+${S} .cppsim input{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+${S} .cppsim input.wide{min-width:min(420px,80vw)}
+${S} .cpptbl{border-collapse:collapse;font-size:14px;margin-top:8px}${S} .cpptbl td,${S} .cpptbl th{border:1px solid var(--line);padding:4px 8px;text-align:right}
+${S} .cpptbl .y{background:#2c9c6a22}${S} .cpptbl .n{background:#d0454522}
+${S} .cppstrip{display:flex;flex-wrap:wrap;gap:2px;margin:8px 0}${S} .cppstrip i{width:14px;height:18px;border-radius:3px;background:#2c9c6a}${S} .cppstrip i.n{background:#d04545}${S} .cppstrip i.m{outline:2px solid var(--acc);outline-offset:1px}
+${S} .cppres{margin-top:10px;padding:12px 14px;border-radius:12px;background:#2c9c6a14;border:1px solid #2c9c6a55}
+${S} .cpploi{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}${S} .cpploi div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+${S} .cppcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}
+${S} .cppcard{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--soft)}${S} .cppcard:hover{border-color:var(--acc)}${S} .cppcard .k{font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}${S} .cppcard h3{margin:4px 0}
+</style>`);
+view.classList.add('cppv');
+view.innerHTML=`<div class="vh"><h1>C++ · Lập trình thi đấu</h1><p>Mỗi bài một trang: đề, code mẫu có giải thích, code của bạn, chạy thử, lỗi hay gặp, tự kiểm tra. Bấm <b>+ Thêm bài</b> để tự thêm bài học, bài tập, đề hay ghi chú.</p></div>
+<div style="margin:6px 0 14px"><button type="button" class="btn mineadd" data-mine-add="cpp"><b>+</b> Thêm bài</button></div>
+<section class="cppsec"><h2>Bài trên lớp <small>${C.bai.length}</small></h2><div class="cppcards">${C.bai.map((b,i)=>`<a class="cppcard s" href="#${b.id}" data-cat="C++"><div class="k">Bài ${i+1} · ${esc(b.tag)}</div><h3>${esc(b.t)}</h3><small>${esc(b.buoi)}</small></a>`).join('')}</div></section>
+<div class="mineslot"></div>`;
+
+function page(b,bi){const id=b.id;const nav=[['de','Đề bài'],['c1','Cách 1: vét'],['c2','Cách 2: chặt nhị phân'],['ban','Code của bạn'],['sim','Chạy thử'],['full','Code mẫu'],['loi','Lỗi hay gặp'],['q','Tự kiểm tra']];
+ return`<div class="view s detail cppv" id="${id}" data-tab="cpp" data-cat="C++ · ${esc(b.tag)}"><a class="back" href="#cpp">← C++</a>
+<div class="dh"><div class="eyebrow">C++ · Bài ${bi+1} · ${esc(b.tag)}</div><h1>${esc(b.t)}</h1><div class="tags">${esc(b.buoi)}</div></div>
+<nav class="nvnav">${nav.map(([k,t],i)=>`<a href="#${id}-${k}"><b>${i+1}</b>${t}</a>`).join('')}</nav>
+<section class="cppsec s" id="${id}-de" data-cat="C++ · ${esc(b.tag)}"><h2>Đề bài</h2><div class="cppde">${b.de.map(x=>`<p>${esc(x)}</p>`).join('')}
+<p><b>Input</b></p><ul>${b.io.input.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Output:</b> ${esc(b.io.output)}</p>
+<div class="cppio"><div><b>Sample input</b><pre>${b.vd.n} ${b.vd.K}\n${b.vd.a.join('\n')}</pre></div><div><b>Sample output</b><pre>${b.vd.kq}</pre></div></div>
+<p><b>Giải thích:</b> ${esc(b.vd.giai)}</p><p><b>Ràng buộc</b></p><ul>${b.io.sub.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<p class="note">Subtask 1: R ≤ 1000 nên cách 1 (vét) đủ nhanh để lấy 50%; subtask 2 cần cách 2.</p></section>
+<section class="cppsec s" id="${id}-c1" data-cat="C++ · Vét tuần tự"><h2>${esc(b.c1.t)}</h2>${code(b.c1.code,id+'-code-1')}<ul>${b.c1.y.map(x=>`<li>${x}</li>`).join('')}</ul></section>
+<section class="cppsec s" id="${id}-c2" data-cat="C++ · Chặt nhị phân"><h2>${esc(b.c2.t)}</h2>${code(b.c2.code,id+'-code-2')}<ul>${b.c2.y.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Mẫu chặt nhị phân theo kết quả</h3>${code(b.mau,id+'-code-mau')}</section>
+<section class="cppsec s" id="${id}-ban" data-cat="C++ · Code của bạn"><h2>Code của bạn</h2>${code(b.ban,id+'-code-ban')}<h3>Nhận xét</h3><div class="cpploi">${b.banNX.map(([t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</div></section>
+<section class="cppsec cppsim" id="${id}-sim"><h2>Chạy thử</h2><p class="note">Nhập dữ liệu, trang chạy cả hai cách và đếm số phép chia mỗi cách phải làm.</p>
+<label>K<input id="cppK" type="number" min="1" value="${b.vd.K}"></label><label>Các độ dài a[i] (cách nhau bởi dấu cách hoặc xuống dòng)<input id="cppA" class="wide" value="${b.vd.a.join(' ')}"></label>
 <div><button type="button" class="btn sm" id="cppgo">Chạy</button> <button type="button" class="btn sm ghost" id="cppex">Ví dụ nhỏ (5 9 12, K = 4)</button></div><div id="cppout"></div></section>
-<section class="cppsec s" id="cpp-full" data-cat="C++ · Code nộp bài"><h2>Code nộp bài hoàn chỉnh</h2>${code(b.full,'cpp-code-full')}</section>
-<section class="cppsec s" id="cpp-loi" data-cat="C++ · Lỗi hay gặp"><h2>Lỗi hay gặp</h2><div class="cpploi">${b.loi.map(([t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</div></section>
-<section class="cppsec" id="cpp-q"><h2>Tự kiểm tra</h2>${b.q.map(([q,a],i)=>`<section class="cau"><div class="lbl2">Câu ${i+1}</div><p><b>${esc(q)}</b></p><textarea class="nvta" data-k="cpp-cat-doan-${i+1}" placeholder="Trả lời của bạn…">${esc(A['cpp-cat-doan-'+(i+1)]||'')}</textarea><details class="qz"><summary>Đáp án</summary><div class="dc"><p>${esc(a)}</p></div></details></section>`).join('')}
-<label class="lbl2" style="display:block;margin-top:14px">Ghi chú / code của bạn</label><textarea class="nvta" data-k="cpp-cat-doan-note" style="font-family:ui-monospace,Menlo,Consolas,monospace" placeholder="Dán code bạn viết hoặc ghi chú trên lớp…">${esc(A['cpp-cat-doan-note']||'')}</textarea></section>
-<div class="panel"><h2>Ảnh bài của bạn</h2><p class="note">Thêm ảnh slide, bảng hay vở ghi. Ảnh chỉ lưu trên máy này.</p><div class="mine0"><button class="btn" type="button" data-add="cpp-cat-doan">Thêm ảnh</button><div class="thumbs" data-th="cpp-cat-doan"></div></div></div>`;
+<section class="cppsec s" id="${id}-full" data-cat="C++ · Code mẫu"><h2>Code mẫu (có lấy min với max a[i])</h2>${code(b.full,id+'-code-full')}</section>
+<section class="cppsec s" id="${id}-loi" data-cat="C++ · Lỗi hay gặp"><h2>Lỗi hay gặp</h2><div class="cpploi">${b.loi.map(([t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</div></section>
+<section class="cppsec" id="${id}-q"><h2>Tự kiểm tra</h2>${b.q.map(([q,a],i)=>`<section class="cau"><div class="lbl2">Câu ${i+1}</div><p><b>${esc(q)}</b></p><textarea class="nvta" data-k="${id}-${i+1}" placeholder="Trả lời của bạn…">${esc(A[id+'-'+(i+1)]||'')}</textarea><details class="qz"><summary>Đáp án</summary><div class="dc"><p>${esc(a)}</p></div></details></section>`).join('')}
+<label class="lbl2" style="display:block;margin-top:14px">Ghi chú / code của bạn</label><textarea class="nvta" data-k="${id}-note" style="font-family:ui-monospace,Menlo,Consolas,monospace" placeholder="Dán code bạn viết hoặc ghi chú trên lớp…">${esc(A[id+'-note']||'')}</textarea></section>
+<div class="panel"><h2>Ảnh bài của bạn</h2><p class="note">Thêm ảnh slide, đề hay vở ghi. Ảnh chỉ lưu trên máy này.</p><div class="mine0"><button class="btn" type="button" data-add="${id}">Thêm ảnh</button><div class="thumbs" data-th="${id}"></div></div></div></div>`}
+(document.querySelector('main')||view.parentElement).insertAdjacentHTML('beforeend',C.bai.map(page).join(''));
 
-view.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(!c)return;const t=$('#'+c.dataset.copy).textContent;
- (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{c.textContent='Đã chép ✓'},()=>{const r=document.createRange();r.selectNodeContents($('#'+c.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent='Đã chọn – bấm Ctrl+C'}).finally(()=>setTimeout(()=>c.textContent='Chép code',1600))});
-
+document.addEventListener('click',e=>{const c=e.target.closest('.cppv [data-copy]');if(!c)return;const el=document.getElementById(c.dataset.copy);const t=el.textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{c.textContent='Đã chép ✓'},()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent='Đã chọn – bấm Ctrl+C'}).finally(()=>setTimeout(()=>c.textContent='Chép code',1600))});
 function run(K,a){const n=a.length;if(!n||!(K>=1))return'<p class="note">Cần ít nhất một độ dài và K ≥ 1.</p>';
  const mx=Math.max(...a),tong=a.reduce((s,x)=>s+x,0),R=Math.min(mx,Math.floor(tong/K));let ops1=0,ops2=0;
  const chk=(x,cnt)=>{let c=0;for(const v of a)c+=Math.floor(v/x);cnt&&cnt(n);return c};

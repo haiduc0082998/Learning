@@ -34,6 +34,7 @@ document.body.insertAdjacentHTML('beforeend',`<div id="cmdk" role="dialog" aria-
 <div class="ft"><span class="hint"><kbd>↑</kbd><kbd>↓</kbd> chọn · <kbd>Enter</kbd> mở · <kbd>Esc</kbd> đóng</span><span id="cmdn"></span><button type="button" class="btn sm ghost" id="cmdall" hidden>Xem tất cả kết quả</button></div></div></div>`);
 const O=document.getElementById('cmdk'),Q=document.getElementById('cmdq'),UL=document.getElementById('cmdl'),PV=document.getElementById('cmdp');
 const idx=S.createIndex();let built=false,res=[],sel=0,flt='all',back=null;
+addEventListener('l2:content',()=>{built=false});
 const viewName=v=>{const a=document.querySelector(`#tabs a[data-v="${v}"]`);return a?a.childNodes[0].textContent.trim():''};
 const catOf=el=>{const v=el.closest('.view');return v?viewName(v.dataset.tab||v.id):''};
 function buildStatic(){if(built)return;idx.replace('content',S.collectDom(document,catOf));built=true}

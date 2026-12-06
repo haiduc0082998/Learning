@@ -28,7 +28,8 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `kttx3-plus.js` | Nâng cấp KTTX 3: kiểm tra nhanh câu 1–3, đếm câu câu 4, tự chấm theo thang điểm, chế độ thi thật có đồng hồ, tô màu luận điểm/lí lẽ/bằng chứng, từ khóa ăn điểm, thẻ lật theo đề |
 | `lsdl.js` | Lịch sử và Địa lí 9: hướng dẫn ôn tập cuối kì I có đáp án, Đúng – Sai tự chấm, biểu đồ GRDP mẫu, nhận xét bài làm, thẻ ghi nhớ |
 | `nguvan-tho.js` | Ngữ văn 9 – Đọc hiểu thơ: 20 dạng câu hỏi theo cấp độ, 12 biện pháp tu từ, công cụ nhận diện thể thơ (đếm tiếng, nhịp, vần), 7 đề luyện có gợi ý trả lời theo phiếu, dàn ý nghị luận “vấn đề cần giải quyết” |
-| `cpp.js` | Tab “C++” – lập trình thi đấu: bài cắt đoạn (vét tuần tự và chặt nhị phân theo kết quả), code tô màu có nút chép, mô phỏng chạy thử đếm phép tính, code nộp bài, lỗi hay gặp, câu hỏi tự kiểm tra, ảnh bài |
+| `cpp.js` | Tab “C++” – lập trình thi đấu: danh sách bài, mỗi bài một trang (Cắt dây điện: đề, vét tuần tự, chặt nhị phân, code của bạn kèm nhận xét, chạy thử, code mẫu, lỗi hay gặp, tự kiểm tra, ảnh bài) |
+| `ui/mine.js` | Nút “+ Thêm bài”: tự thêm bài học, bài tập, đề, ghi chú vào mọi khóa học; sửa có lịch sử, xoá mềm có hoàn tác/khôi phục; lưu localStorage “tlht-mine” và bản sao IndexedDB (đi kèm sao lưu) |
 | `hoachat.js` | Kho hóa chất + Ghép phân tử vô hạn (module riêng): tìm nội bộ → IndexedDB → PubChem PUG REST, vẽ 2D (SmilesDrawer) / 3D (3Dmol.js, dữ liệu PubChem), phân loại GHS, đốt cháy, phân tích, cân, cân bằng PTHH, lọc chất nguy hiểm |
 | `santhunghiem.js` | Sân thử nghiệm: đốt, đun, ném, thả nước, quỳ tím, điện phân… với chất đã khám phá; tìm theo từ khóa đời thường; mọi phương trình tự kiểm tra cân bằng |
 | `hoachat-data.js` | 169 chất nội bộ, sinh tự động từ `data/chemistry/*.json` |

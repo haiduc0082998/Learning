@@ -49,6 +49,7 @@ a{color:inherit}
 .khg{display:flex;flex-direction:column}.khh{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);padding:4px 10px}
 .khmenu a{padding:8px 10px;border:0;border-radius:10px;font-size:15px}.khmenu a:hover,.khmenu a:focus-visible{background:#ffffff14}.khmenu a[aria-current=page]{background:#ffffff1f;border:0}
 .khbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.khnew{grid-column:1/-1;margin-top:6px;padding:10px 12px;border-radius:10px;border:1px dashed #ffffff44;background:none;color:var(--chalk);font:inherit;font-weight:600;cursor:pointer;text-align:left}.khnew b{color:var(--acc);font-size:18px;margin-right:4px}.khnew:hover{background:#ffffff14}
 main{max-width:1180px;margin:0 auto;padding:30px max(4vw,16px) 72px}
 .view{display:none}.view.on{display:block}
 .vh{margin-bottom:22px}
@@ -996,12 +997,12 @@ const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.lengt
 const KHOA=[['Toán',['ly-thuyet','bai-hoc','bai-tap','de-thi']],['Ngữ văn',['ngu-van']],['KHTN',['hoa-hoc']],['Sử – Địa',['lich-su-dia-li']],['Tiếng Anh',['tieng-anh']],['C++',['cpp']]];
 const TAB1=Object.fromEntries(TABS.map(x=>[x[0],x]));const KIDS=new Set(KHOA.flatMap(k=>k[1]));
 const tabA=id=>{const [,t,n]=TAB1[id];return`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`};
-$('#tabs').innerHTML=tabA('tong-quan')+`<div class="kh"><button type="button" class="khbtn" id="khbtn" aria-haspopup="true" aria-expanded="false" aria-controls="khmenu">Khóa học<span class="khcur" id="khcur"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="khmenu" id="khmenu" role="menu" hidden>${KHOA.map(([g,L])=>`<div class="khg"><div class="khh">${g}</div>${L.map(tabA).join('')}</div>`).join('')}</div></div>`+TABS.filter(x=>x[0]!=='tong-quan'&&!KIDS.has(x[0])).map(x=>tabA(x[0])).join('');
+$('#tabs').innerHTML=tabA('tong-quan')+`<div class="kh"><button type="button" class="khbtn" id="khbtn" aria-haspopup="true" aria-expanded="false" aria-controls="khmenu">Khóa học<span class="khcur" id="khcur"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="khmenu" id="khmenu" role="menu" hidden>${KHOA.map(([g,L])=>`<div class="khg"><div class="khh">${g}</div>${L.map(tabA).join('')}</div>`).join('')}<button type="button" class="khnew" data-mine-add=""><b>+</b> Thêm bài vào khóa học…</button></div></div>`+TABS.filter(x=>x[0]!=='tong-quan'&&!KIDS.has(x[0])).map(x=>tabA(x[0])).join('');
 {const btn=$('#khbtn'),menu=$('#khmenu');
  const place=()=>{const r=btn.getBoundingClientRect();const w=Math.min(560,innerWidth-16);menu.style.width=w+'px';menu.style.top=(r.bottom+6)+'px';menu.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px'};
  const open=o=>{menu.hidden=!o;btn.setAttribute('aria-expanded',o);$('#tabs').classList.toggle('khopen',o);if(o){place();(menu.querySelector('[aria-current=page]')||menu.querySelector('a')).focus({preventScroll:true})}};
  btn.addEventListener('click',e=>{e.stopPropagation();open(menu.hidden)});
- menu.addEventListener('click',e=>{if(e.target.closest('a'))open(false)});
+ menu.addEventListener('click',e=>{if(e.target.closest('a,button'))open(false)});
  document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#khmenu'))open(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);btn.focus()}});
  addEventListener('resize',()=>{if(!menu.hidden)place()});addEventListener('scroll',()=>{if(!menu.hidden)place()},{passive:true});
@@ -1226,5 +1227,6 @@ route();
 <script src="ui/library.js"></script>
 <script src="core/search.js"></script>
 <script src="ui/palette.js"></script>
+<script src="ui/mine.js"></script>
 </body>
 </html>
