@@ -641,14 +641,15 @@ const BAI=[
   fig:`<div class="figf">A = (${F('3x + 3','x − 9')} + ${F('√x','3 − √x')} − ${F('2√x','√x + 3')}) : (${F('2√x − 2','√x − 3')} − 1)</div>`,
   giv:['x ≥ 0, x ≠ 9'],
   req:[['a','Rút gọn A']],
-  full:`<p>Với x ≥ 0, x ≠ 9. Rút gọn A = (${F('3x + 3','x − 9')} + ${F('√x','3 − √x')} − ${F('2√x','√x + 3')}) : (${F('2√x − 2','√x − 3')} − 1).</p><p class="note">Đề chép từ bảng (buổi 07/12; tử số đầu đọc là 3x + 3 – khớp với kết quả rút gọn đẹp). Lời giải do Claude soạn – đối chiếu với lời giải của thầy.</p>`,
+  full:`<p>Với x ≥ 0, x ≠ 9. Rút gọn A = (${F('3x + 3','x − 9')} + ${F('√x','3 − √x')} − ${F('2√x','√x + 3')}) : (${F('2√x − 2','√x − 3')} − 1).</p><p class="note">Đề và lời giải theo bảng (buổi 07/12); tử số đầu là 3x + 3 (thầy đã xác nhận trên bảng).</p>`,
   status:'ok',
   sol:{a:`<div class="steps">
 <div class="step"><h4>1 · Ngoặc thứ nhất – đổi dấu, quy đồng</h4><p>${F('√x','3 − √x')} = −${F('√x','√x − 3')}; mẫu chung x − 9 = (√x − 3)(√x + 3).</p><div class="f">${F('3x + 3 − √x(√x + 3) − 2√x(√x − 3)','(√x − 3)(√x + 3)')}</div></div>
 <div class="step"><h4>2 · Thu gọn tử</h4><div class="f">3x + 3 − x − 3√x − 2x + 6√x</div><div class="f">= 3√x + 3 = 3(√x + 1)</div></div>
 <div class="step"><h4>3 · Ngoặc thứ hai</h4><div class="f">${F('2√x − 2 − (√x − 3)','√x − 3')} = ${F('√x + 1','√x − 3')}</div></div>
 <div class="step"><h4>4 · Chia hai ngoặc</h4><div class="f">A = ${F('3(√x + 1)','(√x − 3)(√x + 3)')} · ${F('√x − 3','√x + 1')}</div><div class="f">A = <b>${F(3,'√x + 3')}</b></div></div>
-</div><div class="final">Kết quả <span class="m">A = 3/(√x + 3)</span> với x ≥ 0, x ≠ 9</div>`}},
+</div><div class="final">Kết quả <span class="m">A = 3/(√x + 3)</span> với x ≥ 0, x ≠ 9</div>
+<p class="note">Khớp với lời giải thầy chữa trên bảng: ngoặc thứ nhất ra 3(√x + 1)/((√x + 3)(√x − 3)), ngoặc thứ hai ra (√x + 1)/(√x − 3), chia cho nhau được 3/(√x + 3).</p>`}},
  {id:'rg-can-d',t:'Luyện thêm · Rút gọn B = (x√x + 8)/(x − 2√x + 4) + (x − 4)/(√x − 2)',src:'Bài học 07/12 · Luyện hằng đẳng thức lập phương (Claude soạn)',lesson:'buoi-0712',
   tags:['Căn thức','Rút gọn','Hằng đẳng thức'],kt:['lt9-can','lt8-hang-dang-thuc'],
   fig:`<div class="figf">B = ${F('x√x + 8','x − 2√x + 4')} + ${F('x − 4','√x − 2')}</div>`,
