@@ -494,8 +494,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <main>
   <div class="view" id="tim-kiem"><div class="vh"><h1>Kết quả tìm kiếm</h1><p id="rq"></p></div><div class="res" id="res"></div></div>
   <div class="view" id="tong-quan"></div>
-  <div class="view" id="ly-thuyet"></div>
-  <div class="view" id="bai-hoc"></div>
+  <div class="view" id="bai-hoc"><div id="ly-thuyet"></div></div>
   <div class="view" id="bai-tap"></div>
   <div class="view" id="de-thi"></div>
   <div class="view" id="ngu-van"></div>
@@ -612,14 +611,14 @@ const BAI=[
   giv:['x ≥ 0, x ≠ 9','A = 2√x/(√x + 3) + √x/(√x − 3) + (3x + 9)/(9 − x)'],
   req:[['a','Rút gọn A'],['b','(Luyện thêm) Tính A khi x = 16'],['c','(Luyện thêm) Tìm x để A &lt; 0']],
   full:`<p>Với x ≥ 0, x ≠ 9. Rút gọn A = ${F('2√x','√x + 3')} + ${F('√x','√x − 3')} + ${F('3x + 9','9 − x')}.</p>
-<p class="note">Đề chép từ bảng (buổi 07/12). Câu b, c là phần luyện thêm do Claude soạn; lời giải do Claude soạn – đối chiếu với lời giải của thầy.</p>`,
+<p class="note">Đề và lời giải câu a chép theo bảng (buổi 07/12) – thầy kết luận A = −3/(√x − 3), viết gọn là 3/(3 − √x). Câu b, c là phần luyện thêm do Claude soạn.</p>`,
   status:'ok',
   sol:{a:`<div class="steps">
 <div class="step"><h4>1 · Đổi dấu và phân tích mẫu</h4><p>${F('3x + 9','9 − x')} = −${F('3x + 9','x − 9')}; với x ≥ 0: x − 9 = (√x)² − 3² = (√x + 3)(√x − 3). Mẫu chung: (√x + 3)(√x − 3).</p></div>
 <div class="step"><h4>2 · Quy đồng</h4><div class="f">A = ${F('2√x(√x − 3) + √x(√x + 3) − (3x + 9)','(√x + 3)(√x − 3)')}</div></div>
 <div class="step"><h4>3 · Thu gọn tử</h4><div class="f">2x − 6√x + x + 3√x − 3x − 9</div><div class="f">= −3√x − 9 = −3(√x + 3)</div></div>
 <div class="step"><h4>4 · Rút gọn</h4><div class="f">A = ${F('−3(√x + 3)','(√x + 3)(√x − 3)')} = ${F('−3','√x − 3')}</div><div class="f">A = <b>${F('3','3 − √x')}</b></div></div>
-</div><div class="final">Kết quả <span class="m">A = 3/(3 − √x)</span> với x ≥ 0, x ≠ 9</div>`,
+</div><div class="final">Kết quả <span class="m">A = −3/(√x − 3) = 3/(3 − √x)</span> với x ≥ 0, x ≠ 9</div><p class="note">Khớp với lời giải thầy chữa trên bảng.</p>`,
   b:`<div class="steps"><div class="step"><h4>Thay x = 16 (thỏa điều kiện)</h4><p>√16 = 4.</p><div class="f">A = ${F(3,'3 − 4')} = <b>−3</b></div></div></div>`,
   c:`<div class="steps"><div class="step"><h4>Xét dấu</h4><p>Tử 3 &gt; 0 nên A &lt; 0 ⇔ 3 − √x &lt; 0 ⇔ √x &gt; 3 ⇔ x &gt; 9.</p></div></div><div class="final">Kết luận <span class="m">x &gt; 9</span></div>`}},
  {id:'rg-can-b',t:'Bài 2 · Rút gọn A = [(√x + 2)/(x − 2√x + 1) − (√x − 2)/(x − 1)] : 2√x/(x − 1)',src:'Bài học 07/12 · Vận dụng (đề trên bảng)',lesson:'buoi-0712',
@@ -1067,9 +1066,9 @@ $('#khtn-game').addEventListener('click',e=>{const a=e.target.closest('[data-add
 drawJar();drawFound();}}
 
 /* ================= TABS ================= */
-const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',(window.KHTN_NBAI||0)+HOA.length],['khtn-ly','Vật lí',(window.KHTN_MON_N||{}).l||0],['khtn-hoa','Hóa học',(window.KHTN_MON_N||{}).h||0],['khtn-sinh','Sinh học',(window.KHTN_MON_N||{}).s||0],['tro-choi','Trò chơi',4],['lich-su-dia-li','Sử – Địa',window.LSDL_N||0],['tieng-anh','Tiếng Anh',ENG.length],['cpp','C++',window.CPP_N||0],['ghi-nho','Ghi nhớ',(window.GHI_NHO||[]).reduce((a,g)=>a+g.the.length,0)],['thu-vien','Thư viện'],['ghi-chu','Ghi chú']];
+const TABS=[['tong-quan','Tổng quan'],['bai-hoc','Bài học',LESSONS.length+TOPICS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',(window.KHTN_NBAI||0)+HOA.length],['khtn-ly','Vật lí',(window.KHTN_MON_N||{}).l||0],['khtn-hoa','Hóa học',(window.KHTN_MON_N||{}).h||0],['khtn-sinh','Sinh học',(window.KHTN_MON_N||{}).s||0],['tro-choi','Trò chơi',4],['lich-su-dia-li','Sử – Địa',window.LSDL_N||0],['tieng-anh','Tiếng Anh',ENG.length],['cpp','C++',window.CPP_N||0],['ghi-nho','Ghi nhớ',(window.GHI_NHO||[]).reduce((a,g)=>a+g.the.length,0)],['thu-vien','Thư viện'],['ghi-chu','Ghi chú']];
 /* Khóa học: các môn gom vào một cửa sổ thả xuống; các mục chung giữ trên thanh tab */
-const KHOA=[['Toán',['ly-thuyet','bai-hoc','bai-tap','de-thi']],['Ngữ văn',['ngu-van']],['KHTN',['hoa-hoc','khtn-ly','khtn-hoa','khtn-sinh']],['Sử – Địa',['lich-su-dia-li']],['Tiếng Anh',['tieng-anh']],['C++',['cpp']]];
+const KHOA=[['Toán',['bai-hoc','bai-tap','de-thi']],['Ngữ văn',['ngu-van']],['KHTN',['hoa-hoc','khtn-ly','khtn-hoa','khtn-sinh']],['Sử – Địa',['lich-su-dia-li']],['Tiếng Anh',['tieng-anh']],['C++',['cpp']]];
 const TAB1=Object.fromEntries(TABS.map(x=>[x[0],x]));const KIDS=new Set(KHOA.flatMap(k=>k[1]));
 const tabA=id=>{const [,t,n]=TAB1[id];return`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`};
 $('#tabs').innerHTML=tabA('tong-quan')+`<div class="kh"><button type="button" class="khbtn" id="khbtn" aria-haspopup="true" aria-expanded="false" aria-controls="khmenu">Khóa học<span class="khcur" id="khcur"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="khmenu" id="khmenu" role="menu" hidden>${KHOA.map(([g,L])=>`<div class="khg"><div class="khh">${g}</div>${L.map(tabA).join('')}</div>`).join('')}<button type="button" class="khnew" data-mine-add=""><b>+</b> Thêm bài vào khóa học…</button></div></div>`+TABS.filter(x=>x[0]!=='tong-quan'&&!KIDS.has(x[0])).map(x=>tabA(x[0])).join('');
@@ -1114,15 +1113,17 @@ const card=t=>{const u=usedBy(t.id);return `<article class="tp s${t.key?' key':'
 <div class="tph"><div class="eyebrow">${t.key?'Thầy dặn ghi nhớ':'Lớp '+t.lop+' · '+esc(MACH[t.mach]||'')}</div><h3>${esc(t.t)}</h3></div>
 <div class="tpb"><div><div class="lbl2">Định nghĩa – Tính chất</div><ul class="kt">${t.pts.map(p=>`<li>${p}</li>`).join('')}</ul>${t.f.length?`<div class="lbl2">Công thức</div>${t.f.map(f=>`<div class="f">${f}</div>`).join('')}`:''}</div>
 <div class="side"><div class="box vd"><div class="lbl2">Ví dụ thực tế</div><p>${t.vd}</p></div><div class="box ud"><div class="lbl2">Ứng dụng trong bài tập</div><p>${t.ud}</p>${u.length?`<p class="used2">Có trong: ${u.map(b=>link(b.id)).join(', ')}</p>`:''}</div></div></div>${(()=>{const k=SGKT[t.id];return k?`<div class="sgk"><div class="ex"><div class="lbl2">Ví dụ (có lời giải)</div><p><b>Đề.</b> ${k.vd[0]}</p><p><b>Giải.</b> ${k.vd[1]}</p></div><div><div class="lbl2">Luyện tập</div><ol class="lto">${k.lt.map(([q,a])=>`<li>${q} <button class="btn ans" type="button" data-a="${esc(a)}">Xem đáp án</button></li>`).join('')}</ol></div></div>`:''})()}</article>`};
-$('#ly-thuyet').innerHTML=`<div class="vh"><h1>Lý thuyết Toán THCS</h1><p>${TOPICS.length} chủ đề từ lớp 6 đến lớp 9 theo chương trình mới. Trình bày như SGK: định nghĩa – tính chất, công thức, ví dụ có lời giải, luyện tập; kèm ví dụ thực tế và cách dùng trong bài tập.</p></div>
-<div class="ltf"><div class="seg" id="segLop" role="group" aria-label="Chọn lớp"><button type="button" data-l="" aria-pressed="true">Tất cả</button>${LOPS.map(l=>`<button type="button" data-l="${l}" aria-pressed="false">Lớp ${l}</button>`).join('')}</div>
+$('#ly-thuyet').innerHTML=`<div class="vh"><h1>Bài học Toán</h1><p>Buổi học trên lớp và ${TOPICS.length} bài lý thuyết lớp 6 – 9 (chương trình mới): định nghĩa – tính chất, công thức, ví dụ có lời giải, luyện tập. Bấm nút để chọn lớp.</p></div>
+<div class="ltf"><div class="seg" id="segLop" role="group" aria-label="Chọn lớp"><button type="button" data-l="" aria-pressed="true">Tất cả</button><button type="button" data-l="buoi" aria-pressed="false">Trên lớp</button>${LOPS.map(l=>`<button type="button" data-l="${l}" aria-pressed="false">Lớp ${l}</button>`).join('')}</div>
 <div class="filters" id="segMach" style="margin:0"><button class="chip" type="button" data-m="" aria-pressed="true">Mọi mạch</button>${Object.entries(MACH).map(([k,v])=>`<button class="chip" type="button" data-m="${k}" aria-pressed="false">${esc(v)}</button>`).join('')}</div></div>
-<div class="thg"><nav class="toc" id="ltToc">${LOPS.map(l=>`<div class="tl" data-lop="${l}"><div class="lbl">Lớp ${l}</div>${chapters(l).map(c=>`<a href="#ch-${l}-${slug(c)}">${esc(c)}</a>`).join('')}</div>`).join('')}</nav>
+<section id="bh-buoi"></section>
+<div class="thg" id="ltBody"><nav class="toc" id="ltToc">${LOPS.map(l=>`<div class="tl" data-lop="${l}"><div class="lbl">Lớp ${l}</div>${chapters(l).map(c=>`<a href="#ch-${l}-${slug(c)}">${esc(c)}</a>`).join('')}</div>`).join('')}</nav>
 <div>${TOPICS.filter(t=>t.key).map(card).join('')}
 ${LOPS.map(l=>`<section class="lopsec" data-lop="${l}"><h2 class="lop">Lớp ${l}</h2>${chapters(l).map(c=>`<div class="chap" id="ch-${l}-${slug(c)}"><h3 class="chh">${esc(c)}</h3>${TOPICS.filter(t=>t.lop===l&&!t.key&&t.ch===c).map(card).join('')}</div>`).join('')}</section>`).join('')}
 <div class="empty hide" id="ltEmpty">Không có chủ đề nào khớp bộ lọc.</div></div></div>`;
 let fLop='',fMach='';
 function applyLT(){
+ const B=fLop==='buoi';$('#bh-buoi').classList.toggle('hide',!!fLop&&!B);$('#ltBody').classList.toggle('hide',B);$('#segMach').classList.toggle('hide',B);if(B)return;
  let n=0;
  document.querySelectorAll('#ly-thuyet .tp').forEach(t=>{const ok=(t.classList.contains('key')?(!fLop||fLop==='9'):(!fLop||t.dataset.lop===fLop))&&(!fMach||t.dataset.mach===fMach);t.classList.toggle('hide',!ok);if(ok)n++});
  document.querySelectorAll('#ly-thuyet .chap,#ly-thuyet .lopsec').forEach(c=>c.classList.toggle('hide',!c.querySelector('.tp:not(.hide)')));
@@ -1134,7 +1135,7 @@ $('#segLop').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#segMach').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fMach=b.dataset.m;$('#segMach').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyLT()});
 
 /* ================= BÀI HỌC ================= */
-$('#bai-hoc').innerHTML=`<div class="vh"><h1>Bài học</h1><p>Nội dung từng buổi học trên lớp, theo đúng thứ tự thầy giảng.</p></div>
+$('#bh-buoi').innerHTML=`<h2 class="lop">Buổi học trên lớp</h2><p class="note">Nội dung từng buổi học, theo đúng thứ tự thầy giảng.</p>
 ${LESSONS.map(l=>`<article class="lesson s" id="${l.id}">
 <div class="lh"><div><div class="eyebrow">${esc(l.sub)}</div><h2>${esc(l.t)}</h2><p style="margin:0;color:var(--mut)">${esc(l.goal)}</p></div><div class="date"><b>${l.day}</b><span>${l.mon}</span></div></div>
 <div class="lb"><div><h2 style="font-size:16px">Nội dung buổi học</h2><ol class="flow">${l.flow.map(([a,b,r])=>`<li><b>${esc(a)}</b><span>${esc(b)} </span>${r?`<span>· ${link(r)}</span>`:''}</li>`).join('')}</ol></div>
@@ -1224,7 +1225,7 @@ function route(){
  const h=decodeURIComponent(location.hash.slice(1))||'tong-quan';
  const v=document.getElementById(h);
  if(v&&v.classList.contains('view')){show(h);scrollTo(0,0);return}
- if(v){const pv=v.closest('.view');if(pv){if(pv.id==='ly-thuyet'&&v.closest('.hide'))resetLT();if(v.tagName==='DETAILS'){v.open=true;v.classList.remove('hide')}if($('#q').value){$('#q').value=''}show(pv.id);
+ if(v){const pv=v.closest('.view');if(pv){if(v.closest('#ly-thuyet')&&v.closest('.hide'))resetLT();if(v.tagName==='DETAILS'){v.open=true;v.classList.remove('hide')}if($('#q').value){$('#q').value=''}show(pv.id);
   if(v.matches('.bai'))v.classList.remove('hide');
   requestAnimationFrame(()=>v.scrollIntoView({block:'start'}))}return}
  show('tong-quan');
