@@ -650,6 +650,20 @@ const BAI=[
 <div class="step"><h4>4 · Chia hai ngoặc</h4><div class="f">A = ${F('3(√x + 1)','(√x − 3)(√x + 3)')} · ${F('√x − 3','√x + 1')}</div><div class="f">A = <b>${F(3,'√x + 3')}</b></div></div>
 </div><div class="final">Kết quả <span class="m">A = 3/(√x + 3)</span> với x ≥ 0, x ≠ 9</div>
 <p class="note">Khớp với lời giải thầy chữa trên bảng: ngoặc thứ nhất ra 3(√x + 1)/((√x + 3)(√x − 3)), ngoặc thứ hai ra (√x + 1)/(√x − 3), chia cho nhau được 3/(√x + 3).</p>`}},
+ {id:'rg-can-e',t:'Bài 4 · Rút gọn A = [(√x − 1)/(2√x − 1) − 1/(2√x + 1) + 5√x/(4x − 1)] : (√x + 1)/(2√x + 1)',src:'Bài học 07/12 · Vận dụng (đề và lời giải trên bảng)',lesson:'buoi-0712',
+  tags:['Căn thức','Rút gọn','Hằng đẳng thức','Phân thức'],kt:['lt9-can','lt8-hang-dang-thuc'],
+  fig:`<div class="figf">A = (${F('√x − 1','2√x − 1')} − ${F(1,'2√x + 1')} + ${F('5√x','4x − 1')}) : ${F('√x + 1','2√x + 1')}</div>`,
+  giv:['x ≥ 0, x ≠ 1/4'],
+  req:[['a','Rút gọn A']],
+  full:`<p>Với x ≥ 0, x ≠ ${F(1,4)}. Rút gọn A = (${F('√x − 1','2√x − 1')} − ${F(1,'2√x + 1')} + ${F('5√x','4x − 1')}) : ${F('√x + 1','2√x + 1')}.</p><p class="note">Đề và lời giải theo bảng (buổi 07/12).</p>`,
+  status:'ok',
+  sol:{a:`<div class="steps">
+<div class="step"><h4>1 · Phân tích mẫu</h4><div class="f">4x − 1 = (2√x)² − 1² = (2√x − 1)(2√x + 1)</div><p>Chia cho ${F('√x + 1','2√x + 1')} là nhân với ${F('2√x + 1','√x + 1')}.</p></div>
+<div class="step"><h4>2 · Quy đồng trong ngoặc</h4><div class="f">${F('(√x − 1)(2√x + 1) − (2√x − 1) + 5√x','(2√x − 1)(2√x + 1)')}</div></div>
+<div class="step"><h4>3 · Thu gọn tử</h4><div class="f">2x + √x − 2√x − 1 − 2√x + 1 + 5√x</div><div class="f">= 2x + 2√x = 2√x(√x + 1)</div></div>
+<div class="step"><h4>4 · Nhân và rút gọn</h4><div class="f">A = ${F('2√x(√x + 1)','(2√x − 1)(2√x + 1)')} · ${F('2√x + 1','√x + 1')}</div><div class="f">A = <b>${F('2√x','2√x − 1')}</b></div></div>
+</div><div class="final">Kết quả <span class="m">A = 2√x/(2√x − 1)</span> với x ≥ 0, x ≠ 1/4</div>
+<p class="note">Khớp với lời giải thầy chữa trên bảng. Thử lại: x = 9 → A = 6/5 ở cả đề gốc và kết quả.</p>`}},
  {id:'rg-can-d',t:'Luyện thêm · Rút gọn B = (x√x + 8)/(x − 2√x + 4) + (x − 4)/(√x − 2)',src:'Bài học 07/12 · Luyện hằng đẳng thức lập phương (Claude soạn)',lesson:'buoi-0712',
   tags:['Căn thức','Rút gọn','Hằng đẳng thức'],kt:['lt9-can','lt8-hang-dang-thuc'],
   fig:`<div class="figf">B = ${F('x√x + 8','x − 2√x + 4')} + ${F('x − 4','√x − 2')}</div>`,
@@ -708,8 +722,9 @@ const LESSONS=[
    ['Vận dụng: Bài 1','Rút gọn A = 2√x/(√x + 3) + √x/(√x − 3) + (3x + 9)/(9 − x) với x ≥ 0, x ≠ 9 → A = 3/(3 − √x).','rg-can-a'],
    ['Vận dụng: Bài 2','A = [(√x + 2)/(x − 2√x + 1) − (√x − 2)/(x − 1)] : 2√x/(x − 1) với x > 0, x ≠ 1 → A = 3/(√x − 1).','rg-can-b'],
    ['Vận dụng: Bài 3','A = [(3x + 3)/(x − 9) + √x/(3 − √x) − 2√x/(√x + 3)] : [(2√x − 2)/(√x − 3) − 1] với x ≥ 0, x ≠ 9 → A = 3/(√x + 3).','rg-can-c'],
+   ['Vận dụng: Bài 4','A = [(√x − 1)/(2√x − 1) − 1/(2√x + 1) + 5√x/(4x − 1)] : (√x + 1)/(2√x + 1) với x ≥ 0, x ≠ 1/4 → A = 2√x/(2√x − 1).','rg-can-e'],
    ['Luyện thêm: tổng hai lập phương','B = (x√x + 8)/(x − 2√x + 4) + (x − 4)/(√x − 2) → B = 2√x + 4.','rg-can-d']],
-  memo:'x = (√x)² · x − a = (√x − √a)(√x + √a) · x√x + a√a = (√x + √a)(x − √(ax) + a)'},
+  memo:'x = (√x)² · x − a = (√x − √a)(√x + √a) · 4x − 1 = (2√x − 1)(2√x + 1) · x√x + a√a = (√x + √a)(x − √(ax) + a)'},
  {id:'buoi-0212',day:'02',mon:'Th 12',t:'Tiếp tuyến và hệ thức OH·OM = R²',sub:'Hình học 9 · Chương Đường tròn',
   goal:'Biết dùng hai tiếp tuyến cắt nhau, trung điểm dây và tam giác đồng dạng để tính độ dài, rồi tính diện tích.',
   flow:[
