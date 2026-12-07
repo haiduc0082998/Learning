@@ -557,6 +557,11 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <script src="lsdl.js"></script>
 <script src="nguvan-tho.js"></script>
 <script src="cpp.js"></script>
+<script src="khtn-x-ly.js"></script>
+<script src="khtn-x-ly-89.js"></script>
+<script src="khtn-x-hoa.js"></script>
+<script src="khtn-x-sinh.js"></script>
+<script src="khtn-mon.js"></script>
 <script src="kttx3-plus.js"></script>
 <script src="game-hoa.js"></script>
 <script>
@@ -992,9 +997,9 @@ $('#khtn-game').addEventListener('click',e=>{const a=e.target.closest('[data-add
 drawJar();drawFound();}}
 
 /* ================= TABS ================= */
-const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',(window.KHTN_NBAI||0)+HOA.length],['tro-choi','Trò chơi',4],['lich-su-dia-li','Sử – Địa',window.LSDL_N||0],['tieng-anh','Tiếng Anh',ENG.length],['cpp','C++',window.CPP_N||0],['ghi-nho','Ghi nhớ',(window.GHI_NHO||[]).reduce((a,g)=>a+g.the.length,0)],['thu-vien','Thư viện'],['ghi-chu','Ghi chú']];
+const TABS=[['tong-quan','Tổng quan'],['ly-thuyet','Lý thuyết',TOPICS.length],['bai-hoc','Bài học',LESSONS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',(window.KHTN_NBAI||0)+HOA.length],['khtn-ly','Vật lí',(window.KHTN_MON_N||{}).l||0],['khtn-hoa','Hóa học',(window.KHTN_MON_N||{}).h||0],['khtn-sinh','Sinh học',(window.KHTN_MON_N||{}).s||0],['tro-choi','Trò chơi',4],['lich-su-dia-li','Sử – Địa',window.LSDL_N||0],['tieng-anh','Tiếng Anh',ENG.length],['cpp','C++',window.CPP_N||0],['ghi-nho','Ghi nhớ',(window.GHI_NHO||[]).reduce((a,g)=>a+g.the.length,0)],['thu-vien','Thư viện'],['ghi-chu','Ghi chú']];
 /* Khóa học: các môn gom vào một cửa sổ thả xuống; các mục chung giữ trên thanh tab */
-const KHOA=[['Toán',['ly-thuyet','bai-hoc','bai-tap','de-thi']],['Ngữ văn',['ngu-van']],['KHTN',['hoa-hoc']],['Sử – Địa',['lich-su-dia-li']],['Tiếng Anh',['tieng-anh']],['C++',['cpp']]];
+const KHOA=[['Toán',['ly-thuyet','bai-hoc','bai-tap','de-thi']],['Ngữ văn',['ngu-van']],['KHTN',['hoa-hoc','khtn-ly','khtn-hoa','khtn-sinh']],['Sử – Địa',['lich-su-dia-li']],['Tiếng Anh',['tieng-anh']],['C++',['cpp']]];
 const TAB1=Object.fromEntries(TABS.map(x=>[x[0],x]));const KIDS=new Set(KHOA.flatMap(k=>k[1]));
 const tabA=id=>{const [,t,n]=TAB1[id];return`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`};
 $('#tabs').innerHTML=tabA('tong-quan')+`<div class="kh"><button type="button" class="khbtn" id="khbtn" aria-haspopup="true" aria-expanded="false" aria-controls="khmenu">Khóa học<span class="khcur" id="khcur"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="khmenu" id="khmenu" role="menu" hidden>${KHOA.map(([g,L])=>`<div class="khg"><div class="khh">${g}</div>${L.map(tabA).join('')}</div>`).join('')}<button type="button" class="khnew" data-mine-add=""><b>+</b> Thêm bài vào khóa học…</button></div></div>`+TABS.filter(x=>x[0]!=='tong-quan'&&!KIDS.has(x[0])).map(x=>tabA(x[0])).join('');
@@ -1158,7 +1163,7 @@ addEventListener('hashchange',route);
 {const tb=$('#tabs');const upd=()=>tb.classList.toggle('end',tb.scrollLeft+tb.clientWidth>=tb.scrollWidth-4);tb.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);tb.addEventListener('wheel',e=>{if(tb.scrollWidth>tb.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){tb.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});const vis=()=>{const c=tb.querySelector('[aria-current=page]');if(c&&tb.scrollWidth>tb.clientWidth){const l=c.offsetLeft-tb.offsetLeft;if(l<tb.scrollLeft||l+c.offsetWidth>tb.scrollLeft+tb.clientWidth)tb.scrollLeft=l-16}upd()};addEventListener('hashchange',()=>setTimeout(vis,0));setTimeout(vis,0)}
 
 /* ================= TÌM KIẾM ================= */
-const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi','ngu-van':'Ngữ văn','hoa-hoc':'KHTN','tro-choi':'Trò chơi','lich-su-dia-li':'Sử – Địa','tieng-anh':'Tiếng Anh','cpp':'C++','ghi-nho':'Ghi nhớ','thu-vien':'Thư viện'};
+const CAT={'ly-thuyet':'Lý thuyết','bai-hoc':'Bài học','bai-tap':'Bài tập','de-thi':'Đề ôn thi','ngu-van':'Ngữ văn','hoa-hoc':'KHTN','khtn-ly':'Vật lí','khtn-hoa':'Hóa học','khtn-sinh':'Sinh học','tro-choi':'Trò chơi','lich-su-dia-li':'Sử – Địa','tieng-anh':'Tiếng Anh','cpp':'C++','ghi-nho':'Ghi nhớ','thu-vien':'Thư viện'};
 const hl=(s,q)=>{const f=foldStr(s);let out='',last=0,i=f.indexOf(q);while(i>=0){out+=esc(s.slice(last,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>';last=i+q.length;i=f.indexOf(q,last)}return out+esc(s.slice(last))};
 function search(){
  const raw=$('#q').value.trim(),q=foldStr(raw);

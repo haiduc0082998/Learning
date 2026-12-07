@@ -28,6 +28,7 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `kttx3-plus.js` | Nâng cấp KTTX 3: kiểm tra nhanh câu 1–3, đếm câu câu 4, tự chấm theo thang điểm, chế độ thi thật có đồng hồ, tô màu luận điểm/lí lẽ/bằng chứng, từ khóa ăn điểm, thẻ lật theo đề |
 | `lsdl.js` | Lịch sử và Địa lí 9: hướng dẫn ôn tập cuối kì I có đáp án, Đúng – Sai tự chấm, biểu đồ GRDP mẫu, nhận xét bài làm, thẻ ghi nhớ |
 | `nguvan-tho.js` | Ngữ văn 9 – Đọc hiểu thơ: 20 dạng câu hỏi theo cấp độ, 12 biện pháp tu từ, công cụ nhận diện thể thơ (đếm tiếng, nhịp, vần), 7 đề luyện có gợi ý trả lời theo phiếu, dàn ý nghị luận “vấn đề cần giải quyết” |
+| `khtn-mon.js`, `khtn-x-*.js` | KHTN chia 3 mục Vật lí · Hóa học · Sinh học (lớp 6 – 9, Kết nối tri thức); mỗi bài một trang `#kb-<lớp>-<bài>`: ý chính, lý thuyết đầy đủ, ví dụ có lời giải, ghi nhớ, tự kiểm tra, PhET, ghi chú, ảnh |
 | `cpp.js` | Tab “C++” – lập trình thi đấu: danh sách bài, mỗi bài một trang (Cắt dây điện, Xếp trứng, Đếm cặp chia hết cho k, Trạm quan trắc: đề, vét tuần tự, chặt nhị phân, code của bạn kèm nhận xét, chạy thử, code mẫu, lỗi hay gặp, tự kiểm tra, ảnh bài) |
 | `ui/mine.js` | Nút “+ Thêm bài”: tự thêm bài học, bài tập, đề, ghi chú vào mọi khóa học; sửa có lịch sử, xoá mềm có hoàn tác/khôi phục; lưu localStorage “tlht-mine” và bản sao IndexedDB (đi kèm sao lưu) |
 | `hoachat.js` | Kho hóa chất + Ghép phân tử vô hạn (module riêng): tìm nội bộ → IndexedDB → PubChem PUG REST, vẽ 2D (SmilesDrawer) / 3D (3Dmol.js, dữ liệu PubChem), phân loại GHS, đốt cháy, phân tích, cân, cân bằng PTHH, lọc chất nguy hiểm |
