@@ -146,3 +146,16 @@ window.HOA_BANG={
  oxit:[['CO₂','carbon dioxide','H₂CO₃','carbonic acid','=CO₃ / –HCO₃','carbonate / hydrogencarbonate','II / I'],['SO₂','sulfur dioxide','H₂SO₃','sulfurous acid','=SO₃ / –HSO₃','sulfite / hydrogensulfite','II / I'],['SO₃','sulfur trioxide','H₂SO₄','sulfuric acid','=SO₄ / –HSO₄','sulfate / hydrogensulfate','II / I'],['P₂O₅','diphosphorus pentoxide','H₃PO₄','phosphoric acid','≡PO₄ / =HPO₄ / –H₂PO₄','phosphate / hydrogenphosphate / dihydrogenphosphate','III / II / I'],['N₂O₅','dinitrogen pentoxide','HNO₃','nitric acid','–NO₃','nitrate','I'],['N₂O₃','dinitrogen trioxide','HNO₂','nitrous acid','–NO₂','nitrite','I'],['SiO₂','silicon dioxide','H₂SiO₃','silicic acid','=SiO₃','silicate','II'],['Cl₂O₇','dichlorine heptoxide','HClO₄','perchloric acid','–ClO₄','perchlorate','I']],
  khac:[['CH₃COOH','acetic acid','–CH₃COO','acetate','I'],['HCl','hydrochloric acid','–Cl','chloride','I'],['HBr','hydrobromic acid','–Br','bromide','I'],['H₂S','hydrosulfuric acid','=S','sulfide','II']]
 };
+/* Bài tập về nhà (vở học sinh): Mg + dung dịch HCl – thể tích khí, nồng độ % trước và sau phản ứng. Đáp án và nhận xét do Claude soạn. */
+window.HOA.push({id:'hoa-mg-hcl',n:'4, 6',lab:'Bài tập',kind:'Bài tập về nhà',t:'Mg tác dụng với dung dịch HCl – nồng độ % dung dịch sau phản ứng',
+ src:'KHTN 8 · Hóa học · Bài 4 (Dung dịch và nồng độ), Bài 6 (Tính theo phương trình hóa học) · bài trong vở',
+ ghi:'Đề và bài làm chép từ vở của bạn; đáp án chuẩn và nhận xét do Claude soạn.',
+ ltT:'Lưu ý (ghi trong vở)',
+ lt:[
+  {h:'Phản ứng A + B → C + D trong dung dịch',pts:['Nồng độ % chất tham gia: C%B = m_B / m_ddB × 100%.','Nồng độ % chất sản phẩm: C%C = m_C / m_dd sau phản ứng × 100%.','Khối lượng dung dịch sau phản ứng = tổng khối lượng các chất ban đầu − khối lượng khí bay ra (↑) − khối lượng kết tủa (↓).']},
+  {h:'Các bước tính theo phương trình',pts:['Viết phương trình, ghi tỉ lệ mol.','Tính số mol chất đã biết: n = m / M.','Suy ra số mol các chất khác theo tỉ lệ.','Tính khối lượng m = n·M, thể tích khí V = n·24,79 (đkc).'],eq:['Mg + 2HCl → MgCl₂ + H₂↑']}],
+ bt:[
+  {c:'Đề',de:'Cho 4,8 gam Mg tác dụng vừa đủ với 200 gam dung dịch HCl.\na) Tính thể tích khí thu được ở điều kiện chuẩn.\nb) Tính nồng độ % của dung dịch HCl.\nc) Tính nồng độ % của dung dịch sau phản ứng.',da:'Mg + 2HCl → MgCl₂ + H₂↑\nn_Mg = 4,8 : 24 = 0,2 mol → n_HCl = 0,4 mol; n_MgCl₂ = n_H₂ = 0,2 mol.',bl:'Phương trình và tỉ lệ mol: 0,2 → 0,4 → 0,2 → 0,2.',kq:'dung'},
+  {c:'a)',de:'Tính thể tích khí H₂ thu được (đkc).',da:'V_H₂ = n·24,79 = 0,2 × 24,79 = 4,958 L.',bl:'V_H₂ = n·24,79 = 0,2·24,79 = 4,958 L.',kq:'dung'},
+  {c:'b)',de:'Tính nồng độ % của dung dịch HCl.',da:'m_HCl = n·M = 0,4 × 36,5 = 14,6 g.\nC%HCl = 14,6 / 200 × 100% = 7,3%.',bl:'m_HCl = 0,4·(1 + 35,5) = 14,6 g; C% = 14,6/200·100% = 7,3%.',kq:'dung'},
+  {c:'c)',de:'Tính nồng độ % của dung dịch sau phản ứng.',da:'m_MgCl₂ = 0,2 × 95 = 19 g; m_H₂ = 0,2 × 2 = 0,4 g.\nm_dd sau phản ứng = m_Mg + m_ddHCl − m_H₂ = 4,8 + 200 − 0,4 = 204,4 g.\nC%MgCl₂ = 19 / 204,4 × 100% ≈ 9,30%.',bl:'m_MgCl₂ = 19 g; m_H₂ = 0,4 g; m_dd spư = 4,8 + 200 − 0,4 = 204,4 g; C% = 19/204,4·100%.',kq:'dung',nx:'Cách làm đúng, đã nhớ trừ khối lượng khí H₂ bay ra. Lưu ý kết quả: 19 : 204,4 × 100% = 9,295…% ≈ 9,30% (làm tròn 9,3%). Trong ảnh có chỗ ghi giống “9,39%” – nếu đúng là vậy thì sửa thành 9,3%.'}]});
