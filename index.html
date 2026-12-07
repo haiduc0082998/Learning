@@ -626,7 +626,7 @@ const BAI=[
   fig:`<div class="figf">A = (${F('√x + 2','x − 2√x + 1')} − ${F('√x − 2','x − 1')}) : ${F('2√x','x − 1')}</div>`,
   giv:['x ≥ 0, x ≠ 1 (đề trên bảng)','Vì phải chia cho 2√x/(x − 1) nên cần thêm x ≠ 0, tức x &gt; 0, x ≠ 1'],
   req:[['a','Rút gọn A']],
-  full:`<p>Với x ≥ 0, x ≠ 1. Rút gọn A = (${F('√x + 2','x − 2√x + 1')} − ${F('√x − 2','x − 1')}) : ${F('2√x','x − 1')}.</p><p class="note">Đề chép từ bảng (buổi 07/12); lời giải do Claude soạn – đối chiếu với lời giải của thầy.</p>`,
+  full:`<p>Với x ≥ 0, x ≠ 1. Rút gọn A = (${F('√x + 2','x − 2√x + 1')} − ${F('√x − 2','x − 1')}) : ${F('2√x','x − 1')}.</p><p class="note">Đề và lời giải theo bảng (buổi 07/12).</p>`,
   status:'ok',
   sol:{a:`<div class="steps">
 <div class="step"><h4>1 · Phân tích mẫu</h4><div class="f">x − 2√x + 1 = (√x − 1)²; x − 1 = (√x − 1)(√x + 1)</div><p>Mẫu chung của ngoặc: (√x − 1)²(√x + 1).</p></div>
@@ -634,6 +634,7 @@ const BAI=[
 <div class="step"><h4>3 · Chia = nhân với nghịch đảo</h4><div class="f">A = ${F('6√x','(√x − 1)²(√x + 1)')} · ${F('(√x − 1)(√x + 1)','2√x')}</div></div>
 <div class="step"><h4>4 · Rút gọn</h4><div class="f">A = <b>${F(3,'√x − 1')}</b></div></div>
 </div><div class="final">Kết quả <span class="m">A = 3/(√x − 1)</span> với x &gt; 0, x ≠ 1</div>
+<p class="note">Khớp với lời giải thầy chữa trên bảng (thầy gộp mẫu thành (√x − 1)(x − 1) rồi nhân với (x − 1)/(2√x)).</p>
 <p class="note">Lưu ý điều kiện: biểu thức chia 2√x/(x − 1) phải khác 0 nên x ≠ 0.</p>`}},
  {id:'rg-can-c',t:'Bài 3 · Rút gọn A = [(3x + 3)/(x − 9) + √x/(3 − √x) − 2√x/(√x + 3)] : [(2√x − 2)/(√x − 3) − 1]',src:'Bài học 07/12 · Vận dụng (đề trên bảng)',lesson:'buoi-0712',
   tags:['Căn thức','Rút gọn','Hằng đẳng thức','Phân thức'],kt:['lt9-can','lt8-hang-dang-thuc'],
@@ -1109,7 +1110,9 @@ const usedBy=id=>BAI.filter(b=>b.kt.includes(id));
 const LOPS=[6,7,8,9];
 const chapters=lop=>[...new Set(TOPICS.filter(t=>t.lop===lop&&!t.key).map(t=>t.ch))];
 const slug=s=>foldStr(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const card=t=>{const u=usedBy(t.id);return `<article class="tp s${t.key?' key':''}" id="${t.id}" data-lop="${t.lop}" data-mach="${t.mach}" data-cat="Lý thuyết · ${t.key?'Ghi nhớ':'Lớp '+t.lop}">
+const TNUM={};LOPS.forEach(l=>{let i=0;chapters(l).forEach(c=>TOPICS.filter(t=>t.lop===l&&!t.key&&t.ch===c).forEach(t=>TNUM[t.id]=++i))});
+const tile=t=>`<a class="tpi${t.key?' key':''}" href="#${t.id}" data-lop="${t.lop}" data-mach="${t.mach}"><i>${t.key?'★':'Bài '+TNUM[t.id]}</i><span>${esc(t.t)}</span></a>`;
+const card=t=>{const u=usedBy(t.id);return `<article class="tp${t.key?' key':''}">
 <div class="tph"><div class="eyebrow">${t.key?'Thầy dặn ghi nhớ':'Lớp '+t.lop+' · '+esc(MACH[t.mach]||'')}</div><h3>${esc(t.t)}</h3></div>
 <div class="tpb"><div><div class="lbl2">Định nghĩa – Tính chất</div><ul class="kt">${t.pts.map(p=>`<li>${p}</li>`).join('')}</ul>${t.f.length?`<div class="lbl2">Công thức</div>${t.f.map(f=>`<div class="f">${f}</div>`).join('')}`:''}</div>
 <div class="side"><div class="box vd"><div class="lbl2">Ví dụ thực tế</div><p>${t.vd}</p></div><div class="box ud"><div class="lbl2">Ứng dụng trong bài tập</div><p>${t.ud}</p>${u.length?`<p class="used2">Có trong: ${u.map(b=>link(b.id)).join(', ')}</p>`:''}</div></div></div>${(()=>{const k=SGKT[t.id];return k?`<div class="sgk"><div class="ex"><div class="lbl2">Ví dụ (có lời giải)</div><p><b>Đề.</b> ${k.vd[0]}</p><p><b>Giải.</b> ${k.vd[1]}</p></div><div><div class="lbl2">Luyện tập</div><ol class="lto">${k.lt.map(([q,a])=>`<li>${q} <button class="btn ans" type="button" data-a="${esc(a)}">Xem đáp án</button></li>`).join('')}</ol></div></div>`:''})()}</article>`};
@@ -1118,15 +1121,23 @@ $('#ly-thuyet').innerHTML=`<div class="vh"><h1>Bài học Toán</h1><p>Buổi h�
 <div class="filters" id="segMach" style="margin:0"><button class="chip" type="button" data-m="" aria-pressed="true">Mọi mạch</button>${Object.entries(MACH).map(([k,v])=>`<button class="chip" type="button" data-m="${k}" aria-pressed="false">${esc(v)}</button>`).join('')}</div></div>
 <section id="bh-buoi"></section>
 <div class="thg" id="ltBody"><nav class="toc" id="ltToc">${LOPS.map(l=>`<div class="tl" data-lop="${l}"><div class="lbl">Lớp ${l}</div>${chapters(l).map(c=>`<a href="#ch-${l}-${slug(c)}">${esc(c)}</a>`).join('')}</div>`).join('')}</nav>
-<div>${TOPICS.filter(t=>t.key).map(card).join('')}
-${LOPS.map(l=>`<section class="lopsec" data-lop="${l}"><h2 class="lop">Lớp ${l}</h2>${chapters(l).map(c=>`<div class="chap" id="ch-${l}-${slug(c)}"><h3 class="chh">${esc(c)}</h3>${TOPICS.filter(t=>t.lop===l&&!t.key&&t.ch===c).map(card).join('')}</div>`).join('')}</section>`).join('')}
+<div><div class="kls">${TOPICS.filter(t=>t.key).map(tile).join('')}</div>
+${LOPS.map(l=>`<section class="lopsec" data-lop="${l}"><h2 class="lop">Lớp ${l}</h2>${chapters(l).map(c=>`<div class="chap" id="ch-${l}-${slug(c)}"><h3 class="chh">${esc(c)}</h3><div class="kls">${TOPICS.filter(t=>t.lop===l&&!t.key&&t.ch===c).map(tile).join('')}</div></div>`).join('')}</section>`).join('')}
 <div class="empty hide" id="ltEmpty">Không có chủ đề nào khớp bộ lọc.</div></div></div>`;
+{const ORD=[...TOPICS.filter(t=>t.key),...LOPS.flatMap(l=>chapters(l).flatMap(c=>TOPICS.filter(t=>t.lop===l&&!t.key&&t.ch===c)))];
+$('main').insertAdjacentHTML('beforeend',ORD.map((t,i)=>{const pv=ORD[i-1],nx=ORD[i+1];const nm=x=>x.key?'Ghi nhớ':'Lớp '+x.lop+' · Bài '+TNUM[x.id];
+return `<div class="view s detail" id="${t.id}" data-tab="bai-hoc" data-cat="Toán · ${t.key?'Ghi nhớ của thầy':'Lớp '+t.lop}"><a class="back" href="#bai-hoc">← Bài học Toán</a>
+<div class="dh"><div class="eyebrow">Toán ${t.lop} · ${esc(t.ch)}${t.key?'':' · Bài '+TNUM[t.id]}</div><h1>${esc(t.t)}</h1></div>
+${card(t)}
+<label class="lbl2" style="display:block;margin-top:14px">Ghi chú của bạn</label><textarea class="nvta" data-k="${t.id}-note" placeholder="Ghi chú trên lớp, chỗ chưa hiểu…">${esc(nvAns[t.id+'-note']||'')}</textarea>
+<div class="panel"><h2>Ảnh bài của bạn</h2><div class="mine0"><button class="btn" type="button" data-add="${t.id}">Thêm ảnh</button><div class="thumbs" data-th="${t.id}"></div></div></div>
+<div class="pn">${pv?`<a href="#${pv.id}">← ${esc(nm(pv))}. ${esc(pv.t)}</a>`:'<span></span>'}${nx?`<a href="#${nx.id}">${esc(nm(nx))}. ${esc(nx.t)} →</a>`:''}</div></div>`}).join(''))}
 let fLop='',fMach='';
 function applyLT(){
  const B=fLop==='buoi';$('#bh-buoi').classList.toggle('hide',!!fLop&&!B);$('#ltBody').classList.toggle('hide',B);$('#segMach').classList.toggle('hide',B);if(B)return;
  let n=0;
- document.querySelectorAll('#ly-thuyet .tp').forEach(t=>{const ok=(t.classList.contains('key')?(!fLop||fLop==='9'):(!fLop||t.dataset.lop===fLop))&&(!fMach||t.dataset.mach===fMach);t.classList.toggle('hide',!ok);if(ok)n++});
- document.querySelectorAll('#ly-thuyet .chap,#ly-thuyet .lopsec').forEach(c=>c.classList.toggle('hide',!c.querySelector('.tp:not(.hide)')));
+ document.querySelectorAll('#ly-thuyet .tpi').forEach(t=>{const ok=(t.classList.contains('key')?(!fLop||fLop==='9'):(!fLop||t.dataset.lop===fLop))&&(!fMach||t.dataset.mach===fMach);t.classList.toggle('hide',!ok);if(ok)n++});
+ document.querySelectorAll('#ly-thuyet .chap,#ly-thuyet .lopsec').forEach(c=>c.classList.toggle('hide',!c.querySelector('.tpi:not(.hide)')));
  document.querySelectorAll('#ltToc .tl').forEach(c=>c.classList.toggle('hide',!!fLop&&c.dataset.lop!==fLop));
  $('#ltEmpty').classList.toggle('hide',n>0);
 }
