@@ -425,6 +425,7 @@ h2.lop{font:800 26px/1.2 "Be Vietnam Pro",sans-serif;margin:30px 0 4px;padding-b
 .req b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--board);color:var(--chalk);font-size:13px}
 .fig{background:var(--board);background-image:radial-gradient(#ffffff0c 1px,transparent 1px);background-size:18px 18px;display:grid;place-items:center;padding:16px;min-height:300px}
 .fig svg{width:100%;height:auto;max-height:420px}
+.figf{color:var(--chalk);font:22px/1.6 "STIX Two Text",Georgia,serif;text-align:center;padding:10px}.figf .fr{vertical-align:middle}
 .fig text{font:italic 17px "STIX Two Text",Georgia,serif;fill:var(--chalk)}
 details{border-top:1px solid var(--line)}
 summary{cursor:pointer;padding:14px 24px;font-weight:600;min-height:50px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -605,6 +606,63 @@ const FIG_C2=`<svg viewBox="10 20 400 300" role="img" aria-label="Hình bài KMO
 
 /* Bài tập: thêm bài mới vào đầu mảng */
 const BAI=[
+ {id:'rg-can-a',t:'Bài 1 · Rút gọn A = 2√x/(√x + 3) + √x/(√x − 3) + (3x + 9)/(9 − x)',src:'Bài học 07/12 · Vận dụng (đề trên bảng)',lesson:'buoi-0712',
+  tags:['Căn thức','Rút gọn','Hằng đẳng thức','Phân thức'],kt:['lt9-can','lt8-hang-dang-thuc'],
+  fig:`<div class="figf">A = ${F('2√x','√x + 3')} + ${F('√x','√x − 3')} + ${F('3x + 9','9 − x')}</div>`,
+  giv:['x ≥ 0, x ≠ 9','A = 2√x/(√x + 3) + √x/(√x − 3) + (3x + 9)/(9 − x)'],
+  req:[['a','Rút gọn A'],['b','(Luyện thêm) Tính A khi x = 16'],['c','(Luyện thêm) Tìm x để A &lt; 0']],
+  full:`<p>Với x ≥ 0, x ≠ 9. Rút gọn A = ${F('2√x','√x + 3')} + ${F('√x','√x − 3')} + ${F('3x + 9','9 − x')}.</p>
+<p class="note">Đề chép từ bảng (buổi 07/12). Câu b, c là phần luyện thêm do Claude soạn; lời giải do Claude soạn – đối chiếu với lời giải của thầy.</p>`,
+  status:'ok',
+  sol:{a:`<div class="steps">
+<div class="step"><h4>1 · Đổi dấu và phân tích mẫu</h4><p>${F('3x + 9','9 − x')} = −${F('3x + 9','x − 9')}; với x ≥ 0: x − 9 = (√x)² − 3² = (√x + 3)(√x − 3). Mẫu chung: (√x + 3)(√x − 3).</p></div>
+<div class="step"><h4>2 · Quy đồng</h4><div class="f">A = ${F('2√x(√x − 3) + √x(√x + 3) − (3x + 9)','(√x + 3)(√x − 3)')}</div></div>
+<div class="step"><h4>3 · Thu gọn tử</h4><div class="f">2x − 6√x + x + 3√x − 3x − 9</div><div class="f">= −3√x − 9 = −3(√x + 3)</div></div>
+<div class="step"><h4>4 · Rút gọn</h4><div class="f">A = ${F('−3(√x + 3)','(√x + 3)(√x − 3)')} = ${F('−3','√x − 3')}</div><div class="f">A = <b>${F('3','3 − √x')}</b></div></div>
+</div><div class="final">Kết quả <span class="m">A = 3/(3 − √x)</span> với x ≥ 0, x ≠ 9</div>`,
+  b:`<div class="steps"><div class="step"><h4>Thay x = 16 (thỏa điều kiện)</h4><p>√16 = 4.</p><div class="f">A = ${F(3,'3 − 4')} = <b>−3</b></div></div></div>`,
+  c:`<div class="steps"><div class="step"><h4>Xét dấu</h4><p>Tử 3 &gt; 0 nên A &lt; 0 ⇔ 3 − √x &lt; 0 ⇔ √x &gt; 3 ⇔ x &gt; 9.</p></div></div><div class="final">Kết luận <span class="m">x &gt; 9</span></div>`}},
+ {id:'rg-can-b',t:'Bài 2 · Rút gọn A = [(√x + 2)/(x − 2√x + 1) − (√x − 2)/(x − 1)] : 2√x/(x − 1)',src:'Bài học 07/12 · Vận dụng (đề trên bảng)',lesson:'buoi-0712',
+  tags:['Căn thức','Rút gọn','Hằng đẳng thức','Phân thức'],kt:['lt9-can','lt8-hang-dang-thuc'],
+  fig:`<div class="figf">A = (${F('√x + 2','x − 2√x + 1')} − ${F('√x − 2','x − 1')}) : ${F('2√x','x − 1')}</div>`,
+  giv:['x ≥ 0, x ≠ 1 (đề trên bảng)','Vì phải chia cho 2√x/(x − 1) nên cần thêm x ≠ 0, tức x &gt; 0, x ≠ 1'],
+  req:[['a','Rút gọn A']],
+  full:`<p>Với x ≥ 0, x ≠ 1. Rút gọn A = (${F('√x + 2','x − 2√x + 1')} − ${F('√x − 2','x − 1')}) : ${F('2√x','x − 1')}.</p><p class="note">Đề chép từ bảng (buổi 07/12); lời giải do Claude soạn – đối chiếu với lời giải của thầy.</p>`,
+  status:'ok',
+  sol:{a:`<div class="steps">
+<div class="step"><h4>1 · Phân tích mẫu</h4><div class="f">x − 2√x + 1 = (√x − 1)²; x − 1 = (√x − 1)(√x + 1)</div><p>Mẫu chung của ngoặc: (√x − 1)²(√x + 1).</p></div>
+<div class="step"><h4>2 · Quy đồng trong ngoặc</h4><div class="f">${F('(√x + 2)(√x + 1) − (√x − 2)(√x − 1)','(√x − 1)²(√x + 1)')}</div><div class="f">Tử: (x + 3√x + 2) − (x − 3√x + 2)</div><div class="f">= 6√x</div></div>
+<div class="step"><h4>3 · Chia = nhân với nghịch đảo</h4><div class="f">A = ${F('6√x','(√x − 1)²(√x + 1)')} · ${F('(√x − 1)(√x + 1)','2√x')}</div></div>
+<div class="step"><h4>4 · Rút gọn</h4><div class="f">A = <b>${F(3,'√x − 1')}</b></div></div>
+</div><div class="final">Kết quả <span class="m">A = 3/(√x − 1)</span> với x &gt; 0, x ≠ 1</div>
+<p class="note">Lưu ý điều kiện: biểu thức chia 2√x/(x − 1) phải khác 0 nên x ≠ 0.</p>`}},
+ {id:'rg-can-c',t:'Bài 3 · Rút gọn A = [(3x + 3)/(x − 9) + √x/(3 − √x) − 2√x/(√x + 3)] : [(2√x − 2)/(√x − 3) − 1]',src:'Bài học 07/12 · Vận dụng (đề trên bảng)',lesson:'buoi-0712',
+  tags:['Căn thức','Rút gọn','Hằng đẳng thức','Phân thức'],kt:['lt9-can','lt8-hang-dang-thuc'],
+  fig:`<div class="figf">A = (${F('3x + 3','x − 9')} + ${F('√x','3 − √x')} − ${F('2√x','√x + 3')}) : (${F('2√x − 2','√x − 3')} − 1)</div>`,
+  giv:['x ≥ 0, x ≠ 9'],
+  req:[['a','Rút gọn A']],
+  full:`<p>Với x ≥ 0, x ≠ 9. Rút gọn A = (${F('3x + 3','x − 9')} + ${F('√x','3 − √x')} − ${F('2√x','√x + 3')}) : (${F('2√x − 2','√x − 3')} − 1).</p><p class="note">Đề chép từ bảng (buổi 07/12; tử số đầu đọc là 3x + 3 – khớp với kết quả rút gọn đẹp). Lời giải do Claude soạn – đối chiếu với lời giải của thầy.</p>`,
+  status:'ok',
+  sol:{a:`<div class="steps">
+<div class="step"><h4>1 · Ngoặc thứ nhất – đổi dấu, quy đồng</h4><p>${F('√x','3 − √x')} = −${F('√x','√x − 3')}; mẫu chung x − 9 = (√x − 3)(√x + 3).</p><div class="f">${F('3x + 3 − √x(√x + 3) − 2√x(√x − 3)','(√x − 3)(√x + 3)')}</div></div>
+<div class="step"><h4>2 · Thu gọn tử</h4><div class="f">3x + 3 − x − 3√x − 2x + 6√x</div><div class="f">= 3√x + 3 = 3(√x + 1)</div></div>
+<div class="step"><h4>3 · Ngoặc thứ hai</h4><div class="f">${F('2√x − 2 − (√x − 3)','√x − 3')} = ${F('√x + 1','√x − 3')}</div></div>
+<div class="step"><h4>4 · Chia hai ngoặc</h4><div class="f">A = ${F('3(√x + 1)','(√x − 3)(√x + 3)')} · ${F('√x − 3','√x + 1')}</div><div class="f">A = <b>${F(3,'√x + 3')}</b></div></div>
+</div><div class="final">Kết quả <span class="m">A = 3/(√x + 3)</span> với x ≥ 0, x ≠ 9</div>`}},
+ {id:'rg-can-d',t:'Luyện thêm · Rút gọn B = (x√x + 8)/(x − 2√x + 4) + (x − 4)/(√x − 2)',src:'Bài học 07/12 · Luyện hằng đẳng thức lập phương (Claude soạn)',lesson:'buoi-0712',
+  tags:['Căn thức','Rút gọn','Hằng đẳng thức'],kt:['lt9-can','lt8-hang-dang-thuc'],
+  fig:`<div class="figf">B = ${F('x√x + 8','x − 2√x + 4')} + ${F('x − 4','√x − 2')}</div>`,
+  giv:['x ≥ 0, x ≠ 4'],
+  req:[['a','Rút gọn B'],['b','Tìm x để B = 10']],
+  full:`<p>Với x ≥ 0, x ≠ 4, cho B = ${F('x√x + 8','x − 2√x + 4')} + ${F('x − 4','√x − 2')}.</p><ol type="a"><li>Rút gọn B.</li><li>Tìm x để B = 10.</li></ol>
+<p class="note">Bài luyện tập do Claude soạn để dùng đúng ba biến đổi đầu buổi (x = (√x)², hiệu hai bình phương, tổng hai lập phương).</p>`,
+  status:'ok',
+  sol:{a:`<div class="steps">
+<div class="step"><h4>1 · Tổng hai lập phương</h4><div class="f">x√x + 8 = (√x)³ + 2³ = (√x + 2)(x − 2√x + 4)</div><p>(x − 2√x + 4 = (√x − 1)² + 3 &gt; 0 nên mẫu luôn khác 0.)</p><div class="f">⇒ ${F('x√x + 8','x − 2√x + 4')} = √x + 2</div></div>
+<div class="step"><h4>2 · Hiệu hai bình phương</h4><div class="f">x − 4 = (√x − 2)(√x + 2) ⇒ ${F('x − 4','√x − 2')} = √x + 2</div></div>
+<div class="step"><h4>3 · Cộng lại</h4><div class="f">B = (√x + 2) + (√x + 2) = <b>2√x + 4</b></div></div>
+</div><div class="final">Kết quả <span class="m">B = 2√x + 4</span> với x ≥ 0, x ≠ 4</div>`,
+  b:`<div class="steps"><div class="step"><h4>Giải phương trình</h4><div class="f">2√x + 4 = 10 ⇔ √x = 3 ⇔ x = 9</div><p>x = 9 thỏa x ≥ 0, x ≠ 4.</p></div></div><div class="final">Kết luận <span class="m">x = 9</span></div>`}},
  {id:'de-01-bai-5',t:'Bài 5 · Tiếp tuyến, đường kính AC, tính S(MOQ)',src:'Đề 01 · Đề ôn thi CK1',de:'de-01',lesson:'buoi-0212',
   tags:['Tiếp tuyến','Hệ thức lượng','Song song','Tứ giác đặc biệt','Diện tích'],kt:['lt-tiep-tuyen','lt-goc-noi-tiep','lt-he-thuc-luong','lt8-pythagore','lt7-song-song','lt7-goc-dac-biet','lt7-tg-bang-nhau','lt7-tg-can','lt8-tu-giac','lt8-hang-dang-thuc','lt8-pt-bac-nhat','lt-dien-tich'],fig:FIG_B5,
   giv:['MA, MB là tiếp tuyến của (O; R)','H là giao điểm của OM và AB','AC là đường kính của (O; R)','OK ⊥ AC tại O, K ∈ BC','Q là giao điểm của MK và OB'],
@@ -640,6 +698,17 @@ const BAI=[
 ];
 
 const LESSONS=[
+ {id:'buoi-0712',day:'07',mon:'Th 12',t:'Rút gọn biểu thức chứa căn thức bậc hai',sub:'Đại số 9 · Chương Căn thức',
+  goal:'Viết x, x − a, x√x ± a√a thành bình phương, tích của các biểu thức chứa √x để quy đồng và rút gọn.',
+  flow:[
+   ['Viết x dưới dạng căn (với x ≥ 0)','x = (√x)² = √(x²) = √x·√x.','lt9-can'],
+   ['Hiệu hai bình phương','x − 2 = (√x)² − (√2)² = (√x + √2)(√x − √2); tương tự x − 9 = (√x + 3)(√x − 3).','lt8-hang-dang-thuc'],
+   ['Tổng hai lập phương','x√x + 8 = (√x)³ + 2³ = (√x + 2)(x − 2√x + 4), theo A³ + B³ = (A + B)(A² − AB + B²).','lt8-hang-dang-thuc'],
+   ['Vận dụng: Bài 1','Rút gọn A = 2√x/(√x + 3) + √x/(√x − 3) + (3x + 9)/(9 − x) với x ≥ 0, x ≠ 9 → A = 3/(3 − √x).','rg-can-a'],
+   ['Vận dụng: Bài 2','A = [(√x + 2)/(x − 2√x + 1) − (√x − 2)/(x − 1)] : 2√x/(x − 1) với x > 0, x ≠ 1 → A = 3/(√x − 1).','rg-can-b'],
+   ['Vận dụng: Bài 3','A = [(3x + 3)/(x − 9) + √x/(3 − √x) − 2√x/(√x + 3)] : [(2√x − 2)/(√x − 3) − 1] với x ≥ 0, x ≠ 9 → A = 3/(√x + 3).','rg-can-c'],
+   ['Luyện thêm: tổng hai lập phương','B = (x√x + 8)/(x − 2√x + 4) + (x − 4)/(√x − 2) → B = 2√x + 4.','rg-can-d']],
+  memo:'x = (√x)² · x − a = (√x − √a)(√x + √a) · x√x + a√a = (√x + √a)(x − √(ax) + a)'},
  {id:'buoi-0212',day:'02',mon:'Th 12',t:'Tiếp tuyến và hệ thức OH·OM = R²',sub:'Hình học 9 · Chương Đường tròn',
   goal:'Biết dùng hai tiếp tuyến cắt nhau, trung điểm dây và tam giác đồng dạng để tính độ dài, rồi tính diện tích.',
   flow:[
@@ -1069,7 +1138,7 @@ $('#bai-hoc').innerHTML=`<div class="vh"><h1>Bài học</h1><p>Nội dung từng
 ${LESSONS.map(l=>`<article class="lesson s" id="${l.id}">
 <div class="lh"><div><div class="eyebrow">${esc(l.sub)}</div><h2>${esc(l.t)}</h2><p style="margin:0;color:var(--mut)">${esc(l.goal)}</p></div><div class="date"><b>${l.day}</b><span>${l.mon}</span></div></div>
 <div class="lb"><div><h2 style="font-size:16px">Nội dung buổi học</h2><ol class="flow">${l.flow.map(([a,b,r])=>`<li><b>${esc(a)}</b><span>${esc(b)} </span>${r?`<span>· ${link(r)}</span>`:''}</li>`).join('')}</ol></div>
-<div><h2 style="font-size:16px">Ghi nhớ của buổi</h2><div class="f"><b>${esc(l.memo)}</b></div>
+<div><h2 style="font-size:16px">Ghi nhớ của buổi</h2><div class="f"><b>${esc(l.memo).split(' · ').join('<br>')}</b></div>
 <p class="note">Ghi âm và ghi chú của buổi này nằm ở mục <a href="#ghi-chu">Ghi chú</a>.</p>
 <h2 style="font-size:16px;margin-top:18px">Bài tập liên quan</h2>${BAI.filter(b=>b.lesson===l.id).map(b=>`<a class="li" href="#${b.id}"><b>${esc(b.t)}</b><span>${STL[stOf(b)]}</span></a>`).join('')}</div></div>
 </article>`).join('')}`;
