@@ -1,9 +1,9 @@
 /* Toán 9 – Toán thực tế ôn HKI (tuyển sinh 10), từ file L9_THỰC_TẾ_ÔN_HKI_2627_1.pdf của học sinh.
    17 bài (Bài 17 trùng Bài 5 trong file). Đề chép theo file, hình cắt từ file (toan-thucte-img.js), lời giải do Claude soạn và đã tính lại bằng máy.
-   Kí hiệu [a|b] = phân số a/b. Nằm trong mục riêng “Ngân hàng bài tập” (#ngan-hang) của khóa Toán: mỗi bài một trang #tt-hki-b1 … b16, có thẻ dạng bài và bộ lọc.
+   Kí hiệu [a|b] = phân số a/b. Chỉ chứa dữ liệu; ngan-hang.js hiển thị (mục “Ngân hàng bài tập”, mỗi bài một trang #tt-hki-b1 … b16).
    Bài 17 trong file trùng Bài 5 nên ngân hàng chỉ giữ 16 bài. */
 (function(){'use strict';
-const IMG=n=>`<img class="ck1img" src="${(window.TT_IMG||{})['tt-'+n]||''}" alt="Hình minh họa trong đề" loading="lazy">`;
+const IMG=n=>`<img class="ck1img nhimg" src="${(window.TT_IMG||{})['tt-'+n]||''}" alt="Hình minh họa trong đề" loading="lazy">`;
 const B=[
 ['Bài 1','Một khu vườn hình chữ nhật có chiều dài 4x (m) và chiều rộng x (m), x > 8. Người chủ khu vườn thiết kế con đường hình chữ L như hình vẽ (phần ngang rộng 8 m, phần dọc rộng 6 m), phần còn lại làm sân vườn.\na) Viết biểu thức theo x biểu diễn diện tích phần đất làm sân vườn.\nb) Giả sử phần đất làm sân vườn là 3140 m². Tính chiều rộng của khu vườn.',IMG('1'),
  'a) Sân vườn gồm hai mảnh hình chữ nhật:\n• Mảnh bên trái: dài x + 5, rộng x − 8 ⇒ (x + 5)(x − 8) = x² − 3x − 40.\n• Mảnh bên phải: rộng 4x − (x + 5) − 6 = 3x − 11, dài x ⇒ x(3x − 11) = 3x² − 11x.\nS = x² − 3x − 40 + 3x² − 11x = 4x² − 14x − 40 (m²).\n(Cách khác: con đường = 8(x + 11) + 6(x − 8) = 14x + 40, nên S = 4x² − (14x + 40).)\nb) 4x² − 14x − 40 = 3140 ⇔ 2x² − 7x − 1590 = 0. Δ = 49 + 12 720 = 12 769 = 113².\nx = [7 + 113|4] = 30 (nhận) hoặc x = [7 − 113|4] < 0 (loại).\nVậy chiều rộng khu vườn là 30 m.'],
@@ -41,51 +41,9 @@ const B=[
  'Giống Bài 5: thùng thứ nhất 1,2 m, thùng thứ hai 1 m. Xem lời giải chi tiết ở Bài 5.']
 ];
 // dạng bài cho bộ lọc
-const DANG={dt:'Diện tích theo x',hpt:'Hệ phương trình',gia:'Giá cả – phần trăm',cd:'Chuyển động',khoi:'Hình khối – hình cầu'};
+const DANG={dt:'Diện tích theo x',hpt:'Giải bài toán bằng hệ PT',gia:'Giá cả – phần trăm',cd:'Chuyển động',khoi:'Hình khối – hình cầu'};
 const DB=['dt','hpt','gia','dt','hpt','dt','cd','dt','dt','gia','khoi','hpt','dt','khoi','cd','dt'];
-const BANK=B.slice(0,16).map((b,j)=>({id:'tt-hki-b'+(j+1),so:j+1,ten:b[0],de:b[1],fig:b[2],sol:b[3],dang:DB[j],nguon:'Toán thực tế ôn HKI'}));
-BANK[4].de+='\n(Bài 17 trong file in lặp lại đúng bài này.)';
 const nghi={13:1,14:1,15:1};
-window.TT_HKI=BANK;window.NH_N=BANK.length;
-document.addEventListener('DOMContentLoaded',()=>{
- const view=document.getElementById('ngan-hang'),main=document.querySelector('main');if(!view||!main)return;
- const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const fr=s=>{let t=esc(s);for(let k=0;k<3;k++)t=t.replace(/\[([^\[\]|]+)\|([^\[\]]+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>');return t};
- const lines=s=>s.split('\n').map(l=>`<p>${fr(l)}</p>`).join('');
- let A={};try{A=JSON.parse(localStorage.getItem('tlht-nvans')||'{}')}catch(e){}
- const done=k=>!!String(A[k]||'').trim();
- const short=s=>{const t=s.split('\n')[0];return t.length>150?t.slice(0,147)+'…':t};
- document.head.insertAdjacentHTML('beforeend',`<style>
- #ngan-hang .nhchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}#ngan-hang .nhchips button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}#ngan-hang .nhchips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b1b1b;font-weight:700}
- #ngan-hang .nhlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
- #ngan-hang .nhcard{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--soft)}#ngan-hang .nhcard:hover{border-color:var(--acc)}
- #ngan-hang .nhcard .k{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700;margin-bottom:4px}#ngan-hang .nhcard .k span{padding:2px 8px;border-radius:999px;background:var(--tint)}#ngan-hang .nhcard .k .ok{background:#2c9c6a;color:#fff}#ngan-hang .nhcard .k .warn{background:#d0454522}
- #ngan-hang .nhcard p{margin:4px 0 0;font-size:14.5px;line-height:1.5;opacity:.9}
- .nhtag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--tint);font-size:13px;font-weight:600;margin-right:6px}
- </style>`);
- const cnt=d=>BANK.filter(b=>b.dang===d).length;
- view.innerHTML=`<div class="vh"><h1>Ngân hàng bài tập</h1><p>Mỗi bài một trang: đề, hình, ô làm bài (tự lưu), lời giải. Lọc theo dạng bài; bài đã làm có dấu ✓. Lời giải do Claude soạn – đối chiếu với thầy cô.</p></div>
- <section class="nvsec"><h2>Toán thực tế <small>${BANK.length} bài</small></h2><p class="note">Nguồn: file “L9_THỰC_TẾ_ÔN_HKI_2627_1.pdf” (Toán thực tế tuyển sinh 10, 2027 – 2028).</p>
- <div class="nhchips" role="group" aria-label="Lọc theo dạng"><button type="button" data-nh="" aria-pressed="true">Tất cả (${BANK.length})</button>${Object.keys(DANG).map(k=>`<button type="button" data-nh="${k}" aria-pressed="false">${DANG[k]} (${cnt(k)})</button>`).join('')}</div>
- <div class="nhlist"></div></section>`;
- const list=view.querySelector('.nhlist');let cur='';
- const draw=()=>{list.innerHTML=BANK.filter(b=>!cur||b.dang===cur).map(b=>`<a class="nhcard" href="#${b.id}"><div class="k"><span>Bài ${b.so}</span><span>${DANG[b.dang]}</span>${done(b.id)?'<span class="ok">✓ đã làm</span>':''}${nghi[b.so]?'<span class="warn">số liệu cần hỏi lại</span>':''}</div><p>${fr(short(b.de))}</p></a>`).join('')};
- draw();
- view.addEventListener('click',e=>{const t=e.target.closest('[data-nh]');if(!t)return;cur=t.dataset.nh;view.querySelectorAll('[data-nh]').forEach(x=>x.setAttribute('aria-pressed',x===t));draw()});
- main.insertAdjacentHTML('beforeend',BANK.map((b,j)=>`<div class="view s detail" id="${b.id}" data-tab="ngan-hang" data-cat="Ngân hàng · ${DANG[b.dang]}"><a class="back" href="#ngan-hang">← Ngân hàng bài tập</a>
- <div class="dh"><div class="eyebrow">Ngân hàng bài tập · Toán thực tế</div><h1>Bài ${b.so}</h1><div><span class="nhtag">${DANG[b.dang]}</span><span class="nhtag">${esc(b.nguon)}</span></div></div>
- <section class="cau"><div class="ck1de">${lines(b.de)}</div>${b.fig}
-  <textarea class="nvta" data-k="${b.id}" placeholder="Bài làm của bạn…">${esc(A[b.id]||'')}</textarea>
-  <details class="qz"><summary>Lời giải</summary><div class="dc ck1sol">${lines(b.sol)}</div></details></section>
- <div class="panel"><h2>Ảnh bài làm của bạn</h2><div class="mine0"><button class="btn" type="button" data-add="${b.id}">Thêm ảnh</button><div class="thumbs" data-th="${b.id}"></div></div></div>
- <div class="pn">${j?`<a href="#${BANK[j-1].id}">← Bài ${BANK[j-1].so}</a>`:'<span></span>'}${BANK[j+1]?`<a href="#${BANK[j+1].id}">Bài ${BANK[j+1].so} →</a>`:''}</div></div>`).join(''));
- BANK.forEach(b=>window.L2Photos&&window.L2Photos.draw&&window.L2Photos.draw(b.id));
- // cập nhật dấu ✓ khi quay lại danh sách
- window.addEventListener('hashchange',()=>{if(location.hash==='#ngan-hang'){try{A=JSON.parse(localStorage.getItem('tlht-nvans')||'{}')}catch(e){}draw()}});
- // đường dẫn cũ
- const old={'#tt-hki':'#ngan-hang','#tt-list':'#ngan-hang','#toan-thuc-te':'#ngan-hang','#tt-hki-b17':'#tt-hki-b5'};
- const redir=()=>{if(old[location.hash])location.replace(old[location.hash])};
- redir();window.addEventListener('hashchange',redir);
- const h=location.hash.slice(1);if((h==='ngan-hang'||h.startsWith('tt-hki-'))&&typeof window.route==='function')window.route();
-});
+const BANK=B.slice(0,16).map((b,j)=>({id:'tt-hki-b'+(j+1),mon:'Toán',so:b[0],kieu:'tl',de:b[1]+(j===4?'\n(Bài 17 trong file in lặp lại đúng bài này.)':''),fig:b[2],sol:b[3],dang:DANG[DB[j]],nguon:'Toán thực tế ôn HKI (tuyển sinh 10)',nghi:!!nghi[j+1]}));
+window.TT_HKI=BANK;(window.NH_ITEMS=window.NH_ITEMS||[]).push(...BANK);
 })();

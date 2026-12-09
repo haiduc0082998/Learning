@@ -570,6 +570,9 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <script src="de-ck1.js"></script>
 <script src="toan-thucte-img.js"></script>
 <script src="toan-thucte.js"></script>
+<script src="nh-tin-img.js"></script>
+<script src="nh-tin-hdtn.js"></script>
+<script src="ngan-hang.js"></script>
 <script src="kttx3-plus.js"></script>
 <script src="game-hoa.js"></script>
 <script>
@@ -1092,7 +1095,7 @@ drawJar();drawFound();}}
 /* ================= TABS ================= */
 const TABS=[['tong-quan','Tổng quan'],['bai-hoc','Bài học',LESSONS.length+TOPICS.length],['bai-tap','Bài tập',BAI.length],['de-thi','Đề ôn thi',DES.length],['ngan-hang','Ngân hàng bài tập',window.NH_N||0],['ngu-van','Ngữ văn',NVP.length+NOM.length+NVD.length],['hoa-hoc','KHTN',(window.KHTN_NBAI||0)+HOA.length],['khtn-ly','Vật lí',(window.KHTN_MON_N||{}).l||0],['khtn-hoa','Hóa học',(window.KHTN_MON_N||{}).h||0],['khtn-sinh','Sinh học',(window.KHTN_MON_N||{}).s||0],['tro-choi','Trò chơi',4],['lich-su-dia-li','Sử – Địa',window.LSDL_N||0],['tieng-anh','Tiếng Anh',ENG.length],['cpp','C++',window.CPP_N||0],['ghi-nho','Ghi nhớ',(window.GHI_NHO||[]).reduce((a,g)=>a+g.the.length,0)],['thu-vien','Thư viện'],['ghi-chu','Ghi chú']];
 /* Khóa học: các môn gom vào một cửa sổ thả xuống; các mục chung giữ trên thanh tab */
-const KHOA=[['Toán',['bai-hoc','bai-tap','de-thi','ngan-hang']],['Ngữ văn',['ngu-van']],['KHTN',['hoa-hoc','khtn-ly','khtn-hoa','khtn-sinh']],['Sử – Địa',['lich-su-dia-li']],['Tiếng Anh',['tieng-anh']],['C++',['cpp']]];
+const KHOA=[['Toán',['bai-hoc','bai-tap','de-thi']],['Ngữ văn',['ngu-van']],['KHTN',['hoa-hoc','khtn-ly','khtn-hoa','khtn-sinh']],['Sử – Địa',['lich-su-dia-li']],['Tiếng Anh',['tieng-anh']],['C++',['cpp']],['Ngân hàng bài tập',['ngan-hang']]];
 const TAB1=Object.fromEntries(TABS.map(x=>[x[0],x]));const KIDS=new Set(KHOA.flatMap(k=>k[1]));
 const tabA=id=>{const [,t,n]=TAB1[id];return`<a href="#${id}" data-v="${id}">${t}${n?`<small>${n}</small>`:''}</a>`};
 $('#tabs').innerHTML=tabA('tong-quan')+`<div class="kh"><button type="button" class="khbtn" id="khbtn" aria-haspopup="true" aria-expanded="false" aria-controls="khmenu">Khóa học<span class="khcur" id="khcur"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="khmenu" id="khmenu" role="menu" hidden>${KHOA.map(([g,L])=>`<div class="khg"><div class="khh">${g}</div>${L.map(tabA).join('')}</div>`).join('')}<button type="button" class="khnew" data-mine-add=""><b>+</b> Thêm bài vào khóa học…</button></div></div>`+TABS.filter(x=>x[0]!=='tong-quan'&&!KIDS.has(x[0])).map(x=>tabA(x[0])).join('');
