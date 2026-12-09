@@ -2,3 +2,4 @@ node_modules/
 __pycache__/
 *.pyc
 tests/e2e/out/
+tools/cph/bin/

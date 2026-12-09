@@ -1,0 +1,456 @@
+//== 1713
+#include <bits/stdc++.h>
+using namespace std;
+const int M = 1000000;
+int cnt[M + 1];
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    for (int d = 1; d <= M; d++)
+        for (int x = d; x <= M; x += d) cnt[x]++;   // d là ước của mọi bội x; tổng ~ M·ln M bước
+    int n; cin >> n;
+    while (n--) { int x; cin >> x; cout << cnt[x] << '\n'; }
+}
+//== 1095
+#include <bits/stdc++.h>
+using namespace std;
+const long long MOD = 1e9 + 7;
+long long power(long long a, long long b, long long m) {   // a^b mod m, O(log b)
+    long long r = 1; a %= m;
+    while (b > 0) {
+        if (b & 1) r = r * a % m;
+        a = a * a % m; b >>= 1;
+    }
+    return r;
+}
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; cin >> n;
+    while (n--) { long long a, b; cin >> a >> b; cout << power(a, b, MOD) << '\n'; }
+}
+//== 1712
+#include <bits/stdc++.h>
+using namespace std;
+const long long MOD = 1e9 + 7;
+long long power(long long a, long long b, long long m) {
+    long long r = 1; a %= m;
+    while (b > 0) { if (b & 1) r = r * a % m; a = a * a % m; b >>= 1; }
+    return r;
+}
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; cin >> n;
+    while (n--) {
+        long long a, b, c; cin >> a >> b >> c;
+        // Fermat: a^(p-1) ≡ 1 (mod p) nên số mũ b^c được lấy dư theo p - 1
+        cout << power(a, power(b, c, MOD - 1), MOD) << '\n';
+    }
+}
+//== 1081
+#include <bits/stdc++.h>
+using namespace std;
+const int M = 1000000;
+int cnt[M + 1];
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; cin >> n;
+    for (int i = 0; i < n; i++) { int x; cin >> x; cnt[x]++; }
+    for (int d = M; d >= 1; d--) {           // thử ước chung từ lớn xuống
+        int c = 0;
+        for (int x = d; x <= M && c < 2; x += d) c += cnt[x];
+        if (c >= 2) { cout << d << '\n'; return 0; }   // có ít nhất hai số chia hết cho d
+    }
+}
+//== 1079
+#include <bits/stdc++.h>
+using namespace std;
+const long long MOD = 1e9 + 7;
+const int M = 1000000;
+long long f[M + 1], inv[M + 1];
+long long power(long long a, long long b) { long long r = 1; a %= MOD; while (b) { if (b & 1) r = r * a % MOD; a = a * a % MOD; b >>= 1; } return r; }
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    f[0] = 1; for (int i = 1; i <= M; i++) f[i] = f[i - 1] * i % MOD;
+    inv[M] = power(f[M], MOD - 2);           // nghịch đảo modulo theo Fermat
+    for (int i = M; i > 0; i--) inv[i - 1] = inv[i] * i % MOD;
+    int n; cin >> n;
+    while (n--) { int a, b; cin >> a >> b; cout << f[a] * inv[b] % MOD * inv[a - b] % MOD << '\n'; }   // C(a,b) = a!/(b!(a-b)!)
+}
+//== 1716
+#include <bits/stdc++.h>
+using namespace std;
+const long long MOD = 1e9 + 7;
+long long power(long long a, long long b) { long long r = 1; a %= MOD; while (b) { if (b & 1) r = r * a % MOD; a = a * a % MOD; b >>= 1; } return r; }
+int main() {
+    long long n, m; cin >> n >> m;
+    // chia m quả cho n bạn (được 0 quả) = xếp m bi và n-1 vách: C(m+n-1, n-1)
+    long long N = m + n - 1, K = n - 1, num = 1, den = 1;
+    for (long long i = 0; i < K; i++) { num = num * ((N - i) % MOD) % MOD; den = den * ((i + 1) % MOD) % MOD; }
+    cout << num * power(den, MOD - 2) % MOD << '\n';
+}
+//== 1717
+#include <bits/stdc++.h>
+using namespace std;
+const long long MOD = 1e9 + 7;
+int main() {
+    int n; cin >> n;
+    // số hoán vị không điểm bất động: D(1)=0, D(2)=1, D(k)=(k-1)(D(k-1)+D(k-2))
+    long long a = 0, b = 1;                  // D(1), D(2)
+    if (n == 1) { cout << 0 << '\n'; return 0; }
+    for (int k = 3; k <= n; k++) { long long c = (long long)(k - 1) * ((a + b) % MOD) % MOD; a = b; b = c; }
+    cout << b << '\n';
+}
+//== 2064
+#include <bits/stdc++.h>
+using namespace std;
+const long long MOD = 1e9 + 7;
+long long power(long long a, long long b) { long long r = 1; a %= MOD; while (b) { if (b & 1) r = r * a % MOD; a = a * a % MOD; b >>= 1; } return r; }
+int main() {
+    int n; cin >> n;
+    if (n % 2) { cout << 0 << '\n'; return 0; }   // độ dài lẻ thì không cân bằng được
+    int k = n / 2;
+    long long num = 1, den = 1;               // Catalan C_k = C(2k, k) / (k + 1)
+    for (int i = 1; i <= k; i++) { num = num * (k + i) % MOD; den = den * i % MOD; }
+    den = den * (k + 1) % MOD;
+    cout << num * power(den, MOD - 2) % MOD << '\n';
+}
+//== 1722
+#include <bits/stdc++.h>
+using namespace std;
+const long long MOD = 1e9 + 7;
+typedef array<array<long long,2>,2> Mat;
+Mat mul(const Mat &A, const Mat &B) {
+    Mat C{};
+    for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) for (int k = 0; k < 2; k++)
+        C[i][j] = (C[i][j] + A[i][k] * B[k][j]) % MOD;
+    return C;
+}
+int main() {
+    long long n; cin >> n;
+    Mat R{{{1, 0}, {0, 1}}}, A{{{1, 1}, {1, 0}}};   // [[1,1],[1,0]]^n = [[F(n+1),F(n)],[F(n),F(n-1)]]
+    while (n > 0) { if (n & 1) R = mul(R, A); A = mul(A, A); n >>= 1; }
+    cout << R[0][1] << '\n';
+}
+//== 1096
+#include <bits/stdc++.h>
+using namespace std;
+const long long MOD = 1e9 + 7;
+typedef vector<vector<long long>> Mat;
+Mat mul(const Mat &A, const Mat &B) {
+    int n = A.size(); Mat C(n, vector<long long>(n, 0));
+    for (int i = 0; i < n; i++) for (int k = 0; k < n; k++) if (A[i][k])
+        for (int j = 0; j < n; j++) C[i][j] = (C[i][j] + A[i][k] * B[k][j]) % MOD;
+    return C;
+}
+int main() {
+    long long n; cin >> n;
+    // f(n) = f(n-1) + ... + f(n-6); vector trạng thái (f(n), ..., f(n-5))
+    Mat A(6, vector<long long>(6, 0)), R(6, vector<long long>(6, 0));
+    for (int j = 0; j < 6; j++) A[0][j] = 1;
+    for (int i = 1; i < 6; i++) A[i][i - 1] = 1;
+    for (int i = 0; i < 6; i++) R[i][i] = 1;
+    while (n > 0) { if (n & 1) R = mul(R, A); A = mul(A, A); n >>= 1; }
+    cout << R[0][0] << '\n';                 // bắt đầu từ (f(0)=1, 0, 0, ...)
+}
+//== 1725
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n, a, b; cin >> n >> a >> b;
+    vector<double> p(6 * n + 1, 0.0); p[0] = 1;   // p[s] = xác suất tổng là s
+    for (int t = 0; t < n; t++) {
+        vector<double> q(6 * n + 1, 0.0);
+        for (int s = 0; s <= 6 * t; s++) if (p[s] > 0)
+            for (int d = 1; d <= 6; d++) q[s + d] += p[s] / 6;
+        p = q;
+    }
+    double ans = 0;
+    for (int s = a; s <= b; s++) ans += p[s];
+    cout << fixed << setprecision(6) << ans << '\n';   // làm tròn 6 chữ số
+}
+//== 1729
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n, k; cin >> n >> k;
+    vector<int> p(k);
+    for (auto &x : p) cin >> x;
+    vector<bool> win(n + 1, false);          // win[s]: người đi trước thắng khi còn s que
+    string out;
+    for (int s = 1; s <= n; s++) {
+        for (int x : p) if (x <= s && !win[s - x]) { win[s] = true; break; }   // có nước đẩy đối thủ vào thế thua
+        out += win[s] ? 'W' : 'L';
+    }
+    cout << out << '\n';
+}
+//== 1730
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int t; cin >> t;
+    while (t--) {
+        int n; cin >> n; long long x = 0;
+        for (int i = 0; i < n; i++) { long long h; cin >> h; x ^= h; }   // tổng nim
+        cout << (x ? "first" : "second") << '\n';
+    }
+}
+//== 1098
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int t; cin >> t;
+    while (t--) {
+        int n; cin >> n; int x = 0;
+        for (int i = 0; i < n; i++) { int h; cin >> h; x ^= h % 4; }   // bốc 1..3 que: số Grundy của đống h là h mod 4
+        cout << (x ? "first" : "second") << '\n';
+    }
+}
+//== 1731
+#include <bits/stdc++.h>
+using namespace std;
+const int MOD = 1e9 + 7;
+int main() {
+    string s; int k; cin >> s >> k;
+    vector<array<int,26>> tr(1); vector<bool> endw(1, false);   // trie
+    tr[0].fill(-1);
+    for (int i = 0; i < k; i++) {
+        string w; cin >> w; int u = 0;
+        for (char c : w) {
+            if (tr[u][c - 'a'] < 0) { tr[u][c - 'a'] = tr.size(); tr.push_back({}); tr.back().fill(-1); endw.push_back(false); }
+            u = tr[u][c - 'a'];
+        }
+        endw[u] = true;
+    }
+    int n = s.size();
+    vector<long long> dp(n + 1, 0); dp[n] = 1;   // dp[i]: số cách tách phần s[i..]
+    for (int i = n - 1; i >= 0; i--) {
+        int u = 0;
+        for (int j = i; j < n; j++) {        // đi dọc trie theo s[i..j]
+            u = tr[u][s[j] - 'a'];
+            if (u < 0) break;
+            if (endw[u]) dp[i] = (dp[i] + dp[j + 1]) % MOD;
+        }
+    }
+    cout << dp[0] << '\n';
+}
+//== 1753
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    string t, p; cin >> t >> p;
+    string s = p + '#' + t;                  // Z trên p#t: vị trí có z = |p| là một lần xuất hiện
+    int n = s.size(); vector<int> z(n, 0);
+    for (int i = 1, l = 0, r = 0; i < n; i++) {
+        if (i < r) z[i] = min(r - i, z[i - l]);
+        while (i + z[i] < n && s[z[i]] == s[i + z[i]]) z[i]++;
+        if (i + z[i] > r) { l = i; r = i + z[i]; }
+    }
+    int cnt = 0;
+    for (int i = p.size() + 1; i < n; i++) if (z[i] == (int)p.size()) cnt++;
+    cout << cnt << '\n';
+}
+//== 1732
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    string s; cin >> s;
+    int n = s.size(); vector<int> z(n, 0);
+    for (int i = 1, l = 0, r = 0; i < n; i++) {
+        if (i < r) z[i] = min(r - i, z[i - l]);
+        while (i + z[i] < n && s[z[i]] == s[i + z[i]]) z[i]++;
+        if (i + z[i] > r) { l = i; r = i + z[i]; }
+    }
+    vector<int> res;
+    for (int i = n - 1; i >= 1; i--) if (i + z[i] == n) res.push_back(n - i);   // hậu tố bắt đầu ở i trùng tiền tố
+    for (size_t i = 0; i < res.size(); i++) cout << res[i] << (i + 1 < res.size() ? ' ' : '\n');
+    if (res.empty()) cout << '\n';
+}
+//== 1734
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n, q; cin >> n >> q;
+    vector<int> a(n);
+    for (auto &x : a) cin >> x;
+    vector<int> vals(a); sort(vals.begin(), vals.end()); vals.erase(unique(vals.begin(), vals.end()), vals.end());
+    for (auto &x : a) x = lower_bound(vals.begin(), vals.end(), x) - vals.begin();   // nén giá trị
+    vector<array<int,3>> qs(q);
+    for (int i = 0; i < q; i++) { cin >> qs[i][0] >> qs[i][1]; qs[i][0]--; qs[i][1]--; qs[i][2] = i; }
+    int B = max(1, (int)(n / sqrt(q + 1.0)) + 1);
+    sort(qs.begin(), qs.end(), [&](auto &x, auto &y) {   // thuật toán Mo: theo khối của l, rồi theo r
+        if (x[0] / B != y[0] / B) return x[0] / B < y[0] / B;
+        return ((x[0] / B) & 1) ? x[1] > y[1] : x[1] < y[1];
+    });
+    vector<int> cnt(vals.size(), 0), ans(q); int distinct = 0, L = 0, R = -1;
+    auto add = [&](int i) { if (cnt[a[i]]++ == 0) distinct++; };
+    auto rem = [&](int i) { if (--cnt[a[i]] == 0) distinct--; };
+    for (auto [l, r, id] : qs) {
+        while (R < r) add(++R);
+        while (L > l) add(--L);
+        while (R > r) rem(R--);
+        while (L < l) rem(L++);
+        ans[id] = distinct;
+    }
+    for (int x : ans) cout << x << '\n';
+}
+//== 1735
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+int n; vector<ll> sum, addv, setv; vector<bool> hasSet;
+void apply_set(int x, int len, ll v) { sum[x] = v * len; setv[x] = v; hasSet[x] = true; addv[x] = 0; }
+void apply_add(int x, int len, ll v) { sum[x] += v * len; if (hasSet[x]) setv[x] += v; else addv[x] += v; }
+void push(int x, int l, int r) {             // đẩy nhãn lười xuống hai con
+    int m = (l + r) / 2;
+    if (hasSet[x]) { apply_set(2 * x, m - l + 1, setv[x]); apply_set(2 * x + 1, r - m, setv[x]); hasSet[x] = false; }
+    if (addv[x]) { apply_add(2 * x, m - l + 1, addv[x]); apply_add(2 * x + 1, r - m, addv[x]); addv[x] = 0; }
+}
+void upd(int x, int l, int r, int a, int b, ll v, bool isSet) {
+    if (b < l || r < a) return;
+    if (a <= l && r <= b) { isSet ? apply_set(x, r - l + 1, v) : apply_add(x, r - l + 1, v); return; }
+    push(x, l, r); int m = (l + r) / 2;
+    upd(2 * x, l, m, a, b, v, isSet); upd(2 * x + 1, m + 1, r, a, b, v, isSet);
+    sum[x] = sum[2 * x] + sum[2 * x + 1];
+}
+ll qry(int x, int l, int r, int a, int b) {
+    if (b < l || r < a) return 0;
+    if (a <= l && r <= b) return sum[x];
+    push(x, l, r); int m = (l + r) / 2;
+    return qry(2 * x, l, m, a, b) + qry(2 * x + 1, m + 1, r, a, b);
+}
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int q; cin >> n >> q;
+    sum.assign(4 * n, 0); addv.assign(4 * n, 0); setv.assign(4 * n, 0); hasSet.assign(4 * n, false);
+    for (int i = 1; i <= n; i++) { ll t; cin >> t; upd(1, 1, n, i, i, t, true); }
+    while (q--) {
+        int t, a, b; cin >> t >> a >> b;
+        if (t == 1) { ll x; cin >> x; upd(1, 1, n, a, b, x, false); }
+        else if (t == 2) { ll x; cin >> x; upd(1, 1, n, a, b, x, true); }
+        else cout << qry(1, 1, n, a, b) << '\n';
+    }
+}
+//== 1143
+#include <bits/stdc++.h>
+using namespace std;
+int n; vector<int> mx;
+void build(int x, int l, int r, vector<int> &h) {
+    if (l == r) { mx[x] = h[l]; return; }
+    int m = (l + r) / 2; build(2 * x, l, m, h); build(2 * x + 1, m + 1, r, h);
+    mx[x] = max(mx[2 * x], mx[2 * x + 1]);
+}
+int take(int x, int l, int r, int need) {    // khách sạn đầu tiên còn ≥ need phòng; đi xuống cây theo max
+    if (mx[x] < need) return 0;
+    if (l == r) { mx[x] -= need; return l; }
+    int m = (l + r) / 2;
+    int res = mx[2 * x] >= need ? take(2 * x, l, m, need) : take(2 * x + 1, m + 1, r, need);
+    mx[x] = max(mx[2 * x], mx[2 * x + 1]);
+    return res;
+}
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int m; cin >> n >> m;
+    vector<int> h(n + 1);
+    for (int i = 1; i <= n; i++) cin >> h[i];
+    mx.assign(4 * n, 0); build(1, 1, n, h);
+    for (int i = 0; i < m; i++) { int r; cin >> r; cout << take(1, 1, n, r) << (i + 1 < m ? ' ' : '\n'); }
+}
+//== 2189
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int t; cin >> t;
+    while (t--) {
+        long long x1, y1, x2, y2, x3, y3; cin >> x1 >> y1 >> x2 >> y2 >> x3 >> y3;
+        long long c = (x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1);   // tích có hướng
+        cout << (c > 0 ? "LEFT" : c < 0 ? "RIGHT" : "TOUCH") << '\n';
+    }
+}
+//== 2191
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; cin >> n;
+    vector<long long> x(n), y(n);
+    for (int i = 0; i < n; i++) cin >> x[i] >> y[i];
+    long long s = 0;
+    for (int i = 0; i < n; i++) { int j = (i + 1) % n; s += x[i] * y[j] - x[j] * y[i]; }   // công thức dây giày
+    cout << llabs(s) << '\n';                // in 2 lần diện tích
+}
+//== 2190
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+struct P { ll x, y; };
+ll cross(P a, P b, P c) { return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x); }
+int sgn(ll v) { return (v > 0) - (v < 0); }
+bool onSeg(P a, P b, P c) {                  // c thẳng hàng với a, b: có nằm trong hình chữ nhật bao không
+    return min(a.x, b.x) <= c.x && c.x <= max(a.x, b.x) && min(a.y, b.y) <= c.y && c.y <= max(a.y, b.y);
+}
+int main() {
+    int t; cin >> t;
+    while (t--) {
+        P a, b, c, d; cin >> a.x >> a.y >> b.x >> b.y >> c.x >> c.y >> d.x >> d.y;
+        int d1 = sgn(cross(a, b, c)), d2 = sgn(cross(a, b, d)), d3 = sgn(cross(c, d, a)), d4 = sgn(cross(c, d, b));
+        bool yes = false;
+        if (d1 * d2 < 0 && d3 * d4 < 0) yes = true;   // cắt nhau thật sự
+        else if (d1 == 0 && onSeg(a, b, c)) yes = true;
+        else if (d2 == 0 && onSeg(a, b, d)) yes = true;
+        else if (d3 == 0 && onSeg(c, d, a)) yes = true;
+        else if (d4 == 0 && onSeg(c, d, b)) yes = true;
+        cout << (yes ? "YES" : "NO") << '\n';
+    }
+}
+//== 2194
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; cin >> n;
+    vector<pair<ll,ll>> p(n);
+    for (auto &[x, y] : p) cin >> x >> y;
+    sort(p.begin(), p.end());                // đường quét theo x
+    ll best = LLONG_MAX; set<pair<ll,ll>> act; int j = 0;   // act chứa (y, x) các điểm cách đường quét < √best
+    for (int i = 0; i < n; i++) {
+        ll d = (ll)ceil(sqrt((long double)best));
+        while (j < i && p[i].first - p[j].first >= d) { act.erase({p[j].second, p[j].first}); j++; }
+        auto it = act.lower_bound({p[i].second - d, LLONG_MIN});
+        for (; it != act.end() && it->first <= p[i].second + d; ++it) {
+            ll dx = p[i].first - it->second, dy = p[i].second - it->first;
+            best = min(best, dx * dx + dy * dy);
+        }
+        act.insert({p[i].second, p[i].first});
+    }
+    cout << best << '\n';                    // in bình phương khoảng cách
+}
+//== 2195
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+typedef pair<ll,ll> P;
+ll cross(P o, P a, P b) { return (a.first - o.first) * (b.second - o.second) - (a.second - o.second) * (b.first - o.first); }
+int main() {
+    int n; cin >> n;
+    vector<P> p(n);
+    for (auto &[x, y] : p) cin >> x >> y;
+    sort(p.begin(), p.end()); p.erase(unique(p.begin(), p.end()), p.end());
+    n = p.size();
+    if (n < 3) { cout << n << '\n'; for (auto [x, y] : p) cout << x << ' ' << y << '\n'; return 0; }
+    vector<P> h(2 * n); int k = 0;
+    for (int i = 0; i < n; i++) {            // nửa dưới (thuật toán Andrew), giữ cả điểm nằm trên cạnh
+        while (k >= 2 && cross(h[k - 2], h[k - 1], p[i]) < 0) k--;
+        h[k++] = p[i];
+    }
+    for (int i = n - 2, t = k + 1; i >= 0; i--) {   // nửa trên
+        while (k >= t && cross(h[k - 2], h[k - 1], p[i]) < 0) k--;
+        h[k++] = p[i];
+    }
+    h.resize(k - 1);
+    // khi mọi điểm thẳng hàng, hai nửa đi lại cùng đường: bỏ trùng
+    sort(h.begin(), h.end()); h.erase(unique(h.begin(), h.end()), h.end());
+    cout << h.size() << '\n';
+    for (auto [x, y] : h) cout << x << ' ' << y << '\n';
+}

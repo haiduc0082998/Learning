@@ -1,0 +1,312 @@
+//== 1068
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    long long n; cin >> n;          // n có thể vượt int khi nhân 3
+    while (true) {
+        cout << n;
+        if (n == 1) break;
+        cout << ' ';
+        if (n % 2 == 0) n /= 2;
+        else n = 3 * n + 1;
+    }
+    cout << '\n';
+}
+//== 1083
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    long long n; cin >> n;
+    long long s = n * (n + 1) / 2;  // tổng 1..n
+    for (int i = 1; i < n; i++) { long long x; cin >> x; s -= x; }
+    cout << s << '\n';              // phần còn thiếu chính là số bị mất
+}
+//== 1617
+#include <bits/stdc++.h>
+using namespace std;
+const long long MOD = 1e9 + 7;
+int main() {
+    int n; cin >> n;
+    long long r = 1;
+    for (int i = 0; i < n; i++) r = r * 2 % MOD;   // 2^n, lấy dư sau mỗi lần nhân
+    cout << r << '\n';
+}
+//== 1643
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; cin >> n;
+    long long best = LLONG_MIN, cur = 0;
+    for (int i = 0; i < n; i++) {
+        long long x; cin >> x;
+        cur = max(x, cur + x);      // Kadane: nối tiếp hay bắt đầu lại tại x
+        best = max(best, cur);
+    }
+    cout << best << '\n';
+}
+//== 1094
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; cin >> n;
+    long long prev, x, moves = 0;
+    cin >> prev;
+    for (int i = 1; i < n; i++) {
+        cin >> x;
+        if (x < prev) moves += prev - x;   // nâng x lên bằng phần tử trước
+        else prev = x;
+    }
+    cout << moves << '\n';
+}
+//== 1069
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    string s; cin >> s;
+    int best = 1, cur = 1;
+    for (size_t i = 1; i < s.size(); i++) {
+        cur = (s[i] == s[i - 1]) ? cur + 1 : 1;
+        best = max(best, cur);
+    }
+    cout << best << '\n';
+}
+//== 1621
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; cin >> n;
+    vector<int> a(n);
+    for (auto &x : a) cin >> x;
+    sort(a.begin(), a.end());
+    int cnt = 0;
+    for (int i = 0; i < n; i++)
+        if (i == 0 || a[i] != a[i - 1]) cnt++;   // sau khi sắp xếp, số mới khác số liền trước
+    cout << cnt << '\n';
+}
+//== 1621set
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; cin >> n;
+    set<int> s;                     // set tự bỏ phần tử trùng
+    for (int i = 0; i < n; i++) { int x; cin >> x; s.insert(x); }
+    cout << s.size() << '\n';
+}
+//== 1084
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n, m; long long k; cin >> n >> m >> k;
+    vector<long long> a(n), b(m);
+    for (auto &x : a) cin >> x;
+    for (auto &x : b) cin >> x;
+    sort(a.begin(), a.end()); sort(b.begin(), b.end());
+    int i = 0, j = 0, ans = 0;
+    while (i < n && j < m) {
+        if (b[j] < a[i] - k) j++;          // căn hộ quá nhỏ cho mọi người còn lại
+        else if (b[j] > a[i] + k) i++;     // người i không lấy được căn nào
+        else { ans++; i++; j++; }          // ghép được
+    }
+    cout << ans << '\n';
+}
+//== 1074
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; cin >> n;
+    vector<long long> p(n);
+    for (auto &x : p) cin >> x;
+    sort(p.begin(), p.end());
+    long long med = p[n / 2], cost = 0;    // đưa tất cả về trung vị là rẻ nhất
+    for (auto x : p) cost += llabs(x - med);
+    cout << cost << '\n';
+}
+//== 1620
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; long long t; cin >> n >> t;
+    vector<long long> k(n);
+    for (auto &x : k) cin >> x;
+    // check(T): trong T giây làm được ít nhất t sản phẩm không?
+    auto ok = [&](long long T) {
+        long long s = 0;
+        for (auto x : k) { s += T / x; if (s >= t) return true; }
+        return false;
+    };
+    long long lo = 1, hi = *min_element(k.begin(), k.end()) * t, ans = hi;
+    while (lo <= hi) {
+        long long mid = lo + (hi - lo) / 2;
+        if (ok(mid)) { ans = mid; hi = mid - 1; } else lo = mid + 1;
+    }
+    cout << ans << '\n';
+}
+//== 1091
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n, m; cin >> n >> m;
+    multiset<int> s;
+    for (int i = 0; i < n; i++) { int h; cin >> h; s.insert(h); }
+    for (int i = 0; i < m; i++) {
+        int t; cin >> t;
+        auto it = s.upper_bound(t);         // vé đầu tiên > t
+        if (it == s.begin()) cout << -1 << '\n';
+        else { --it; cout << *it << '\n'; s.erase(it); }   // vé lớn nhất ≤ t, xoá đúng một vé
+    }
+}
+//== 1640
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; long long x; cin >> n >> x;
+    map<long long, int> seen;               // giá trị → vị trí đã gặp
+    for (int i = 1; i <= n; i++) {
+        long long a; cin >> a;
+        auto it = seen.find(x - a);
+        if (it != seen.end()) { cout << it->second << ' ' << i << '\n'; return 0; }
+        seen[a] = i;
+    }
+    cout << "IMPOSSIBLE\n";
+}
+//== 1640tp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; long long x; cin >> n >> x;
+    vector<pair<long long,int>> a(n);
+    for (int i = 0; i < n; i++) { cin >> a[i].first; a[i].second = i + 1; }
+    sort(a.begin(), a.end());
+    int l = 0, r = n - 1;
+    while (l < r) {                         // hai con trỏ trên mảng đã sắp xếp
+        long long s = a[l].first + a[r].first;
+        if (s == x) { cout << min(a[l].second, a[r].second) << ' ' << max(a[l].second, a[r].second) << '\n'; return 0; }
+        if (s < x) l++; else r--;
+    }
+    cout << "IMPOSSIBLE\n";
+}
+//== 1623
+#include <bits/stdc++.h>
+using namespace std;
+int n; long long p[20], best = LLONG_MAX;
+void go(int i, long long s1, long long s2) {   // thử cho quả i vào nhóm 1 hoặc nhóm 2
+    if (i == n) { best = min(best, llabs(s1 - s2)); return; }
+    go(i + 1, s1 + p[i], s2);
+    go(i + 1, s1, s2 + p[i]);
+}
+int main() {
+    cin >> n;
+    for (int i = 0; i < n; i++) cin >> p[i];
+    go(0, 0, 0);
+    cout << best << '\n';
+}
+//== 1623bit
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; cin >> n;
+    vector<long long> p(n); long long tot = 0;
+    for (auto &x : p) { cin >> x; tot += x; }
+    long long best = LLONG_MAX;
+    for (int mask = 0; mask < (1 << n); mask++) {   // bit i = 1: quả i ở nhóm 1
+        long long s = 0;
+        for (int i = 0; i < n; i++) if (mask >> i & 1) s += p[i];
+        best = min(best, llabs(tot - 2 * s));
+    }
+    cout << best << '\n';
+}
+//== 1622
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    string s; cin >> s;
+    sort(s.begin(), s.end());               // bắt đầu từ hoán vị nhỏ nhất
+    vector<string> out;
+    do out.push_back(s); while (next_permutation(s.begin(), s.end()));  // tự bỏ trùng
+    cout << out.size() << '\n';
+    for (auto &t : out) cout << t << '\n';
+}
+//== 1624
+#include <bits/stdc++.h>
+using namespace std;
+string g[8]; bool col[8], d1[15], d2[15]; int cnt = 0;
+void go(int r) {                            // đặt hậu ở hàng r
+    if (r == 8) { cnt++; return; }
+    for (int c = 0; c < 8; c++) {
+        if (g[r][c] == '*' || col[c] || d1[r + c] || d2[r - c + 7]) continue;
+        col[c] = d1[r + c] = d2[r - c + 7] = true;
+        go(r + 1);
+        col[c] = d1[r + c] = d2[r - c + 7] = false;   // quay lui
+    }
+}
+int main() {
+    for (auto &s : g) cin >> s;
+    go(0);
+    cout << cnt << '\n';
+}
+//== 1625
+#include <bits/stdc++.h>
+using namespace std;
+string s; bool vis[9][9]; int ans = 0;
+int dr[4] = {-1, 1, 0, 0}, dc[4] = {0, 0, -1, 1};
+const string D = "UDLR";
+bool free_(int r, int c) { return r >= 1 && r <= 7 && c >= 1 && c <= 7 && !vis[r][c]; }
+void go(int r, int c, int k) {
+    if (r == 7 && c == 1) { if (k == 48) ans++; return; }       // tới góc trái dưới phải đúng lúc cuối
+    // cắt nhánh: bị chặn trước mặt nhưng hai bên còn trống → lưới bị chia đôi
+    if (!free_(r - 1, c) && !free_(r + 1, c) && free_(r, c - 1) && free_(r, c + 1)) return;
+    if (!free_(r, c - 1) && !free_(r, c + 1) && free_(r - 1, c) && free_(r + 1, c)) return;
+    vis[r][c] = true;
+    for (int d = 0; d < 4; d++) {
+        if (s[k] != '?' && s[k] != D[d]) continue;
+        int nr = r + dr[d], nc = c + dc[d];
+        if (free_(nr, nc)) go(nr, nc, k + 1);
+    }
+    vis[r][c] = false;
+}
+int main() {
+    cin >> s;
+    for (int i = 0; i <= 8; i++) vis[0][i] = vis[8][i] = vis[i][0] = vis[i][8] = true;  // viền
+    go(1, 1, 0);
+    cout << ans << '\n';
+}
+//== 1629
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; cin >> n;
+    vector<pair<int,int>> a(n);             // (giờ kết thúc, giờ bắt đầu)
+    for (auto &[e, s] : a) cin >> s >> e;
+    sort(a.begin(), a.end());               // phim kết thúc sớm nhất trước
+    int cnt = 0, last = 0;
+    for (auto [e, s] : a) if (s >= last) { cnt++; last = e; }
+    cout << cnt << '\n';
+}
+//== 1090
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; long long x; cin >> n >> x;
+    vector<long long> p(n);
+    for (auto &v : p) cin >> v;
+    sort(p.begin(), p.end());
+    int l = 0, r = n - 1, gond = 0;
+    while (l <= r) {
+        if (l < r && p[l] + p[r] <= x) l++;  // người nhẹ nhất đi cùng người nặng nhất nếu được
+        r--; gond++;                         // người nặng nhất luôn lên một cabin
+    }
+    cout << gond << '\n';
+}
+//== 1630
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; cin >> n;
+    vector<pair<long long,long long>> t(n);  // (thời lượng, hạn chót)
+    for (auto &[a, d] : t) cin >> a >> d;
+    sort(t.begin(), t.end());                // việc ngắn làm trước
+    long long now = 0, reward = 0;
+    for (auto [a, d] : t) { now += a; reward += d - now; }
+    cout << reward << '\n';
+}
