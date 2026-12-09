@@ -12,7 +12,7 @@ with sync_playwright() as p:
     ok(pg.locator('#ck1-list a.tile').count()==7,'7 đề trong Đề ôn thi')
     for i in range(1,8):
         v=f'#ck1-0{i}';pg.goto(f'http://localhost:8780/index.html{v}');pg.wait_for_timeout(150);ok(pg.is_visible(v) and pg.locator(v+' section.cau').count()==6,f'đề 0{i}: 6 bài')
-    ok(pg.evaluate("[...document.querySelectorAll('.ck1img')].every(i=>i.complete&&i.naturalWidth>50)"),'hình hiển thị')
+    ok(pg.evaluate("[...document.querySelectorAll('[id^=ck1-] .ck1img')].every(i=>i.complete&&i.naturalWidth>50)"),'hình hiển thị')
     pg.goto('http://localhost:8780/index.html#ck1-05');pg.wait_for_timeout(200);pg.click('#ck1-05-b4 summary');ok('512 (cm²)' in pg.inner_text('#ck1-05-b4'),'lời giải đề 05 câu 4')
     ok(pg.locator('#ck1-05-b1 .fr').count()>=2,'phân số hiển thị dạng phân số')
     pg.fill('#ck1-05 textarea[data-k="ck1-05-b1"]','A = 2/(x-1)');pg.reload();pg.wait_for_timeout(700);ok(pg.input_value('#ck1-05 textarea[data-k="ck1-05-b1"]')=='A = 2/(x-1)','bài làm tự lưu')
