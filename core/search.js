@@ -45,7 +45,7 @@ function search1(idx,toks,{limit=50,filter,fuzzy=true}={}){const phrase=new RegE
    const ig=wsAt(e._g,t);if(ig>=0)best=Math.max(best,28),where=where||'tags';
    if(!best){const ix=wsAt(e._x,t);if(ix>=0){best=10;where=where||'text'}}
    if(!best){ok=false;break}sc+=best}
-  if(!ok)continue;if(toks.length>1){if(phrase.test(e._t))sc+=80;else if(phrase.test(e._x))sc+=20}
+  if(!ok)continue;if(toks.length>1){if(phrase.test(e._t))sc+=80;else if(phrase.test(e._x))sc+=20+30*toks.length}   // khớp nguyên cụm trong nội dung: thưởng theo độ dài cụm
   if(e._tn===toks.join(' '))sc+=60;sc+=Math.max(0,20-e._tn.length/6)+(e.boost||0);
   out.push({entry:e,score:sc,where,fuzzy:false,toks})}
  out.sort((a,b)=>b.score-a.score);
