@@ -21,7 +21,7 @@ with sync_playwright() as p:
     pg.goto(U+'#nh-nv-05');pg.wait_for_timeout(300);ok(pg.is_visible('#nh-nv-05') and 'Ôn tập cuối kì I' in pg.inner_text('#nh-nv-05 .back'),'trang luyện thuộc Ngữ văn')
     pg.click('#nh-nv-05 .nhopt[data-i="0"]');ok('Đúng rồi' in pg.inner_text('#nh-nv-05 .nhres'),'trắc nghiệm luật lục bát')
     pg.goto(U+'#nh-nv-tl1');pg.wait_for_timeout(300);pg.click('#nh-nv-tl1 summary');ok('hôm sau' in pg.inner_text('#nh-nv-tl1'),'tự luận lời dẫn')
-    pg.goto(U+'#ngan-hang');pg.wait_for_timeout(400);pg.click('#ngan-hang [data-nm="Ngữ văn"]');ok(pg.locator('#ngan-hang .nhrow').count()==24,'ngân hàng có môn Ngữ văn')
+    pg.goto(U+'#ngan-hang');pg.wait_for_timeout(400);pg.click('#ngan-hang [data-nm="Ngữ văn"]');ok(pg.locator('#ngan-hang .nhrow').count()==234,'ngân hàng có môn Ngữ văn (gồm 30 đề)')
     pg.set_viewport_size({'width':390,'height':844});pg.goto(U+'#nv-ck1');pg.reload();pg.wait_for_timeout(700);w=pg.evaluate('document.documentElement.scrollWidth');ok(w==390,f'điện thoại {w}')
     pg.screenshot(path=os.path.join(OUT,'nvck1-phone.png'),full_page=False)
     ok(not errs,f'errors {errs}')

@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const state=it=>it.kieu==='tn'?(TN[it.id]==null?'':TN[it.id]===it.ans?'ok':'sai'):(String(A[it.id]||'').trim()?'ok':'');
  const short=s=>{const t=String(s).split('\n')[0];return t.length>150?t.slice(0,147)+'…':t};
  document.head.insertAdjacentHTML('beforeend',`<style>
- /*nhcss*/.nhwrap .nhf[hidden]{display:none}.nhwrap .nhf{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;align-items:center}.nhwrap .nhf b{font-size:13px;opacity:.75;margin-right:4px}
+ /*nhcss*/.nhwrap .nhcard[hidden]{display:none}.nhwrap .nhf[hidden]{display:none}.nhwrap .nhf{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;align-items:center}.nhwrap .nhf b{font-size:13px;opacity:.75;margin-right:4px}
  .nhwrap .nhf button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}.nhwrap .nhf button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b1b1b;font-weight:700}
  .nhwrap select{font:inherit;font-size:14px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);max-width:100%}
  .nhwrap .nhsum{font-size:14px;opacity:.8;margin:4px 0 12px}
@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* ---------- 1) LUYỆN TẬP trong tab Bài tập (Toán) ---------- */
  const redraws=[];const drawBT=()=>redraws.forEach(f=>f());
  function practice(hostId,secId,items,head,intro,showSrcSel){
+  items=items.filter(x=>!x.href);
   const host=document.getElementById(hostId);if(!host||!items.length)return;
   const sec=document.createElement('section');sec.className='nhwrap';sec.id=secId;
   sec.innerHTML=`${head}<p class="note">${intro} Muốn tra nhanh đáp án: vào <a href="#ngan-hang">Ngân hàng bài tập</a>.</p>
@@ -100,12 +101,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  sel.addEventListener('change',()=>{fN=sel.value;draw()});
  let tq;q.addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(()=>{fQ=q.value;draw()},150)});
  view.addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('nhrow')||!d.open)return;const b=d.querySelector('.nhrb');if(b.dataset.ok)return;const x=IT.find(y=>y.id===d.dataset.id);
-  b.innerHTML=`<div class="ck1de">${lines(x.de)}</div>${x.fig||''}${ansHTML(x)}<p style="margin-top:10px"><a class="btn sm" href="#${x.id}">Làm bài →</a> <small class="note">${esc(x.nguon)}</small></p>`;b.dataset.ok=1},true);
+  b.innerHTML=`<div class="ck1de">${lines(x.de)}</div>${x.fig||''}${ansHTML(x)}<p style="margin-top:10px"><a class="btn sm" href="${x.href||'#'+x.id}">Làm bài →</a> <small class="note">${esc(x.nguon)}</small></p>`;b.dataset.ok=1},true);
  document.head.insertAdjacentHTML('beforeend',`<style>.nhwrap .nhq{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
  .nhrows{display:grid;gap:6px}.nhrow{border:1px solid var(--line);border-radius:12px;background:var(--soft)}.nhrow>summary{display:block!important;font-weight:400;position:relative;padding-right:30px!important;cursor:pointer;padding:10px 12px;font-size:14.5px;line-height:1.5;list-style:none}.nhrow>summary::-webkit-details-marker{display:none}
  .nhrow>summary .k{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--tint);margin-right:4px;white-space:nowrap}.nhrow[open]{border-color:var(--acc)}.nhrb{padding:0 14px 12px}.nhrb .nhopt{cursor:default}</style>`);
  const opt=(x,i)=>`<button type="button" class="nhopt" data-nhid="${x.id}" data-i="${i}"><b>${L[i]}</b><div>${typeof x.opts[i]==='object'?`<img src="${x.opts[i].img}" alt="${esc(x.opts[i].alt||'')}">`:lines(x.opts[i])}</div></button>`;
- function page(x){const same=IT.filter(y=>y.nguon===x.nguon),j=same.indexOf(x);
+ function page(x){const same=IT.filter(y=>y.nguon===x.nguon&&!y.href),j=same.indexOf(x);
   return`<div class="view s detail" id="${x.id}" data-tab="${TABOF[HOME(x)]||HOME(x)}" data-cat="Bài tập · ${esc(x.mon)} · ${esc(x.dang)}"><a class="back" href="#${BACK[HOME(x)]}">${HOMEL[HOME(x)]}</a>
  <div class="dh"><div class="eyebrow">Bài tập · ${esc(x.mon)} · ${esc(x.nguon)}</div><h1>${esc(x.so)}</h1><div><span class="nhtag">${esc(x.dang)}</span>${x.kieu==='tn'?'<span class="nhtag">Trắc nghiệm</span>':''}</div></div>
  <section class="cau"><div class="ck1de">${lines(x.de)}</div>${x.fig||''}
@@ -113,14 +114,14 @@ document.addEventListener('DOMContentLoaded',()=>{
  :`<textarea class="nvta" data-k="${x.id}" placeholder="Bài làm của bạn…">${esc(A[x.id]||'')}</textarea><details class="qz"><summary>Lời giải</summary><div class="dc ck1sol">${lines(x.sol)}</div></details>`}</section>
  ${x.kieu==='tn'?'':`<div class="panel"><h2>Ảnh bài làm của bạn</h2><div class="mine0"><button class="btn" type="button" data-add="${x.id}">Thêm ảnh</button><div class="thumbs" data-th="${x.id}"></div></div></div>`}
  <div class="pn">${j>0?`<a href="#${same[j-1].id}">← ${esc(same[j-1].so)}</a>`:'<span></span>'}${same[j+1]?`<a href="#${same[j+1].id}">${esc(same[j+1].so)} →</a>`:''}</div></div>`}
- main.insertAdjacentHTML('beforeend',IT.map(page).join(''));
+ main.insertAdjacentHTML('beforeend',IT.filter(x=>!x.href).map(page).join(''));
  const mark=x=>{const v=document.getElementById(x.id);if(!v||x.kieu!=='tn')return;const c=TN[x.id];
   v.querySelectorAll('.nhopt').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('right',c!=null&&i===x.ans);b.classList.toggle('wrong',c!=null&&i===c&&c!==x.ans)});
   v.querySelector('.nhres').textContent=c==null?'':c===x.ans?'Đúng rồi!':'Chưa đúng – đáp án đúng là '+L[x.ans]+'.';
   if(c!=null)v.querySelector('details').open=true};
  IT.forEach(mark);
  main.addEventListener('click',e=>{const b=e.target.closest('.nhopt');if(!b)return;const x=IT.find(y=>y.id===b.dataset.nhid);if(!x)return;TN[x.id]=+b.dataset.i;saveTN();mark(x)});
- IT.forEach(x=>x.kieu!=='tn'&&window.L2Photos&&window.L2Photos.draw&&window.L2Photos.draw(x.id));
+ IT.forEach(x=>!x.href&&x.kieu!=='tn'&&window.L2Photos&&window.L2Photos.draw&&window.L2Photos.draw(x.id));
  window.addEventListener('hashchange',()=>{if(['#bai-tap','#bt-luyen-de','#tin-bai-tap','#hdtn-bai-tap','#nv-ck1','#nv-ck1-ds','#khtn-ck1','#khtn-ck1-ds'].includes(location.hash)){A=load('tlht-nvans');drawBT()}});
  const old={'#tt-hki':'#bt-luyen-de','#tt-list':'#bt-luyen-de','#toan-thuc-te':'#bt-luyen-de','#tt-hki-b17':'#tt-hki-b5'};
  const redir=()=>{if(old[location.hash])location.replace(old[location.hash])};redir();window.addEventListener('hashchange',redir);
