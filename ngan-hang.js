@@ -36,9 +36,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  .nhimg{display:block;max-width:min(100%,420px);margin:10px 0;border-radius:10px;border:1px solid var(--line);background:#fff}
  </style>`);
  // nơi luyện tập của mỗi câu: Toán → tab Bài tập; môn khác (chưa có khóa riêng) → mục Ngân hàng
- const HOME=x=>x.mon==='Toán'?'bai-tap':x.mon==='Tin học'?'tin-bai-tap':x.mon==='HĐTN – Hướng nghiệp'?'hdtn-bai-tap':'ngan-hang';
- const HOMEL={'bai-tap':'← Bài tập','tin-bai-tap':'← Tin học · Bài tập','hdtn-bai-tap':'← HĐTN · Bài tập','ngan-hang':'← Ngân hàng bài tập'};
- const BACK={'bai-tap':'bt-luyen-de','tin-bai-tap':'tin-bai-tap','hdtn-bai-tap':'hdtn-bai-tap','ngan-hang':'ngan-hang'};
+ const HOME=x=>x.mon==='Ngữ văn'?'nv-ck1':x.mon==='Toán'?'bai-tap':x.mon==='Tin học'?'tin-bai-tap':x.mon==='HĐTN – Hướng nghiệp'?'hdtn-bai-tap':'ngan-hang';
+ const TABOF={'nv-ck1':'ngu-van'};
+ const HOMEL={'nv-ck1':'← Ôn tập cuối kì I','bai-tap':'← Bài tập','tin-bai-tap':'← Tin học · Bài tập','hdtn-bai-tap':'← HĐTN · Bài tập','ngan-hang':'← Ngân hàng bài tập'};
+ const BACK={'nv-ck1':'nv-ck1-ds','bai-tap':'bt-luyen-de','tin-bai-tap':'tin-bai-tap','hdtn-bai-tap':'hdtn-bai-tap','ngan-hang':'ngan-hang'};
  const strip=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
  const card=x=>{const st=state(x);return`<a class="nhcard" href="#${x.id}"><div class="k"><span>${esc(x.so)}</span><span>${esc(x.dang)}</span>${x.kieu==='tn'?'<span>Trắc nghiệm</span>':''}${st==='ok'?'<span class="nhok">✓</span>':st==='sai'?'<span class="nhsai">✗ làm lại</span>':''}${x.nghi?'<span class="nhwarn">số liệu cần hỏi lại</span>':''}</div><p>${fr(short(x.de))}</p></a>`};
  const chips=(arr,cur,key)=>arr.map(([v,t])=>`<button type="button" data-${key}="${esc(v)}" aria-pressed="${v===cur}">${esc(t)}</button>`).join('');
@@ -64,6 +65,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  const BT=IT.filter(x=>HOME(x)==='bai-tap');
  practice('bai-tap','bt-luyen-de',BT,`<h2 style="margin:28px 0 4px">Luyện đề <small>${BT.length} câu</small></h2>`,'Câu hỏi từ các đề ôn cuối kì I và bài toán thực tế. Mỗi câu một trang: trắc nghiệm bấm chọn để biết đúng/sai, tự luận làm vào ô rồi mở lời giải.',true);
+ practice('nv-ck1-ds','nv-ck1-luyen',IT.filter(x=>x.mon==='Ngữ văn'),'','Trắc nghiệm bấm chọn để biết đúng/sai ngay; tự luận làm vào ô rồi mở đáp án gợi ý.',false);
  [['tin-bai-tap','Tin học','Tin học 9'],['hdtn-bai-tap','HĐTN – Hướng nghiệp','HĐTN – Hướng nghiệp 9']].forEach(([v,mon,ten])=>{const xs=IT.filter(x=>x.mon===mon);
   practice(v,v+'-ds',xs,`<div class="vh"><h1>${esc(ten)} · Bài tập</h1></div>`,'Ôn tập cuối kì I. Trắc nghiệm bấm chọn để biết đúng/sai ngay; tự luận làm vào ô rồi mở gợi ý trả lời.',false)});
  /* ---------- 2) TRA CỨU trong mục Ngân hàng ---------- */
@@ -103,7 +105,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  .nhrow>summary .k{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--tint);margin-right:4px;white-space:nowrap}.nhrow[open]{border-color:var(--acc)}.nhrb{padding:0 14px 12px}.nhrb .nhopt{cursor:default}</style>`);
  const opt=(x,i)=>`<button type="button" class="nhopt" data-nhid="${x.id}" data-i="${i}"><b>${L[i]}</b><div>${typeof x.opts[i]==='object'?`<img src="${x.opts[i].img}" alt="${esc(x.opts[i].alt||'')}">`:lines(x.opts[i])}</div></button>`;
  function page(x){const same=IT.filter(y=>y.nguon===x.nguon),j=same.indexOf(x);
-  return`<div class="view s detail" id="${x.id}" data-tab="${HOME(x)}" data-cat="Bài tập · ${esc(x.mon)} · ${esc(x.dang)}"><a class="back" href="#${BACK[HOME(x)]}">${HOMEL[HOME(x)]}</a>
+  return`<div class="view s detail" id="${x.id}" data-tab="${TABOF[HOME(x)]||HOME(x)}" data-cat="Bài tập · ${esc(x.mon)} · ${esc(x.dang)}"><a class="back" href="#${BACK[HOME(x)]}">${HOMEL[HOME(x)]}</a>
  <div class="dh"><div class="eyebrow">Bài tập · ${esc(x.mon)} · ${esc(x.nguon)}</div><h1>${esc(x.so)}</h1><div><span class="nhtag">${esc(x.dang)}</span>${x.kieu==='tn'?'<span class="nhtag">Trắc nghiệm</span>':''}</div></div>
  <section class="cau"><div class="ck1de">${lines(x.de)}</div>${x.fig||''}
  ${x.kieu==='tn'?`<div class="nhopts">${x.opts.map((_,i)=>opt(x,i)).join('')}</div><div class="nhres" aria-live="polite"></div><details class="qz"><summary>Đáp án và giải thích</summary><div class="dc ck1sol"><p><b>Đáp án: ${L[x.ans]}</b></p>${lines(x.sol)}</div></details>`
@@ -118,7 +120,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  IT.forEach(mark);
  main.addEventListener('click',e=>{const b=e.target.closest('.nhopt');if(!b)return;const x=IT.find(y=>y.id===b.dataset.nhid);if(!x)return;TN[x.id]=+b.dataset.i;saveTN();mark(x)});
  IT.forEach(x=>x.kieu!=='tn'&&window.L2Photos&&window.L2Photos.draw&&window.L2Photos.draw(x.id));
- window.addEventListener('hashchange',()=>{if(['#bai-tap','#bt-luyen-de','#tin-bai-tap','#hdtn-bai-tap'].includes(location.hash)){A=load('tlht-nvans');drawBT()}});
+ window.addEventListener('hashchange',()=>{if(['#bai-tap','#bt-luyen-de','#tin-bai-tap','#hdtn-bai-tap','#nv-ck1','#nv-ck1-ds'].includes(location.hash)){A=load('tlht-nvans');drawBT()}});
  const old={'#tt-hki':'#bt-luyen-de','#tt-list':'#bt-luyen-de','#toan-thuc-te':'#bt-luyen-de','#tt-hki-b17':'#tt-hki-b5'};
  const redir=()=>{if(old[location.hash])location.replace(old[location.hash])};redir();window.addEventListener('hashchange',redir);
  const h=location.hash.slice(1);if(h&&(h==='ngan-hang'||h==='bt-luyen-de'||IT.some(x=>x.id===h))&&typeof window.route==='function')window.route();

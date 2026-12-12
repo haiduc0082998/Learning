@@ -33,7 +33,7 @@ with sync_playwright() as p:
     pg.click('#bt-luyen-de [data-chua]');ok(pg.locator('#bt-luyen-de a[href="#tt-hki-b2"]').count()==0,'lọc “Chưa làm”')
     # --- Ngân hàng: tra cứu ---
     pg.goto(U+'#ngan-hang');pg.wait_for_timeout(400)
-    ok(pg.locator('#ngan-hang .nhrow').count()==166,'ngân hàng lưu đủ 166 câu')
+    ok(pg.locator('#ngan-hang .nhrow').count()==186,'ngân hàng lưu đủ 186 câu')
     pg.fill('#ngan-hang .nhq','COUNTIF');pg.wait_for_timeout(300);ok(pg.locator('#ngan-hang .nhrow').count()==3,'tìm “COUNTIF”: 3 câu')
     pg.fill('#ngan-hang .nhq','vanh khuyen');pg.wait_for_timeout(300);n=pg.locator('#ngan-hang .nhrow').count();ok(n>=4,f'tìm không dấu “vanh khuyen”: {n} câu')
     pg.fill('#ngan-hang .nhq','');pg.wait_for_timeout(300)
