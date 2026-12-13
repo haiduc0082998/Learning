@@ -28,11 +28,14 @@ let bpState='';const bpLoad=c=>new Promise((ok,no)=>{if(window.botpress&&bpState
      try{bp.init({botId:j.botId,clientId:j.clientId,configuration:(j.configuration&&typeof j.configuration==='object')?j.configuration:{}})}catch(e){return no(e)}setTimeout(fin,4000)})}).catch(e=>{bpState='err';no(e)})
   }else add(c.config,()=>wait(bp=>{bpState='ok';ok(bp)}))})});
 let bot=(()=>{try{return localStorage.getItem('tlht-ai-bot')||'claude'}catch(e){return'claude'}})();if(!BOTS[bot])bot='claude';
+// “Dùng full Botpress”: Botpress là AI mặc định (chuyển một lần; người dùng vẫn đổi được trong “AI khác”)
+try{if(!localStorage.getItem('tlht-ai-bpdef')&&window.L2_AI_CONFIG&&window.L2_AI_CONFIG.botpress){bot='botpress';localStorage.setItem('tlht-ai-bot',bot);localStorage.setItem('tlht-ai-bpdef','1')}}catch(e){}
 const SYS='Bạn là trợ lý ôn tập cho một học sinh lớp 9 ở Việt Nam (chương trình Kết nối tri thức). Xưng "tôi", gọi người học là "bạn". Trả lời bằng tiếng Việt, ngắn gọn, rõ ràng, chia bước khi giải bài; với bài tập thì gợi ý cách làm trước, chỉ đưa lời giải đầy đủ khi được yêu cầu hoặc khi người học đã thử. Không bịa số liệu; nếu không chắc thì nói rõ. Viết công thức bằng kí hiệu thường (√, ², ≤, phân số a/b), không dùng LaTeX.';
 let canImg=false,sample=null,dict=null,hist=[],busy=null,imgs=[];
 const $=s=>document.querySelector(s);
 document.addEventListener('DOMContentLoaded',()=>{
  document.head.insertAdjacentHTML('beforeend',`<style>
+ #aimore{position:fixed;right:16px;bottom:64px;z-index:15;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);box-shadow:0 2px 8px #0002;cursor:pointer;font:700 16px/1 inherit}#aipanel.on~#aimore,body:has(#aipanel.on) #aimore{display:none}
  #aibtn{position:fixed;right:16px;bottom:16px;z-index:15;border:0;border-radius:999px;padding:11px 16px;font:600 15px/1 inherit;background:var(--acc,#3b6fd8);color:#fff;box-shadow:0 4px 14px #0003;cursor:pointer}
  #aipanel{position:fixed;right:16px;bottom:70px;z-index:16;width:min(420px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 100px));display:none;flex-direction:column;border-radius:16px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);box-shadow:0 10px 32px #0004;overflow:hidden}
  #aipanel.on{display:flex}#aipanel header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}#aipanel header b{flex:1}
@@ -46,7 +49,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  #aipanel [hidden]{display:none!important}#aipanel [data-bot][aria-pressed=true]{background:var(--tint,#e8eefc);border-color:var(--acc,#3b6fd8);font-weight:700}#aipanel .ainote{font-size:12.5px;opacity:.75}#aipanel .aiimgs{font-size:12.5px}
  @media print{#aibtn,#aipanel{display:none!important}}
  </style>`);
- document.body.insertAdjacentHTML('beforeend',`<button type="button" id="aibtn" aria-expanded="false" aria-controls="aipanel">✨ Hỏi AI</button>
+ document.body.insertAdjacentHTML('beforeend',`<button type="button" id="aibtn" aria-expanded="false" aria-controls="aipanel">✨ Hỏi AI</button><button type="button" id="aimore" title="Chọn AI khác (Claude, ChatGPT, Gemini)" aria-label="Chọn AI khác">⋯</button>
  <section id="aipanel" role="dialog" aria-label="Hỏi AI"><header><b>✨ Hỏi AI về bài đang xem</b><button type="button" class="btn sm ghost" data-ai="new" title="Cuộc trò chuyện mới">Mới</button><button type="button" class="btn sm ghost" data-ai="close" aria-label="Đóng">✕</button></header>
  <div class="aimsgs" aria-live="polite"><div class="aim a" id="aihello"></div></div>
  <div class="aiin"><div class="aisug"><button type="button" data-q="Tóm tắt ngắn gọn những ý chính cần nhớ của trang này.">Tóm tắt ý chính</button><button type="button" data-q="Gợi ý cho tôi cách làm câu/bài trên trang này, đừng cho đáp án ngay.">Gợi ý cách làm</button><button type="button" data-q="Ra cho tôi 3 câu hỏi tương tự để luyện thêm (có đáp án ở cuối).">3 câu tương tự</button></div>
@@ -67,7 +70,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   S.textContent=c?'Gửi tới Botpress':'Chép & mở Botpress';S.disabled=!c;N.textContent=c?'Không cần API key: Botpress dùng AI của chính họ (tính vào hạn mức gói Botpress của bạn).':'Mã nhúng là công khai, không phải khóa bí mật – lưu trên máy này.'}
  hello();
  const toggle=on=>{P.classList.toggle('on',on);B.setAttribute('aria-expanded',on);if(on)setTimeout(()=>Q.focus(),50)};
- B.addEventListener('click',()=>toggle(!P.classList.contains('on')));
+ const bpDirect=async()=>{const c=bpGet();if(!c)return false;B.disabled=true;const t=B.textContent;B.textContent='⏳ Đang mở…';
+  try{const bp=await bpLoad(c);try{bp.open&&bp.open()}catch(_){}}
+  catch(e){if(c.share)window.open(c.share,'_blank','noopener');else{B.disabled=false;B.textContent=t;return false}}
+  B.disabled=false;B.textContent=t;return true};
+ B.addEventListener('click',async()=>{if(P.classList.contains('on'))return toggle(false);if(bot==='botpress'&&await bpDirect())return;toggle(true)});
+ $('#aimore').addEventListener('click',()=>toggle(true));
  // khả năng của artifact (chỉ có khi chạy trong claude.ai); không có thì giữ chế độ chép & mở
  if(window.claude&&typeof window.claude.use==='function'){
   window.claude.use('sample').then(async s=>{if(!s)return;sample=s;hello();try{const l=await s.limits();if(l&&l.images){canImg=true;hello()}}catch(e){}}).catch(()=>{});
