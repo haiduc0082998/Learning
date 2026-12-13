@@ -13,7 +13,7 @@ with sync_playwright() as p:
     # --- Bài tập: luyện đề ---
     pg.goto(U+'#bai-tap');pg.wait_for_timeout(800)
     ok(pg.locator('#bai-tap #list .tile').count()>0,'bài tập cũ vẫn còn')
-    ok(pg.locator('#bt-luyen-de .nhcard').count()==120,'Luyện đề trong Bài tập: 120 câu Toán')
+    ok(pg.locator('#bt-luyen-de .nhcard').count()==121,'Luyện đề trong Bài tập: 121 câu Toán')
     pg.click('#bt-luyen-de [data-bd="Căn thức"]');ok(pg.locator('#bt-luyen-de .nhcard').count()==19,'lọc dạng căn thức')
     pg.click('#bt-luyen-de [data-bd=""]');pg.select_option('#bt-luyen-de select','Toán 9 cuối kì I – Đề 04 (THCS Lê Văn Tám)');ok(pg.locator('#bt-luyen-de .nhcard').count()==13,'chọn một đề: 13 câu')
     pg.select_option('#bt-luyen-de select','Toán thực tế ôn HKI (tuyển sinh 10)');ok(pg.locator('#bt-luyen-de .nhcard').count()==16,'toán thực tế: 16 bài')
@@ -26,6 +26,7 @@ with sync_playwright() as p:
         pg.goto(U+f'#tt-hki-b{j}');pg.wait_for_timeout(150);pg.click(f'#tt-hki-b{j} summary');ok(t in pg.inner_text(f'#tt-hki-b{j}'),f'lời giải bài thực tế {j}')
     pg.goto(U+'#nh-ck-04-c8');pg.wait_for_timeout(300);pg.click('#nh-ck-04-c8 .nhopt[data-i="2"]');ok('Chưa đúng' in pg.inner_text('#nh-ck-04-c8 .nhres'),'trắc nghiệm: chọn sai')
     pg.click('#nh-ck-04-c8 .nhopt[data-i="1"]');ok('Đúng rồi' in pg.inner_text('#nh-ck-04-c8 .nhres'),'trắc nghiệm: chọn đúng (OB = 13 cm)')
+    pg.goto(U+'#nh-lop-hh1');pg.wait_for_timeout(300);pg.click('#nh-lop-hh1 details.qz:has-text("Lời giải") summary');ok('9√7R' in pg.inner_text('#nh-lop-hh1') and pg.locator('#nh-lop-hh1 img').count()==2,'bài hình trên lớp: lời giải + 2 ảnh bảng')
     pg.goto(U+'#nh-ck-06-b5');pg.wait_for_timeout(300);pg.click('#nh-ck-06-b5 summary');ok('(π − 2)R²' in pg.inner_text('#nh-ck-06-b5'),'lời giải hình học đề 06')
     ok(pg.locator('#nh-ck-01-b2 .fr').count()>=2,'phân số hiển thị dạng phân số')
     pg.goto(U+'#tt-hki-b2');pg.wait_for_timeout(200);pg.fill('textarea[data-k="tt-hki-b2"]','x = 5');pg.reload();pg.wait_for_timeout(800);ok(pg.input_value('textarea[data-k="tt-hki-b2"]')=='x = 5','bài làm tự lưu')
@@ -33,7 +34,7 @@ with sync_playwright() as p:
     pg.click('#bt-luyen-de [data-chua]');ok(pg.locator('#bt-luyen-de a[href="#tt-hki-b2"]').count()==0,'lọc “Chưa làm”')
     # --- Ngân hàng: tra cứu ---
     pg.goto(U+'#ngan-hang');pg.wait_for_timeout(400)
-    ok(pg.locator('#ngan-hang .nhrow').count()==431,'ngân hàng lưu đủ 431 câu')
+    ok(pg.locator('#ngan-hang .nhrow').count()==432,'ngân hàng lưu đủ 432 câu')
     pg.fill('#ngan-hang .nhq','COUNTIF');pg.wait_for_timeout(300);ok(pg.locator('#ngan-hang .nhrow').count()==3,'tìm “COUNTIF”: 3 câu')
     pg.fill('#ngan-hang .nhq','vanh khuyen');pg.wait_for_timeout(300);n=pg.locator('#ngan-hang .nhrow').count();ok(n>=4,f'tìm không dấu “vanh khuyen”: {n} câu')
     pg.fill('#ngan-hang .nhq','');pg.wait_for_timeout(300)
