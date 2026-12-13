@@ -16,6 +16,7 @@ with sync_playwright() as p:
     pg.evaluate("window.__wo=window.open;window.open=u=>{window.__open=u}");pg.click('#aibtn');pg.wait_for_timeout(1500)
     ok((pg.evaluate('window.__open') or '').startswith('https://cdn.botpress.cloud/webchat/v3.7/shareable.html'),'nút ✨ mở thẳng Botpress (bị chặn → link chia sẻ)')
     ok(not pg.is_visible('#aipanel'),'không mở khung chọn khi dùng Botpress')
+    bb=pg.locator('#aibtn').bounding_box();ok(bb['width']<=44 and pg.inner_text('#aibtn').strip()=='💬','nút trò chuyện nhỏ (%dpx), không còn chữ Hỏi AI'%bb['width'])
     pg.evaluate("window.open=window.__wo")
     pg.click('#aimore');ok(pg.is_visible('#aipanel'),'nút ⋯ mở khung chọn AI khác')
     pg.click('#aipanel [data-bot="claude"]')

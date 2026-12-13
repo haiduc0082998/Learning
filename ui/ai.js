@@ -35,8 +35,9 @@ let canImg=false,sample=null,dict=null,hist=[],busy=null,imgs=[];
 const $=s=>document.querySelector(s);
 document.addEventListener('DOMContentLoaded',()=>{
  document.head.insertAdjacentHTML('beforeend',`<style>
- #aimore{position:fixed;right:16px;bottom:64px;z-index:15;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);box-shadow:0 2px 8px #0002;cursor:pointer;font:700 16px/1 inherit}#aipanel.on~#aimore,body:has(#aipanel.on) #aimore{display:none}
- #aibtn{position:fixed;right:16px;bottom:16px;z-index:15;border:0;border-radius:999px;padding:11px 16px;font:600 15px/1 inherit;background:var(--acc,#3b6fd8);color:#fff;box-shadow:0 4px 14px #0003;cursor:pointer}
+ #aimore{position:fixed;right:22px;bottom:64px;z-index:15;width:24px;height:24px;font-size:12px!important;opacity:.75;border-radius:50%;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);box-shadow:0 2px 8px #0002;cursor:pointer;font-weight:700;line-height:1;padding:0}#aipanel.on~#aimore,body:has(#aipanel.on) #aimore{display:none}
+ #aibtn{position:fixed;right:16px;bottom:16px;z-index:15;border:0;border-radius:50%;width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:19px;line-height:1;background:var(--acc,#3b6fd8);color:#fff;box-shadow:0 3px 10px #0003;cursor:pointer}#aibtn[disabled]{opacity:.6}
+ .bpFab,#bp-fab,[class*="bpFab"]{display:none!important}
  #aipanel{position:fixed;right:16px;bottom:70px;z-index:16;width:min(420px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 100px));display:none;flex-direction:column;border-radius:16px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);box-shadow:0 10px 32px #0004;overflow:hidden}
  #aipanel.on{display:flex}#aipanel header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}#aipanel header b{flex:1}
  #aipanel .aimsgs{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
@@ -47,10 +48,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  #aipanel .airow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#aipanel .airow label{font-size:13px;display:flex;gap:4px;align-items:center}
  #aipanel .aisug{display:flex;gap:6px;flex-wrap:wrap}#aipanel .aisug button{font:13px inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
  #aipanel [hidden]{display:none!important}#aipanel [data-bot][aria-pressed=true]{background:var(--tint,#e8eefc);border-color:var(--acc,#3b6fd8);font-weight:700}#aipanel .ainote{font-size:12.5px;opacity:.75}#aipanel .aiimgs{font-size:12.5px}
- @media print{#aibtn,#aipanel{display:none!important}}
+ @media print{#aibtn,#aimore,#aipanel{display:none!important}}
  </style>`);
- document.body.insertAdjacentHTML('beforeend',`<button type="button" id="aibtn" aria-expanded="false" aria-controls="aipanel">✨ Hỏi AI</button><button type="button" id="aimore" title="Chọn AI khác (Claude, ChatGPT, Gemini)" aria-label="Chọn AI khác">⋯</button>
- <section id="aipanel" role="dialog" aria-label="Hỏi AI"><header><b>✨ Hỏi AI về bài đang xem</b><button type="button" class="btn sm ghost" data-ai="new" title="Cuộc trò chuyện mới">Mới</button><button type="button" class="btn sm ghost" data-ai="close" aria-label="Đóng">✕</button></header>
+ document.body.insertAdjacentHTML('beforeend',`<button type="button" id="aibtn" aria-expanded="false" aria-controls="aipanel" title="Trò chuyện" aria-label="Trò chuyện">💬</button><button type="button" id="aimore" title="Chọn AI khác (Claude, ChatGPT, Gemini)" aria-label="Chọn AI khác">⋯</button>
+ <section id="aipanel" role="dialog" aria-label="Trò chuyện"><header><b>💬 Trò chuyện về bài đang xem</b><button type="button" class="btn sm ghost" data-ai="new" title="Cuộc trò chuyện mới">Mới</button><button type="button" class="btn sm ghost" data-ai="close" aria-label="Đóng">✕</button></header>
  <div class="aimsgs" aria-live="polite"><div class="aim a" id="aihello"></div></div>
  <div class="aiin"><div class="aisug"><button type="button" data-q="Tóm tắt ngắn gọn những ý chính cần nhớ của trang này.">Tóm tắt ý chính</button><button type="button" data-q="Gợi ý cho tôi cách làm câu/bài trên trang này, đừng cho đáp án ngay.">Gợi ý cách làm</button><button type="button" data-q="Ra cho tôi 3 câu hỏi tương tự để luyện thêm (có đáp án ở cuối).">3 câu tương tự</button></div>
  <textarea id="aiq" placeholder="Hỏi bất cứ điều gì về bài đang xem…"></textarea>
@@ -73,10 +74,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  // Ngữ cảnh cho Botpress: trang đang xem → user data (updateUser), cập nhật mỗi lần đổi trang. Phẳng, ngắn (≤ 1500 kí tự nội dung).
  const ctxData=()=>{const v=document.querySelector('.view.on');const h=((v&&v.querySelector('h1,h2'))||{}).textContent||'';const t=(pageText()||'').split('\n').slice(1).join(' ').replace(/\s+/g,' ');
   return{trang:h.trim().slice(0,120),link:location.href.slice(0,300),muc:v?(v.dataset.cat||v.dataset.tab||v.id):'',noiDung:t.slice(0,1500)}};
- let bpLive=null;const bpCtx=()=>{if(!bpLive||typeof bpLive.updateUser!=='function')return;try{const p=bpLive.updateUser({data:ctxData()});p&&p.catch&&p.catch(()=>{})}catch(_){}};
+ let bpLive=null,bpOpen=false;const bpCtx=()=>{if(!bpLive||typeof bpLive.updateUser!=='function')return;try{const p=bpLive.updateUser({data:ctxData()});p&&p.catch&&p.catch(()=>{})}catch(_){}};
  window.addEventListener('hashchange',()=>setTimeout(bpCtx,300));
- const bpDirect=async()=>{const c=bpGet();if(!c)return false;B.disabled=true;const t=B.textContent;B.textContent='⏳ Đang mở…';
-  try{const bp=await bpLoad(c);bpLive=bp;try{bp.on&&bp.on('webchat:opened',bpCtx)}catch(_){}try{bp.open&&bp.open()}catch(_){}setTimeout(bpCtx,800)}
+ const bpDirect=async()=>{const c=bpGet();if(!c)return false;B.disabled=true;const t=B.textContent;B.textContent='⏳';
+  try{const bp=await bpLoad(c);if(bpLive!==bp){try{bp.on&&bp.on('webchat:opened',()=>{bpOpen=true;bpCtx()});bp.on&&bp.on('webchat:closed',()=>{bpOpen=false})}catch(_){}}bpLive=bp;if(bpOpen&&bp.close){bp.close();bpOpen=false;B.disabled=false;B.textContent=t;return true}bpOpen=true;try{bp.open&&bp.open()}catch(_){}setTimeout(bpCtx,800)}
   catch(e){if(c.share)window.open(c.share,'_blank','noopener');else{B.disabled=false;B.textContent=t;return false}}
   B.disabled=false;B.textContent=t;return true};
  B.addEventListener('click',async()=>{if(P.classList.contains('on'))return toggle(false);if(bot==='botpress'&&await bpDirect())return;toggle(true)});
