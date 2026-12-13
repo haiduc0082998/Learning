@@ -27,18 +27,25 @@ with sync_playwright() as p:
     ok('Hỏi Gemini' in pg.evaluate('navigator.clipboard.readText()'),'Gemini: đã chép để dán')
     pg.reload();pg.wait_for_timeout(1200);pg.click('#aibtn');ok(pg.get_attribute('#aipanel [data-bot="gemini"]','aria-pressed')=='true','nhớ lựa chọn AI')
     pg.click('#aipanel [data-bot="claude"]')
-    # Botpress (giả lập cdn của Botpress)
+    # Botpress (giả lập cdn của Botpress): mặc định đã có bot của chủ trang (ai-config.js, cấu hình JSON v3.7)
     def bpstub(r):
         u=r.request.url
-        if u.endswith('/inject.js'): r.fulfill(status=200,content_type='text/javascript',body="window.__inj=1")
-        else: r.fulfill(status=200,content_type='text/javascript',body="window.botpress={open(){window.__bpo=1},sendMessage(m){window.__bpm=m;return Promise.resolve()}}")
+        if u.endswith('/inject.js'): r.fulfill(status=200,content_type='text/javascript',body="window.botpress={on(e,f){window.__on=f},init(c){window.__init=c;setTimeout(()=>window.__on&&window.__on(),50)},open(){window.__bpo=1},sendMessage(m){window.__bpm=m;return Promise.resolve()}}")
+        elif u.endswith('.json'): r.fulfill(status=200,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body='{"botId":"2f0578e5-d86c-491f-8c69-64bc86057aba","configuration":{"website":{}},"clientId":"7294d0fb-838c-44c9-a8ca-fcc5a56534e1"}')
+        else: r.fulfill(status=200,content_type='text/javascript',body="")
     ctx.route('https://cdn.botpress.cloud/**',bpstub);ctx.route('https://files.bpcontent.cloud/**',bpstub)
-    pg.click('#aipanel [data-bot="botpress"]');ok(pg.is_visible('#aibpcode') and pg.is_disabled('#aisend'),'Botpress: chưa có mã → hiện ô dán mã')
-    pg.fill('#aibpcode','<script src="https://evil.example/x.js"></script>');pg.click('[data-ai="bpsave"]');ok('không đúng' in pg.inner_text('#ainote'),'từ chối mã nhúng sai')
-    pg.fill('#aibpcode','<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>\n<script src="https://files.bpcontent.cloud/2026/12/13/09/20261213-ABC.js" defer></script>');pg.click('[data-ai="bpsave"]')
-    ok(not pg.is_disabled('#aisend') and pg.inner_text('#aisend')=='Gửi tới Botpress','lưu mã nhúng hợp lệ')
-    pg.fill('#aiq','Hàm số bậc nhất là gì?');pg.click('#aisend');pg.wait_for_timeout(1200)
+    pg.click('#aipanel [data-bot="botpress"]');ok(not pg.is_disabled('#aisend') and pg.inner_text('#aisend')=='Gửi tới Botpress','Botpress dùng sẵn bot mặc định')
+    pg.fill('#aiq','Hàm số bậc nhất là gì?');pg.click('#aisend');pg.wait_for_timeout(1500)
+    ini=pg.evaluate('window.__init');ok(ini and ini['botId'].startswith('2f0578e5') and ini['clientId'].startswith('7294'),'init Botpress từ cấu hình JSON')
     ok(pg.evaluate('window.__bpo')==1 and 'Hàm số bậc nhất' in (pg.evaluate('window.__bpm') or ''),'mở Botpress và gửi câu hỏi')
+    # dán link chia sẻ / mã sai
+    pg.evaluate("localStorage.removeItem('tlht-ai-botpress')");pg.reload();pg.wait_for_timeout(1200);pg.click('#aibtn')
+    r=pg.evaluate('''()=>{const t=document.getElementById('aibpcode');return !!t}''');ok(r,'có ô dán mã')
+    # dự phòng: không tải được inject.js → mở link chia sẻ
+    p3=ctx.new_page();p3.route('https://cdn.botpress.cloud/**',lambda r:r.abort());p3.goto(U+'#bai-tap');p3.wait_for_timeout(1200)
+    p3.evaluate("window.open=u=>{window.__open=u}");p3.click('#aibtn');p3.click('#aipanel [data-bot="botpress"]');p3.fill('#aiq','Hỏi bot');p3.click('#aisend');p3.wait_for_timeout(1500)
+    ok((p3.evaluate('window.__open') or '').startswith('https://cdn.botpress.cloud/webchat/v3.7/shareable.html?configUrl='),'bị chặn → mở link chia sẻ Botpress')
+    p3.evaluate("localStorage.setItem('tlht-ai-bot','claude')");p3.close()
     pg.evaluate("localStorage.setItem('tlht-ai-bot','claude')")
     # chế độ hỏi trực tiếp
     p2=b.new_page(viewport={'width':390,'height':844});p2.add_init_script(MOCK);p2.route('https://**',lambda r:r.abort());e2=[];p2.on('pageerror',lambda e:e2.append(str(e)))

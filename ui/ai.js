@@ -10,11 +10,23 @@ const MAXCTX=6000,NEWCHAT='https://claude.ai/new';
 const BOTS={claude:{ten:'Claude',url:NEWCHAT,q:true},chatgpt:{ten:'ChatGPT',url:'https://chatgpt.com/',q:true},gemini:{ten:'Gemini',url:'https://gemini.google.com/app',q:false},botpress:{ten:'Botpress',bp:true}};
 // Botpress: bot do bạn tạo trên botpress.com (Knowledge Base = tài liệu của Learning). Mã nhúng gồm 2 thẻ <script>: inject.js của Botpress + tệp cấu hình của bot.
 // Chỉ nhận 2 địa chỉ đúng mẫu dưới đây (không chạy mã tùy ý). Mã nhúng là công khai theo thiết kế của Botpress, không phải khóa bí mật.
-const BP_INJ=/^https:\/\/cdn\.botpress\.cloud\/webchat\/v[0-9.]+\/inject\.js$/,BP_CFG=/^https:\/\/(files\.bpcontent\.cloud|mediafiles\.botpress\.cloud)\/[A-Za-z0-9_\/.-]+\.js$/;
-const bpGet=()=>{let c=null;try{c=JSON.parse(localStorage.getItem('tlht-ai-botpress')||'null')}catch(e){}c=c||(window.L2_AI_CONFIG&&window.L2_AI_CONFIG.botpress)||null;return c&&BP_INJ.test(c.inject)&&BP_CFG.test(c.config)?c:null};
-const bpParse=t=>{const u=[...String(t||'').matchAll(/https:\/\/[^\s"'<>]+\.js/g)].map(m=>m[0]);const inject=u.find(x=>BP_INJ.test(x)),config=u.find(x=>BP_CFG.test(x));return inject&&config?{inject,config}:null};
-let bpState='';const bpLoad=c=>new Promise((ok,no)=>{if(window.botpress&&bpState==='ok')return ok(window.botpress);const add=(src,cb)=>{const e=document.createElement('script');e.src=src;e.async=false;e.onload=cb;e.onerror=()=>{bpState='err';no(new Error('blocked'))};document.head.appendChild(e)};
- add(c.inject,()=>{add(c.config,()=>{let n=0;const w=setInterval(()=>{if(window.botpress){clearInterval(w);bpState='ok';ok(window.botpress)}else if(++n>50){clearInterval(w);no(new Error('timeout'))}},100)})})});
+const BP_INJ=/^https:\/\/cdn\.botpress\.cloud\/webchat\/v[0-9.]+\/inject\.js$/,BP_CFG=/^https:\/\/(files\.bpcontent\.cloud|mediafiles\.botpress\.cloud)\/[A-Za-z0-9_\/.-]+\.(js|json)$/,BP_SHARE=/^https:\/\/cdn\.botpress\.cloud\/webchat\/v([0-9.]+)\/shareable\.html\?configUrl=(https:\/\/files\.bpcontent\.cloud\/[A-Za-z0-9_\/.-]+\.json)$/;
+const bpOk=c=>c&&BP_INJ.test(c.inject)&&BP_CFG.test(c.config)&&(!c.share||BP_SHARE.test(c.share));
+const bpGet=()=>{let c=null;try{c=JSON.parse(localStorage.getItem('tlht-ai-botpress')||'null')}catch(e){}if(!bpOk(c))c=null;c=c||(window.L2_AI_CONFIG&&window.L2_AI_CONFIG.botpress)||null;return bpOk(c)?c:null};
+// nhận: link chia sẻ (shareable.html?configUrl=…json) hoặc mã nhúng 2 thẻ <script>
+const bpParse=t=>{t=String(t||'').trim();const sm=t.match(/https:\/\/cdn\.botpress\.cloud\/webchat\/v[0-9.]+\/shareable\.html\?configUrl=https:\/\/files\.bpcontent\.cloud\/[A-Za-z0-9_\/.-]+\.json/);
+  if(sm){const m=sm[0].match(BP_SHARE);return{inject:`https://cdn.botpress.cloud/webchat/v${m[1]}/inject.js`,config:m[2],share:sm[0]}}
+  const u=[...t.matchAll(/https:\/\/[^\s"'<>]+\.js(on)?/g)].map(m=>m[0]);const inject=u.find(x=>BP_INJ.test(x)),config=u.find(x=>BP_CFG.test(x));return inject&&config?{inject,config}:null};
+let bpState='';const bpLoad=c=>new Promise((ok,no)=>{if(window.botpress&&bpState==='ok')return ok(window.botpress);
+ const add=(src,cb)=>{const e=document.createElement('script');e.src=src;e.async=false;e.onload=cb;e.onerror=()=>{bpState='err';no(new Error('blocked'))};document.head.appendChild(e)};
+ const wait=cb=>{let n=0;const w=setInterval(()=>{if(window.botpress){clearInterval(w);cb(window.botpress)}else if(++n>50){clearInterval(w);no(new Error('timeout'))}},100)};
+ add(c.inject,()=>{
+  if(/\.json$/.test(c.config)){ // Webchat v3.7+: cấu hình là JSON {botId, clientId, configuration} → botpress.init()
+   fetch(c.config,{credentials:'omit'}).then(r=>{if(!r.ok)throw new Error('config');return r.json()}).then(j=>{const id=/^[0-9a-f-]{20,40}$/i;
+    if(!j||!id.test(j.botId||'')||!id.test(j.clientId||''))throw new Error('config');
+    wait(bp=>{let done=false;const fin=()=>{if(done)return;done=true;bpState='ok';ok(bp)};try{bp.on&&bp.on('webchat:ready',fin)}catch(_){}
+     try{bp.init({botId:j.botId,clientId:j.clientId,configuration:(j.configuration&&typeof j.configuration==='object')?j.configuration:{}})}catch(e){return no(e)}setTimeout(fin,4000)})}).catch(e=>{bpState='err';no(e)})
+  }else add(c.config,()=>wait(bp=>{bpState='ok';ok(bp)}))})});
 let bot=(()=>{try{return localStorage.getItem('tlht-ai-bot')||'claude'}catch(e){return'claude'}})();if(!BOTS[bot])bot='claude';
 const SYS='Bạn là trợ lý ôn tập cho một học sinh lớp 9 ở Việt Nam (chương trình Kết nối tri thức). Xưng "tôi", gọi người học là "bạn". Trả lời bằng tiếng Việt, ngắn gọn, rõ ràng, chia bước khi giải bài; với bài tập thì gợi ý cách làm trước, chỉ đưa lời giải đầy đủ khi được yêu cầu hoặc khi người học đã thử. Không bịa số liệu; nếu không chắc thì nói rõ. Viết công thức bằng kí hiệu thường (√, ², ≤, phân số a/b), không dùng LaTeX.';
 let canImg=false,sample=null,dict=null,hist=[],busy=null,imgs=[];
@@ -43,7 +55,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  <div class="airow"><label><input type="checkbox" id="aictx" checked> Gửi kèm nội dung trang đang xem</label><span style="flex:1"></span>
  <span id="aiimgwrap" hidden><label class="btn sm ghost" style="cursor:pointer">📷 Ảnh<input type="file" id="aiimg" accept="image/*" multiple hidden></label></span>
  <button type="button" class="btn sm ghost" id="aimic" hidden title="Nói câu hỏi">🎤</button>
- <button type="button" class="btn" id="aisend">Gửi</button></div><div id="aibp" hidden><textarea id="aibpcode" placeholder="Dán mã nhúng Botpress (2 dòng &lt;script …&gt;) vào đây…" style="min-height:70px;font-size:12.5px"></textarea><div class="airow"><button type="button" class="btn sm" data-ai="bpsave">Lưu mã nhúng</button><button type="button" class="btn sm ghost" data-ai="bpclear">Xóa</button><a class="ainote" href="https://www.botpress.com/docs/webchat/get-started/quick-start" target="_blank" rel="noopener">Lấy mã ở đâu? ↗</a></div></div><div class="aiimgs" id="aiimgs"></div><div class="ainote" id="ainote"></div></div></section>`);
+ <button type="button" class="btn" id="aisend">Gửi</button></div><div id="aibp" hidden><textarea id="aibpcode" placeholder="Dán link chia sẻ Botpress hoặc mã nhúng (2 dòng &lt;script …&gt;)…" style="min-height:70px;font-size:12.5px"></textarea><div class="airow"><button type="button" class="btn sm" data-ai="bpsave">Lưu mã nhúng</button><button type="button" class="btn sm ghost" data-ai="bpclear">Xóa</button><a class="ainote" href="https://www.botpress.com/docs/webchat/get-started/quick-start" target="_blank" rel="noopener">Lấy mã ở đâu? ↗</a></div></div><div class="aiimgs" id="aiimgs"></div><div class="ainote" id="ainote"></div></div></section>`);
  const P=$('#aipanel'),B=$('#aibtn'),M=P.querySelector('.aimsgs'),Q=$('#aiq'),S=$('#aisend'),N=$('#ainote');
  const direct=()=>sample&&bot==='claude';
  const hello=()=>{const b=BOTS[bot];if(b.bp)return helloBp();$('#aibp').hidden=true;$('#aictx').closest('label').hidden=false;S.disabled=false;P.querySelectorAll('[data-bot]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bot===bot));
@@ -67,12 +79,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  const add=(cls,t)=>{const d=document.createElement('div');d.className='aim '+cls;d.textContent=t;M.appendChild(d);M.scrollTop=M.scrollHeight;return d};
  const prompt=(q,ctx)=>`${SYS}\n\n${ctx?'--- NỘI DUNG TRANG ÔN TẬP ---\n'+ctx+'\n--- HẾT ---\n\n':''}Câu hỏi của tôi: ${q}`;
  async function send(q){q=(q||Q.value).trim();if(!q||busy)return;const ctx=$('#aictx').checked?pageText():'';
-  if(BOTS[bot].bp){const c=bpGet();if(!c)return;add('u',q);Q.value='';const m=add('a','Đang mở Botpress…');
+  if(BOTS[bot].bp){const c=bpGet();if(!c)return;add('u',q);Q.value='';const m=add('a','Đang mở Botpress…');const h0=(document.querySelector('.view.on h1,.view.on h2')||{}).textContent||'';const msg0=h0?`[Đang xem: ${h0.trim().slice(0,80)}] ${q}`:q;
    try{const bp=await bpLoad(c);toggle(false);try{bp.open&&bp.open()}catch(_){}
     const h=(document.querySelector('.view.on h1,.view.on h2')||{}).textContent||'';const msg=h?`[Đang xem: ${h.trim().slice(0,80)}] ${q}`:q;
     let sent=false;try{if(typeof bp.sendMessage==='function'){await bp.sendMessage(msg);sent=true}}catch(_){}
     if(!sent){try{await navigator.clipboard.writeText(msg)}catch(_){}m.textContent='Đã mở khung chat Botpress và chép câu hỏi – dán vào khung chat rồi gửi.'}else m.textContent='Đã gửi câu hỏi tới Botpress – xem câu trả lời ở khung chat Botpress.'}
-   catch(e){m.className='aim a e';m.textContent='Không tải được Botpress ở đây'+(location.hostname.endsWith('claude.ai')||location.protocol==='file:'||!/^https?:/.test(location.protocol)?' (trang trong claude.ai/tệp offline chặn mã bên ngoài) – hãy mở trang trên GitHub: https://haiduc0082998.github.io/Learning/':' – kiểm tra lại mã nhúng hoặc kết nối mạng.')}
+   catch(e){const share=c.share;if(share){let cp=false;try{await navigator.clipboard.writeText(msg0);cp=true}catch(_){}window.open(share,'_blank','noopener');m.textContent='Đã mở Botpress ở tab mới'+(cp?' và chép sẵn câu hỏi – dán vào khung chat rồi gửi.':'. Gõ lại câu hỏi ở đó nhé.')}
+    else{m.className='aim a e';m.textContent='Không tải được Botpress ở đây'+(location.hostname.endsWith('claude.ai')||!/^https?:/.test(location.protocol)?' (trang trong claude.ai/tệp offline chặn mã bên ngoài) – hãy mở trang trên GitHub: https://haiduc0082998.github.io/Learning/':' – kiểm tra lại mã nhúng hoặc kết nối mạng.')}}
    return}
   if(!direct()){const b=BOTS[bot],text=prompt(q,ctx);let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(e){}
    const pre=b.q&&text.length<1800;const url=pre?b.url+'?q='+encodeURIComponent(text):b.url;window.open(url,'_blank','noopener');
@@ -88,7 +101,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  S.addEventListener('click',()=>send());
  Q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
  P.addEventListener('click',e=>{const t=e.target;const bb=t.closest('[data-bot]');if(bb){bot=bb.dataset.bot;try{localStorage.setItem('tlht-ai-bot',bot)}catch(_){}hello();return}const s=t.closest('[data-q]');if(s)return send(s.dataset.q);const a=t.closest('[data-ai]');if(!a)return;
-  if(a.dataset.ai==='bpsave'){const c=bpParse($('#aibpcode').value);if(!c){N.textContent='Mã nhúng không đúng: cần 2 địa chỉ cdn.botpress.cloud/…/inject.js và files.bpcontent.cloud/….js.';return}try{localStorage.setItem('tlht-ai-botpress',JSON.stringify(c))}catch(_){}hello();return}
+  if(a.dataset.ai==='bpsave'){const c=bpParse($('#aibpcode').value);if(!c){N.textContent='Mã không đúng: dán link chia sẻ (cdn.botpress.cloud/…/shareable.html?configUrl=…) hoặc 2 dòng <script> của Botpress.';return}try{localStorage.setItem('tlht-ai-botpress',JSON.stringify(c))}catch(_){}hello();return}
   if(a.dataset.ai==='bpclear'){try{localStorage.removeItem('tlht-ai-botpress')}catch(_){}$('#aibpcode').value='';hello();return}
   if(a.dataset.ai==='close')toggle(false);else{if(busy)busy.abort();hist=[];M.innerHTML='<div class="aim a" id="aihello"></div>';hello()}});
  const fi=$('#aiimg');if(fi)fi.addEventListener('change',()=>{imgs=[...fi.files].filter(f=>f.type.startsWith('image/')&&f.size<8e6).slice(0,3);$('#aiimgs').textContent=imgs.length?`Đính kèm ${imgs.length} ảnh (vd. ảnh chụp đề bài).`:''});
