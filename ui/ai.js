@@ -70,8 +70,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   S.textContent=c?'Gửi tới Botpress':'Chép & mở Botpress';S.disabled=!c;N.textContent=c?'Không cần API key: Botpress dùng AI của chính họ (tính vào hạn mức gói Botpress của bạn).':'Mã nhúng là công khai, không phải khóa bí mật – lưu trên máy này.'}
  hello();
  const toggle=on=>{P.classList.toggle('on',on);B.setAttribute('aria-expanded',on);if(on)setTimeout(()=>Q.focus(),50)};
+ // Ngữ cảnh cho Botpress: trang đang xem → user data (updateUser), cập nhật mỗi lần đổi trang. Phẳng, ngắn (≤ 1500 kí tự nội dung).
+ const ctxData=()=>{const v=document.querySelector('.view.on');const h=((v&&v.querySelector('h1,h2'))||{}).textContent||'';const t=(pageText()||'').split('\n').slice(1).join(' ').replace(/\s+/g,' ');
+  return{trang:h.trim().slice(0,120),link:location.href.slice(0,300),muc:v?(v.dataset.cat||v.dataset.tab||v.id):'',noiDung:t.slice(0,1500)}};
+ let bpLive=null;const bpCtx=()=>{if(!bpLive||typeof bpLive.updateUser!=='function')return;try{const p=bpLive.updateUser({data:ctxData()});p&&p.catch&&p.catch(()=>{})}catch(_){}};
+ window.addEventListener('hashchange',()=>setTimeout(bpCtx,300));
  const bpDirect=async()=>{const c=bpGet();if(!c)return false;B.disabled=true;const t=B.textContent;B.textContent='⏳ Đang mở…';
-  try{const bp=await bpLoad(c);try{bp.open&&bp.open()}catch(_){}}
+  try{const bp=await bpLoad(c);bpLive=bp;try{bp.on&&bp.on('webchat:opened',bpCtx)}catch(_){}try{bp.open&&bp.open()}catch(_){}setTimeout(bpCtx,800)}
   catch(e){if(c.share)window.open(c.share,'_blank','noopener');else{B.disabled=false;B.textContent=t;return false}}
   B.disabled=false;B.textContent=t;return true};
  B.addEventListener('click',async()=>{if(P.classList.contains('on'))return toggle(false);if(bot==='botpress'&&await bpDirect())return;toggle(true)});
@@ -87,9 +92,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  const add=(cls,t)=>{const d=document.createElement('div');d.className='aim '+cls;d.textContent=t;M.appendChild(d);M.scrollTop=M.scrollHeight;return d};
  const prompt=(q,ctx)=>`${SYS}\n\n${ctx?'--- NỘI DUNG TRANG ÔN TẬP ---\n'+ctx+'\n--- HẾT ---\n\n':''}Câu hỏi của tôi: ${q}`;
  async function send(q){q=(q||Q.value).trim();if(!q||busy)return;const ctx=$('#aictx').checked?pageText():'';
-  if(BOTS[bot].bp){const c=bpGet();if(!c)return;add('u',q);Q.value='';const m=add('a','Đang mở Botpress…');const h0=(document.querySelector('.view.on h1,.view.on h2')||{}).textContent||'';const msg0=h0?`[Đang xem: ${h0.trim().slice(0,80)}] ${q}`:q;
-   try{const bp=await bpLoad(c);toggle(false);try{bp.open&&bp.open()}catch(_){}
-    const h=(document.querySelector('.view.on h1,.view.on h2')||{}).textContent||'';const msg=h?`[Đang xem: ${h.trim().slice(0,80)}] ${q}`:q;
+  if(BOTS[bot].bp){const c=bpGet();if(!c)return;add('u',q);Q.value='';const m=add('a','Đang mở Botpress…');const h0=(document.querySelector('.view.on h1,.view.on h2')||{}).textContent||'';const msg0=h0?`[Đang xem: ${h0.trim().slice(0,80)} ${location.hash}] ${q}`:q;
+   try{const bp=await bpLoad(c);bpLive=bp;toggle(false);try{bp.open&&bp.open()}catch(_){}bpCtx();
+    const h=(document.querySelector('.view.on h1,.view.on h2')||{}).textContent||'';const msg=h?`[Đang xem: ${h.trim().slice(0,80)} ${location.hash}] ${q}`:q;
     let sent=false;try{if(typeof bp.sendMessage==='function'){await bp.sendMessage(msg);sent=true}}catch(_){}
     if(!sent){try{await navigator.clipboard.writeText(msg)}catch(_){}m.textContent='Đã mở khung chat Botpress và chép câu hỏi – dán vào khung chat rồi gửi.'}else m.textContent='Đã gửi câu hỏi tới Botpress – xem câu trả lời ở khung chat Botpress.'}
    catch(e){const share=c.share;if(share){let cp=false;try{await navigator.clipboard.writeText(msg0);cp=true}catch(_){}window.open(share,'_blank','noopener');m.textContent='Đã mở Botpress ở tab mới'+(cp?' và chép sẵn câu hỏi – dán vào khung chat rồi gửi.':'. Gõ lại câu hỏi ở đó nhé.')}

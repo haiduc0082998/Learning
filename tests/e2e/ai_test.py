@@ -36,7 +36,7 @@ with sync_playwright() as p:
     # Botpress (giả lập cdn của Botpress): mặc định đã có bot của chủ trang (ai-config.js, cấu hình JSON v3.7)
     def bpstub(r):
         u=r.request.url
-        if u.endswith('/inject.js'): r.fulfill(status=200,content_type='text/javascript',body="window.botpress={on(e,f){window.__on=f},init(c){window.__init=c;setTimeout(()=>window.__on&&window.__on(),50)},open(){window.__bpo=1},sendMessage(m){window.__bpm=m;return Promise.resolve()}}")
+        if u.endswith('/inject.js'): r.fulfill(status=200,content_type='text/javascript',body="window.botpress={updateUser(u){window.__uu=u;return Promise.resolve()},on(e,f){window.__on=f},init(c){window.__init=c;setTimeout(()=>window.__on&&window.__on(),50)},open(){window.__bpo=1},sendMessage(m){window.__bpm=m;return Promise.resolve()}}")
         elif u.endswith('.json'): r.fulfill(status=200,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body='{"botId":"2f0578e5-d86c-491f-8c69-64bc86057aba","configuration":{"website":{}},"clientId":"7294d0fb-838c-44c9-a8ca-fcc5a56534e1"}')
         else: r.fulfill(status=200,content_type='text/javascript',body="")
     ctx.route('https://cdn.botpress.cloud/**',bpstub);ctx.route('https://files.bpcontent.cloud/**',bpstub)
@@ -44,6 +44,9 @@ with sync_playwright() as p:
     pg.fill('#aiq','Hàm số bậc nhất là gì?');pg.click('#aisend');pg.wait_for_timeout(1500)
     ini=pg.evaluate('window.__init');ok(ini and ini['botId'].startswith('2f0578e5') and ini['clientId'].startswith('7294'),'init Botpress từ cấu hình JSON')
     ok(pg.evaluate('window.__bpo')==1 and 'Hàm số bậc nhất' in (pg.evaluate('window.__bpm') or ''),'mở Botpress và gửi câu hỏi')
+    uu=pg.evaluate('window.__uu');ok(uu and 'nh-kh-17' in uu['data']['link'] and len(uu['data']['noiDung'])>50 and all(not isinstance(v,(dict,list)) for v in uu['data'].values()),'gửi ngữ cảnh trang (user data phẳng)')
+    ok('#nh-kh-17' in (pg.evaluate('window.__bpm') or ''),'câu hỏi kèm vị trí trang')
+    pg.evaluate("location.hash='#bai-tap'");pg.wait_for_timeout(800);ok('bai-tap' in pg.evaluate('window.__uu')['data']['link'],'đổi trang → cập nhật ngữ cảnh')
     # dán link chia sẻ / mã sai
     pg.evaluate("localStorage.removeItem('tlht-ai-botpress')");pg.reload();pg.wait_for_timeout(1200);pg.click('#aibtn')
     r=pg.evaluate('''()=>{const t=document.getElementById('aibpcode');return !!t}''');ok(r,'có ô dán mã')
