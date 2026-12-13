@@ -37,7 +37,7 @@ with sync_playwright() as p:
     # Botpress (giả lập cdn của Botpress): mặc định đã có bot của chủ trang (ai-config.js, cấu hình JSON v3.7)
     def bpstub(r):
         u=r.request.url
-        if u.endswith('/inject.js'): r.fulfill(status=200,content_type='text/javascript',body="window.botpress={updateUser(u){window.__uu=u;return Promise.resolve()},on(e,f){window.__on=f},init(c){window.__init=c;setTimeout(()=>window.__on&&window.__on(),50)},open(){window.__bpo=1},sendMessage(m){window.__bpm=m;return Promise.resolve()}}")
+        if u.endswith('/inject.js'): r.fulfill(status=200,content_type='text/javascript',body="window.botpress={updateUser(u){window.__uu=u;return Promise.resolve()},on(e,f){window.__on=f},init(c){window.__init=c;setTimeout(()=>window.__on&&window.__on(),50)},open(){window.__bpo=1},sendMessage(m){(window.__bpms=window.__bpms||[]).push(m);window.__bpm=m;return Promise.resolve()}}")
         elif u.endswith('.json'): r.fulfill(status=200,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body='{"botId":"2f0578e5-d86c-491f-8c69-64bc86057aba","configuration":{"website":{}},"clientId":"7294d0fb-838c-44c9-a8ca-fcc5a56534e1"}')
         else: r.fulfill(status=200,content_type='text/javascript',body="")
     ctx.route('https://cdn.botpress.cloud/**',bpstub);ctx.route('https://files.bpcontent.cloud/**',bpstub)
@@ -45,7 +45,9 @@ with sync_playwright() as p:
     pg.fill('#aiq','Hàm số bậc nhất là gì?');pg.click('#aisend');pg.wait_for_timeout(1500)
     ini=pg.evaluate('window.__init');ok(ini and ini['botId'].startswith('2f0578e5') and ini['clientId'].startswith('7294'),'init Botpress từ cấu hình JSON')
     ok(pg.evaluate('window.__bpo')==1 and 'Hàm số bậc nhất' in (pg.evaluate('window.__bpm') or ''),'mở Botpress và gửi câu hỏi')
-    uu=pg.evaluate('window.__uu');ok(uu and 'nh-kh-17' in uu['data']['link'] and len(uu['data']['noiDung'])>50 and all(not isinstance(v,(dict,list)) for v in uu['data'].values()),'gửi ngữ cảnh trang (user data phẳng)')
+    ms=pg.evaluate('window.__bpms||[]');ok(any(m.startswith('📄 Màn hình tôi đang xem') for m in ms),'gửi nội dung màn hình vào cuộc trò chuyện')
+    uu=pg.evaluate('window.__uu');ok(uu and len(uu['data'].get('manHinh',''))>30,'user data có manHinh')
+    ok(uu and 'nh-kh-17' in uu['data']['link'] and len(uu['data']['noiDung'])>50 and all(not isinstance(v,(dict,list)) for v in uu['data'].values()),'gửi ngữ cảnh trang (user data phẳng)')
     ok('#nh-kh-17' in (pg.evaluate('window.__bpm') or ''),'câu hỏi kèm vị trí trang')
     pg.evaluate("location.hash='#bai-tap'");pg.wait_for_timeout(800);ok('bai-tap' in pg.evaluate('window.__uu')['data']['link'],'đổi trang → cập nhật ngữ cảnh')
     # dán link chia sẻ / mã sai
@@ -70,6 +72,11 @@ with sync_playwright() as p:
     bx=p2.locator('#aipanel').bounding_box();ok(bx['x']>=0 and bx['x']+bx['width']<=390,'khung vừa màn hình điện thoại')
     p2.screenshot(path=os.path.join(OUT,'ai-phone.png'))
     p2.click('[data-ai="new"]');ok(p2.locator('#aipanel .aim').count()==1,'cuộc trò chuyện mới')
+    # đọc màn hình: chỉ lấy phần đang hiện
+    pg.goto(U+'#nv30-02');pg.wait_for_timeout(1000);top=pg.evaluate('L2AI.screenText()');pg.evaluate('scrollTo(0,document.body.scrollHeight)');pg.wait_for_timeout(300);bot=pg.evaluate('L2AI.screenText()')
+    ok(top and bot and top[:80]!=bot[:80],'đọc màn hình theo phần đang hiện (đầu ≠ cuối trang)')
+    pg.evaluate("window.scrollTo(0,0)");pg.locator('#nv30-02-c1 textarea').fill('Bài làm thử 123');pg.locator('#nv30-02-c1 textarea').scroll_into_view_if_needed()
+    ok('Bài làm thử 123' in pg.evaluate('L2AI.screenText()'),'đọc cả bài làm đang hiện')
     ok(not errs and not e2,f'errors {errs} {e2}')
     b.close()
 srv.kill();print('FAILS',F);sys.exit(1 if F else 0)

@@ -31,6 +31,7 @@ let bot=(()=>{try{return localStorage.getItem('tlht-ai-bot')||'claude'}catch(e){
 // “Dùng full Botpress”: Botpress là AI mặc định (chuyển một lần; người dùng vẫn đổi được trong “AI khác”)
 try{if(!localStorage.getItem('tlht-ai-bpdef')&&window.L2_AI_CONFIG&&window.L2_AI_CONFIG.botpress){bot='botpress';localStorage.setItem('tlht-ai-bot',bot);localStorage.setItem('tlht-ai-bpdef','1')}}catch(e){}
 const SYS='Bạn là trợ lý ôn tập cho một học sinh lớp 9 ở Việt Nam (chương trình Kết nối tri thức). Xưng "tôi", gọi người học là "bạn". Trả lời bằng tiếng Việt, ngắn gọn, rõ ràng, chia bước khi giải bài; với bài tập thì gợi ý cách làm trước, chỉ đưa lời giải đầy đủ khi được yêu cầu hoặc khi người học đã thử. Không bịa số liệu; nếu không chắc thì nói rõ. Viết công thức bằng kí hiệu thường (√, ², ≤, phân số a/b), không dùng LaTeX.';
+const autoScr=()=>{try{return localStorage.getItem('tlht-ai-scr')!=='0'}catch(e){return true}};
 let canImg=false,sample=null,dict=null,hist=[],busy=null,imgs=[];
 const $=s=>document.querySelector(s);
 document.addEventListener('DOMContentLoaded',()=>{
@@ -56,28 +57,42 @@ document.addEventListener('DOMContentLoaded',()=>{
  <div class="aiin"><div class="aisug"><button type="button" data-q="Tóm tắt ngắn gọn những ý chính cần nhớ của trang này.">Tóm tắt ý chính</button><button type="button" data-q="Gợi ý cho tôi cách làm câu/bài trên trang này, đừng cho đáp án ngay.">Gợi ý cách làm</button><button type="button" data-q="Ra cho tôi 3 câu hỏi tương tự để luyện thêm (có đáp án ở cuối).">3 câu tương tự</button></div>
  <textarea id="aiq" placeholder="Hỏi bất cứ điều gì về bài đang xem…"></textarea>
  <div class="airow aibots" role="group" aria-label="Chọn AI"><span class="ainote">Hỏi bằng:</span>${Object.entries(BOTS).map(([k,b])=>`<button type="button" class="btn sm ghost" data-bot="${k}" aria-pressed="false">${b.ten}</button>`).join('')}</div>
- <div class="airow"><label><input type="checkbox" id="aictx" checked> Gửi kèm nội dung trang đang xem</label><span style="flex:1"></span>
+ <div class="airow"><label><input type="checkbox" id="aictx" checked><span id="aictxl"> Gửi kèm màn hình + nội dung trang</span></label><span style="flex:1"></span>
  <span id="aiimgwrap" hidden><label class="btn sm ghost" style="cursor:pointer">📷 Ảnh<input type="file" id="aiimg" accept="image/*" multiple hidden></label></span>
  <button type="button" class="btn sm ghost" id="aimic" hidden title="Nói câu hỏi">🎤</button>
  <button type="button" class="btn" id="aisend">Gửi</button></div><div id="aibp" hidden><textarea id="aibpcode" placeholder="Dán link chia sẻ Botpress hoặc mã nhúng (2 dòng &lt;script …&gt;)…" style="min-height:70px;font-size:12.5px"></textarea><div class="airow"><button type="button" class="btn sm" data-ai="bpsave">Lưu mã nhúng</button><button type="button" class="btn sm ghost" data-ai="bpclear">Xóa</button><a class="ainote" href="https://www.botpress.com/docs/webchat/get-started/quick-start" target="_blank" rel="noopener">Lấy mã ở đâu? ↗</a></div></div><div class="aiimgs" id="aiimgs"></div><div class="ainote" id="ainote"></div></div></section>`);
  const P=$('#aipanel'),B=$('#aibtn'),M=P.querySelector('.aimsgs'),Q=$('#aiq'),S=$('#aisend'),N=$('#ainote');
  const direct=()=>sample&&bot==='claude';
- const hello=()=>{const b=BOTS[bot];if(b.bp)return helloBp();$('#aibp').hidden=true;$('#aictx').closest('label').hidden=false;S.disabled=false;P.querySelectorAll('[data-bot]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bot===bot));
+ const hello=()=>{const b=BOTS[bot];if(b.bp)return helloBp();$('#aibp').hidden=true;$('#aictx').closest('label').hidden=false;$('#aictxl').textContent=' Gửi kèm màn hình + nội dung trang';S.disabled=false;P.querySelectorAll('[data-bot]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bot===bot));
   $('#aihello').textContent=direct()?'Chào bạn! Tôi đọc được trang bạn đang mở. Hỏi tôi về lí thuyết, cách giải một câu, hoặc nhờ ra thêm bài luyện. (Lần đầu claude.ai sẽ hỏi bạn có cho phép trang dùng Claude không – bấm Cho phép.)':`Nút Gửi sẽ chép câu hỏi kèm nội dung trang rồi mở ${b.ten}${b.q?' với câu hỏi điền sẵn (câu dài thì dán)':' – ở đó bạn dán vào ô chat (Ctrl+V hoặc giữ ngón tay → Dán) rồi gửi'}.${bot==='claude'?' Mở trang trong claude.ai thì hỏi được ngay tại đây.':''}`;
   S.textContent=direct()?'Gửi':'Chép & mở '+b.ten;N.textContent=direct()?'Hỏi bằng tài khoản claude.ai của bạn – không cần API key.':`Không cần API key: dùng tài khoản ${b.ten} của bạn (cần đăng nhập ${b.ten}).`;
   $('#aiimgwrap').hidden=!(direct()&&canImg);$('#aimic').hidden=!dict};
- function helloBp(){const c=bpGet();P.querySelectorAll('[data-bot]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bot===bot));$('#aibp').hidden=!!c;$('#aictx').closest('label').hidden=true;$('#aiimgwrap').hidden=true;$('#aimic').hidden=true;
+ function helloBp(){const c=bpGet();P.querySelectorAll('[data-bot]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bot===bot));$('#aibp').hidden=!!c;$('#aictx').closest('label').hidden=false;$('#aictx').checked=autoScr();$('#aictxl').textContent=' Cho bot đọc màn hình đang xem (gửi kèm khi mở/hỏi)';$('#aiimgwrap').hidden=true;$('#aimic').hidden=true;
   $('#aihello').textContent=c?'Botpress: câu hỏi sẽ được gửi tới bot của bạn (bot trả lời theo tài liệu đã nạp vào Knowledge Base). Bấm Gửi để mở khung chat Botpress.':'Chưa có mã nhúng Botpress. Tạo bot trên botpress.com → Webchat → Deploy Settings → chép Embed code (2 dòng <script>) rồi dán vào ô bên dưới và bấm Lưu.';
   S.textContent=c?'Gửi tới Botpress':'Chép & mở Botpress';S.disabled=!c;N.textContent=c?'Không cần API key: Botpress dùng AI của chính họ (tính vào hạn mức gói Botpress của bạn).':'Mã nhúng là công khai, không phải khóa bí mật – lưu trên máy này.'}
  hello();
  const toggle=on=>{P.classList.toggle('on',on);B.setAttribute('aria-expanded',on);if(on)setTimeout(()=>Q.focus(),50)};
  // Ngữ cảnh cho Botpress: trang đang xem → user data (updateUser), cập nhật mỗi lần đổi trang. Phẳng, ngắn (≤ 1500 kí tự nội dung).
+ // “Đọc màn hình”: chữ của những phần ĐANG HIỆN trong khung nhìn (theo thứ tự), kèm bài làm bạn đã gõ ở ô đang hiện.
+ const screenText=(max=1400)=>{const v=document.querySelector('.view.on');if(!v)return'';const H=innerHeight,out=[];let n=0;const seen=new Set();
+  for(const e of v.querySelectorAll('h1,h2,h3,h4,p,li,td,th,summary,pre,.ck1de,.nhopt,.olopt,.lbl2,blockquote,figcaption,textarea,dt,dd')){
+   if(e.closest('#aipanel,details.l2sumpg:not([open]),script,style')||seen.has(e))continue;if(e.closest('details:not([open])')&&!e.closest('summary'))continue;
+   const r=e.getBoundingClientRect();if(r.bottom<0||r.top>H||r.width===0||r.height===0)continue;
+   let t;if(e.tagName==='TEXTAREA'){t=e.value.trim();if(!t)continue;t='[Bài làm của tôi] '+t}else{const opt=e.matches('.nhopt,.olopt');if(!opt&&e.closest('.nhopt,.olopt'))continue;if(!opt&&e.querySelector('p,li,td,pre,.nhopt,.olopt,textarea'))continue;t=(e.innerText||'').replace(/\s+/g,' ').trim();if(e.matches('.nhopt,.olopt')){const sib=[...e.parentElement.querySelectorAll(':scope>.nhopt,:scope>.olopt')];const L='ABCD'[sib.indexOf(e)]||'';t=L+'. '+t.replace(/^[A-D]\s+/,'');if(e.matches('.wrong'))t+=' ← tôi chọn (sai)';else if(e.matches('.sel,.chosen'))t+=' ← tôi chọn';if(e.matches('.right'))t+=' ✓ (đáp án đúng)'}}
+   if(t.length<2)continue;e.querySelectorAll('*').forEach(x=>seen.add(x));out.push(t);n+=t.length+1;if(n>max)break}
+  const s=out.join('\n');return s.length>max?s.slice(0,max)+' …':s};
  const ctxData=()=>{const v=document.querySelector('.view.on');const h=((v&&v.querySelector('h1,h2'))||{}).textContent||'';const t=(pageText()||'').split('\n').slice(1).join(' ').replace(/\s+/g,' ');
-  return{trang:h.trim().slice(0,120),link:location.href.slice(0,300),muc:v?(v.dataset.cat||v.dataset.tab||v.id):'',noiDung:t.slice(0,1500)}};
- let bpLive=null,bpOpen=false;const bpCtx=()=>{if(!bpLive||typeof bpLive.updateUser!=='function')return;try{const p=bpLive.updateUser({data:ctxData()});p&&p.catch&&p.catch(()=>{})}catch(_){}};
+  return{trang:h.trim().slice(0,120),link:location.href.slice(0,300),muc:v?(v.dataset.cat||v.dataset.tab||v.id):'',manHinh:screenText(1400),noiDung:t.slice(0,1500)}};
+ let bpLive=null,bpOpen=false,lastSent='';const bpCtx=()=>{if(!bpLive||typeof bpLive.updateUser!=='function')return;try{const p=bpLive.updateUser({data:ctxData()});p&&p.catch&&p.catch(()=>{})}catch(_){}};
+ // Gửi nội dung màn hình vào cuộc trò chuyện để bot (kể cả chưa cấu hình gì trong Studio) đọc được. Chỉ gửi khi màn hình đã đổi so với lần trước.
+ const bpSendScreen=async(force)=>{if(!bpLive||typeof bpLive.sendMessage!=='function')return false;const st=screenText(900);if(!st)return false;const key=location.hash+'|'+st.slice(0,200);if(!force&&key===lastSent)return false;
+  const v=document.querySelector('.view.on');const h=((v&&v.querySelector('h1,h2'))||{}).textContent||'';
+  try{await bpLive.sendMessage(`📄 Màn hình tôi đang xem – ${h.trim().slice(0,80)} (${location.hash||'#'}):\n${st}\n\n(Dựa vào nội dung trên để trả lời các câu hỏi tiếp theo của tôi.)`);lastSent=key;return true}catch(_){return false}};
+ window.L2AI={screenText,sendScreen:bpSendScreen};
+ let scrT=0;addEventListener('scroll',()=>{clearTimeout(scrT);scrT=setTimeout(bpCtx,600)},{passive:true});
  window.addEventListener('hashchange',()=>setTimeout(bpCtx,300));
  const bpDirect=async()=>{const c=bpGet();if(!c)return false;B.disabled=true;const t=B.textContent;B.textContent='⏳';
-  try{const bp=await bpLoad(c);if(bpLive!==bp){try{bp.on&&bp.on('webchat:opened',()=>{bpOpen=true;bpCtx()});bp.on&&bp.on('webchat:closed',()=>{bpOpen=false})}catch(_){}}bpLive=bp;if(bpOpen&&bp.close){bp.close();bpOpen=false;B.disabled=false;B.textContent=t;return true}bpOpen=true;try{bp.open&&bp.open()}catch(_){}setTimeout(bpCtx,800)}
+  try{const bp=await bpLoad(c);if(bpLive!==bp){try{bp.on&&bp.on('webchat:opened',()=>{bpOpen=true;setTimeout(()=>{bpCtx();if(autoScr())bpSendScreen(false)},900);bpCtx()});bp.on&&bp.on('webchat:closed',()=>{bpOpen=false})}catch(_){}}bpLive=bp;if(bpOpen&&bp.close){bp.close();bpOpen=false;B.disabled=false;B.textContent=t;return true}bpOpen=true;try{bp.open&&bp.open()}catch(_){}setTimeout(bpCtx,800)}
   catch(e){if(c.share)window.open(c.share,'_blank','noopener');else{B.disabled=false;B.textContent=t;return false}}
   B.disabled=false;B.textContent=t;return true};
  B.addEventListener('click',async()=>{if(P.classList.contains('on'))return toggle(false);if(bot==='botpress'&&await bpDirect())return;toggle(true)});
@@ -92,9 +107,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   return `Trang đang mở: ${h.trim()} (#${v.id})\n${t.length>MAXCTX?t.slice(0,MAXCTX)+'\n…(đã cắt bớt)':t}`};
  const add=(cls,t)=>{const d=document.createElement('div');d.className='aim '+cls;d.textContent=t;M.appendChild(d);M.scrollTop=M.scrollHeight;return d};
  const prompt=(q,ctx)=>`${SYS}\n\n${ctx?'--- NỘI DUNG TRANG ÔN TẬP ---\n'+ctx+'\n--- HẾT ---\n\n':''}Câu hỏi của tôi: ${q}`;
- async function send(q){q=(q||Q.value).trim();if(!q||busy)return;const ctx=$('#aictx').checked?pageText():'';
+ async function send(q){q=(q||Q.value).trim();if(!q||busy)return;const ctx=$('#aictx').checked?((st=>st?'PHẦN ĐANG HIỆN TRÊN MÀN HÌNH CỦA TÔI:\n'+st+'\n\nTOÀN TRANG:\n':'')(screenText(1500))+pageText()):'';
   if(BOTS[bot].bp){const c=bpGet();if(!c)return;add('u',q);Q.value='';const m=add('a','Đang mở Botpress…');const h0=(document.querySelector('.view.on h1,.view.on h2')||{}).textContent||'';const msg0=h0?`[Đang xem: ${h0.trim().slice(0,80)} ${location.hash}] ${q}`:q;
-   try{const bp=await bpLoad(c);bpLive=bp;toggle(false);try{bp.open&&bp.open()}catch(_){}bpCtx();
+   try{const bp=await bpLoad(c);bpLive=bp;toggle(false);try{bp.open&&bp.open()}catch(_){}bpCtx();if($('#aictx').checked)await bpSendScreen(false);
     const h=(document.querySelector('.view.on h1,.view.on h2')||{}).textContent||'';const msg=h?`[Đang xem: ${h.trim().slice(0,80)} ${location.hash}] ${q}`:q;
     let sent=false;try{if(typeof bp.sendMessage==='function'){await bp.sendMessage(msg);sent=true}}catch(_){}
     if(!sent){try{await navigator.clipboard.writeText(msg)}catch(_){}m.textContent='Đã mở khung chat Botpress và chép câu hỏi – dán vào khung chat rồi gửi.'}else m.textContent='Đã gửi câu hỏi tới Botpress – xem câu trả lời ở khung chat Botpress.'}
@@ -118,6 +133,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(a.dataset.ai==='bpsave'){const c=bpParse($('#aibpcode').value);if(!c){N.textContent='Mã không đúng: dán link chia sẻ (cdn.botpress.cloud/…/shareable.html?configUrl=…) hoặc 2 dòng <script> của Botpress.';return}try{localStorage.setItem('tlht-ai-botpress',JSON.stringify(c))}catch(_){}hello();return}
   if(a.dataset.ai==='bpclear'){try{localStorage.removeItem('tlht-ai-botpress')}catch(_){}$('#aibpcode').value='';hello();return}
   if(a.dataset.ai==='close')toggle(false);else{if(busy)busy.abort();hist=[];M.innerHTML='<div class="aim a" id="aihello"></div>';hello()}});
+ $('#aictx').addEventListener('change',e=>{if(BOTS[bot].bp){try{localStorage.setItem('tlht-ai-scr',e.target.checked?'1':'0')}catch(_){}}});
  const fi=$('#aiimg');if(fi)fi.addEventListener('change',()=>{imgs=[...fi.files].filter(f=>f.type.startsWith('image/')&&f.size<8e6).slice(0,3);$('#aiimgs').textContent=imgs.length?`Đính kèm ${imgs.length} ảnh (vd. ảnh chụp đề bài).`:''});
  let listening=false,base='';const mic=$('#aimic');
  const hook=()=>{if(hook.done||!dict)return;hook.done=1;dict.onPartial(({text})=>{Q.value=(base+' '+text).trim()});dict.onFinal(({text})=>{base=(base+' '+text).trim();Q.value=base});dict.onState(({state})=>{listening=state==='listening';mic.textContent=listening?'⏹':'🎤'})};
