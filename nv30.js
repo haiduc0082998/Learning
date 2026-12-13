@@ -37,11 +37,11 @@ document.addEventListener('DOMContentLoaded',()=>{
  <p><b>Văn bản:</b> ${esc(d.rt||'')} <span class="note">${esc(d.rs)}</span></p>
  ${linkBox(id+'-vb-link',[(d.rt||''),d.rs.replace(/^\(|\)$/g,'')].join(' ').trim())}
  <details class="qz"${String(A[id+'-vb']||'').trim()?' open':''}><summary>Văn bản (dán từ file đề của bạn)</summary><div class="dc">${ta(id+'-vb','Dán văn bản đọc hiểu vào đây…',8)}</div></details>
- ${d.qs.map(q=>`<div class="cau" id="${id}-c${q.n}"><div class="lbl2">Câu ${q.n} (${esc(q.d)})</div><div class="ck1de">${lines(q.q)}</div>${ta(`${id}-c${q.n}`,'Câu trả lời của bạn…',3)}<details class="qz"><summary>Đáp án / gợi ý</summary><div class="dc ck1sol">${lines(q.a)}</div></details></div>`).join('')}</section>
+ ${d.qs.map(q=>`<div class="cau" id="${id}-c${q.n}"><div class="lbl2">Câu ${q.n} (${esc(q.d)})</div><div class="ck1de">${lines(q.q)}</div>${ta(`${id}-c${q.n}`,'Câu trả lời của bạn…',3)}${window.L2SUM?window.L2SUM.html(q.a,esc):''}<details class="qz"><summary>Đáp án / gợi ý</summary><div class="dc ck1sol">${lines(q.a)}</div></details></div>`).join('')}</section>
  <section class="cppsec" id="${id}-v"><h2>Phần II. Viết (6,0 điểm)</h2><div class="ck1de">${lines(d.vp)}</div>
  ${d.vt?`<p><b>Truyện:</b> ${esc(d.vt)} <span class="note">${esc(d.vs)}</span></p>${linkBox(id+'-vt-link',d.vt+' '+d.vs.replace(/^\(|\)$/g,''))}<details class="qz"${String(A[id+'-vt']||'').trim()?' open':''}><summary>Văn bản truyện (dán từ file đề của bạn)</summary><div class="dc">${ta(id+'-vt','Dán truyện vào đây…',8)}</div></details>`:''}
  ${ta(id+'-v','Bài viết của bạn (khoảng 500 chữ)…',12)}<p class="note nv30wc" data-wc="${id}-v"></p>
- <details class="qz"><summary>Hướng dẫn chấm – dàn ý gợi ý</summary><div class="dc ck1sol">${lines(d.viet)}</div></details></section>
+ ${window.L2SUM?window.L2SUM.html(d.viet,esc):''}<details class="qz"><summary>Hướng dẫn chấm – dàn ý gợi ý</summary><div class="dc ck1sol">${lines(d.viet)}</div></details></section>
  <div class="pn">${i?`<a href="#nv30-${pad(D[i-1].n)}">← Đề ${pad(D[i-1].n)}</a>`:'<span></span>'}${D[i+1]?`<a href="#nv30-${pad(D[i+1].n)}">Đề ${pad(D[i+1].n)} →</a>`:''}</div></div>`}).join(''));
  const v=document.getElementById('nv30');
  v.addEventListener('click',e=>{const b=e.target.closest('[data-k30]');if(!b)return;v.querySelectorAll('[data-k30]').forEach(x=>x.setAttribute('aria-pressed',x===b));v.querySelectorAll('.nhcard').forEach(c=>c.hidden=!!b.dataset.k30&&c.dataset.kind!==b.dataset.k30)});

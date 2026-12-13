@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  <nav class="nvnav">${d.b.map((b,j)=>`<a href="#${d.id}-b${j+1}"><b>${j+1}</b>${esc(b[0])}</a>`).join('')}</nav>
  ${d.b.map(([c,dm,de,fig,sol],j)=>`<section class="cau s" id="${d.id}-b${j+1}" data-cat="Đề ${d.n} · ${esc(c)}"><div class="lbl2">${esc(c)} (${dm} điểm)</div><div class="ck1de">${lines(de)}</div>${fig}
   <textarea class="nvta" data-k="${d.id}-b${j+1}" placeholder="Bài làm của bạn…">${esc(A[d.id+'-b'+(j+1)]||'')}</textarea>
-  <details class="qz"><summary>Lời giải</summary><div class="dc ck1sol">${lines(sol)}</div></details></section>`).join('')}
+  ${window.L2SUM?window.L2SUM.html(sol,esc):''}<details class="qz"><summary>Lời giải</summary><div class="dc ck1sol">${lines(sol)}</div></details></section>`).join('')}
  <div class="panel"><h2>Ảnh bài làm của bạn</h2><div class="mine0"><button class="btn" type="button" data-add="${d.id}">Thêm ảnh</button><div class="thumbs" data-th="${d.id}"></div></div></div>
  <div class="pn">${i?`<a href="#${DE[i-1].id}">← Đề ${DE[i-1].n}</a>`:'<span></span>'}${DE[i+1]?`<a href="#${DE[i+1].id}">Đề ${DE[i+1].n} →</a>`:''}</div></div>`).join(''));
  DE.forEach(d=>window.L2Photos&&window.L2Photos.draw&&window.L2Photos.draw(d.id));
