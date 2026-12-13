@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  <div class="dh"><div class="eyebrow">Bài tập · ${esc(x.mon)} · ${esc(x.nguon)}</div><h1>${esc(x.so)}</h1><div><span class="nhtag">${esc(x.dang)}</span>${x.kieu==='tn'?'<span class="nhtag">Trắc nghiệm</span>':''}</div></div>
  <section class="cau"><div class="ck1de">${lines(x.de)}</div>${x.fig||''}
  ${x.kieu==='tn'?`<div class="nhopts">${x.opts.map((_,i)=>opt(x,i)).join('')}</div><div class="nhres" aria-live="polite"></div><details class="qz"><summary>Đáp án và giải thích</summary><div class="dc ck1sol"><p><b>Đáp án: ${L[x.ans]}</b></p>${lines(x.sol)}</div></details>`
- :`<textarea class="nvta" data-k="${x.id}" placeholder="Bài làm của bạn…">${esc(A[x.id]||'')}</textarea><details class="qz"><summary>Lời giải</summary><div class="dc ck1sol">${lines(x.sol)}</div></details>`}</section>
+ :`<textarea class="nvta" data-k="${x.id}" placeholder="Bài làm của bạn…">${esc(A[x.id]||'')}</textarea><details class="qz"><summary>Lời giải</summary><div class="dc ck1sol">${lines(x.sol)}<p class="nhself">Tự chấm: <button type="button" class="btn sm" data-nhself="1" data-nhid="${x.id}">Làm đúng</button> <button type="button" class="btn sm ghost" data-nhself="0" data-nhid="${x.id}">Chưa đúng – cho vào Ôn câu sai</button> <span class="note"></span></p></div></details>`}</section>
  ${x.kieu==='tn'?'':`<div class="panel"><h2>Ảnh bài làm của bạn</h2><div class="mine0"><button class="btn" type="button" data-add="${x.id}">Thêm ảnh</button><div class="thumbs" data-th="${x.id}"></div></div></div>`}
  <div class="pn">${j>0?`<a href="#${same[j-1].id}">← ${esc(same[j-1].so)}</a>`:'<span></span>'}${same[j+1]?`<a href="#${same[j+1].id}">${esc(same[j+1].so)} →</a>`:''}</div></div>`}
  main.insertAdjacentHTML('beforeend',IT.filter(x=>!x.href).map(page).join(''));
@@ -120,7 +120,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   v.querySelector('.nhres').textContent=c==null?'':c===x.ans?'Đúng rồi!':'Chưa đúng – đáp án đúng là '+L[x.ans]+'.';
   if(c!=null)v.querySelector('details').open=true};
  IT.forEach(mark);
- main.addEventListener('click',e=>{const b=e.target.closest('.nhopt');if(!b)return;const x=IT.find(y=>y.id===b.dataset.nhid);if(!x)return;TN[x.id]=+b.dataset.i;saveTN();mark(x)});
+ main.addEventListener('click',e=>{const s=e.target.closest('[data-nhself]');if(s){if(window.L2P)window.L2P.record(s.dataset.nhid,s.dataset.nhself==='1','tu-cham');const m=s.parentElement.querySelector('.note');if(m)m.textContent=s.dataset.nhself==='1'?'Đã ghi: làm đúng ✓':'Đã ghi – câu sẽ có trong Ôn câu sai.';return}
+ const b=e.target.closest('.nhopt');if(!b)return;const x=IT.find(y=>y.id===b.dataset.nhid);if(!x)return;const first=TN[x.id]==null;TN[x.id]=+b.dataset.i;saveTN();mark(x);if(window.L2P)window.L2P.record(x.id,TN[x.id]===x.ans,first?'bt':'bt-lai')});
  IT.forEach(x=>!x.href&&x.kieu!=='tn'&&window.L2Photos&&window.L2Photos.draw&&window.L2Photos.draw(x.id));
  window.addEventListener('hashchange',()=>{if(['#bai-tap','#bt-luyen-de','#tin-bai-tap','#hdtn-bai-tap','#nv-ck1','#nv-ck1-ds','#khtn-ck1','#khtn-ck1-ds'].includes(location.hash)){A=load('tlht-nvans');drawBT()}});
  const old={'#tt-hki':'#bt-luyen-de','#tt-list':'#bt-luyen-de','#toan-thuc-te':'#bt-luyen-de','#tt-hki-b17':'#tt-hki-b5'};
