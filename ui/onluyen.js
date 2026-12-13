@@ -41,13 +41,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* ================= 1) THI THỬ ================= */
  const pts=s=>{const m=String(s||'').match(/(\d+(?:[,.]\d+)?)/);return m?parseFloat(m[1].replace(',','.')):1};
  const CF={
-  'Toán':{t:'Toán 9 – cấu trúc đề cuối kì I',min:90,desc:'8 câu trắc nghiệm (2 điểm) + 5 bài tự luận (8 điểm), mỗi vị trí lấy ngẫu nhiên từ 8 đề.',build(){const P=[];
+  'Toán':{t:'Toán 9 – cấu trúc đề cuối kì I',min:90,desc:'Theo cấu trúc 8 đề ôn của lớp: 8 câu trắc nghiệm (2 điểm) + 5 bài tự luận (8 điểm). Lưu ý: hướng dẫn của Sở (CV 13086) cho đề chính thức 100% tự luận – xem Toán › Bài tập › Cấu trúc đề của Sở.',build(){const P=[];
     for(let k=1;k<=8;k++){const c=IT.filter(x=>new RegExp(`^nh-ck-\\d+-c${k}$`).test(x.id));if(c.length)P.push({id:pick(c,1)[0].id,p:.25})}
     [1.5,1.5,1.5,1,2.5].forEach((p,i)=>{const c=IT.filter(x=>new RegExp(`^nh-ck-\\d+-b${i+1}$`).test(x.id));if(c.length)P.push({id:pick(c,1)[0].id,p})});return P}},
   'KHTN':{t:'KHTN 9 – ôn tập cuối kì I',min:60,desc:'16 câu trắc nghiệm (4 điểm) + 3 bài tự luận (6 điểm).',build(){return [...pick(IT.filter(x=>/^nh-kh-\d+$/.test(x.id)),16).map(x=>({id:x.id,p:.25})),...pick(IT.filter(x=>/^nh-kh-tl\d+$/.test(x.id)),3).map(x=>({id:x.id,p:2}))]}},
   'Ngữ văn':{t:'Ngữ văn 9 – một đề trong bộ 30 đề',min:90,desc:'Đọc hiểu 6 câu (4 điểm) + Viết (6 điểm). Cần văn bản: mở đề gốc hoặc dán văn bản ở trang đề.',build(){const D=window.NV30||[];if(!D.length)return[];const d=pick(D,1)[0],p2=n=>String(n).padStart(2,'0');
     return [...d.qs.map(q=>({id:`nh-nv30-${p2(d.n)}-c${q.n}`,p:pts(q.d)})),{id:`nh-nv30-${p2(d.n)}-v`,p:6}]}},
   'Tin học':{t:'Tin học 9 – ôn tập cuối kì I',min:30,desc:'15 câu trắc nghiệm ngẫu nhiên, thang 10.',build(){return pick(IT.filter(x=>x.mon==='Tin học'),15).map(x=>({id:x.id,p:10/15}))}},
+  'GDCD':{t:'GDCD 9 – ôn tập cuối kì I',min:45,desc:'12 câu trắc nghiệm (3 điểm) + 8 ý đúng/sai (2 điểm) + 2 câu tự luận (5 điểm).',build(){return [...pick(IT.filter(x=>/^nh-cd-\d+$/.test(x.id)),12).map(x=>({id:x.id,p:.25})),...pick(IT.filter(x=>/^nh-cd-ds/.test(x.id)),8).map(x=>({id:x.id,p:.25})),...pick(IT.filter(x=>/^nh-cd-tl/.test(x.id)),2).map(x=>({id:x.id,p:2.5}))]}},
+  'GDĐP':{t:'Giáo dục địa phương 9 (TPHCM)',min:45,desc:'12 câu trắc nghiệm (6 điểm) + 2 câu tự luận (4 điểm).',build(){return [...pick(IT.filter(x=>/^nh-dp-\d+$/.test(x.id)),12).map(x=>({id:x.id,p:.5})),...pick(IT.filter(x=>/^nh-dp-tl/.test(x.id)),2).map(x=>({id:x.id,p:2}))]}},
   'HĐTN – Hướng nghiệp':{t:'HĐTN – Hướng nghiệp 9',min:45,desc:'16 câu trắc nghiệm (8 điểm) + 1 câu tự luận (2 điểm).',build(){return [...pick(IT.filter(x=>x.mon==='HĐTN – Hướng nghiệp'&&x.kieu==='tn'),16).map(x=>({id:x.id,p:.5})),...pick(IT.filter(x=>x.mon==='HĐTN – Hướng nghiệp'&&x.kieu==='tl'),1).map(x=>({id:x.id,p:2}))]}}
  };
  const TV=document.getElementById('thi-thu');let timer=null;

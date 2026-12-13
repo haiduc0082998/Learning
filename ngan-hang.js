@@ -36,10 +36,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  .nhimg{display:block;max-width:min(100%,420px);margin:10px 0;border-radius:10px;border:1px solid var(--line);background:#fff}
  </style>`);
  // nơi luyện tập của mỗi câu: Toán → tab Bài tập; môn khác (chưa có khóa riêng) → mục Ngân hàng
- const HOME=x=>x.mon==='KHTN'?'khtn-ck1':x.mon==='Ngữ văn'?'nv-ck1':x.mon==='Toán'?'bai-tap':x.mon==='Tin học'?'tin-bai-tap':x.mon==='HĐTN – Hướng nghiệp'?'hdtn-bai-tap':'ngan-hang';
+ const HOME=x=>x.mon==='KHTN'?'khtn-ck1':x.mon==='Ngữ văn'?'nv-ck1':x.mon==='Toán'?'bai-tap':x.mon==='Tin học'?'tin-bai-tap':x.mon==='HĐTN – Hướng nghiệp'?'hdtn-bai-tap':x.mon==='GDCD'?'gdcd-bai-tap':x.mon==='GDĐP'?'gddp-bai-tap':'ngan-hang';
  const TABOF={'nv-ck1':'ngu-van','khtn-ck1':'hoa-hoc'};
- const HOMEL={'nv-ck1':'← Ôn tập cuối kì I','khtn-ck1':'← KHTN · Ôn tập cuối kì I','bai-tap':'← Bài tập','tin-bai-tap':'← Tin học · Bài tập','hdtn-bai-tap':'← HĐTN · Bài tập','ngan-hang':'← Ngân hàng bài tập'};
- const BACK={'nv-ck1':'nv-ck1-ds','khtn-ck1':'khtn-ck1-ds','bai-tap':'bt-luyen-de','tin-bai-tap':'tin-bai-tap','hdtn-bai-tap':'hdtn-bai-tap','ngan-hang':'ngan-hang'};
+ const HOMEL={'nv-ck1':'← Ôn tập cuối kì I','khtn-ck1':'← KHTN · Ôn tập cuối kì I','bai-tap':'← Bài tập','tin-bai-tap':'← Tin học · Bài tập','hdtn-bai-tap':'← HĐTN · Bài tập','gdcd-bai-tap':'← GDCD · Bài tập','gddp-bai-tap':'← GDĐP · Bài tập','ngan-hang':'← Ngân hàng bài tập'};
+ const BACK={'nv-ck1':'nv-ck1-ds','khtn-ck1':'khtn-ck1-ds','bai-tap':'bt-luyen-de','tin-bai-tap':'tin-bai-tap','hdtn-bai-tap':'hdtn-bai-tap','gdcd-bai-tap':'gdcd-bai-tap','gddp-bai-tap':'gddp-bai-tap','ngan-hang':'ngan-hang'};
  const strip=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
  const card=x=>{const st=state(x);return`<a class="nhcard" href="#${x.id}"><div class="k"><span>${esc(x.so)}</span><span>${esc(x.dang)}</span>${x.kieu==='tn'?'<span>Trắc nghiệm</span>':''}${st==='ok'?'<span class="nhok">✓</span>':st==='sai'?'<span class="nhsai">✗ làm lại</span>':''}${x.nghi?'<span class="nhwarn">số liệu cần hỏi lại</span>':''}</div><p>${fr(short(x.de))}</p></a>`};
  const chips=(arr,cur,key)=>arr.map(([v,t])=>`<button type="button" data-${key}="${esc(v)}" aria-pressed="${v===cur}">${esc(t)}</button>`).join('');
@@ -66,9 +66,29 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  const BT=IT.filter(x=>HOME(x)==='bai-tap');
  practice('bai-tap','bt-luyen-de',BT,`<h2 style="margin:28px 0 4px">Luyện đề <small>${BT.length} câu</small></h2>`,'Câu hỏi từ các đề ôn cuối kì I và bài toán thực tế. Mỗi câu một trang: trắc nghiệm bấm chọn để biết đúng/sai, tự luận làm vào ô rồi mở lời giải.',true);
+ /* Cấu trúc đề kiểm tra cuối kì I Toán 9 theo hướng dẫn của Sở (Phụ lục 5 kèm CV 13086/SGDĐT-GDPT ngày 03/12/2026) */
+ (()=>{const lu=document.getElementById('bt-luyen-de');if(!lu)return;
+  const R=[['1','Rút gọn biểu thức chứa căn bậc hai','Căn bậc hai của số thực không âm','Thông hiểu','1','Căn thức'],
+   ['2a','Phương trình tích (ax + b)(cx + d) = 0','Phương trình quy về PT bậc nhất một ẩn','Nhận biết','1','Phương trình – hệ phương trình'],
+   ['2b','Phương trình chứa ẩn ở mẫu','Phương trình quy về PT bậc nhất một ẩn','Thông hiểu','1','Phương trình – hệ phương trình'],
+   ['2c','Bất phương trình bậc nhất một ẩn','Bất phương trình bậc nhất một ẩn','Thông hiểu','1','Bất phương trình'],
+   ['3','Tỉ số lượng giác của góc nhọn – bài toán thực tiễn (tính độ dài)','Hệ thức lượng trong tam giác vuông','Thông hiểu','1','Tỉ số lượng giác'],
+   ['4a','Viết biểu thức thu gọn diện tích, chu vi (hình chữ nhật/hình vuông và hình tròn/hình quạt)','Độ dài cung tròn, diện tích hình quạt, vành khuyên','Thông hiểu','1','Diện tích theo x'],
+   ['4b','Tìm x thỏa điều kiện hoặc tính giá trị biểu thức khi cho x, y','Độ dài cung tròn, diện tích hình quạt, vành khuyên','Vận dụng cao','1','Cung, hình quạt, vành khuyên'],
+   ['5','Giải bài toán bằng cách lập phương trình chứa ẩn ở mẫu hoặc hệ phương trình','Phương trình và hệ PT bậc nhất hai ẩn','Vận dụng','1','Giải bài toán bằng hệ PT'],
+   ['6a','Hình học: chứng minh vuông góc (đường tròn, hai tiếp tuyến cắt nhau)','Đường tròn. Tiếp tuyến của đường tròn','Thông hiểu','1','Hình học: tiếp tuyến'],
+   ['6b','Hình học: vận dụng tiếp tuyến – song song, bằng nhau, tính độ dài, chu vi, diện tích','Tiếp tuyến của đường tròn','Vận dụng','1','Hình học: tiếp tuyến']];
+  const s=document.createElement('section');s.className='nhwrap s';s.id='bt-cau-truc';s.dataset.cat='Bài tập · Toán · Cấu trúc đề';
+  s.innerHTML=`<style>#bt-cau-truc td,#bt-cau-truc th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}</style><h2 style="margin:28px 0 4px">Cấu trúc đề kiểm tra cuối kì I của Sở <small>Toán 9 · 2026 – 2027</small></h2>
+  <p class="note">Theo Phụ lục 5 kèm Công văn 13086/SGDĐT-GDPT ngày 03/12/2026. Đề <b>100% tự luận</b>, 6 câu (10 ý, mỗi ý khoảng 1 điểm). Mức độ: Nhận biết 10% · Thông hiểu 60% · Vận dụng 20% · Vận dụng cao 10%. Lưu ý: 8 đề ôn của lớp có thêm phần trắc nghiệm, nên Thi thử Toán đang theo dạng đề đó.</p>
+  <div style="overflow-x:auto"><table class="oltbl" style="border-collapse:collapse;width:100%;font-size:14.5px"><tr><th>Câu</th><th>Nội dung</th><th>Mức độ</th><th>Điểm</th><th>Luyện</th></tr>
+  ${R.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}<br><small class="note">${esc(r[2])}</small></td><td>${r[3]}</td><td>${r[4]}</td><td><button type="button" class="btn sm ghost" data-ctd="${esc(r[5])}">${esc(r[5])} →</button></td></tr>`).join('')}</table></div>`;
+  lu.parentNode.insertBefore(s,lu);
+  s.addEventListener('click',e=>{const b=e.target.closest('[data-ctd]');if(!b)return;const c=lu.querySelector(`[data-bd="${CSS.escape(b.dataset.ctd)}"]`);if(c){c.click();lu.scrollIntoView({behavior:'smooth'})}});
+ })();
  practice('khtn-ck1-ds','khtn-ck1-luyen',IT.filter(x=>x.mon==='KHTN'),'','Trắc nghiệm bấm chọn để biết đúng/sai ngay; tự luận làm vào ô rồi mở lời giải.',false);
  practice('nv-ck1-ds','nv-ck1-luyen',IT.filter(x=>x.mon==='Ngữ văn'),'','Trắc nghiệm bấm chọn để biết đúng/sai ngay; tự luận làm vào ô rồi mở đáp án gợi ý.',false);
- [['tin-bai-tap','Tin học','Tin học 9'],['hdtn-bai-tap','HĐTN – Hướng nghiệp','HĐTN – Hướng nghiệp 9']].forEach(([v,mon,ten])=>{const xs=IT.filter(x=>x.mon===mon);
+ [['tin-bai-tap','Tin học','Tin học 9'],['hdtn-bai-tap','HĐTN – Hướng nghiệp','HĐTN – Hướng nghiệp 9'],['gdcd-bai-tap','GDCD','Giáo dục công dân 9'],['gddp-bai-tap','GDĐP','Giáo dục địa phương 9 (TPHCM)']].forEach(([v,mon,ten])=>{const xs=IT.filter(x=>x.mon===mon);
   practice(v,v+'-ds',xs,`<div class="vh"><h1>${esc(ten)} · Bài tập</h1></div>`,'Ôn tập cuối kì I. Trắc nghiệm bấm chọn để biết đúng/sai ngay; tự luận làm vào ô rồi mở gợi ý trả lời.',false)});
  /* ---------- 2) TRA CỨU trong mục Ngân hàng ---------- */
  const mons=[...new Set(IT.map(x=>x.mon))];

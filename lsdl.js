@@ -110,6 +110,7 @@ const pct=G.nganh.map(r=>[0,1].map(j=>r[1+j]/tot[j]*100));
 const deg=pct.map(p=>p.map(x=>Math.round(x*10)/10*3.6));
 const lan=tot[1]/tot[0],rr=Math.sqrt(lan);
 const css=`
+#lich-su-dia-li .ldimgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:8px 0}#lich-su-dia-li .ldimgs figure{margin:0}#lich-su-dia-li .ldimgs img{width:100%;border-radius:10px;border:1px solid var(--line)}#lich-su-dia-li .ldimgs figcaption{font-size:13px;opacity:.8}
 #lich-su-dia-li .ldsec{margin:26px 0 8px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #lich-su-dia-li .ldsec h2{margin:0;font-size:21px}
 .ldq{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
@@ -182,18 +183,19 @@ ${qa('ld-grdp-c','c)','Nhận xét sự thay đổi quy mô và chuyển dịch 
 <div class="ldgrade" id="ld-cham-grdp"><h3>📝 Nhận xét bài làm của bạn (Câu 3)</h3>
 <p><b>a) Xử lí số liệu – <span class="ldok">đúng</span>.</b> Tất cả 8 tỉ trọng đều đúng (22,0 · 27,8 · 37,3 · 12,9 và 15,6 · 40,0 · 36,3 · 8,1). Cần bổ sung:</p><ul>
 <li>Tên bảng và đơn vị (%) cho bảng cơ cấu; nên ghi thêm tổng GRDP (220,1 và 1 049,9 nghìn tỉ đồng) để dùng cho phần quy mô.</li>
-<li>Đổi độ: 27,8 × 3,6 = 100,08 → <b>100,1°</b> (bạn ghi 100°); 12,9 × 3,6 = 46,44 → <b>46,4°</b> (bạn ghi 46,5°); 15,6 × 3,6 = 56,16 → <b>56,2°</b> (bạn ghi 56,1°). Bạn đã chỉnh để tổng tròn 360° – chấp nhận được, nhưng nên ghi số đúng rồi điều chỉnh khi vẽ.</li></ul>
+<li>Đổi độ: 27,8 × 3,6 = 100,08 → <b>100,1°</b> (bạn ghi 100°); 12,9 × 3,6 = 46,44 → <b>46,4°</b> (bạn ghi 46,5°); 8,1 × 3,6 = 29,16 → <b>29,2°</b> (bạn ghi 29,1°). Bạn đã chỉnh để tổng tròn 360° – chấp nhận được, nhưng nên ghi số đúng rồi điều chỉnh khi vẽ.</li></ul>
 <p><b>b) Biểu đồ – <span class="ldno">thiếu ý chính “quy mô”</span>.</b></p><ul>
 <li><span class="ldok">Đúng:</span> vẽ từ 12 giờ theo chiều kim đồng hồ, đúng thứ tự ngành, có ghi số liệu trong từng hình quạt, có chú giải.</li>
 <li><span class="ldno">Lỗi 1:</span> hai hình tròn gần như bằng nhau. Đề yêu cầu thể hiện <b>quy mô</b>, nên hình tròn năm 2024 phải to hơn, bán kính ≈ ${n1(rr)} lần hình năm 2010.</li>
-<li><span class="ldno">Lỗi 2:</span> kí hiệu bị đảo giữa hai năm: năm 2010 nông nghiệp gạch “\\\\\\”, công nghiệp gạch “///”; năm 2024 lại ngược lại. Hai biểu đồ phải dùng <b>chung một chú giải</b>, mỗi ngành một kí hiệu.</li>
+<li><span class="ldno">Lỗi 2:</span> kí hiệu không thống nhất giữa hai năm: năm 2010 nông nghiệp chấm tròn, công nghiệp – xây dựng gạch chéo, dịch vụ hình sao; năm 2024 lại thành nông nghiệp gạch ngang, công nghiệp – xây dựng hình sao, dịch vụ chấm tròn. Hai biểu đồ phải dùng <b>chung một chú giải</b>, mỗi ngành một kí hiệu cố định.</li>
 <li><span class="ldno">Lỗi 3:</span> tên biểu đồ thiếu chữ “và”, thiếu tên vùng; nên viết một tên chung cho cả hai hình: “Biểu đồ thể hiện quy mô và cơ cấu GRDP của vùng Trung du và miền núi phía Bắc năm 2010 và năm 2024”, ghi năm dưới mỗi hình và đơn vị %.</li></ul>
 <p><b>c) Nhận xét – <span class="ldno">chưa đủ</span>.</b> Hai con số bạn tính đúng (nông nghiệp giảm 6,4; công nghiệp – xây dựng tăng 12,2), nhưng:</p><ul>
 <li>Tỉ trọng tăng/giảm phải ghi <b>“điểm %”</b>, không ghi “%”.</li>
 <li>Thiếu nhận xét <b>quy mô</b> (tăng từ 220,1 lên 1 049,9 nghìn tỉ đồng, gấp ~4,8 lần) – đây là ý bắt buộc.</li>
 <li>Thiếu dịch vụ (giảm 1,0 điểm %) và thuế (giảm 4,8 điểm %).</li>
 <li>Câu kết “cơ cấu GRDP tăng mạnh” chưa đúng cách nói: cơ cấu không “tăng”, mà <b>chuyển dịch</b> theo hướng tăng tỉ trọng công nghiệp – xây dựng, giảm nông nghiệp (hướng công nghiệp hóa, hiện đại hóa).</li></ul>
-<p>Xem lời giải mẫu ở ý a, b, c ngay phía trên.</p></div></section>
+<p>Xem lời giải mẫu ở ý a, b, c ngay phía trên.</p></div>
+${(()=>{const I=window.LSDL_IMG||{};const L=[['febbc941','Tính tổng GRDP năm 2010 (220,1) và ví dụ tính tỉ trọng nông nghiệp: 48,4 × 100 : 220,1 = 22%'],['0a499c48','Bảng cơ cấu GRDP (%) năm 2010 – 2024 và nhận xét'],['97917487','Đổi % ra độ (× 3,6) và biểu đồ tròn năm 2010'],['d65c2a75','Đổi % ra độ và biểu đồ tròn năm 2024']].filter(x=>I[x[0]]);return L.length?`<details class="ldq" id="ld-grdp-bang"><summary><b>📷 Bài làm trên bảng lớp (${L.length} ảnh)</b></summary><div class="ldimgs">${L.map(([k,c])=>`<figure><img loading="lazy" src="${I[k]}" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('')}</div><p class="note">Đối chiếu với phần “Nhận xét bài làm” ở trên: số liệu đúng, cần sửa phần quy mô (bán kính), chú giải và cách ghi “điểm %”.</p></details>`:''})()}</section>
 <p class="note" style="margin-top:20px">Nguồn số liệu tham khảo: SGK Lịch sử và Địa lí 9 (Kết nối tri thức) – bài Lâm nghiệp và thủy sản; Quyết định công bố hiện trạng rừng toàn quốc năm 2024 của Bộ Nông nghiệp và Môi trường.</p>`;
 // các câu hỏi con đã nằm trong khối .s cha – bỏ class s để tìm kiếm không trùng
 view.querySelectorAll('section.s .ldq.s').forEach(d=>d.classList.remove('s'));

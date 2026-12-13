@@ -11,7 +11,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();ctx=b.new_context(viewport={'width':1280,'height':900});pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.route('https://**',lambda r:r.abort())
     pg.on('dialog',lambda d:d.accept())
     pg.goto(U+'#thi-thu');pg.wait_for_timeout(900)
-    ok(pg.locator('#thi-thu [data-thi]').count()==5,'5 môn thi thử')
+    ok(pg.locator('#thi-thu [data-thi]').count()==7,'7 môn thi thử')
     pg.click('#khbtn');pg.wait_for_timeout(200);m=pg.evaluate("document.getElementById('khmenu').textContent");ok('Ôn luyện' in m and 'Thi thử' in m and 'Đồng bộ' in m,'nhóm Ôn luyện trong menu');pg.keyboard.press('Escape')
     pg.click('#thi-thu [data-thi="Toán"]');pg.wait_for_timeout(300)
     ok(pg.locator('#thi-thu .olq').count()==13,'đề Toán 13 câu (8 TN + 5 TL)')
