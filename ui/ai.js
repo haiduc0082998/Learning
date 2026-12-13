@@ -1,4 +1,4 @@
-/* Hỏi AI – trợ lý ôn tập KHÔNG cần API key.
+/* Hỏi AI – trợ lý ôn tập KHÔNG cần API key. Chọn Claude / ChatGPT / Gemini (lựa chọn lưu ở 'tlht-ai-bot').
    – Khi mở trang trong claude.ai (artifact “Sổ ôn tập”): dùng khả năng `sample` của artifact – hỏi Claude trực tiếp bằng tài khoản claude.ai của người dùng,
      không có key nào trong code. Lần hỏi đầu claude.ai sẽ hỏi bạn có cho phép không.
    – Khi mở ở nơi khác (GitHub Pages, tệp so-on-tap.html): nút “Chép & mở Claude” – chép câu hỏi kèm nội dung trang đang xem rồi mở claude.ai để dán.
@@ -6,8 +6,11 @@
    Câu trả lời luôn hiển thị bằng textContent (không chèn HTML). */
 (function(){'use strict';
 const MAXCTX=6000,NEWCHAT='https://claude.ai/new';
+// Các AI khác: không gọi trực tiếp được nếu không có API key, nên chép câu hỏi rồi mở trang chat của họ (ChatGPT nhận câu hỏi điền sẵn qua ?q=, Gemini thì dán).
+const BOTS={claude:{ten:'Claude',url:NEWCHAT,q:true},chatgpt:{ten:'ChatGPT',url:'https://chatgpt.com/',q:true},gemini:{ten:'Gemini',url:'https://gemini.google.com/app',q:false}};
+let bot=(()=>{try{return localStorage.getItem('tlht-ai-bot')||'claude'}catch(e){return'claude'}})();if(!BOTS[bot])bot='claude';
 const SYS='Bạn là trợ lý ôn tập cho một học sinh lớp 9 ở Việt Nam (chương trình Kết nối tri thức). Xưng "tôi", gọi người học là "bạn". Trả lời bằng tiếng Việt, ngắn gọn, rõ ràng, chia bước khi giải bài; với bài tập thì gợi ý cách làm trước, chỉ đưa lời giải đầy đủ khi được yêu cầu hoặc khi người học đã thử. Không bịa số liệu; nếu không chắc thì nói rõ. Viết công thức bằng kí hiệu thường (√, ², ≤, phân số a/b), không dùng LaTeX.';
-let sample=null,dict=null,hist=[],busy=null,imgs=[];
+let canImg=false,sample=null,dict=null,hist=[],busy=null,imgs=[];
 const $=s=>document.querySelector(s);
 document.addEventListener('DOMContentLoaded',()=>{
  document.head.insertAdjacentHTML('beforeend',`<style>
@@ -21,7 +24,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  #aipanel textarea{width:100%;min-height:58px;max-height:140px;resize:vertical;font:15px/1.45 inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
  #aipanel .airow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#aipanel .airow label{font-size:13px;display:flex;gap:4px;align-items:center}
  #aipanel .aisug{display:flex;gap:6px;flex-wrap:wrap}#aipanel .aisug button{font:13px inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
- #aipanel [hidden]{display:none!important}#aipanel .ainote{font-size:12.5px;opacity:.75}#aipanel .aiimgs{font-size:12.5px}
+ #aipanel [hidden]{display:none!important}#aipanel [data-bot][aria-pressed=true]{background:var(--tint,#e8eefc);border-color:var(--acc,#3b6fd8);font-weight:700}#aipanel .ainote{font-size:12.5px;opacity:.75}#aipanel .aiimgs{font-size:12.5px}
  @media print{#aibtn,#aipanel{display:none!important}}
  </style>`);
  document.body.insertAdjacentHTML('beforeend',`<button type="button" id="aibtn" aria-expanded="false" aria-controls="aipanel">✨ Hỏi AI</button>
@@ -29,19 +32,24 @@ document.addEventListener('DOMContentLoaded',()=>{
  <div class="aimsgs" aria-live="polite"><div class="aim a" id="aihello"></div></div>
  <div class="aiin"><div class="aisug"><button type="button" data-q="Tóm tắt ngắn gọn những ý chính cần nhớ của trang này.">Tóm tắt ý chính</button><button type="button" data-q="Gợi ý cho tôi cách làm câu/bài trên trang này, đừng cho đáp án ngay.">Gợi ý cách làm</button><button type="button" data-q="Ra cho tôi 3 câu hỏi tương tự để luyện thêm (có đáp án ở cuối).">3 câu tương tự</button></div>
  <textarea id="aiq" placeholder="Hỏi bất cứ điều gì về bài đang xem…"></textarea>
+ <div class="airow aibots" role="group" aria-label="Chọn AI"><span class="ainote">Hỏi bằng:</span>${Object.entries(BOTS).map(([k,b])=>`<button type="button" class="btn sm ghost" data-bot="${k}" aria-pressed="false">${b.ten}</button>`).join('')}</div>
  <div class="airow"><label><input type="checkbox" id="aictx" checked> Gửi kèm nội dung trang đang xem</label><span style="flex:1"></span>
  <span id="aiimgwrap" hidden><label class="btn sm ghost" style="cursor:pointer">📷 Ảnh<input type="file" id="aiimg" accept="image/*" multiple hidden></label></span>
  <button type="button" class="btn sm ghost" id="aimic" hidden title="Nói câu hỏi">🎤</button>
  <button type="button" class="btn" id="aisend">Gửi</button></div><div class="aiimgs" id="aiimgs"></div><div class="ainote" id="ainote"></div></div></section>`);
  const P=$('#aipanel'),B=$('#aibtn'),M=P.querySelector('.aimsgs'),Q=$('#aiq'),S=$('#aisend'),N=$('#ainote');
- const hello=()=>{$('#aihello').textContent=sample?'Chào bạn! Tôi đọc được trang bạn đang mở. Hỏi tôi về lí thuyết, cách giải một câu, hoặc nhờ ra thêm bài luyện. (Lần đầu claude.ai sẽ hỏi bạn có cho phép trang dùng Claude không – bấm Cho phép.)':'Chào bạn! Ở đây tôi chưa hỏi trực tiếp được, nên nút Gửi sẽ chép câu hỏi kèm nội dung trang rồi mở Claude để bạn dán (giữ ngón tay trên ô chat → Dán). Mở trang trong claude.ai thì hỏi được ngay tại đây.';S.textContent=sample?'Gửi':'Chép & mở Claude';N.textContent=sample?'Hỏi bằng tài khoản claude.ai của bạn – không cần API key.':'Không cần API key: dùng tài khoản claude.ai của bạn.'};
+ const direct=()=>sample&&bot==='claude';
+ const hello=()=>{const b=BOTS[bot];P.querySelectorAll('[data-bot]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bot===bot));
+  $('#aihello').textContent=direct()?'Chào bạn! Tôi đọc được trang bạn đang mở. Hỏi tôi về lí thuyết, cách giải một câu, hoặc nhờ ra thêm bài luyện. (Lần đầu claude.ai sẽ hỏi bạn có cho phép trang dùng Claude không – bấm Cho phép.)':`Nút Gửi sẽ chép câu hỏi kèm nội dung trang rồi mở ${b.ten}${b.q?' với câu hỏi điền sẵn (câu dài thì dán)':' – ở đó bạn dán vào ô chat (Ctrl+V hoặc giữ ngón tay → Dán) rồi gửi'}.${bot==='claude'?' Mở trang trong claude.ai thì hỏi được ngay tại đây.':''}`;
+  S.textContent=direct()?'Gửi':'Chép & mở '+b.ten;N.textContent=direct()?'Hỏi bằng tài khoản claude.ai của bạn – không cần API key.':`Không cần API key: dùng tài khoản ${b.ten} của bạn (cần đăng nhập ${b.ten}).`;
+  $('#aiimgwrap').hidden=!(direct()&&canImg);$('#aimic').hidden=!dict};
  hello();
  const toggle=on=>{P.classList.toggle('on',on);B.setAttribute('aria-expanded',on);if(on)setTimeout(()=>Q.focus(),50)};
  B.addEventListener('click',()=>toggle(!P.classList.contains('on')));
  // khả năng của artifact (chỉ có khi chạy trong claude.ai); không có thì giữ chế độ chép & mở
  if(window.claude&&typeof window.claude.use==='function'){
-  window.claude.use('sample').then(async s=>{if(!s)return;sample=s;hello();try{const l=await s.limits();if(l&&l.images)$('#aiimgwrap').hidden=false}catch(e){}}).catch(()=>{});
-  window.claude.use('dictation').then(d=>{if(d){dict=d;$('#aimic').hidden=false}}).catch(()=>{});
+  window.claude.use('sample').then(async s=>{if(!s)return;sample=s;hello();try{const l=await s.limits();if(l&&l.images){canImg=true;hello()}}catch(e){}}).catch(()=>{});
+  window.claude.use('dictation').then(d=>{if(d){dict=d;hello()}}).catch(()=>{});
  }
  const pageText=()=>{const v=document.querySelector('.view.on');if(!v)return'';const c=v.cloneNode(true);c.querySelectorAll('script,style,img,svg,button,select,textarea,input').forEach(x=>x.remove());
   const t=(c.innerText||c.textContent||'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();const h=(v.querySelector('h1,h2,h3')||{}).textContent||v.id;
@@ -49,9 +57,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  const add=(cls,t)=>{const d=document.createElement('div');d.className='aim '+cls;d.textContent=t;M.appendChild(d);M.scrollTop=M.scrollHeight;return d};
  const prompt=(q,ctx)=>`${SYS}\n\n${ctx?'--- NỘI DUNG TRANG ÔN TẬP ---\n'+ctx+'\n--- HẾT ---\n\n':''}Câu hỏi của tôi: ${q}`;
  async function send(q){q=(q||Q.value).trim();if(!q||busy)return;const ctx=$('#aictx').checked?pageText():'';
-  if(!sample){const text=prompt(q,ctx);let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(e){}
-   const url=text.length<1800?NEWCHAT+'?q='+encodeURIComponent(text):NEWCHAT;window.open(url,'_blank','noopener');
-   add('u',q);add('a',copied?(url===NEWCHAT?'Đã chép câu hỏi kèm nội dung trang. Ở tab Claude vừa mở, dán (Ctrl+V hoặc giữ ngón tay → Dán) rồi gửi.':'Đã mở Claude với câu hỏi điền sẵn (và đã chép sẵn nếu cần dán lại).'):'Trình duyệt không cho chép tự động. Hãy chép đoạn dưới đây rồi dán vào Claude:\n\n'+text);Q.value='';return}
+  if(!direct()){const b=BOTS[bot],text=prompt(q,ctx);let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(e){}
+   const pre=b.q&&text.length<1800;const url=pre?b.url+'?q='+encodeURIComponent(text):b.url;window.open(url,'_blank','noopener');
+   add('u',q);add('a',copied?(pre?`Đã mở ${b.ten} với câu hỏi điền sẵn (và đã chép sẵn nếu cần dán lại).`:`Đã chép câu hỏi kèm nội dung trang. Ở tab ${b.ten} vừa mở, dán (Ctrl+V hoặc giữ ngón tay → Dán) rồi gửi.`):`Trình duyệt không cho chép tự động. Hãy chép đoạn dưới đây rồi dán vào ${b.ten}:\n\n`+text);Q.value='';return}
   add('u',q);Q.value='';const out=add('a','Đang nghĩ…');busy=new AbortController();S.disabled=true;
   const first=!hist.length;const user=first&&ctx?`${'--- NỘI DUNG TRANG ÔN TẬP ---\n'+ctx+'\n--- HẾT ---\n\n'}Câu hỏi: ${q}`:q;
   const msgs=[{role:'user',content:SYS+'\n\n(Đây là hướng dẫn cho bạn; hãy trả lời "Đã rõ".)'},{role:'assistant',content:'Đã rõ.'},...hist,{role:'user',content:(!first&&ctx?`(Trang đang mở hiện tại:\n${ctx.slice(0,2500)})\n\n`:'')+user}];
@@ -62,7 +70,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   finally{busy=null;S.disabled=false;imgs=[];$('#aiimgs').textContent='';const f=$('#aiimg');if(f)f.value=''}}
  S.addEventListener('click',()=>send());
  Q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
- P.addEventListener('click',e=>{const t=e.target;const s=t.closest('[data-q]');if(s)return send(s.dataset.q);const a=t.closest('[data-ai]');if(!a)return;
+ P.addEventListener('click',e=>{const t=e.target;const bb=t.closest('[data-bot]');if(bb){bot=bb.dataset.bot;try{localStorage.setItem('tlht-ai-bot',bot)}catch(_){}hello();return}const s=t.closest('[data-q]');if(s)return send(s.dataset.q);const a=t.closest('[data-ai]');if(!a)return;
   if(a.dataset.ai==='close')toggle(false);else{if(busy)busy.abort();hist=[];M.innerHTML='<div class="aim a" id="aihello"></div>';hello()}});
  const fi=$('#aiimg');if(fi)fi.addEventListener('change',()=>{imgs=[...fi.files].filter(f=>f.type.startsWith('image/')&&f.size<8e6).slice(0,3);$('#aiimgs').textContent=imgs.length?`Đính kèm ${imgs.length} ảnh (vd. ảnh chụp đề bài).`:''});
  let listening=false,base='';const mic=$('#aimic');
