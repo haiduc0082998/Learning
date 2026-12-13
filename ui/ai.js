@@ -1,4 +1,4 @@
-/* Hỏi AI – trợ lý ôn tập KHÔNG cần API key. Chọn Claude / ChatGPT / Gemini (lựa chọn lưu ở 'tlht-ai-bot').
+/* Hỏi AI – trợ lý ôn tập KHÔNG cần API key. Chọn Claude / ChatGPT / Gemini / Botpress (lựa chọn lưu ở 'tlht-ai-bot'; mã nhúng Botpress ở 'tlht-ai-botpress' hoặc window.L2_AI_CONFIG).
    – Khi mở trang trong claude.ai (artifact “Sổ ôn tập”): dùng khả năng `sample` của artifact – hỏi Claude trực tiếp bằng tài khoản claude.ai của người dùng,
      không có key nào trong code. Lần hỏi đầu claude.ai sẽ hỏi bạn có cho phép không.
    – Khi mở ở nơi khác (GitHub Pages, tệp so-on-tap.html): nút “Chép & mở Claude” – chép câu hỏi kèm nội dung trang đang xem rồi mở claude.ai để dán.
@@ -7,7 +7,14 @@
 (function(){'use strict';
 const MAXCTX=6000,NEWCHAT='https://claude.ai/new';
 // Các AI khác: không gọi trực tiếp được nếu không có API key, nên chép câu hỏi rồi mở trang chat của họ (ChatGPT nhận câu hỏi điền sẵn qua ?q=, Gemini thì dán).
-const BOTS={claude:{ten:'Claude',url:NEWCHAT,q:true},chatgpt:{ten:'ChatGPT',url:'https://chatgpt.com/',q:true},gemini:{ten:'Gemini',url:'https://gemini.google.com/app',q:false}};
+const BOTS={claude:{ten:'Claude',url:NEWCHAT,q:true},chatgpt:{ten:'ChatGPT',url:'https://chatgpt.com/',q:true},gemini:{ten:'Gemini',url:'https://gemini.google.com/app',q:false},botpress:{ten:'Botpress',bp:true}};
+// Botpress: bot do bạn tạo trên botpress.com (Knowledge Base = tài liệu của Learning). Mã nhúng gồm 2 thẻ <script>: inject.js của Botpress + tệp cấu hình của bot.
+// Chỉ nhận 2 địa chỉ đúng mẫu dưới đây (không chạy mã tùy ý). Mã nhúng là công khai theo thiết kế của Botpress, không phải khóa bí mật.
+const BP_INJ=/^https:\/\/cdn\.botpress\.cloud\/webchat\/v[0-9.]+\/inject\.js$/,BP_CFG=/^https:\/\/(files\.bpcontent\.cloud|mediafiles\.botpress\.cloud)\/[A-Za-z0-9_\/.-]+\.js$/;
+const bpGet=()=>{let c=null;try{c=JSON.parse(localStorage.getItem('tlht-ai-botpress')||'null')}catch(e){}c=c||(window.L2_AI_CONFIG&&window.L2_AI_CONFIG.botpress)||null;return c&&BP_INJ.test(c.inject)&&BP_CFG.test(c.config)?c:null};
+const bpParse=t=>{const u=[...String(t||'').matchAll(/https:\/\/[^\s"'<>]+\.js/g)].map(m=>m[0]);const inject=u.find(x=>BP_INJ.test(x)),config=u.find(x=>BP_CFG.test(x));return inject&&config?{inject,config}:null};
+let bpState='';const bpLoad=c=>new Promise((ok,no)=>{if(window.botpress&&bpState==='ok')return ok(window.botpress);const add=(src,cb)=>{const e=document.createElement('script');e.src=src;e.async=false;e.onload=cb;e.onerror=()=>{bpState='err';no(new Error('blocked'))};document.head.appendChild(e)};
+ add(c.inject,()=>{add(c.config,()=>{let n=0;const w=setInterval(()=>{if(window.botpress){clearInterval(w);bpState='ok';ok(window.botpress)}else if(++n>50){clearInterval(w);no(new Error('timeout'))}},100)})})});
 let bot=(()=>{try{return localStorage.getItem('tlht-ai-bot')||'claude'}catch(e){return'claude'}})();if(!BOTS[bot])bot='claude';
 const SYS='Bạn là trợ lý ôn tập cho một học sinh lớp 9 ở Việt Nam (chương trình Kết nối tri thức). Xưng "tôi", gọi người học là "bạn". Trả lời bằng tiếng Việt, ngắn gọn, rõ ràng, chia bước khi giải bài; với bài tập thì gợi ý cách làm trước, chỉ đưa lời giải đầy đủ khi được yêu cầu hoặc khi người học đã thử. Không bịa số liệu; nếu không chắc thì nói rõ. Viết công thức bằng kí hiệu thường (√, ², ≤, phân số a/b), không dùng LaTeX.';
 let canImg=false,sample=null,dict=null,hist=[],busy=null,imgs=[];
@@ -36,13 +43,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  <div class="airow"><label><input type="checkbox" id="aictx" checked> Gửi kèm nội dung trang đang xem</label><span style="flex:1"></span>
  <span id="aiimgwrap" hidden><label class="btn sm ghost" style="cursor:pointer">📷 Ảnh<input type="file" id="aiimg" accept="image/*" multiple hidden></label></span>
  <button type="button" class="btn sm ghost" id="aimic" hidden title="Nói câu hỏi">🎤</button>
- <button type="button" class="btn" id="aisend">Gửi</button></div><div class="aiimgs" id="aiimgs"></div><div class="ainote" id="ainote"></div></div></section>`);
+ <button type="button" class="btn" id="aisend">Gửi</button></div><div id="aibp" hidden><textarea id="aibpcode" placeholder="Dán mã nhúng Botpress (2 dòng &lt;script …&gt;) vào đây…" style="min-height:70px;font-size:12.5px"></textarea><div class="airow"><button type="button" class="btn sm" data-ai="bpsave">Lưu mã nhúng</button><button type="button" class="btn sm ghost" data-ai="bpclear">Xóa</button><a class="ainote" href="https://www.botpress.com/docs/webchat/get-started/quick-start" target="_blank" rel="noopener">Lấy mã ở đâu? ↗</a></div></div><div class="aiimgs" id="aiimgs"></div><div class="ainote" id="ainote"></div></div></section>`);
  const P=$('#aipanel'),B=$('#aibtn'),M=P.querySelector('.aimsgs'),Q=$('#aiq'),S=$('#aisend'),N=$('#ainote');
  const direct=()=>sample&&bot==='claude';
- const hello=()=>{const b=BOTS[bot];P.querySelectorAll('[data-bot]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bot===bot));
+ const hello=()=>{const b=BOTS[bot];if(b.bp)return helloBp();$('#aibp').hidden=true;$('#aictx').closest('label').hidden=false;S.disabled=false;P.querySelectorAll('[data-bot]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bot===bot));
   $('#aihello').textContent=direct()?'Chào bạn! Tôi đọc được trang bạn đang mở. Hỏi tôi về lí thuyết, cách giải một câu, hoặc nhờ ra thêm bài luyện. (Lần đầu claude.ai sẽ hỏi bạn có cho phép trang dùng Claude không – bấm Cho phép.)':`Nút Gửi sẽ chép câu hỏi kèm nội dung trang rồi mở ${b.ten}${b.q?' với câu hỏi điền sẵn (câu dài thì dán)':' – ở đó bạn dán vào ô chat (Ctrl+V hoặc giữ ngón tay → Dán) rồi gửi'}.${bot==='claude'?' Mở trang trong claude.ai thì hỏi được ngay tại đây.':''}`;
   S.textContent=direct()?'Gửi':'Chép & mở '+b.ten;N.textContent=direct()?'Hỏi bằng tài khoản claude.ai của bạn – không cần API key.':`Không cần API key: dùng tài khoản ${b.ten} của bạn (cần đăng nhập ${b.ten}).`;
   $('#aiimgwrap').hidden=!(direct()&&canImg);$('#aimic').hidden=!dict};
+ function helloBp(){const c=bpGet();P.querySelectorAll('[data-bot]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bot===bot));$('#aibp').hidden=!!c;$('#aictx').closest('label').hidden=true;$('#aiimgwrap').hidden=true;$('#aimic').hidden=true;
+  $('#aihello').textContent=c?'Botpress: câu hỏi sẽ được gửi tới bot của bạn (bot trả lời theo tài liệu đã nạp vào Knowledge Base). Bấm Gửi để mở khung chat Botpress.':'Chưa có mã nhúng Botpress. Tạo bot trên botpress.com → Webchat → Deploy Settings → chép Embed code (2 dòng <script>) rồi dán vào ô bên dưới và bấm Lưu.';
+  S.textContent=c?'Gửi tới Botpress':'Chép & mở Botpress';S.disabled=!c;N.textContent=c?'Không cần API key: Botpress dùng AI của chính họ (tính vào hạn mức gói Botpress của bạn).':'Mã nhúng là công khai, không phải khóa bí mật – lưu trên máy này.'}
  hello();
  const toggle=on=>{P.classList.toggle('on',on);B.setAttribute('aria-expanded',on);if(on)setTimeout(()=>Q.focus(),50)};
  B.addEventListener('click',()=>toggle(!P.classList.contains('on')));
@@ -57,6 +67,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  const add=(cls,t)=>{const d=document.createElement('div');d.className='aim '+cls;d.textContent=t;M.appendChild(d);M.scrollTop=M.scrollHeight;return d};
  const prompt=(q,ctx)=>`${SYS}\n\n${ctx?'--- NỘI DUNG TRANG ÔN TẬP ---\n'+ctx+'\n--- HẾT ---\n\n':''}Câu hỏi của tôi: ${q}`;
  async function send(q){q=(q||Q.value).trim();if(!q||busy)return;const ctx=$('#aictx').checked?pageText():'';
+  if(BOTS[bot].bp){const c=bpGet();if(!c)return;add('u',q);Q.value='';const m=add('a','Đang mở Botpress…');
+   try{const bp=await bpLoad(c);toggle(false);try{bp.open&&bp.open()}catch(_){}
+    const h=(document.querySelector('.view.on h1,.view.on h2')||{}).textContent||'';const msg=h?`[Đang xem: ${h.trim().slice(0,80)}] ${q}`:q;
+    let sent=false;try{if(typeof bp.sendMessage==='function'){await bp.sendMessage(msg);sent=true}}catch(_){}
+    if(!sent){try{await navigator.clipboard.writeText(msg)}catch(_){}m.textContent='Đã mở khung chat Botpress và chép câu hỏi – dán vào khung chat rồi gửi.'}else m.textContent='Đã gửi câu hỏi tới Botpress – xem câu trả lời ở khung chat Botpress.'}
+   catch(e){m.className='aim a e';m.textContent='Không tải được Botpress ở đây'+(location.hostname.endsWith('claude.ai')||location.protocol==='file:'||!/^https?:/.test(location.protocol)?' (trang trong claude.ai/tệp offline chặn mã bên ngoài) – hãy mở trang trên GitHub: https://haiduc0082998.github.io/Learning/':' – kiểm tra lại mã nhúng hoặc kết nối mạng.')}
+   return}
   if(!direct()){const b=BOTS[bot],text=prompt(q,ctx);let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(e){}
    const pre=b.q&&text.length<1800;const url=pre?b.url+'?q='+encodeURIComponent(text):b.url;window.open(url,'_blank','noopener');
    add('u',q);add('a',copied?(pre?`Đã mở ${b.ten} với câu hỏi điền sẵn (và đã chép sẵn nếu cần dán lại).`:`Đã chép câu hỏi kèm nội dung trang. Ở tab ${b.ten} vừa mở, dán (Ctrl+V hoặc giữ ngón tay → Dán) rồi gửi.`):`Trình duyệt không cho chép tự động. Hãy chép đoạn dưới đây rồi dán vào ${b.ten}:\n\n`+text);Q.value='';return}
@@ -71,6 +88,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  S.addEventListener('click',()=>send());
  Q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
  P.addEventListener('click',e=>{const t=e.target;const bb=t.closest('[data-bot]');if(bb){bot=bb.dataset.bot;try{localStorage.setItem('tlht-ai-bot',bot)}catch(_){}hello();return}const s=t.closest('[data-q]');if(s)return send(s.dataset.q);const a=t.closest('[data-ai]');if(!a)return;
+  if(a.dataset.ai==='bpsave'){const c=bpParse($('#aibpcode').value);if(!c){N.textContent='Mã nhúng không đúng: cần 2 địa chỉ cdn.botpress.cloud/…/inject.js và files.bpcontent.cloud/….js.';return}try{localStorage.setItem('tlht-ai-botpress',JSON.stringify(c))}catch(_){}hello();return}
+  if(a.dataset.ai==='bpclear'){try{localStorage.removeItem('tlht-ai-botpress')}catch(_){}$('#aibpcode').value='';hello();return}
   if(a.dataset.ai==='close')toggle(false);else{if(busy)busy.abort();hist=[];M.innerHTML='<div class="aim a" id="aihello"></div>';hello()}});
  const fi=$('#aiimg');if(fi)fi.addEventListener('change',()=>{imgs=[...fi.files].filter(f=>f.type.startsWith('image/')&&f.size<8e6).slice(0,3);$('#aiimgs').textContent=imgs.length?`Đính kèm ${imgs.length} ảnh (vd. ảnh chụp đề bài).`:''});
  let listening=false,base='';const mic=$('#aimic');

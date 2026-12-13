@@ -27,6 +27,19 @@ with sync_playwright() as p:
     ok('Hỏi Gemini' in pg.evaluate('navigator.clipboard.readText()'),'Gemini: đã chép để dán')
     pg.reload();pg.wait_for_timeout(1200);pg.click('#aibtn');ok(pg.get_attribute('#aipanel [data-bot="gemini"]','aria-pressed')=='true','nhớ lựa chọn AI')
     pg.click('#aipanel [data-bot="claude"]')
+    # Botpress (giả lập cdn của Botpress)
+    def bpstub(r):
+        u=r.request.url
+        if u.endswith('/inject.js'): r.fulfill(status=200,content_type='text/javascript',body="window.__inj=1")
+        else: r.fulfill(status=200,content_type='text/javascript',body="window.botpress={open(){window.__bpo=1},sendMessage(m){window.__bpm=m;return Promise.resolve()}}")
+    ctx.route('https://cdn.botpress.cloud/**',bpstub);ctx.route('https://files.bpcontent.cloud/**',bpstub)
+    pg.click('#aipanel [data-bot="botpress"]');ok(pg.is_visible('#aibpcode') and pg.is_disabled('#aisend'),'Botpress: chưa có mã → hiện ô dán mã')
+    pg.fill('#aibpcode','<script src="https://evil.example/x.js"></script>');pg.click('[data-ai="bpsave"]');ok('không đúng' in pg.inner_text('#ainote'),'từ chối mã nhúng sai')
+    pg.fill('#aibpcode','<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>\n<script src="https://files.bpcontent.cloud/2026/12/13/09/20261213-ABC.js" defer></script>');pg.click('[data-ai="bpsave"]')
+    ok(not pg.is_disabled('#aisend') and pg.inner_text('#aisend')=='Gửi tới Botpress','lưu mã nhúng hợp lệ')
+    pg.fill('#aiq','Hàm số bậc nhất là gì?');pg.click('#aisend');pg.wait_for_timeout(1200)
+    ok(pg.evaluate('window.__bpo')==1 and 'Hàm số bậc nhất' in (pg.evaluate('window.__bpm') or ''),'mở Botpress và gửi câu hỏi')
+    pg.evaluate("localStorage.setItem('tlht-ai-bot','claude')")
     # chế độ hỏi trực tiếp
     p2=b.new_page(viewport={'width':390,'height':844});p2.add_init_script(MOCK);p2.route('https://**',lambda r:r.abort());e2=[];p2.on('pageerror',lambda e:e2.append(str(e)))
     p2.goto(U+'#nh-kh-17');p2.wait_for_timeout(1500);p2.click('#aibtn');p2.wait_for_timeout(300)
