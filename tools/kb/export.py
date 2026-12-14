@@ -16,7 +16,7 @@ try:
 finally: srv.kill()
 # gộp theo môn → ít tệp để tải lên; bỏ các trang công cụ (Thi thử, Thống kê, Đồng bộ, Thư viện, …) và Ngân hàng (trùng với tab Bài tập)
 MAP=[('toan',['bai-hoc','bai','bai-tap','de','de-thi','rg']),('ngu-van',['ngu-van','ngu']),('khtn',['hoa-hoc','hoa','khtn-hoa','khtn-ly','khtn-sinh']),
-     ('su-dia-gdcd-gddp-hdtn',['lich','gdcd','gdcd-bai-tap','gddp','gddp-bai-tap','hdtn','hdtn-bai-tap']),('tieng-anh',['tieng-anh','tieng']),('tin-cpp',['cpp','tin','tin-bai-tap'])]
+     ('su-dia-gdcd-gddp-hdtn',['lich','gdcd','gdcd-bai-tap','gddp','gddp-bai-tap','hdtn','hdtn-bai-tap']),('tieng-anh',['tieng-anh','tieng']),('tin-cpp',['cpp','tin','tin-bai-tap']),('bai-hoc-moi',['bai-nhap'])]
 WHERE={k:g for g,ks in MAP for k in ks}
 groups={}
 for d in data:

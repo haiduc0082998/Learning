@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  // khách: chặn mở lời giải / làm trắc nghiệm / thi thử / ôn câu sai
  document.addEventListener('click',e=>{if(role()!=='guest')return;const t=e.target;
   const sm=t.closest('details.l2lock>summary');if(sm){e.preventDefault();needLogin();return}
-  if(t.closest('.nhopt,.olopt,[data-thi],[data-onstart],[data-nhself]')){e.preventDefault();e.stopPropagation();needLogin('🔒 Đăng nhập để làm bài và xem đáp án');return}},true);
+  if(t.closest('.nhopt,.olopt,.bnopt,[data-thi],[data-onstart],[data-nhself]')){e.preventDefault();e.stopPropagation();needLogin('🔒 Đăng nhập để làm bài và xem đáp án');return}},true);
  if(!ON){ready=true;failed=true;draw();return}
  load().then(F=>{app=F.initializeApp({apiKey:CFG.apiKey,authDomain:CFG.authDomain,projectId:CFG.projectId,storageBucket:CFG.storageBucket,messagingSenderId:CFG.messagingSenderId,appId:CFG.appId});
   auth=F.getAuth(app);db=F.getFirestore(app);

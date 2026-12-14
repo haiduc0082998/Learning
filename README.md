@@ -93,3 +93,18 @@ npm test               # Vitest + fake-indexeddb (tests/unit)
 pip install playwright && playwright install chromium
 npm run test:e2e       # kiểm thử trình duyệt toàn trang (tests/e2e)
 ```
+
+## Nhập bài từ JSON
+
+```
+python3 tools/nhap_bai.py bai.json [bai2.json …] [--mon "Toán"] [--thu] [--dap-an-tu-1] [--ghi-de]
+python3 tools/nhap_bai.py --lam-lai        # dựng lại bai-nhap-data.js từ data/bai-nhap/*.json
+python3 tools/nhap_bai.py --xoa bn-<id>    # bỏ một bài
+```
+
+- Tự nhận: mảng bài, `{"lessons"|"bai": […]}`, một bài đơn, hoặc chỉ danh sách câu hỏi. Tên trường tiếng Anh hoặc tiếng Việt (có/không dấu):
+  tiêu đề `title|tieu_de|ten`, môn `subject|mon`, lớp `lop|grade`, nguồn `nguon|source`, tóm tắt `tom_tat|summary`, nội dung `content|noi_dung` (Markdown),
+  mục `sections|muc` (`tieu_de` + `noi_dung`), câu hỏi `questions|cau_hoi|bai_tap`.
+- Câu hỏi: `de|question|cau`, phương án `options|lua_chon` (mảng) hoặc khóa `A`,`B`,`C`,`D`; đáp án `answer|dap_an` = số (mặc định 0 = A; `--dap-an-tu-1` nếu 1 = A), chữ cái (`"B"`) hoặc nguyên văn phương án; lời giải `sol|loi_giai|giai_thich`; `diem`, `dang`. Không có phương án = tự luận.
+- Kiểm tra trước khi ghi; có lỗi thì không ghi gì. Id trùng với nguồn khác bị từ chối (trừ `--ghi-de`). Nội dung được escape – không chạy HTML/JS; ảnh/link chỉ nhận `https://` (ảnh thêm `data:image/…`).
+- Mẫu: `tools/nhap_bai_mau.json`. Kết quả hiện ở Khóa học › **Bài học mới** (`#bai-nhap`, mỗi bài `#bn-…`); câu hỏi vào ngân hàng tra cứu, làm bài ghi tiến độ/Ôn câu sai.

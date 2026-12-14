@@ -1,0 +1,20 @@
+{
+  "mon": "KHTN",
+  "bai": [
+    {
+      "id": "khtn9-dien-tro",
+      "tieu_de": "Điện trở – Định luật Ohm",
+      "lop": "9",
+      "nguon": "Ghi chép trên lớp 14/12",
+      "tom_tat": "- I = U/R\n- Điện trở dây dẫn: R = ρ·l/S\n- Mắc nối tiếp: R = R1 + R2",
+      "noi_dung": "## Định luật Ohm\nCường độ dòng điện **tỉ lệ thuận** với hiệu điện thế và **tỉ lệ nghịch** với điện trở.\n\n| Đại lượng | Kí hiệu | Đơn vị |\n|---|---|---|\n| Hiệu điện thế | U | V |\n| Cường độ | I | A |\n| Điện trở | R | Ω |",
+      "muc": [
+        { "tieu_de": "Ví dụ", "noi_dung": "U = 12 V, R = 6 Ω ⇒ I = 12/6 = 2 A." }
+      ],
+      "cau_hoi": [
+        { "de": "Đơn vị của điện trở là", "lua_chon": ["Vôn (V)", "Ampe (A)", "Ôm (Ω)", "Oát (W)"], "dap_an": "C", "giai_thich": "Điện trở đo bằng ôm (Ω)." },
+        { "de": "Cho U = 9 V, R = 3 Ω. Tính I.", "dap_an": "I = U/R = 9/3 = 3 A", "diem": 1 }
+      ]
+    }
+  ]
+}
