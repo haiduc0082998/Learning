@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const poem=t=>`<blockquote class="nvquote" style="margin:8px 0;padding:8px 14px;border-left:4px solid var(--acc);background:var(--soft);border-radius:0 10px 10px 0;line-height:1.7">${t.split('\n').map(esc).join('<br>')}</blockquote>`;
  main.insertAdjacentHTML('beforeend',`<div class="view s detail" id="nv-ck1" data-tab="ngu-van" data-cat="Ngữ văn · Ôn tập cuối kì I"><a class="back" href="#ngu-van">← Ngữ văn</a>
  <div class="dh"><div class="eyebrow">Ngữ văn 9 · Ôn tập cuối kì I</div><h1>Ôn tập cuối kì I</h1><p class="note">Theo dàn ý thầy cô ghi trên bảng. Phần giảng giải và bài tập do Claude soạn; ví dụ lấy từ tác phẩm cổ (Truyện Kiều, Chinh phụ ngâm, thơ Bà Huyện Thanh Quan, ca dao).</p></div>
- <nav class="nvnav"><a href="#nv-ck1-dy"><b>1</b>Dàn ý</a><a href="#nv-ck1-vh"><b>2</b>Văn bản văn học</a><a href="#nv-ck1-nl"><b>3</b>Văn bản nghị luận</a><a href="#nv-ck1-tv"><b>4</b>Tiếng Việt</a><a href="#nv-ck1-de"><b>5</b>Cấu trúc đề, dàn ý</a><a href="#nv-ck1-ds"><b>6</b>Bài tập</a></nav>
+ <nav class="nvnav"><a href="#nv-ck1-dy"><b>1</b>Dàn ý</a><a href="#nv-ck1-bt"><b>✓</b>Kiểm tra bỏ túi</a><a href="#nv-ck1-vh"><b>2</b>Văn bản văn học</a><a href="#nv-ck1-nl"><b>3</b>Văn bản nghị luận</a><a href="#nv-ck1-tv"><b>4</b>Tiếng Việt</a><a href="#nv-ck1-de"><b>5</b>Cấu trúc đề, dàn ý</a><a href="#nv-ck1-ds"><b>6</b>Bài tập</a></nav>
  <section class="cppsec" id="nv-ck1-dy"><h2>Dàn ý trên bảng</h2>
  ${ul(['<b>I. Đọc – hiểu</b>','<b>1. Văn bản văn học:</b> truyện truyền kì; thơ song thất lục bát; truyện thơ Nôm (cốt truyện <i>gặp gỡ – lưu lạc – đoàn tụ</i>; thể thơ lục bát).','<b>2. Văn bản nghị luận:</b> nghị luận văn học; nghị luận xã hội (luận đề, luận điểm, lí lẽ, bằng chứng; một vấn đề cần giải quyết).','<b>II. Viết:</b> nghị luận văn học phân tích đoạn trích (ví dụ “Chị em Thúy Kiều”) – xem dàn ý ở mục 5.','<b>Tiếng Việt:</b> điệp thanh, điệp vần; chơi chữ (ví dụ câu đối “Da trắng vỗ bì bạch / Rừng sâu mưa lâm thâm”); lời dẫn trực tiếp → gián tiếp (ví dụ “Chị lấy cho em cái nón” → thêm “rằng”, đổi ngôi “chị ấy”).'])}
  <details class="qz"><summary>Ảnh bảng (6 ảnh)</summary><div class="dc">${['bang1','bang2','bang3','bang4','bang5','bang6'].map(x=>I[x]?`<img class="nhimg" style="max-width:100%" src="${I[x]}" alt="Ảnh bảng ôn tập Ngữ văn 9" loading="lazy">`:'').join('')}</div></details></section>
@@ -88,6 +88,20 @@ document.addEventListener('DOMContentLoaded',()=>{
  <h3>Dàn ý nghị luận xã hội về một vấn đề cần giải quyết</h3>
  ${ul(['<b>Mở bài</b>: giới thiệu vấn đề cần giải quyết và nêu ý kiến của mình.','<b>Thân bài</b>: giải thích vấn đề; thực trạng, biểu hiện; nguyên nhân; hậu quả/tác động; đề xuất giải pháp khả thi (mỗi luận điểm có lí lẽ và bằng chứng); phản bác ý kiến trái chiều.','<b>Kết bài</b>: khẳng định lại ý kiến, kêu gọi hành động, liên hệ bản thân.'])}
  </section>
+ <section class="cppsec s" id="nv-ck1-bt" data-cat="Ngữ văn · Danh mục kiểm tra bỏ túi"><h2>Danh mục kiểm tra “bỏ túi” trước khi nộp bài</h2>
+  <p class="note">Tóm tắt theo tài liệu “Danh mục kiểm tra ‘bỏ túi’ cho học sinh lớp 9 kì 1” (Google Docs, có bài mẫu). Đọc bản đầy đủ: <a href="https://docs.google.com/document/d/1l82tAv0p5ySRak0ffwczh9rMl5ldtf-W/mobilebasic" target="_blank" rel="noopener">mở tài liệu ↗</a>. Phần dưới do Claude viết lại ngắn gọn, không chép nguyên văn.</p>
+  <ol class="nvck">
+   <li><b>Tách đề thành việc phải làm:</b> gạch chân lệnh (nêu, phân tích, so sánh…), đối tượng, phạm vi và yêu cầu số ý/độ dài.</li>
+   <li><b>Nhận dạng câu hỏi:</b> ngôi kể, truyện truyền kì, thể song thất lục bát, truyện thơ Nôm, văn bản nghị luận, vần – nhịp… mỗi dạng cần kiến thức riêng.</li>
+   <li><b>Giải mã từ ngữ, tiếng Việt:</b> nghĩa từ, điển tích – điển cố, điệp ngữ, chơi chữ, lời dẫn trực tiếp – gián tiếp.</li>
+   <li><b>Đi từ chi tiết đến ý nghĩa:</b> cảm xúc nhân vật → chủ đề → cách hiểu câu/cụm từ.</li>
+   <li><b>Tác dụng biện pháp tu từ – 3 bước:</b> gọi tên biện pháp → chỉ ra từ ngữ → nêu tác dụng (nội dung + nghệ thuật).</li>
+   <li><b>Văn bản nghị luận – 4 phần:</b> luận đề, luận điểm, lí lẽ, bằng chứng.</li>
+   <li><b>Câu hỏi ý kiến / bài học / liên hệ:</b> nêu rõ quan điểm kèm lí do; bài học hoặc liên hệ phải cụ thể, gắn với bản thân.</li>
+   <li><b>Nghị luận xã hội có giải pháp:</b> giải pháp phải rõ ai làm, làm thế nào, điều kiện, kết quả; bố cục Giải thích – Bàn luận – Quan điểm – Chốt.</li>
+   <li><b>Nghị luận văn học:</b> khoanh phạm vi đoạn/khía cạnh, lập bảng dẫn chứng – phân tích, viết đoạn thân bài có câu chủ đề.</li>
+   <li><b>5 phút cuối:</b> kiểm tra đủ ý, đã nêu tác dụng cụ thể, có giải pháp/phân tích, đúng độ dài và hình thức; chia thời gian làm bài hợp lí.</li>
+  </ol></section>
  <section class="cppsec" id="nv-ck1-ds"><h2>5. Bài tập</h2></section></div>`);
  const h=location.hash.slice(1);if(h.startsWith('nv-ck1')&&typeof window.route==='function')window.route();
 });
