@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const poem=t=>`<blockquote class="nvquote" style="margin:8px 0;padding:8px 14px;border-left:4px solid var(--acc);background:var(--soft);border-radius:0 10px 10px 0;line-height:1.7">${t.split('\n').map(esc).join('<br>')}</blockquote>`;
  main.insertAdjacentHTML('beforeend',`<div class="view s detail" id="nv-ck1" data-tab="ngu-van" data-cat="Ngữ văn · Ôn tập cuối kì I"><a class="back" href="#ngu-van">← Ngữ văn</a>
  <div class="dh"><div class="eyebrow">Ngữ văn 9 · Ôn tập cuối kì I</div><h1>Ôn tập cuối kì I</h1><p class="note">Theo dàn ý thầy cô ghi trên bảng. Phần giảng giải và bài tập do Claude soạn; ví dụ lấy từ tác phẩm cổ (Truyện Kiều, Chinh phụ ngâm, thơ Bà Huyện Thanh Quan, ca dao).</p></div>
- <nav class="nvnav"><a href="#nv-ck1-dy"><b>1</b>Dàn ý</a><a href="#nv-ck1-bt"><b>✓</b>Kiểm tra bỏ túi</a><a href="#nv-ck1-vh"><b>2</b>Văn bản văn học</a><a href="#nv-ck1-nl"><b>3</b>Văn bản nghị luận</a><a href="#nv-ck1-tv"><b>4</b>Tiếng Việt</a><a href="#nv-ck1-de"><b>5</b>Cấu trúc đề, dàn ý</a><a href="#nv-ck1-ds"><b>6</b>Bài tập</a></nav>
+ <nav class="nvnav"><a href="#nv-ck1-dy"><b>1</b>Dàn ý</a><a href="#nv-ck1-bt"><b>✓</b>Kiểm tra bỏ túi</a><a href="#nv-ck1-kt"><b>✎</b>Khung bài truyện</a><a href="#nv-ck1-vh"><b>2</b>Văn bản văn học</a><a href="#nv-ck1-nl"><b>3</b>Văn bản nghị luận</a><a href="#nv-ck1-tv"><b>4</b>Tiếng Việt</a><a href="#nv-ck1-de"><b>5</b>Cấu trúc đề, dàn ý</a><a href="#nv-ck1-ds"><b>6</b>Bài tập</a></nav>
  <section class="cppsec" id="nv-ck1-dy"><h2>Dàn ý trên bảng</h2>
  ${ul(['<b>I. Đọc – hiểu</b>','<b>1. Văn bản văn học:</b> truyện truyền kì; thơ song thất lục bát; truyện thơ Nôm (cốt truyện <i>gặp gỡ – lưu lạc – đoàn tụ</i>; thể thơ lục bát).','<b>2. Văn bản nghị luận:</b> nghị luận văn học; nghị luận xã hội (luận đề, luận điểm, lí lẽ, bằng chứng; một vấn đề cần giải quyết).','<b>II. Viết:</b> nghị luận văn học phân tích đoạn trích (ví dụ “Chị em Thúy Kiều”) – xem dàn ý ở mục 5.','<b>Tiếng Việt:</b> điệp thanh, điệp vần; chơi chữ (ví dụ câu đối “Da trắng vỗ bì bạch / Rừng sâu mưa lâm thâm”); lời dẫn trực tiếp → gián tiếp (ví dụ “Chị lấy cho em cái nón” → thêm “rằng”, đổi ngôi “chị ấy”).'])}
  <details class="qz"><summary>Ảnh bảng (6 ảnh)</summary><div class="dc">${['bang1','bang2','bang3','bang4','bang5','bang6'].map(x=>I[x]?`<img class="nhimg" style="max-width:100%" src="${I[x]}" alt="Ảnh bảng ôn tập Ngữ văn 9" loading="lazy">`:'').join('')}</div></details></section>
@@ -102,6 +102,22 @@ document.addEventListener('DOMContentLoaded',()=>{
    <li><b>Nghị luận văn học:</b> khoanh phạm vi đoạn/khía cạnh, lập bảng dẫn chứng – phân tích, viết đoạn thân bài có câu chủ đề.</li>
    <li><b>5 phút cuối:</b> kiểm tra đủ ý, đã nêu tác dụng cụ thể, có giải pháp/phân tích, đúng độ dài và hình thức; chia thời gian làm bài hợp lí.</li>
   </ol></section>
+ <section class="cppsec s" id="nv-ck1-kt" data-cat="Ngữ văn · Khung bài phân tích truyện"><h2>Khung bài văn phân tích tác phẩm truyện</h2>
+  <p class="note">Theo tờ hướng dẫn thầy cô phát (ảnh gốc ở cuối mục). Phần chữ dưới đây là bản tóm tắt viết lại.</p>
+  <h3>1. Hiểu đúng yêu cầu: làm rõ hai giá trị</h3>
+  <div class="bntbl"><table><tr><th>Giá trị nội dung</th><th>Giá trị nghệ thuật</th></tr><tr><td>Hiện thực đời sống được phản ánh · hình tượng con người (hoàn cảnh, số phận, phẩm chất) · tư tưởng, tình cảm của nhà văn · chủ đề, thông điệp, giá trị nhân văn</td><td>Cốt truyện, tình huống · cách xây dựng nhân vật · ngôi kể, điểm nhìn · không gian, thời gian · chi tiết tiêu biểu · ngôn ngữ, giọng điệu</td></tr></table></div>
+  <h3>2. Dàn ý</h3>
+  <ul><li><b>Mở bài:</b> giới thiệu tác giả, tác phẩm (nhan đề, thể loại) và nhận xét khái quát về nội dung – nghệ thuật.</li>
+  <li><b>Thân bài – luận điểm 1 (nội dung, chủ đề):</b> hiện thực được phản ánh → hình tượng nhân vật (hoàn cảnh, hành động, lời nói, tâm trạng, phẩm chất) → tư tưởng, tình cảm của nhà văn.</li>
+  <li><b>Thân bài – luận điểm 2 (nghệ thuật và hiệu quả):</b> cốt truyện, tình huống, cách xây dựng nhân vật; ngôi kể, điểm nhìn, không gian – thời gian, chi tiết tiêu biểu; ngôn ngữ, giọng điệu. Mỗi nét nghệ thuật phải nói được <i>tác dụng</i> với chủ đề.</li>
+  <li><b>Kết bài:</b> khẳng định giá trị nội dung và thành công nghệ thuật, nêu cảm nhận, suy ngẫm của bản thân.</li></ul>
+  <h3>3. Cách viết thân bài thành 4 đoạn (cho bạn còn lúng túng)</h3>
+  <ol><li><b>Đoạn hiện thực đời sống:</b> nêu vấn đề tác phẩm phản ánh → câu chuyện xoay quanh sự việc, nhân vật nào → qua hoàn cảnh ấy người đọc thấy hiện thực gì → nhà văn đặt ra vấn đề gì.</li>
+  <li><b>Đoạn hình tượng con người:</b> giới thiệu nhân vật trong hoàn cảnh cụ thể → phẩm chất thứ nhất + dẫn chứng → phẩm chất thứ hai + dẫn chứng → nhận xét chung về nhân vật.</li>
+  <li><b>Đoạn tư tưởng, tình cảm của nhà văn:</b> thái độ (đồng cảm, trân trọng, ngợi ca hay phê phán) → thông điệp gửi gắm → bài học em rút ra.</li>
+  <li><b>Đoạn nghệ thuật:</b> cốt truyện/tình huống → cách xây dựng nhân vật (hành động, lời nói, tâm lí) → ngôi kể, ngôn ngữ, chi tiết tiêu biểu → các yếu tố ấy làm nổi bật chủ đề ra sao.</li></ol>
+  <p class="note">Mẹo: điền đúng [tên tác giả], [tên truyện], [dẫn chứng] vào khung là đủ ý, nhưng nên thay bằng lời của mình để bài không giống bài mẫu.</p>
+  <details class="qz"><summary>📷 Ảnh tờ hướng dẫn gốc</summary><div class="dc">${I['khung-truyen']?`<img class="nhimg" style="max-width:100%" src="${I['khung-truyen']}" alt="Khung bài văn phân tích tác phẩm truyện" loading="lazy">`:''}</div></details></section>
  <section class="cppsec" id="nv-ck1-ds"><h2>5. Bài tập</h2></section></div>`);
  const h=location.hash.slice(1);if(h.startsWith('nv-ck1')&&typeof window.route==='function')window.route();
 });

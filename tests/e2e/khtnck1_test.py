@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.click('#nh-kh-17 .nhopt[data-i="3"]');ok('Đúng rồi' in pg.inner_text('#nh-kh-17 .nhres'),'Cu không tác dụng HCl')
     pg.goto(U+'#nh-kh-tl2');pg.wait_for_timeout(300);pg.click('#nh-kh-tl2 summary');ok('không thay đổi' in pg.inner_text('#nh-kh-tl2'),'Câu 11 nam châm')
     pg.goto(U+'#nh-kh-tl7');pg.wait_for_timeout(300);pg.click('#nh-kh-tl7 summary');ok('2,479' in pg.inner_text('#nh-kh-tl7') and '12,7' in pg.inner_text('#nh-kh-tl7'),'bài Fe + HCl')
-    pg.goto(U+'#ngan-hang');pg.wait_for_timeout(400);pg.click('#ngan-hang [data-nm="KHTN"]');ok(pg.locator('#ngan-hang .nhrow').count()==31,'ngân hàng có môn KHTN')
+    pg.goto(U+'#ngan-hang');pg.wait_for_timeout(400);pg.click('#ngan-hang [data-nm="KHTN"]');ok(pg.locator('#ngan-hang .nhrow').count()==31+pg.evaluate("(window.L2_BAINHAP||[]).filter(b=>b.mon==='KHTN').reduce((a,b)=>a+b.q.length,0)"),'ngân hàng có môn KHTN')
     pg.set_viewport_size({'width':390,'height':844});pg.goto(U+'#khtn-ck1');pg.reload();pg.wait_for_timeout(700);w=pg.evaluate('document.documentElement.scrollWidth');ok(w==390,f'điện thoại {w}')
     pg.goto(U+'#khtn-ck1-c3');pg.wait_for_timeout(400);pg.screenshot(path=os.path.join(OUT,'khtnck1-phone.png'),full_page=False)
     ok(not errs,f'errors {errs}')

@@ -9,14 +9,14 @@ const IT=(window.NH_ITEMS||[]).filter(x=>x&&x.id);window.NH_N=IT.length;
 document.addEventListener('DOMContentLoaded',()=>{
  const view=document.getElementById('ngan-hang'),main=document.querySelector('main');if(!view||!main)return;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const fr=s=>{let t=esc(s);for(let k=0;k<3;k++)t=t.replace(/\[([^\[\]|]+)\|([^\[\]]+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>');return t};
+ const fr=s=>{let t=esc(s);t=t.replace(/!\[([^\]]*)\]\((data:image\/(?:png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+|https:\/\/[^)\s"'<>]+)\)/g,'<img class="bnimg" style="max-width:100%;vertical-align:middle" loading="lazy" src="$2" alt="$1">');for(let k=0;k<3;k++)t=t.replace(/\[([^\[\]|]+)\|([^\[\]]+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>');return t};
  const lines=s=>String(s||'').split('\n').map(l=>`<p>${fr(l)}</p>`).join('');
  const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
  let A=load('tlht-nvans'),TN=load('tlht-nh-tn');
  const saveTN=()=>{try{localStorage.setItem('tlht-nh-tn',JSON.stringify(TN))}catch(e){}};
  const L='ABCD';
  const state=it=>it.kieu==='tn'?(TN[it.id]==null?'':TN[it.id]===it.ans?'ok':'sai'):(String(A[it.id]||'').trim()?'ok':'');
- const short=s=>{const t=String(s).split('\n')[0];return t.length>150?t.slice(0,147)+'…':t};
+ const short=s=>{const t=String(s).replace(/!\[[^\]]*\]\([^)]*\)/g,'🖼').split('\n')[0];return t.length>150?t.slice(0,147)+'…':t};
  document.head.insertAdjacentHTML('beforeend',`<style>
  /*nhcss*/.nhwrap .nhcard[hidden]{display:none}.nhwrap .nhf[hidden]{display:none}.nhwrap .nhf{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;align-items:center}.nhwrap .nhf b{font-size:13px;opacity:.75;margin-right:4px}
  .nhwrap .nhf button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}.nhwrap .nhf button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b1b1b;font-weight:700}
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  view.innerHTML=`<div class="vh"><h1>Ngân hàng bài tập</h1><p>Kho lưu trữ để tra cứu: tìm theo nội dung, lọc theo môn, dạng, đề; bấm vào câu để xem ngay đề, đáp án và lời giải. Muốn luyện tập thì bấm “Làm bài →”${BT.length?' (câu nằm trong tab Bài tập của từng khóa: <a href="#bai-tap">Toán</a>, <a href="#tin-bai-tap">Tin học</a>, <a href="#hdtn-bai-tap">HĐTN</a>)':''}.</p></div>
  <div class="nhf"><input type="search" class="nhq" placeholder="Tìm trong đề, đáp án, lời giải… (gõ không dấu cũng được)" aria-label="Tìm câu hỏi"></div>
  <div class="nhf" data-g="m"></div><div class="nhf" data-g="d"></div>
- <div class="nhf"><b>Đề / nguồn</b><select aria-label="Lọc theo đề"></select></div>
+ <div class="nhf"><b>Đề / nguồn</b><select aria-label="Lọc theo đề" style="max-width:100%;min-width:0;text-overflow:ellipsis"></select></div>
  <div class="nhsum"></div><div class="nhbody"></div>`;
  const gm=view.querySelector('[data-g=m]'),gd=view.querySelector('[data-g=d]'),sel=view.querySelector('select'),sum=view.querySelector('.nhsum'),body=view.querySelector('.nhbody'),q=view.querySelector('.nhq');
  const cnt=f=>IT.filter(f).length;

@@ -1,0 +1,378 @@
+{
+ "from": "khtn.json",
+ "lessons": [
+  {
+   "id": "bn-khtn9-hk1-de-tk",
+   "mon": "KHTN",
+   "t": "KHTN 9 – Nội dung ôn tập HK1: đề tham khảo (Bài 2 → Bài 19)",
+   "lop": "9",
+   "nguon": "NỘI DUNG ÔN TẬP HỌC KỲ 1 môn KHTN9 (đề tham khảo của trường); đáp án do Sổ ôn tập giải",
+   "tom": "- P = A/t; điện năng A = P·t (1 kWh = 3 600 000 J)\n- Dòng cảm ứng xoay chiều: số đường sức từ qua cuộn dây luân phiên tăng – giảm\n- Ở VN: 50 Hz, đổi chiều 100 lần/giây\n- Kính lúp: G = 25/f (cm); h′/h = d′/d\n- Kim loại mạnh đẩy kim loại yếu khỏi muối: Zn + CuSO₄ → ZnSO₄ + Cu\n- V khí (đkc) = n × 24,79 L",
+   "c": "Đề gồm 3 phần: trắc nghiệm nhiều lựa chọn (16 câu), đúng/sai (3 câu × 4 ý), tự luận (3 câu). Chữ B/H trước số câu trong đề gốc là mức độ (Biết/Hiểu).",
+   "sec": [],
+   "q": [
+    {
+     "de": "Câu 1: Công suất là",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "công thực hiện được trong một tháng.",
+      "công thực hiện được trong một ngày.",
+      "công thực hiện được trong một giờ.",
+      "công thực hiện được trong một đơn vị thời gian."
+     ],
+     "ans": 3,
+     "id": "nh-khtn9-hk1-de-tk-1"
+    },
+    {
+     "de": "Câu 2: Hai bạn Nam và Hùng kéo nước từ giếng lên. Nam kéo gàu nước nặng gấp đôi, thời gian kéo gàu nước lên của Hùng chỉ bằng một nửa thời gian của Nam. So sánh công suất trung bình của Nam và Hùng thì",
+     "sol": "Nam: công gấp đôi nhưng thời gian cũng gấp đôi ⇒ P = A/t như nhau.",
+     "kieu": "tn",
+     "opts": [
+      "công suất của Nam lớn hơn vì gàu nước của Nam nặng gấp đôi.",
+      "công suất của Hùng lớn hơn vì thời gian kéo của Hùng chỉ bằng một nửa thời gian kéo của Nam.",
+      "công suất của Nam và Hùng là như nhau.",
+      "không đủ căn cứ để so sánh."
+     ],
+     "ans": 2,
+     "id": "nh-khtn9-hk1-de-tk-2"
+    },
+    {
+     "de": "Câu 3: Phát biểu nào sau đây là đúng khi nói về thấu kính hội tụ?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Trục chính của thấu kính là đường thẳng bất kì.",
+      "Quang tâm của thấu kính cách đều hai tiêu điểm.",
+      "Tiêu điểm của thấu kính phụ thuộc vào diện tích của thấu kính.",
+      "Khoảng cách giữa hai tiêu điểm gọi là tiêu cự của thấu kính."
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-hk1-de-tk-3"
+    },
+    {
+     "de": "Câu 4: Điện năng là",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "năng lượng điện trở.",
+      "năng lượng điện thế.",
+      "năng lượng dòng điện.",
+      "năng lượng hiệu điện thế."
+     ],
+     "ans": 2,
+     "id": "nh-khtn9-hk1-de-tk-4"
+    },
+    {
+     "de": "Câu 5: Một bóng đèn có ghi 220 V – 40 W được mắc vào nguồn điện có hiệu điện thế 220 V. Nhận xét nào sau đây đúng?",
+     "sol": "40 W nghĩa là mỗi giây tiêu thụ 40 J khi dùng đúng 220 V.",
+     "kieu": "tn",
+     "opts": [
+      "Trong mỗi giây, bóng đèn tiêu thụ năng lượng điện là 40 J.",
+      "Trong mỗi giây, bóng đèn tiêu thụ năng lượng điện là 220 J.",
+      "Bóng đèn tiêu thụ điện năng 40 kWh trong một giờ.",
+      "Công suất của bóng đèn giảm khi hoạt động đúng hiệu điện thế định mức"
+     ],
+     "ans": 0,
+     "id": "nh-khtn9-hk1-de-tk-5"
+    },
+    {
+     "de": "Câu 6: Cần bao nhiêu năng lượng điện để thắp sáng một bóng đèn 10 w liên tục trong 8 giờ?",
+     "sol": "A = P·t = 10 W × 8 × 3600 s = 288 000 J (đáp án C, đề in nhầm “0001” thành “000 J”).",
+     "kieu": "tn",
+     "opts": [
+      "80J.",
+      "288J.",
+      "288 000 J.",
+      "1,2J."
+     ],
+     "ans": 2,
+     "id": "nh-khtn9-hk1-de-tk-6"
+    },
+    {
+     "de": "Câu 7: Khi đưa một cực của nam châm lại gần hay ra xa đầu cuộn dây thì số đường sức từ xuyên qua tiết diện S của cuộn dây dẫn",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "không đổi.",
+      "luôn tăng.",
+      "tăng hoặc giảm (biến thiến).",
+      "luôn giảm."
+     ],
+     "ans": 2,
+     "id": "nh-khtn9-hk1-de-tk-7"
+    },
+    {
+     "de": "Câu 8: Trong cuộn dây dẫn kín xuất hiện dòng điện cảm ứng xoay chiều khi số đường sức từ xuyên qua tiết diện S của cuộn dây",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "luôn luôn tăng.",
+      "luôn luôn giảm.",
+      "luân phiên tăng, giảm.",
+      "luôn luôn không đổi."
+     ],
+     "ans": 2,
+     "id": "nh-khtn9-hk1-de-tk-8"
+    },
+    {
+     "de": "Câu 9: Phát biểu nào sau đây là đúng về tác dụng nhiệt của dòng điện xoay chiều?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Dòng điện xoay chiều chạy qua vật dẫn làm vật dẫn nóng lên.",
+      "Dòng điện xoay chiều không chạy qua được điện trở.",
+      "Dòng điện xoay chiều không có tác dụng nhiệt khi chạy qua động cơ điện.",
+      "Tác dụng nhiệt của dòng điện xoay chiều làm đèn LED phát sáng."
+     ],
+     "ans": 0,
+     "id": "nh-khtn9-hk1-de-tk-9"
+    },
+    {
+     "de": "Câu 10: Trong các thiết bị điện sau, thiết bị nào hoạt động dựa trên tác dụng nhiệt của dòng điện xoay chiều?",
+     "sol": "Ấm siêu tốc dùng dây đốt nóng (tác dụng nhiệt); bếp từ dựa trên cảm ứng điện từ.",
+     "kieu": "tn",
+     "opts": [
+      "Ấm đun nước siêu tốc.",
+      "Bếp từ.",
+      "Máy phát điện xoay chiều.",
+      "Quạt điện."
+     ],
+     "ans": 0,
+     "id": "nh-khtn9-hk1-de-tk-10"
+    },
+    {
+     "de": "Câu 11: Cách làm nào dưới đây có thể tạo ra dòng điện cảm ứng trong một cuộn dây dẫn kín?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Mắc xen vào cuộn dây dẫn một chiếc pin.",
+      "Dùng một nam châm đặt gần đầu cuộn dây.",
+      "Cho một cực của nam châm chạm vào cuộn dây dẫn.",
+      "Đưa một cực của thanh nam châm từ ngoài vào trong cuộn dây."
+     ],
+     "ans": 3,
+     "id": "nh-khtn9-hk1-de-tk-11"
+    },
+    {
+     "de": "Câu 12: Trường hợp nào dưới đây trong cuộn dây không xuất hiện dòng điện cảm ứng xoay chiều?",
+     "sol": "Nam châm quay quanh trục trùng trục ống dây thì số đường sức từ qua cuộn dây không đổi.",
+     "kieu": "tn",
+     "opts": [
+      "Cho nam châm quay trước một cuộn dây dẫn kín, các đường sức từ bị cuộn dây cắt ngang.",
+      "Cho cuộn dây dẫn kín quay trong từ trường của nam châm và cắt các đường sức từ của từ trường.",
+      "Liên tục cho một cực của nam châm lại gần rồi ra xa một đầu cuộn dây dẫn kín.",
+      "Đặt trục Bắc Nam của thanh nam châm trùng với trục của một ống dây rồi cho nam châm quay quanh trục đó."
+     ],
+     "ans": 3,
+     "id": "nh-khtn9-hk1-de-tk-12"
+    },
+    {
+     "de": "Câu 13: Một bếp điện hoạt động nhờ dòng điện xoay chiều. Dây đốt nóng chuyển hóa điện năng chủ yếu thành dạng năng lượng nào?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Cơ năng.",
+      "Nhiệt năng.",
+      "Hóa năng.",
+      "Quang năng."
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-hk1-de-tk-13"
+    },
+    {
+     "de": "Câu 14: Dãy nào sau đây bao gồm hoàn toàn các nguồn năng lượng tái tạo?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Than đá, dầu mỏ, năng lượng mặt trời.",
+      "Khí tự nhiên, thủy điện, năng lượng gió.",
+      "Năng lượng sinh khối, năng lượng địa nhiệt, năng lượng từ sóng biển.",
+      "Năng lượng hạt nhân, than đá, năng lượng mặt trời."
+     ],
+     "ans": 2,
+     "id": "nh-khtn9-hk1-de-tk-14"
+    },
+    {
+     "de": "Câu 15: Vì sao năng lượng mặt trời được xem là nguồn năng lượng tái tạo?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Vì có thể sử dụng mãi mãi mà không cần thiết bị chuyển đổi.",
+      "Vì được bổ sung liên tục từ bức xạ của Mặt Trời.",
+      "Vì có thể tạo ra điện năng vào ban đêm mà không cần tích trữ.",
+      "Vì không phụ thuộc vào điều kiện thời tiết."
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-hk1-de-tk-15"
+    },
+    {
+     "de": "Câu 16: Dung dịch muối ZnSO4 có lẫn một ít tạp chất là CuSO4. Dùng kim loại nào sau đây để làm sạch dung dịch ZnSO4 nêu trên là dễ dàng nhất?",
+     "sol": "Zn + CuSO₄ → ZnSO₄ + Cu: loại CuSO₄ mà không thêm muối lạ.",
+     "kieu": "tn",
+     "opts": [
+      "Fe.",
+      "Zn.",
+      "Cu.",
+      "Mg."
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-hk1-de-tk-16"
+    },
+    {
+     "de": "Câu 17 (Tìm hiểu về kính lúp) – ý 1: Kính lúp là một thấu kính hội tụ có tiêu cự ngắn, có thể quan sát virut.",
+     "sol": "Kính lúp chỉ phóng to vật nhỏ cỡ côn trùng, chữ nhỏ; virut phải dùng kính hiển vi điện tử.",
+     "kieu": "tn",
+     "opts": [
+      "Đúng",
+      "Sai"
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-hk1-de-tk-17"
+    },
+    {
+     "de": "Câu 17 (Tìm hiểu về kính lúp) – ý 2: Một kính lúp có số bội giác 2x. Tiêu cự f của kính lúp này là 12,5 cm.",
+     "sol": "G = 25/f ⇒ f = 25/2 = 12,5 cm.",
+     "kieu": "tn",
+     "opts": [
+      "Đúng",
+      "Sai"
+     ],
+     "ans": 0,
+     "id": "nh-khtn9-hk1-de-tk-18"
+    },
+    {
+     "de": "Câu 17 (Tìm hiểu về kính lúp) – ý 3: Có thể dùng kính lúp để quan sát cấu tạo của nguyên tử.",
+     "sol": "Nguyên tử quá nhỏ.",
+     "kieu": "tn",
+     "opts": [
+      "Đúng",
+      "Sai"
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-hk1-de-tk-19"
+    },
+    {
+     "de": "Câu 17 (Tìm hiểu về kính lúp) – ý 4: Vật AB cao 2 cm đặt vuông góc trục chính, cách kính 10 cm; ảnh A’B’ cách kính 25 cm. Vậy ảnh cao 5 cm.",
+     "sol": "h′/h = d′/d = 25/10 ⇒ h′ = 2·2,5 = 5 cm.",
+     "kieu": "tn",
+     "opts": [
+      "Đúng",
+      "Sai"
+     ],
+     "ans": 0,
+     "id": "nh-khtn9-hk1-de-tk-20"
+    },
+    {
+     "de": "Câu 18 (Cảm ứng điện từ – nguyên tắc tạo dòng điện xoay chiều) – ý 1: Khi số đường sức từ xuyên qua tiết diện của cuộn dây dẫn kín biến thiên sẽ tạo ra dòng điện cảm ứng xoay chiều trong cuộn dây đó.",
+     "sol": "Biến thiên chỉ chắc chắn tạo dòng cảm ứng; phải luân phiên tăng – giảm mới là xoay chiều (xem Câu 8). ⚠ Có tài liệu chấm “Đúng” – hỏi lại thầy cô.",
+     "kieu": "tn",
+     "opts": [
+      "Đúng",
+      "Sai"
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-hk1-de-tk-21"
+    },
+    {
+     "de": "Câu 18 (Cảm ứng điện từ – nguyên tắc tạo dòng điện xoay chiều) – ý 2: Nguồn điện xoay chiều có hai cực dương (+) và âm (−) xác định.",
+     "sol": "Chiều dòng điện đổi liên tục nên không có cực cố định.",
+     "kieu": "tn",
+     "opts": [
+      "Đúng",
+      "Sai"
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-hk1-de-tk-22"
+    },
+    {
+     "de": "Câu 18 (Cảm ứng điện từ – nguyên tắc tạo dòng điện xoay chiều) – ý 3: Dòng điện xoay chiều ở nước ta có tần số 50 Hz và đổi chiều 100 lần trong một giây.",
+     "sol": "Mỗi chu kì đổi chiều 2 lần: 50 × 2 = 100.",
+     "kieu": "tn",
+     "opts": [
+      "Đúng",
+      "Sai"
+     ],
+     "ans": 0,
+     "id": "nh-khtn9-hk1-de-tk-23"
+    },
+    {
+     "de": "Câu 18 (Cảm ứng điện từ – nguyên tắc tạo dòng điện xoay chiều) – ý 4: Để tạo ra dòng điện xoay chiều, bắt buộc phải làm cho nam châm quay, không thể làm cuộn dây quay trong từ trường.",
+     "sol": "Quay cuộn dây trong từ trường cũng được (máy phát có khung dây quay).",
+     "kieu": "tn",
+     "opts": [
+      "Đúng",
+      "Sai"
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-hk1-de-tk-24"
+    },
+    {
+     "de": "Câu 19 (Năng lượng với cuộc sống) – ý 1: Năng lượng hóa thạch được hình thành từ việc phân hủy xác các vật sống qua hàng ngàn năm.",
+     "sol": "Phải qua hàng triệu năm.",
+     "kieu": "tn",
+     "opts": [
+      "Đúng",
+      "Sai"
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-hk1-de-tk-25"
+    },
+    {
+     "de": "Câu 19 (Năng lượng với cuộc sống) – ý 2: Các vòng năng lượng trên Trái Đất là quá trình chuyển hóa năng lượng mặt trời thành các dạng năng lượng khác.",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Đúng",
+      "Sai"
+     ],
+     "ans": 0,
+     "id": "nh-khtn9-hk1-de-tk-26"
+    },
+    {
+     "de": "Câu 19 (Năng lượng với cuộc sống) – ý 3: Đốt nhiên liệu hóa thạch thải ra CO₂, CO, NO₂…; trong đó chỉ có CO₂ gây hiệu ứng nhà kính.",
+     "sol": "CH₄, N₂O… cũng là khí nhà kính; NO₂ còn gây mưa axit.",
+     "kieu": "tn",
+     "opts": [
+      "Đúng",
+      "Sai"
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-hk1-de-tk-27"
+    },
+    {
+     "de": "Câu 19 (Năng lượng với cuộc sống) – ý 4: Quang hợp chuyển hóa năng lượng ánh sáng thành nhiệt năng trong các chất hữu cơ.",
+     "sol": "Chuyển thành hóa năng (năng lượng hóa học) tích trong chất hữu cơ.",
+     "kieu": "tn",
+     "opts": [
+      "Đúng",
+      "Sai"
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-hk1-de-tk-28"
+    },
+    {
+     "de": "Câu 20: Nêu hiện tượng và viết phương trình hóa học khi nhúng thanh Zn vào dung dịch CuSO₄.",
+     "sol": "Hiện tượng: thanh kẽm tan dần, có lớp kim loại màu đỏ (Cu) bám trên thanh kẽm, màu xanh của dung dịch nhạt dần.\nPTHH: Zn + CuSO₄ → ZnSO₄ + Cu",
+     "diem": 1.0,
+     "kieu": "tl",
+     "id": "nh-khtn9-hk1-de-tk-29"
+    },
+    {
+     "de": "Câu 21: Hòa tan hoàn toàn 6,5 g Zn bằng 400 mL dung dịch HCl (vừa đủ).\na) Tính thể tích khí hiđro thoát ra ở điều kiện chuẩn.\nb) Tính nồng độ mol của dung dịch HCl đã dùng.",
+     "sol": "n(Zn) = 6,5 : 65 = 0,1 mol.\nZn + 2HCl → ZnCl₂ + H₂\na) n(H₂) = 0,1 mol ⇒ V = 0,1 × 24,79 = 2,479 L (đkc 25 °C, 1 bar).\nb) n(HCl) = 0,2 mol; V = 0,4 L ⇒ C_M = 0,2 : 0,4 = 0,5 M.",
+     "diem": 1.5,
+     "kieu": "tl",
+     "id": "nh-khtn9-hk1-de-tk-30"
+    },
+    {
+     "de": "Câu 22: Viết các PTHH (ghi điều kiện): a) Fe + Cl₂  b) Fe + H₂SO₄  c) Fe + O₂  d) Fe + AgNO₃  e) Fe + H₂O",
+     "sol": "a) 2Fe + 3Cl₂ →(t°) 2FeCl₃\nb) Fe + H₂SO₄ (loãng) → FeSO₄ + H₂↑   (đặc, nóng: 2Fe + 6H₂SO₄ → Fe₂(SO₄)₃ + 3SO₂↑ + 6H₂O)\nc) 3Fe + 2O₂ →(t°) Fe₃O₄\nd) Fe + 2AgNO₃ → Fe(NO₃)₂ + 2Ag\ne) 3Fe + 4H₂O (hơi) →(t° < 570 °C) Fe₃O₄ + 4H₂   (trên 570 °C: Fe + H₂O → FeO + H₂)",
+     "diem": 2.5,
+     "kieu": "tl",
+     "id": "nh-khtn9-hk1-de-tk-31"
+    }
+   ]
+  }
+ ]
+}

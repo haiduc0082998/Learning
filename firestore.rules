@@ -78,5 +78,38 @@ service cloud.firestore {
         && request.resource.data.status in ['duyet', 'tu-choi'] && str(request.resource.data.note, 500);
       allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
     }
+    // Chấm bài lập trình (#oj). Bài của lớp và đợt giao bài: thành viên đọc, admin ghi.
+    match /ojbai/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin() && id.matches('[a-z0-9-]{2,40}');
+    }
+    match /giaobai/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    // Bài nộp: ai đăng nhập cũng đọc được (bảng điểm); chỉ tạo cho chính mình; không sửa; admin xóa.
+    match /nopbai/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'bai', 'lang', 'diem', 'kq', 'giao', 'at'])
+        && str(request.resource.data.bai, 40) && request.resource.data.lang in ['cpp', 'py', 'js']
+        && request.resource.data.diem is int && request.resource.data.diem >= 0 && request.resource.data.diem <= 100
+        && request.resource.data.kq in ['AC', 'WA', 'TLE', 'RE', 'CE'] && str(request.resource.data.giao, 40)
+        && str(request.resource.data.name, 40) && request.resource.data.at == request.time;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+    // Code của bài nộp: chỉ người nộp và admin đọc.
+    match /nopcode/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'bai', 'lang', 'code', 'at'])
+        && str(request.resource.data.code, 65536) && str(request.resource.data.bai, 40)
+        && request.resource.data.at == request.time;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
   }
 }

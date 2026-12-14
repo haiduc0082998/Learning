@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  @media print{details.l2sumpg{display:none}}</style>`);
  const SKIP=new Set(['tai-khoan','thi-thu','on-sai','thong-ke','dong-bo','ngan-hang','thu-vien','tong-quan','tro-choi']);
  const done=new WeakSet();
- function pageSum(v){if(!v||done.has(v)||SKIP.has(v.id))return;const hs=[...v.querySelectorAll('h2,h3')].filter(h=>!h.closest('details.l2sumpg,.l2sum,nav,header,.nhcard,.olw')&&h.textContent.trim().length>2);
+ function pageSum(v){if(!v||done.has(v)||SKIP.has(v.id)||/^oj(-|$)/.test(v.id))return;const hs=[...v.querySelectorAll('h2,h3')].filter(h=>!h.closest('details.l2sumpg,.l2sum,nav,header,.nhcard,.olw')&&h.textContent.trim().length>2);
   if(hs.length<3)return;done.add(v);const items=[];
   const pick=root=>{for(const e of root.querySelectorAll('p,li,td,dd,.an,div.dc>div')){if(e.closest('summary,button,.nhopts,.nhopt,th,thead,textarea,.btn,details.l2sumpg,.l2sum'))continue;if(e.querySelector('p,li,td'))continue;const c=(e.innerText||e.textContent||'').trim();if(c.length>20&&!/^(Hiện|Ẩn|Bấm|Mở|Xem)\b/.test(c))return c.split('\n').find(x=>x.trim().length>20)||c}return''};
   for(const h of hs.slice(0,30)){let t='';const sm=h.closest('summary');

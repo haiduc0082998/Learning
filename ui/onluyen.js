@@ -16,7 +16,7 @@ window.L2P=P;
 document.addEventListener('DOMContentLoaded',()=>{
  const IT=(window.NH_ITEMS||[]).filter(x=>x&&x.id),BY=new Map(IT.map(x=>[x.id,x]));
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const fr=s=>{let t=esc(s);for(let k=0;k<3;k++)t=t.replace(/\[([^\[\]|]+)\|([^\[\]]+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>');return t};
+ const fr=s=>{let t=esc(s);t=t.replace(/!\[([^\]]*)\]\((data:image\/(?:png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+|https:\/\/[^)\s"'<>]+)\)/g,'<img class="bnimg" style="max-width:100%;vertical-align:middle" loading="lazy" src="$2" alt="$1">');for(let k=0;k<3;k++)t=t.replace(/\[([^\[\]|]+)\|([^\[\]]+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>');return t};
  const lines=s=>String(s||'').split('\n').map(l=>`<p>${fr(l)}</p>`).join('');
  const L='ABCD',n2=x=>(Math.round(x*100)/100).toLocaleString('vi-VN');
  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
