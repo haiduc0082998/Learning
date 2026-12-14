@@ -94,6 +94,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(d.ok){confetti(lx,ly);const s=stats(),goal=+LS.get('tlht-goal',20)||20;if(s.streak>lastStreak){toast(`🔥 Chuỗi ${s.streak} ngày học liên tiếp!`,'ok');lastStreak=s.streak}else if(s.today.n===goal)toast(`🎯 Đạt mục tiêu hôm nay: ${goal} câu!`,'ok');else toast(['Chính xác! 🎉','Tuyệt vời! ✨','Đúng rồi! 💪','Giỏi lắm! 🌟'][Math.random()*4|0],'ok')}
   else{if(lastEl&&!RM()){lastEl.classList.remove('l2shake');void lastEl.offsetWidth;lastEl.classList.add('l2shake')}toast('Chưa đúng – xem giải thích rồi thử lại nhé','bad')}
   if(document.querySelector('#tong-quan.on'))drawToday()});
+ // ảnh gốc chưa có trên trang (bộ Ôn tập lớp 9 chỉ chép một phần ảnh): ẩn ô ảnh hỏng, ghi chú khi cả bộ ảnh thiếu
+ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG'||!i.closest('.ot-gal'))return;const a=i.closest('a')||i;a.hidden=true;const g=i.closest('.ot-gal');
+  if(g&&![...g.querySelectorAll('img')].some(x=>!(x.closest('a')||x).hidden)){const w=g.closest('.ot-imgs');if(w&&!w.querySelector('.ot-miss')){w.insertAdjacentHTML('beforeend','<p class="note ot-miss">Ảnh gốc của tài liệu này chưa có trên bản web – phần chữ ở trên đã chép đầy đủ.</p>')}}},true);
  // báo đã lưu bài làm (ô làm bài tự lưu)
  let sv=0;document.addEventListener('input',e=>{if(!e.target.closest('.nvta,.olta'))return;clearTimeout(sv);sv=setTimeout(()=>toast('Đã lưu bài làm ✓'),1400)});
 });
