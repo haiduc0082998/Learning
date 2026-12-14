@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.head.insertAdjacentHTML('beforeend',`<style>.l2sum{border:1px solid var(--line);border-left:4px solid var(--acc,#3b6fd8);border-radius:12px;background:var(--soft);padding:9px 12px;margin:10px 0}.l2sum ul{margin:6px 0 4px;padding-left:20px}.l2sum li{margin:3px 0;line-height:1.5}.l2sum li.h{list-style:none;margin-left:-18px;margin-top:6px}.l2sum small{opacity:.7;font-size:12.5px}
  details.l2sumpg{border:1px solid var(--line);border-left:4px solid var(--acc,#3b6fd8);border-radius:12px;background:var(--soft);padding:8px 12px;margin:8px 0 14px}details.l2sumpg>summary{cursor:pointer;font-weight:700}details.l2sumpg ol{margin:8px 0 4px;padding-left:22px}details.l2sumpg li{margin:5px 0;line-height:1.5}details.l2sumpg li a{font-weight:600}
  @media print{details.l2sumpg{display:none}}</style>`);
- const SKIP=new Set(['thi-thu','on-sai','thong-ke','dong-bo','ngan-hang','thu-vien','tong-quan','tro-choi']);
+ const SKIP=new Set(['tai-khoan','thi-thu','on-sai','thong-ke','dong-bo','ngan-hang','thu-vien','tong-quan','tro-choi']);
  const done=new WeakSet();
  function pageSum(v){if(!v||done.has(v)||SKIP.has(v.id))return;const hs=[...v.querySelectorAll('h2,h3')].filter(h=>!h.closest('details.l2sumpg,.l2sum,nav,header,.nhcard,.olw')&&h.textContent.trim().length>2);
   if(hs.length<3)return;done.add(v);const items=[];

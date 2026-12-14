@@ -9,7 +9,7 @@ const DAY=864e5,BOX=[0,1,3,7,14,30];
 const P={
  hist(){return LS.get('tlht-hist',{})},srs(){return LS.get('tlht-srs',{})},
  record(id,ok,src){if(!id)return;const H=P.hist(),S=P.srs(),now=Date.now();(H[id]=H[id]||[]).push([now,ok?1:0,src||'']);if(H[id].length>20)H[id]=H[id].slice(-20);LS.set('tlht-hist',H);
-  const s=S[id];if(!ok)S[id]={box:1,due:now};else if(s){const b=s.box+1;if(b>5)delete S[id];else S[id]={box:b,due:now+BOX[b]*DAY}}LS.set('tlht-srs',S);document.dispatchEvent(new CustomEvent('l2:progress',{detail:{id,ok}}))},
+  const s=S[id];if(!ok)S[id]={box:1,due:now};else if(s){const b=s.box+1;if(b>5)delete S[id];else S[id]={box:b,due:now+BOX[b]*DAY}}LS.set('tlht-srs',S);document.dispatchEvent(new CustomEvent('l2:progress',{detail:{id,ok,src}}))},
  due(){const S=P.srs(),now=Date.now();return Object.entries(S).filter(([,s])=>s.due<=now).map(([id])=>id)}
 };
 window.L2P=P;
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(cur==null){r.add=1}else{const a=parse(cur),b=parse(v);if(isObj(a)&&isObj(b)){for(const [kk,vv] of Object.entries(b)){if(!(kk in a))r.add++;else if(JSON.stringify(a[kk])===JSON.stringify(vv))r.same++;else r.conf++}}
    else if(Array.isArray(a)&&Array.isArray(b)){const S=new Set(a.map(x=>JSON.stringify(x)));for(const x of b)S.has(JSON.stringify(x))?r.same++:r.add++}else cur===v?r.same++:r.conf++}
   R.keys[k]=r;R.add+=r.add;R.same+=r.same;R.conf+=r.conf}return R}
- function merge(inc,prefer){const undo={at:new Date().toISOString(),data:{}};
+ function merge(inc,prefer,auto){const undo={at:new Date().toISOString(),data:{}};let changed=0;const before={};for(const k of Object.keys(inc))before[k]=localStorage.getItem(k);
   for(const [k,v] of Object.entries(inc)){const cur=localStorage.getItem(k);undo.data[k]=cur;if(cur==null){localStorage.setItem(k,v);continue}
    const a=parse(cur),b=parse(v);let out;
    if(isObj(a)&&isObj(b)){out={...a};for(const [kk,vv] of Object.entries(b)){if(!(kk in a))out[kk]=vv;else if(prefer==='theirs')out[kk]=vv;else if(k==='tlht-hist'&&Array.isArray(a[kk])&&Array.isArray(vv)){const S=new Map([...a[kk],...vv].map(x=>[JSON.stringify(x),x]));out[kk]=[...S.values()].sort((p,q)=>p[0]-q[0]).slice(-20)}}
@@ -154,7 +154,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     localStorage.setItem(k,JSON.stringify(out))}
    else if(Array.isArray(a)&&Array.isArray(b)){const S=new Map([...a,...b].map(x=>[JSON.stringify(x),x]));localStorage.setItem(k,JSON.stringify([...S.values()]))}
    else if(prefer==='theirs')localStorage.setItem(k,v)}
-  try{localStorage.setItem('tlht-sync-undo',JSON.stringify(undo))}catch(e){}}
+  for(const k of Object.keys(inc))if(localStorage.getItem(k)!==before[k])changed++;
+  if(!auto)try{localStorage.setItem('tlht-sync-undo',JSON.stringify(undo))}catch(e){}return changed}
+ window.L2Sync={collect,validate,merge,pack,SKIP};
  let pending=null;
  function drawSync(msg){if(!DV)return;const d=collect(),n=Object.keys(d).length,sz=Object.values(d).reduce((s,v)=>s+v.length,0),U=LS.get('tlht-sync-undo',null);
   DV.innerHTML=`<div class="olw"><div class="vh"><h1>Đồng bộ điện thoại ↔ máy tính</h1><p>Chuyển tiến độ (bài làm, đáp án đã chọn, văn bản đã dán, link, điểm, lịch sử thi thử, câu cần ôn…) sang máy khác. Không cần tài khoản, không gửi lên máy chủ: bạn tự chuyển mã hoặc tệp (Zalo, Messenger, email…).</p></div>${msg||''}
