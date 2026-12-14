@@ -1,6 +1,6 @@
 rules_version = '2';
 // Sổ ôn tập – Firestore Security Rules (dán vào Firebase Console › Firestore Database › Rules › Publish).
-// Vai trò: khách (chưa đăng nhập) không đọc/ghi gì; thành viên (role 'user'); admin (role 'admin', đặt tay lần đầu trong Console).
+// Vai trò: khách (chưa đăng nhập) không đọc/ghi gì; thành viên miễn phí (role 'user', quyền mở rộng trong users/{uid}.quyen); admin (role 'admin', đặt tay lần đầu trong Console).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -18,8 +18,9 @@ service cloud.firestore {
       allow update: if (isMe(uid)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
           && str(request.resource.data.name, 40))
-        || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role'])
-          && request.resource.data.role in ['user', 'admin']);
+        || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'quyen'])
+          && request.resource.data.role in ['user', 'admin']
+          && (!('quyen' in request.resource.data) || (request.resource.data.quyen is list && request.resource.data.quyen.size() <= 10)));
       allow delete: if false;
     }
 
@@ -50,7 +51,7 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'cho'
         && request.resource.data.keys().hasOnly(['page', 'pageTitle', 'kind', 'title', 'body', 'link', 'uid', 'name', 'at', 'status'])
-        && request.resource.data.kind in ['them', 'sua', 'khac']
+        && request.resource.data.kind in ['them', 'de', 'sua', 'khac']
         && str(request.resource.data.page, 120) && str(request.resource.data.pageTitle, 120)
         && str(request.resource.data.title, 120) && request.resource.data.title.size() > 0
         && str(request.resource.data.body, 4000) && str(request.resource.data.link, 500)
@@ -59,6 +60,23 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'note', 'by', 'decidedAt'])
         && request.resource.data.status in ['duyet', 'tu-choi'] && str(request.resource.data.note, 500);
       allow delete: if isAdmin();
+    }
+
+    // Xin quyền mở rộng (de = đề không giới hạn, thithu = thi thử không giới hạn, sau = xem sâu): người dùng gửi, chỉ admin duyệt.
+    // Khi duyệt, admin thêm quyền vào users/{uid}.quyen (luật users ở trên chỉ cho admin sửa 'quyen').
+    match /xinquyen/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'cho'
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'quyen', 'lydo', 'at', 'status'])
+        && request.resource.data.quyen in ['de', 'thithu', 'sau']
+        && str(request.resource.data.name, 40) && str(request.resource.data.email, 120) && str(request.resource.data.lydo, 500)
+        && request.resource.data.at == request.time;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'note', 'by', 'decidedAt'])
+        && request.resource.data.status in ['duyet', 'tu-choi'] && str(request.resource.data.note, 500);
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
     }
   }
 }

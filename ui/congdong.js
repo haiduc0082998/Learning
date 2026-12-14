@@ -10,7 +10,7 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(String(u||'').trim())?String(u).trim():'';
 const when=t=>{const d=t&&t.toDate?t.toDate():t?new Date(t):null;if(!d)return'vừa xong';const s=(Date.now()-d)/1000;return s<60?'vừa xong':s<3600?Math.floor(s/60)+' phút trước':s<86400?Math.floor(s/3600)+' giờ trước':d.toLocaleDateString('vi-VN')};
-const KIND={them:'Thêm bài / tài liệu',sua:'Báo lỗi / sửa nội dung',khac:'Góp ý khác'};
+const KIND={them:'Thêm bài / tài liệu',de:'Xin thêm đề / bộ đề',sua:'Báo lỗi / sửa nội dung',khac:'Góp ý khác'};
 const ST={cho:'⏳ Chờ duyệt',duyet:'✅ Đã duyệt','tu-choi':'❌ Từ chối'};
 const SKIP=/^(tong-quan|thi-thu|on-sai|thong-ke|dong-bo|tai-khoan|thu-vien|ghi-chu|tro-choi)$/;
 const A=()=>window.L2Acc,FB=()=>A()&&A().fb();
@@ -39,6 +39,10 @@ async function act(e){const b=e.target.closest('[data-cd]');if(!b)return;const f
    <label>Liên kết (không bắt buộc, https://…)<input class="accin" name="link" type="url" maxlength="500" placeholder="https://"></label><button class="btn sm" type="submit">Gửi cho admin duyệt</button></form>`;return}
   const id=b.dataset.id;
   if(a==='duyet'||a==='tu-choi'){const note=(box.querySelector(`[data-note="${CSS.escape(id)}"]`)||{}).value||'';await F.updateDoc(F.doc(db,'requests',id),{status:a,note:note.slice(0,500),by:A().user().uid,decidedAt:F.serverTimestamp()});window.L2Toast&&window.L2Toast(a==='duyet'?'Đã duyệt ✓':'Đã từ chối','ok');drawAdmin();return}
+  if(a==='q-duyet'||a==='q-tu-choi'){const id2=b.dataset.id,uid=b.dataset.uid,q=b.dataset.q;const note=(box.querySelector(`[data-note="${CSS.escape(id2)}"]`)||{}).value||'';const bt=F.writeBatch(db);
+   bt.update(F.doc(db,'xinquyen',id2),{status:a==='q-duyet'?'duyet':'tu-choi',note:note.slice(0,500),by:A().user().uid,decidedAt:F.serverTimestamp()});if(a==='q-duyet')bt.update(F.doc(db,'users',uid),{quyen:F.arrayUnion(q)});await bt.commit();
+   window.L2Toast&&window.L2Toast(a==='q-duyet'?'Đã cấp quyền ✓':'Đã từ chối','ok');drawAdmin();return}
+  if(a==='q-on'||a==='q-off'){await F.updateDoc(F.doc(db,'users',id),{quyen:a==='q-on'?F.arrayUnion(b.dataset.q):F.arrayRemove(b.dataset.q)});drawAdmin();return}
   if(a==='role'){const r=b.dataset.r;if(!confirm(`Đổi vai trò thành “${r==='admin'?'Admin':'Thành viên'}”?`))return;await F.updateDoc(F.doc(db,'users',id),{role:r});drawAdmin();return}
   if(a==='more')return drawAdmin(true)}
  catch(x){window.L2Toast&&window.L2Toast('Lỗi: '+(x.code==='permission-denied'?'không có quyền':x.message),'bad')}}
@@ -54,12 +58,16 @@ async function drawMine(){const el=document.getElementById('acc-req');const fb=F
   el.innerHTML=`<h2>Yêu cầu của tôi</h2>${L.length?L.map(x=>`<div class="cdc"><div class="cdh"><b>${esc(x.title)}</b><small>${ST[x.status]||esc(x.status)} · ${esc(when(x.at))}</small></div><div class="note">${esc(KIND[x.kind]||'')}${x.page?` · <a href="#${esc(x.page)}">${esc(x.pageTitle||x.page)}</a>`:''}</div>${x.note?`<div class="note">Admin: ${esc(x.note)}</div>`:''}</div>`).join(''):'<p class="note">Chưa gửi yêu cầu nào. Ở cuối mỗi trang có nút “📝 Gửi yêu cầu thêm / sửa nội dung”.</p>'}`}catch(x){el.innerHTML=`<div class="olmsg bad">${esc(x.message)}</div>`}}
 async function drawAdmin(all){const el=document.getElementById('acc-admin');const fb=FB();if(!el||!fb||!A().isAdmin())return;const {F,db}=fb;
  try{const q=all?F.query(F.collection(db,'requests'),F.limit(200)):F.query(F.collection(db,'requests'),F.where('status','==','cho'),F.limit(100));const s=await F.getDocs(q);const L=[];s.forEach(d=>L.push(Object.assign({id:d.id},d.data())));L.sort((a,b)=>((b.at&&b.at.toMillis&&b.at.toMillis())||0)-((a.at&&a.at.toMillis&&a.at.toMillis())||0));
+  const xq=await F.getDocs(F.query(F.collection(db,'xinquyen'),F.where('status','==','cho'),F.limit(100)));const XQ=[];xq.forEach(d=>XQ.push(Object.assign({id:d.id},d.data())));const QY=(A().QUYEN||{});
   const us=await F.getDocs(F.query(F.collection(db,'users'),F.limit(300)));const U=[];us.forEach(d=>U.push(Object.assign({id:d.id},d.data())));
-  el.innerHTML=`<h2>🛠 Quản trị <span class="accrole admin">Admin</span></h2><h3>${all?'Tất cả yêu cầu':'Yêu cầu chờ duyệt'} (${L.length})</h3>
+  el.innerHTML=`<h2>🛠 Quản trị <span class="accrole admin">Admin</span></h2>
+  <h3>Xin quyền chờ duyệt (${XQ.length})</h3>${XQ.length?XQ.map(x=>`<div class="cdc"><div class="cdh"><b>${esc(x.name||'')}</b><small>${esc(x.email||'')} · ${esc(when(x.at))}</small></div><div>Xin: <b>${esc((QY[x.quyen]||{}).ten||x.quyen)}</b></div>${x.lydo?`<div class="cdt note">Lí do: ${esc(x.lydo)}</div>`:''}
+   <div class="cdrow"><input class="accin" data-note="${esc(x.id)}" maxlength="500" placeholder="Ghi chú (không bắt buộc)"><button type="button" class="btn sm" data-cd="q-duyet" data-id="${esc(x.id)}" data-uid="${esc(x.uid)}" data-q="${esc(x.quyen)}">Cấp quyền</button><button type="button" class="btn sm ghost" data-cd="q-tu-choi" data-id="${esc(x.id)}" data-uid="${esc(x.uid)}" data-q="${esc(x.quyen)}">Từ chối</button></div></div>`).join(''):'<p class="note">Không có yêu cầu xin quyền nào đang chờ.</p>'}
+  <h3>${all?'Tất cả yêu cầu':'Yêu cầu chờ duyệt'} (${L.length})</h3>
   ${L.length?L.map(x=>{const u=safeUrl(x.link);return`<div class="cdc"><div class="cdh"><b>${esc(x.title)}</b><small>${ST[x.status]||''} · ${esc(x.name||'')} · ${esc(when(x.at))}</small></div><div class="note">${esc(KIND[x.kind]||'')}${x.page?` · <a href="#${esc(x.page)}">${esc(x.pageTitle||x.page)}</a>`:''}</div><div class="cdt">${esc(x.body)}</div>${u?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(u.slice(0,80))} ↗</a>`:''}
    ${x.status==='cho'?`<div class="cdrow"><input class="accin" data-note="${esc(x.id)}" maxlength="500" placeholder="Ghi chú cho người gửi (không bắt buộc)"><button type="button" class="btn sm" data-cd="duyet" data-id="${esc(x.id)}">Duyệt</button><button type="button" class="btn sm ghost" data-cd="tu-choi" data-id="${esc(x.id)}">Từ chối</button></div>`:x.note?`<div class="note">Ghi chú: ${esc(x.note)}</div>`:''}</div>`}).join(''):'<p class="note">Không có yêu cầu nào đang chờ.</p>'}
   ${all?'':'<p><button type="button" class="btn sm ghost" data-cd="more">Xem tất cả yêu cầu</button></p>'}
-  <h3>Thành viên (${U.length})</h3><div class="cdusers">${U.map(u=>`<div class="cdu"><span><b>${esc(u.name||'')}</b> <small>${esc(u.email||'')}</small></span><span class="accrole ${u.role==='admin'?'admin':''}">${u.role==='admin'?'Admin':'Thành viên'}</span>${u.id!==A().user().uid?`<button type="button" class="btn sm ghost" data-cd="role" data-id="${esc(u.id)}" data-r="${u.role==='admin'?'user':'admin'}">${u.role==='admin'?'Bỏ admin':'Cho làm admin'}</button>`:''}</div>`).join('')}</div>`}
+  <h3>Thành viên (${U.length})</h3><div class="cdusers">${U.map(u=>`<div class="cdu"><span><b>${esc(u.name||'')}</b> <small>${esc(u.email||'')}</small></span><span class="accrole ${u.role==='admin'?'admin':''}">${u.role==='admin'?'Admin':'Thành viên'}</span>${u.role==='admin'?'':`<span class="cdq">${Object.entries(QY).map(([q,x])=>{const on=(u.quyen||[]).includes(q);return`<button type="button" class="chip${on?' on':''}" aria-pressed="${on}" title="${on?'Bỏ':'Cấp'} quyền ${esc(x.ten)}" data-cd="${on?'q-off':'q-on'}" data-id="${esc(u.id)}" data-q="${q}">${on?'✓ ':''}${esc(x.ten)}</button>`}).join('')}</span>`}${u.id!==A().user().uid?`<button type="button" class="btn sm ghost" data-cd="role" data-id="${esc(u.id)}" data-r="${u.role==='admin'?'user':'admin'}">${u.role==='admin'?'Bỏ admin':'Cho làm admin'}</button>`:''}</div>`).join('')}</div>`}
  catch(x){el.innerHTML=`<div class="olmsg bad">Không tải được dữ liệu quản trị: ${esc(x.code==='permission-denied'?'không có quyền (kiểm tra Firestore Rules).':x.message)}</div>`}}
 document.addEventListener('DOMContentLoaded',()=>{
  document.head.insertAdjacentHTML('beforeend',`<style>
@@ -67,7 +75,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  .cdform,.cdrf{display:grid;gap:8px;margin-bottom:10px}.cdrf label{display:grid;gap:4px;font-size:14px}.cdta{min-height:58px}.cdrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cdrow .accin{flex:1;min-width:160px;font-size:14px}
  .cdc{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--soft)}.cdc.ok{border-left:4px solid #2c9c6a}.cdh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.cdh small{opacity:.7}
  .cdt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;margin-top:3px}.cdx{margin-left:auto;border:0;background:none;color:inherit;opacity:.55;cursor:pointer;font-size:14px}.cdx:hover{opacity:1}
- .cdusers{display:grid;gap:6px}.cdu{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}.cdu span:first-child{flex:1;min-width:180px}
+ .cdusers{display:grid;gap:6px}.cdq{display:flex;gap:4px;flex-wrap:wrap;width:100%}.cdq .chip{font-size:12.5px;padding:3px 9px}.cdq .chip.on{background:#2c9c6a22;border-color:#2c9c6a}.cdu{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}.cdu span:first-child{flex:1;min-width:180px}
  @media print{.l2cd{display:none}}</style>`);
  document.addEventListener('click',act);document.addEventListener('submit',submit);
  document.addEventListener('l2:account',()=>setTimeout(mount,50));

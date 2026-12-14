@@ -87,7 +87,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  // Gửi nội dung màn hình vào cuộc trò chuyện để bot (kể cả chưa cấu hình gì trong Studio) đọc được. Chỉ gửi khi màn hình đã đổi so với lần trước.
  const bpSendScreen=async(force)=>{if(!bpLive||typeof bpLive.sendMessage!=='function')return false;const st=screenText(900);if(!st)return false;const key=location.hash+'|'+st.slice(0,200);if(!force&&key===lastSent)return false;
   const v=document.querySelector('.view.on');const h=((v&&v.querySelector('h1,h2'))||{}).textContent||'';
-  try{await bpLive.sendMessage(`📄 Màn hình tôi đang xem – ${h.trim().slice(0,80)} (${location.hash||'#'}):\n${st}\n\n(Dựa vào nội dung trên để trả lời các câu hỏi tiếp theo của tôi.)`);lastSent=key;return true}catch(_){return false}};
+  const msg=`📄 Màn hình tôi đang xem – ${h.trim().slice(0,80)} (${location.hash||'#'}):\n${st}\n\n(Dựa vào nội dung trên để trả lời các câu hỏi tiếp theo của tôi.)`;
+  // khung chat vừa mở có thể chưa sẵn sàng (chưa tạo cuộc trò chuyện) → thử lại vài lần
+  for(let i=0;i<5;i++){try{await bpLive.sendMessage(msg);lastSent=key;return true}catch(_){await new Promise(r=>setTimeout(r,1200))}}return false};
  window.L2AI={screenText,sendScreen:bpSendScreen};
  let scrT=0;addEventListener('scroll',()=>{clearTimeout(scrT);scrT=setTimeout(bpCtx,600)},{passive:true});
  window.addEventListener('hashchange',()=>setTimeout(bpCtx,300));

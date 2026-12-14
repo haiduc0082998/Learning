@@ -9,3 +9,5 @@ window.L2_FB={
   appId:'1:630085177317:web:d1db40c448b4c0ada3a90c',
   sdk:'13.5.0'
 };
+/* Gói miễn phí (tài khoản thường chưa được cấp quyền mở rộng). Admin cấp quyền: de (đề không giới hạn), thithu (thi thử không giới hạn), sau (xem sâu). */
+window.L2_GOI={deMienPhi:3,thiThuMoiNgay:1,khoaLoiGiai:true};
