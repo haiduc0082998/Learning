@@ -70,7 +70,7 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'cho'
         && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'quyen', 'lydo', 'at', 'status'])
-        && request.resource.data.quyen in ['de', 'thithu', 'sau']
+        && request.resource.data.quyen in ['de', 'thithu', 'sau', 'chuyensau']
         && str(request.resource.data.name, 40) && str(request.resource.data.email, 120) && str(request.resource.data.lydo, 500)
         && request.resource.data.at == request.time;
       allow update: if isAdmin()
