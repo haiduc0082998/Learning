@@ -1,0 +1,155 @@
+{
+ "from": "kh.json",
+ "lessons": [
+  {
+   "id": "bn-khtn9-vo-ghi-bai16-19",
+   "mon": "KHTN",
+   "t": "KHTN 9 – Vở ghi Bài 16–20: năng lượng tái tạo, tính chất kim loại, dãy hoạt động hóa học, tách kim loại",
+   "lop": "9",
+   "nguon": "Chép từ ảnh vở ghi (15/12); phương trình đã được Sổ ôn tập kiểm tra cân bằng – chỗ vở ghi chưa đúng có ghi chú ⚠.",
+   "tom": "- Năng lượng tái tạo: có sẵn trong tự nhiên, liên tục được bổ sung (mặt trời, gió, nước, sinh khối, sóng biển, địa nhiệt)\n- KL + O₂ → oxide (trừ Ag, Au, Pt); KL + phi kim khác → muối\n- K, Na, Ca, Ba + H₂O (thường) → base + H₂; Mg, Al, Zn, Fe + hơi nước (t°) → oxide + H₂\n- KL trước H + HCl, H₂SO₄ loãng → muối + H₂\n- KL (từ Mg trở đi) đẩy KL đứng sau khỏi dd muối\n- Dãy: K Na Ca Mg Al Zn Fe Pb (H) Cu Hg Ag Pt Au\n- n = m/M; V(đkc) = n·24,79; C% = mct/mdd·100%; C_M = n/V\n- Tách KL: mạnh → điện phân nóng chảy; trung bình → nhiệt luyện (H₂, C, CO, Al); yếu → KL mạnh hơn đẩy khỏi muối",
+   "c": "## Bài 16 (cuối) – Các yếu tố ảnh hưởng đến giá nhiên liệu\nNhu cầu sử dụng; chi phí khai thác, vận chuyển.\n\n## Bài 17 – Một số dạng năng lượng tái tạo\n**Năng lượng tái tạo** là năng lượng có từ các nguồn có sẵn trong tự nhiên, liên tục được bổ sung qua quá trình tự nhiên. VD: mặt trời, gió, dòng chảy (thủy điện), sinh khối, sóng biển, nhiệt trong lòng Trái Đất.\n\n| Nguồn | Ưu điểm | Nhược điểm |\n|---|---|---|\n| Mặt trời | Không gây ô nhiễm không khí, không gây hiệu ứng nhà kính, không ồn | Rác thải pin, chất thải rắn khó phân hủy; giá thành cao, hiệu suất thấp; phụ thuộc thời tiết; chiếm diện tích |\n| Gió | Không gây ô nhiễm; công nghệ khai thác hiệu suất cao; dùng tốt trên biển vì gió ổn định | Gây tiếng ồn, phụ thuộc gió, chi phí lắp đặt lớn |\n| Sóng biển | Năng lượng từ chuyển động của sóng; không gây ô nhiễm | Chỉ làm được ở vùng biển phù hợp; chi phí cao; ảnh hưởng hệ sinh thái biển |\n| Địa nhiệt | Nguồn ổn định, không gây ô nhiễm khi vận hành | Chỉ khai thác ở nơi có nguồn nhiệt gần mặt đất; chi phí cao |\n*(Hai dòng cuối vở chụp mờ – tôi bổ sung theo SGK, đối chiếu lại vở.)*\n\n## Bài 18 – Tính chất chung của kim loại\n**I. Tính chất vật lí:** tính dẻo, tính dẫn điện, tính dẫn nhiệt (Ag dẫn điện, dẫn nhiệt tốt nhất), có ánh kim.\n**II. Tính chất hóa học**\n1. **Tác dụng với phi kim**\n   - KL + O₂ →(t°) oxide (trừ Ag, Au, Pt): 4K + O₂ → 2K₂O · 2Cu + O₂ → 2CuO · 3Fe + 2O₂ → Fe₃O₄ (gồm FeO và Fe₂O₃) · Ag + O₂ ✗\n   - KL + phi kim khác →(t°) muối: Mg + Cl₂ → MgCl₂ · 2K + Cl₂ → 2KCl · Cu + Cl₂ → CuCl₂ · 2Na + S → Na₂S · 2Fe + 3Cl₂ → 2FeCl₃ · Cu + S → CuS · 6Na + N₂ → 2Na₃N\n2. **Tác dụng với nước**\n   - KL mạnh (K, Na, Ca, Ba) + H₂O → base tan + H₂↑: 2K + 2H₂O → 2KOH + H₂↑ · Ca + 2H₂O → Ca(OH)₂ + H₂↑\n   - KL trung bình (Mg, Al, Zn, Fe) + hơi nước (t° cao) → oxide + H₂↑: Mg + H₂O →(t°) MgO + H₂↑ · Cu + H₂O ✗\n3. **Tác dụng với acid (HCl, H₂SO₄ loãng):** KL đứng trước H + acid → muối + H₂↑: Mg + 2HCl → MgCl₂ + H₂↑ · Mg + H₂SO₄ → MgSO₄ + H₂↑ · 3Mg + 2H₃PO₄ → Mg₃(PO₄)₂ + 3H₂↑\n   - ⚠ Vở ghi có “Mg + 2HNO₃ → Mg(NO₃)₂ + H₂”: thực tế HNO₃ có tính oxi hóa mạnh, tác dụng với kim loại **không** giải phóng H₂ (sinh NO, NO₂…) – lớp 9 chỉ dùng HCl, H₂SO₄ loãng cho phản ứng tạo H₂. Hỏi lại thầy cô nếu đề có HNO₃.\n4. **Tác dụng với muối:** KL + muối (dd) → muối mới + KL mới. Điều kiện: KL đứng trước đẩy KL đứng sau khỏi muối; muối tan; không dùng K, Na, Ca, Ba (chúng phản ứng với nước trước).\n   - Mg + CuCl₂ → MgCl₂ + Cu · Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag · Ag + CuCl₂ ✗ · Cu + AgCl ✗ (AgCl không tan)\n   - K cho vào dd FeCl₂: 2K + 2H₂O → 2KOH + H₂↑, rồi 2KOH + FeCl₂ → Fe(OH)₂↓ + 2KCl.\n\n## Bài 19 – Dãy hoạt động hóa học\n**K, Na, Ca, Mg, Al, Zn, Fe, Pb, (H), Cu, Hg, Ag, Pt, Au** – mức độ hoạt động giảm dần từ trái sang phải.\nÝ nghĩa:\n- K, Na, Ca, Ba tác dụng với nước ở điều kiện thường, giải phóng H₂.\n- KL đứng trước H tác dụng với HCl, H₂SO₄ loãng, giải phóng H₂.\n- KL (từ Mg) đẩy KL đứng sau ra khỏi dung dịch muối.\n- Bảo quản Na: ngâm trong dầu hỏa để không tiếp xúc hơi nước, O₂ trong không khí.\n- Phân biệt KL: KL mạnh tan trong nước, có khí; KL trung bình tan trong acid, có khí; KL yếu không tan trong acid. Cho hai KL vào dd muối của KL yếu: KL mạnh hơn sẽ tan.\n\n## Công thức tính toán\n| Đại lượng | Công thức |\n|---|---|\n| Số mol | n = m / M |\n| Thể tích khí (đkc 25 °C, 1 bar) | V = n × 24,79 (L) |\n| Nồng độ phần trăm | C% = m_ct / m_dd × 100% |\n| Nồng độ mol | C_M = n / V_dd (L) |\n\n## Bài 20 – Tách kim loại và việc sử dụng hợp kim\n**I. Phương pháp tách kim loại**\n- **KL mạnh (K, Na, Li, Ca…): điện phân nóng chảy** muối chloride: 2NaCl →(đpnc) 2Na + Cl₂↑. Nhôm: 2Al₂O₃ →(đpnc, criolit) 4Al + 3O₂↑.\n- **KL trung bình: nhiệt luyện** – oxide + (H₂, C, CO, Al) →(t°) KL + (H₂O, CO₂, Al₂O₃). Oxide dùng được: Fe₂O₃, FeO, Fe₃O₄, ZnO, CuO, PbO.\n  - Fe₂O₃ + 3H₂ → 2Fe + 3H₂O · 2Fe₂O₃ + 3C → 4Fe + 3CO₂ · Fe₂O₃ + 3CO → 2Fe + 3CO₂ · Fe₂O₃ + 2Al → 2Fe + Al₂O₃\n- **KL yếu: dùng KL mạnh hơn (Mg…) đẩy khỏi dd muối:** Mg + CuCl₂ → MgCl₂ + Cu · Mg + 2AgNO₃ → Mg(NO₃)₂ + 2Ag\n\n**Ví dụ 1 – tách hỗn hợp Na, Fe, Cu:**\n- Cho vào nước: Na tan → NaOH; lọc. NaOH + HCl → NaCl + H₂O; cô cạn, điện phân nóng chảy NaCl → Na.\n- Rắn (Fe, Cu) + HCl: Fe tan → FeCl₂, Cu không tan (lọc lấy Cu).\n- FeCl₂ + 2NaOH → Fe(OH)₂↓ + 2NaCl → Fe(OH)₂ →(t°) FeO + H₂O → FeO + H₂ →(t°) Fe + H₂O.\n\n**II. Tách KL từ hỗn hợp – dựa vào độ mạnh yếu:** B1 tách KL mạnh (tan trong nước → base → muối chloride → đpnc); B2 tách KL trung bình (tan trong acid → muối → hydroxide → oxide → nhiệt luyện); B3 còn lại KL yếu.\n- Sơ đồ: Zn → ZnCl₂ → Zn(OH)₂ → ZnO → Zn · Al → AlCl₃ → Al(OH)₃ → Al₂O₃ →(đpnc) Al.\n\n**III. Hợp kim:** vật liệu kim loại gồm một kim loại cơ bản và một số kim loại hoặc phi kim khác.\n\n**Màu dung dịch cần nhớ:** Fe(NO₃)₂, FeCl₂ – lục nhạt · Cu(NO₃)₂, CuCl₂, CuSO₄ – xanh lam · FeCl₃ – vàng nâu.",
+   "sec": [],
+   "q": [
+    {
+     "de": "Kim loại nào KHÔNG tác dụng với O₂ kể cả khi đun nóng?",
+     "sol": "Ag, Au, Pt không phản ứng với oxygen.",
+     "kieu": "tn",
+     "opts": [
+      "Fe",
+      "Cu",
+      "Ag",
+      "Al"
+     ],
+     "ans": 2,
+     "id": "nh-khtn9-vo-ghi-bai16-19-1"
+    },
+    {
+     "de": "Dãy kim loại nào đều tác dụng với nước ở nhiệt độ thường?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Na, K, Ca",
+      "Mg, Al, Zn",
+      "Fe, Cu, Ag",
+      "Na, Fe, Cu"
+     ],
+     "ans": 0,
+     "id": "nh-khtn9-vo-ghi-bai16-19-2"
+    },
+    {
+     "de": "Phản ứng nào KHÔNG xảy ra?",
+     "sol": "Ag đứng sau Cu nên không đẩy được Cu khỏi muối.",
+     "kieu": "tn",
+     "opts": [
+      "Mg + CuCl₂",
+      "Cu + AgNO₃",
+      "Ag + CuCl₂",
+      "Zn + HCl"
+     ],
+     "ans": 2,
+     "id": "nh-khtn9-vo-ghi-bai16-19-3"
+    },
+    {
+     "de": "Sắp xếp theo chiều giảm dần mức độ hoạt động: Na, Cu, Fe, Mg, K.",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "K, Na, Mg, Fe, Cu",
+      "Na, K, Mg, Fe, Cu",
+      "K, Na, Fe, Mg, Cu",
+      "Cu, Fe, Mg, Na, K"
+     ],
+     "ans": 0,
+     "id": "nh-khtn9-vo-ghi-bai16-19-4"
+    },
+    {
+     "de": "Để bảo quản Na trong phòng thí nghiệm người ta làm thế nào? Vì sao?",
+     "sol": "Ngâm Na trong dầu hỏa, để Na không tiếp xúc với hơi nước và oxygen trong không khí (Na phản ứng mạnh với nước: 2Na + 2H₂O → 2NaOH + H₂↑).",
+     "kieu": "tl",
+     "id": "nh-khtn9-vo-ghi-bai16-19-5"
+    },
+    {
+     "de": "Ngâm lá đồng trong dd AgNO₃. Nêu hiện tượng, viết PTHH.",
+     "sol": "Đồng tan dần, có lớp kim loại màu trắng bạc bám trên lá đồng, dung dịch chuyển dần sang màu xanh.\nCu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag",
+     "kieu": "tl",
+     "id": "nh-khtn9-vo-ghi-bai16-19-6"
+    },
+    {
+     "de": "Viết các PTHH (nếu có): a) Fe + O₂  b) Ca + O₂  c) Mg + H₂O (t°)  d) K + H₂O  e) Zn + HCl  f) Zn + AgNO₃  g) Zn + CuCl₂  h) Ag + HCl  i) CuO + HCl",
+     "sol": "a) 3Fe + 2O₂ →(t°) Fe₃O₄\nb) 2Ca + O₂ → 2CaO\nc) Mg + H₂O →(t°) MgO + H₂↑\nd) 2K + 2H₂O → 2KOH + H₂↑\ne) Zn + 2HCl → ZnCl₂ + H₂↑\nf) Zn + 2AgNO₃ → Zn(NO₃)₂ + 2Ag\ng) Zn + CuCl₂ → ZnCl₂ + Cu\nh) không xảy ra (Ag đứng sau H)\ni) CuO + 2HCl → CuCl₂ + H₂O",
+     "kieu": "tl",
+     "id": "nh-khtn9-vo-ghi-bai16-19-7"
+    },
+    {
+     "de": "Hoàn thành chuỗi: Fe → FeCl₃; Fe → FeCl₂; Fe → Fe₃O₄; FeCl₂ → Fe.",
+     "sol": "(1) 2Fe + 3Cl₂ →(t°) 2FeCl₃\n(2) Fe + 2HCl → FeCl₂ + H₂↑ (hoặc Fe + CuCl₂ → FeCl₂ + Cu)\n(3) 3Fe + 2O₂ →(t°) Fe₃O₄\n(4) Mg + FeCl₂ → MgCl₂ + Fe\n⚠ Vở có “2Fe + 3H₂O → Fe₂O₃ + 3H₂” đã bị gạch: đúng là 3Fe + 4H₂O (hơi, < 570 °C) → Fe₃O₄ + 4H₂.",
+     "kieu": "tl",
+     "id": "nh-khtn9-vo-ghi-bai16-19-8"
+    },
+    {
+     "de": "Cho Na vào dung dịch HCl. Viết các PTHH có thể xảy ra.",
+     "sol": "2Na + 2HCl → 2NaCl + H₂↑\nNếu Na dư: 2Na + 2H₂O → 2NaOH + H₂↑ (và nếu còn HCl: NaOH + HCl → NaCl + H₂O).",
+     "kieu": "tl",
+     "id": "nh-khtn9-vo-ghi-bai16-19-9"
+    },
+    {
+     "de": "Bài mẫu: Cho Al tác dụng vừa đủ với 200 mL dd HCl 3M. a) Tính khối lượng Al. b) Tính thể tích H₂ (đkc).",
+     "sol": "n(HCl) = 3 × 0,2 = 0,6 mol\n2Al + 6HCl → 2AlCl₃ + 3H₂↑\n0,2 ← 0,6 → 0,2 → 0,3 (mol)\na) m(Al) = 0,2 × 27 = 5,4 g\nb) V(H₂) = 0,3 × 24,79 = 7,437 L",
+     "kieu": "tl",
+     "id": "nh-khtn9-vo-ghi-bai16-19-10"
+    },
+    {
+     "de": "Cho 4,8 g Mg tác dụng hết với dd H₂SO₄ loãng. Tính thể tích H₂ (đkc) và khối lượng muối.",
+     "sol": "n(Mg) = 4,8 : 24 = 0,2 mol\nMg + H₂SO₄ → MgSO₄ + H₂↑\nn(H₂) = n(MgSO₄) = 0,2 mol\nV(H₂) = 0,2 × 24,79 = 4,958 L; m(MgSO₄) = 0,2 × 120 = 24 g",
+     "kieu": "tl",
+     "id": "nh-khtn9-vo-ghi-bai16-19-11"
+    },
+    {
+     "de": "BT mẫu 3: Cho 12,8 g kim loại M (hóa trị II) tác dụng hết với Cl₂ thu được 27 g muối. Xác định M.",
+     "sol": "M + Cl₂ →(t°) MCl₂\nBảo toàn khối lượng: m(Cl₂) = 27 − 12,8 = 14,2 g ⇒ n(Cl₂) = 14,2 : 71 = 0,2 mol\nn(M) = n(Cl₂) = 0,2 mol ⇒ M = 12,8 : 0,2 = 64 g/mol ⇒ M là đồng (Cu).\nCách 2: gọi x = n(M): x·M = 12,8 và x(M + 71) = 27 ⇒ 71x = 14,2 ⇒ x = 0,2 ⇒ M = 64.",
+     "kieu": "tl",
+     "id": "nh-khtn9-vo-ghi-bai16-19-12"
+    },
+    {
+     "de": "Phương pháp thích hợp để điều chế Na từ NaCl là",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Nhiệt luyện với CO",
+      "Điện phân nóng chảy NaCl",
+      "Dùng Fe đẩy Na khỏi dd NaCl",
+      "Nhiệt phân NaCl"
+     ],
+     "ans": 1,
+     "id": "nh-khtn9-vo-ghi-bai16-19-13"
+    },
+    {
+     "de": "Phản ứng nào là nhiệt luyện điều chế sắt?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Fe₂O₃ + 3CO →(t°) 2Fe + 3CO₂",
+      "2NaCl →(đpnc) 2Na + Cl₂",
+      "Mg + CuCl₂ → MgCl₂ + Cu",
+      "Fe + 2HCl → FeCl₂ + H₂"
+     ],
+     "ans": 0,
+     "id": "nh-khtn9-vo-ghi-bai16-19-14"
+    },
+    {
+     "de": "BT mẫu 2: Nêu cách tách riêng từng kim loại từ hỗn hợp K, Mg, Cu, Ag. Viết PTHH.",
+     "sol": "(Một cách làm – Sổ ôn tập soạn, đối chiếu với thầy cô)\n1) Cho hỗn hợp vào nước: K tan (2K + 2H₂O → 2KOH + H₂↑); lọc. KOH + HCl → KCl + H₂O; cô cạn, điện phân nóng chảy: 2KCl → 2K + Cl₂.\n2) Rắn (Mg, Cu, Ag) + HCl dư: Mg tan (Mg + 2HCl → MgCl₂ + H₂↑); lọc. Cô cạn, điện phân nóng chảy MgCl₂ → Mg + Cl₂.\n3) Rắn (Cu, Ag) đốt trong O₂: 2Cu + O₂ → 2CuO (Ag không phản ứng). Hòa vào HCl: CuO + 2HCl → CuCl₂ + H₂O; lọc lấy Ag.\n4) Mg + CuCl₂ → MgCl₂ + Cu (hoặc CuCl₂ → Cu(OH)₂ → CuO, rồi CuO + H₂ → Cu + H₂O).",
+     "kieu": "tl",
+     "id": "nh-khtn9-vo-ghi-bai16-19-15"
+    },
+    {
+     "de": "BT mẫu 3 (Bài 20): Tách riêng Fe và Zn ra khỏi hỗn hợp.",
+     "sol": "Cách đơn giản nhất: dùng nam châm – sắt bị hút, kẽm không bị hút ⇒ tách riêng được Fe và Zn (phương pháp vật lí, không cần phản ứng).\nCách hóa học (nếu đề bắt buộc): hòa hỗn hợp vào dd HCl: Zn + 2HCl → ZnCl₂ + H₂↑; Fe + 2HCl → FeCl₂ + H₂↑, rồi dùng tính chất riêng để tách – cách này lớp 9 khá dài, nên hỏi thầy cô cách được chấp nhận.\n⚠ Vở chưa ghi lời giải đề này – lời giải do Sổ ôn tập soạn.",
+     "kieu": "tl",
+     "id": "nh-khtn9-vo-ghi-bai16-19-16"
+    }
+   ]
+  }
+ ]
+}
