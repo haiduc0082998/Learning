@@ -62,7 +62,7 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Xin quyền mở rộng (de = đề không giới hạn, thithu = thi thử không giới hạn, sau = xem sâu): người dùng gửi, chỉ admin duyệt.
+    // Xin quyền mở rộng (de = đề không giới hạn, thithu = thi thử không giới hạn, sau = xem sâu, chuyensau = tài liệu chuyên sâu): người dùng gửi, chỉ admin duyệt.
     // Khi duyệt, admin thêm quyền vào users/{uid}.quyen (luật users ở trên chỉ cho admin sửa 'quyen').
     match /xinquyen/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
