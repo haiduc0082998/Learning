@@ -3,6 +3,7 @@ import os,sys,subprocess,time,json
 sys.path.insert(0,os.path.dirname(__file__))
 from common import ROOT,OUT
 from playwright.sync_api import sync_playwright
+SHOW_OLD="try{localStorage.setItem('tlht-tl-cfg',JSON.stringify({nutcu:true,an:true}))}catch(e){};document.addEventListener('DOMContentLoaded',()=>document.head.insertAdjacentHTML('beforeend','<style>#tlpet,#tlgoi,#tlbub{display:none!important}</style>'))"
 srv=subprocess.Popen(['python3','-m','http.server','8798','-d',ROOT],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 F=[]
 def ok(c,m):print(('PASS ' if c else 'FAIL ')+m);(None if c else F.append(m))
@@ -10,7 +11,7 @@ U='http://localhost:8798/index.html'
 MOCK="""window.__calls=[];window.claude={use:async n=>{if(n!=='sample')return null;const f=async(msgs,o)=>{window.__calls.push(msgs);const t='Trả lời: <b>không phải HTML</b> '+msgs.length;o&&o.onText&&o.onText({text:t.slice(0,8),delta:''});return{text:t,truncated:false}};f.limits=async()=>({images:true});return f}};"""
 with sync_playwright() as p:
     b=p.chromium.launch()
-    ctx=b.new_context(viewport={'width':1280,'height':900},permissions=['clipboard-read','clipboard-write']);pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));ctx.route('https://**',lambda r:r.abort())
+    ctx=b.new_context(viewport={'width':1280,'height':900},permissions=['clipboard-read','clipboard-write']);pg=ctx.new_page();pg.add_init_script(SHOW_OLD);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));ctx.route('https://**',lambda r:r.abort())
     pg.goto(U+'#nh-kh-17');pg.wait_for_timeout(1500)
     ok(pg.evaluate("localStorage.getItem('tlht-ai-bot')")=='botpress','mặc định dùng Botpress')
     pg.evaluate("window.__wo=window.open;window.open=u=>{window.__open=u}");pg.click('#aibtn');pg.wait_for_timeout(1500)
@@ -54,13 +55,13 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.removeItem('tlht-ai-botpress')");pg.reload();pg.wait_for_timeout(1200);pg.click('#aibtn')
     r=pg.evaluate('''()=>{const t=document.getElementById('aibpcode');return !!t}''');ok(r,'có ô dán mã')
     # dự phòng: không tải được inject.js → mở link chia sẻ
-    p3=ctx.new_page();p3.route('https://cdn.botpress.cloud/**',lambda r:r.abort());p3.goto(U+'#bai-tap');p3.wait_for_timeout(1200)
+    p3=ctx.new_page();p3.add_init_script(SHOW_OLD);p3.route('https://cdn.botpress.cloud/**',lambda r:r.abort());p3.goto(U+'#bai-tap');p3.wait_for_timeout(1200)
     p3.evaluate("window.open=u=>{window.__open=u}");p3.click('#aimore');p3.click('#aipanel [data-bot="botpress"]');p3.fill('#aiq','Hỏi bot');p3.click('#aisend');p3.wait_for_timeout(1500)
     ok((p3.evaluate('window.__open') or '').startswith('https://cdn.botpress.cloud/webchat/v3.7/shareable.html?configUrl='),'bị chặn → mở link chia sẻ Botpress')
     p3.evaluate("localStorage.setItem('tlht-ai-bot','claude')");p3.close()
     pg.evaluate("localStorage.setItem('tlht-ai-bot','claude')")
     # chế độ hỏi trực tiếp
-    p2=b.new_page(viewport={'width':390,'height':844});p2.add_init_script(MOCK+"try{localStorage.setItem('tlht-ai-bpdef','1');if(!localStorage.getItem('tlht-ai-bot'))localStorage.setItem('tlht-ai-bot','claude')}catch(e){}");p2.route('https://**',lambda r:r.abort());e2=[];p2.on('pageerror',lambda e:e2.append(str(e)))
+    p2=b.new_page(viewport={'width':390,'height':844});p2.add_init_script(SHOW_OLD);p2.add_init_script(MOCK+"try{localStorage.setItem('tlht-ai-bpdef','1');if(!localStorage.getItem('tlht-ai-bot'))localStorage.setItem('tlht-ai-bot','claude')}catch(e){}");p2.route('https://**',lambda r:r.abort());e2=[];p2.on('pageerror',lambda e:e2.append(str(e)))
     p2.goto(U+'#nh-kh-17');p2.wait_for_timeout(1500);p2.click('#aibtn');p2.wait_for_timeout(300)
     ok(p2.inner_text('#aisend')=='Gửi','có sample → hỏi trực tiếp');p2.click('#aipanel [data-bot="chatgpt"]');ok('ChatGPT' in p2.inner_text('#aisend') and not p2.is_visible('#aiimgwrap label'),'trong claude.ai chọn ChatGPT → chép & mở');p2.click('#aipanel [data-bot="claude"]');ok(p2.is_visible('#aiimgwrap label'),'nút đính ảnh khi hỗ trợ ảnh')
     p2.click('#aipanel [data-q^="Gợi ý"]');p2.wait_for_timeout(500)
