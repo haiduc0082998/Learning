@@ -17,7 +17,8 @@ const emit=()=>document.dispatchEvent(new CustomEvent('l2:account',{detail:{role
 const GOI=Object.assign({deMienPhi:3,thiThuMoiNgay:1,khoaLoiGiai:true},window.L2_GOI||{});
 const QUYEN={de:{ten:'Đề thi không giới hạn',mo:`Mở tất cả đề trong mọi bộ đề (miễn phí: ${GOI.deMienPhi} đề đầu mỗi bộ)`},
  thithu:{ten:'Thi thử không giới hạn',mo:`Thi thử bao nhiêu lần cũng được (miễn phí: ${GOI.thiThuMoiNgay} lần/ngày)`},
- sau:{ten:'Xem sâu',mo:'Lời giải tự luận đầy đủ, hướng dẫn chấm, dàn ý, cách trình bày (miễn phí: xem tóm tắt + đáp án trắc nghiệm)'}};
+ sau:{ten:'Xem sâu',mo:'Lời giải tự luận đầy đủ, hướng dẫn chấm, dàn ý, cách trình bày (miễn phí: xem tóm tắt + đáp án trắc nghiệm)'},
+ chuyensau:{ten:'Tài liệu chuyên sâu',mo:'Mở các tài liệu được đánh dấu Chuyên sâu; tài liệu thông thường luôn mở miễn phí'}};
 const can=q=>{const r=role();if(r==='admin'||r==='local')return true;if(r==='guest')return false;if(q==='sau'&&!GOI.khoaLoiGiai)return true;return Array.isArray(prof&&prof.quyen)&&prof.quyen.includes(q)};
 window.L2Acc={role,name,user:()=>user,fb:()=>F&&db?{F,db,auth}:null,sync:()=>sync(true),isAdmin:()=>role()==='admin',canFull:()=>role()!=='guest',can,QUYEN,GOI,xin:q=>xinQuyen(q),refresh:()=>loadProfile().then(()=>{gate();draw()})};
 async function load(){if(F)return F;const [a,b,c]=await Promise.all([import(BASE+'firebase-app.js'),import(BASE+'firebase-auth.js'),import(BASE+'firebase-firestore.js')]);F=Object.assign({},a,b,c);return F}
@@ -52,10 +53,18 @@ function deCheck(){const v=document.querySelector('.view.on');document.querySele
  v.classList.add('l2delock');const p=document.createElement('div');p.className='l2depanel';const g=role()==='guest';
  p.innerHTML=`<div class="l2lockbox"><div style="font-size:34px">🔒</div><h2>Đề này thuộc gói mở rộng</h2><p>${esc(d.ten)}: tài khoản miễn phí mở <b>${GOI.deMienPhi} đề đầu</b>. ${g?'Đăng nhập (miễn phí) rồi gửi yêu cầu – admin duyệt là mở được tất cả đề.':'Gửi yêu cầu quyền <b>Đề thi không giới hạn</b> – admin duyệt là mở được tất cả đề.'}</p>
  <p>${g?'<a class="btn" href="#tai-khoan">Đăng nhập / tạo tài khoản</a>':'<button type="button" class="btn" data-xin="de">Xin quyền Đề thi không giới hạn</button>'} <a class="btn ghost" href="javascript:history.back()">← Quay lại</a></p></div>`;v.insertBefore(p,v.firstChild)}
+function advancedCheck(){const v=document.querySelector('.view.on');
+ document.querySelectorAll('.view.l2advlock').forEach(x=>{if(x!==v||can('chuyensau')){x.classList.remove('l2advlock');const p=x.querySelector(':scope>.l2advpanel');if(p)p.remove()}});
+ if(!v||role()==='local'||v.dataset.accessLevel!=='advanced'||can('chuyensau'))return;
+ if(v.classList.contains('l2advlock'))return;
+ v.classList.add('l2advlock');const p=document.createElement('div');p.className='l2advpanel';const g=role()==='guest';
+ p.innerHTML=`<div class="l2lockbox"><div style="font-size:34px">🔐</div><h2>Tài liệu chuyên sâu</h2><p>Tài liệu này cần quyền truy cập riêng. Các tài liệu thông thường vẫn mở miễn phí.</p><p>${g?'<a class="btn" href="#tai-khoan">Đăng nhập / tạo tài khoản</a>':'<button type="button" class="btn" data-xin="chuyensau">Yêu cầu quyền xem tài liệu chuyên sâu</button>'} <a class="btn ghost" href="javascript:history.back()">← Quay lại</a></p></div>`;
+ v.insertBefore(p,v.firstChild);
+}
 let mo=null,mt=0;function gate(){const r=role(),g=r==='guest',free=r==='user'&&!can('sau');document.body.classList.toggle('l2guest',g);document.body.classList.toggle('l2free',free);
  if(g||free){markLocks();if(!mo){mo=new MutationObserver(()=>{clearTimeout(mt);mt=setTimeout(()=>markLocks(document.querySelector('.view.on')),150)});mo.observe(document.body,{childList:true,subtree:true})}}
  else{if(mo){mo.disconnect();mo=null}document.querySelectorAll('details.l2lock,details.l2lock2').forEach(d=>d.classList.remove('l2lock','l2lock2'))}
- if(!g)document.querySelectorAll('details.l2lock').forEach(d=>d.classList.remove('l2lock'));if(!free)document.querySelectorAll('details.l2lock2').forEach(d=>d.classList.remove('l2lock2'));deCheck()}
+ if(!g)document.querySelectorAll('details.l2lock').forEach(d=>d.classList.remove('l2lock'));if(!free)document.querySelectorAll('details.l2lock2').forEach(d=>d.classList.remove('l2lock2'));deCheck();advancedCheck()}
 /* ---------- xin quyền: xinquyen/{id} {uid,name,email,quyen,lydo,at,status} ---------- */
 let mine=null;async function loadMine(){if(!user||!db)return mine=[];try{const s=await F.getDocs(F.query(F.collection(db,'xinquyen'),F.where('uid','==',user.uid),F.limit(50)));const L=[];s.forEach(d=>L.push(Object.assign({id:d.id},d.data())));mine=L}catch(e){mine=[]}return mine}
 async function xinQuyen(q,lydo){if(role()==='guest'){needLogin('🔒 Đăng nhập (miễn phí) để gửi yêu cầu');location.hash='#tai-khoan';return}if(!user||!QUYEN[q])return;
@@ -102,7 +111,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  body.l2guest details.l2lock>:not(summary){display:none!important}body.l2guest details.l2lock>summary::after{content:"  🔒 Đăng nhập để xem";font-weight:600;color:var(--acc,#3b6fd8)}
  body.l2guest .l2sum{display:none!important}
  body.l2free details.l2lock2>:not(summary){display:none!important}body.l2free details.l2lock2>summary::after{content:"  🔒 Cần quyền Xem sâu";font-weight:600;color:var(--acc,#3b6fd8)}
- .view.l2delock>:not(.l2depanel):not(.back):not(.vh):not(.l2cd){display:none!important}.l2lockbox{border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;background:var(--soft);margin:14px 0}.l2lockbox p{max-width:520px;margin:8px auto}
+ .view.l2delock>:not(.l2depanel):not(.back):not(.vh):not(.l2cd){display:none!important}.view.l2advlock>:not(.l2advpanel):not(.back):not(.vh):not(.l2cd){display:none!important}.l2lockbox{border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;background:var(--soft);margin:14px 0}.l2lockbox p{max-width:520px;margin:8px auto}
  .qlist{display:grid;gap:8px}.qrow{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:9px 12px}.qrow small{opacity:.75}.qok{color:#2c9c6a;font-weight:700;white-space:nowrap}.qwait{white-space:nowrap}
  </style>`);
  const brand=document.querySelector('.brand');const chip=document.createElement('a');chip.className='accchip off';chip.href='#tai-khoan';chip.title='Đăng nhập';chip.setAttribute('aria-label','Tài khoản');chip.textContent='👤';
