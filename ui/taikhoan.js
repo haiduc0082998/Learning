@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   auth=F.getAuth(app);db=F.getFirestore(app);
   F.onAuthStateChanged(auth,async u=>{const was=user&&user.uid;user=u||null;try{await loadProfile();await loadMine()}catch(e){err=viMsg(e)}ready=true;gate();upChip();draw();emit();if(user&&user.uid!==was)sync(true)})})
  .catch(e=>{failed=true;ready=true;err=viMsg(e);gate();draw();emit()});
- addEventListener('hashchange',()=>{setTimeout(()=>{deCheck();if(role()==='guest'||(role()==='user'&&!can('sau')))markLocks(document.querySelector('.view.on'))},200)});
+ addEventListener('hashchange',()=>{setTimeout(()=>{deCheck();if(role()==='guest'||(role()==='user'&&!can('sau')))markLocks(document.querySelector('.view.on'));advancedCheck()},200)});
  const v=VV();
  v.addEventListener('click',async e=>{const m=e.target.closest('button[data-mode]');if(m){v.dataset.mode=m.dataset.mode;err='';draw();return}
   const b=e.target.closest('[data-acc]');if(!b||!F||!auth)return;const a=b.dataset.acc;
