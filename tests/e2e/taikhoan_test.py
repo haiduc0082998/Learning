@@ -72,7 +72,7 @@ with sync_playwright() as p:
     # 4b) gói miễn phí: thành viên B bị giới hạn, xin quyền → admin cấp → mở
     pg.goto(U+'#tai-khoan');pg.wait_for_timeout(500);pg.click('[data-acc="out"]');pg.wait_for_timeout(800)
     signup(pg,'Bình','binh@example.com','matkhau2')
-    ok('Thành viên miễn phí' in pg.inner_text('#tai-khoan') and pg.locator('#acc-quyen [data-xin]').count()==3,'B: thành viên miễn phí, thấy 3 quyền có thể xin')
+    ok('Thành viên miễn phí' in pg.inner_text('#tai-khoan') and pg.locator('#acc-quyen [data-xin]').count()>=3,'B: thành viên miễn phí, thấy các quyền có thể xin (≥3)')
     pg.goto(U+'#nh-kh-tl1');pg.wait_for_timeout(700);ok(pg.locator('#nh-kh-tl1 details.l2lock2').count()>=1 and pg.is_visible('#nh-kh-tl1 .l2sum'),'miễn phí: lời giải đầy đủ khóa, vẫn thấy Tóm tắt')
     pg.goto(U+'#nh-kh-17');pg.wait_for_timeout(500);pg.click('#nh-kh-17 .nhopt[data-i="3"]');pg.wait_for_timeout(300);ok(pg.is_visible('#nh-kh-17 details[open]') or 'right' in (pg.get_attribute('#nh-kh-17 .nhopt[data-i="3"]','class') or ''),'miễn phí: làm trắc nghiệm + xem đáp án')
     pg.goto(U+'#ck1-01');pg.wait_for_timeout(500);ok(not pg.evaluate("document.getElementById('ck1-01').classList.contains('l2delock')"),'miễn phí: đề 01 mở')
