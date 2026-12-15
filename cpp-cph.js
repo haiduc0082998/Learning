@@ -28,7 +28,7 @@ ${S} .cphdone{display:inline-flex;align-items:center;gap:8px;font-weight:600;cur
 ${S} .cphsrc{font-size:14px;opacity:.85}
 </style>`);
 const parts=[...new Set(D.map(c=>c.p))];
-function cards(){return parts.map(p=>`<div class="cphpart">${esc(p)}</div><div class="cphgrid">${D.filter(c=>c.p===p).map(c=>`<a class="cphcard s${done.has(c.n)?' ok':''}" href="#${id(c.n)}" data-cat="C++ · Sổ tay LTTĐ"><b>${done.has(c.n)?'✓':c.n}</b><span>${esc(c.t)}<small>${c.bai.length} bài luyện</small></span></a>`).join('')}</div>`).join('')}
+function cards(){return parts.map(p=>`<div class="cphpart">${esc(p)}</div><div class="cphgrid">${D.filter(c=>c.p===p).map(c=>{const adv=c.p.includes('Chủ đề nâng cao');return`<a class="cphcard s${done.has(c.n)?' ok':''}" href="#${id(c.n)}" data-cat="C++ · Sổ tay LTTĐ"><b>${done.has(c.n)?'✓':c.n}</b><span>${esc(c.t)}<small>${c.bai.length} bài luyện${adv?' · 🔒 Chuyên sâu':''}</small></span></a>`}).join('')}</div>`).join('')}
 const sec=document.createElement('section');sec.className='cppsec';sec.id='cph';
 function drawToc(){const k=D.filter(c=>done.has(c.n)).length;
  sec.innerHTML=`<h2>Sổ tay Lập trình thi đấu <small>${D.length} chương</small></h2>
@@ -37,7 +37,8 @@ function drawToc(){const k=D.filter(c=>done.has(c.n)).length;
 drawToc();
 const slot=view.querySelector('.mineslot');slot?view.insertBefore(sec,slot):view.appendChild(sec);
 function page(c,i){const pid=id(c.n);
- return`<div class="view s detail cppv" id="${pid}" data-tab="cpp" data-cat="C++ · Sổ tay LTTĐ"><a class="back" href="#cph">← Sổ tay LTTĐ</a>
+ const adv=c.p.includes('Chủ đề nâng cao');
+ return`<div class="view s detail cppv" id="${pid}" data-tab="cpp" data-cat="C++ · Sổ tay LTTĐ"${adv?' data-access-level="advanced"':''}><a class="back" href="#cph">← Sổ tay LTTĐ</a>
 <div class="dh"><div class="eyebrow">C++ · Sổ tay LTTĐ · ${esc(c.p)}</div><h1>Chương ${c.n}. ${esc(c.t)}</h1><p><b>Mục tiêu:</b> ${esc(c.mt)}</p>
 <p class="cphsrc">Đọc bài giảng đầy đủ: <a href="${SRC}" target="_blank" rel="noopener">bản dịch tiếng Việt ↗</a>, chương ${c.n}.</p></div>
 <nav class="nvnav"><a href="#${pid}-y"><b>1</b>Ý chính</a><a href="#${pid}-mau"><b>2</b>Code mẫu</a><a href="#${pid}-bai"><b>3</b>Bài luyện</a><a href="#${pid}-ghi"><b>4</b>Ghi chú</a></nav>
