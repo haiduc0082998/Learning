@@ -62,4 +62,46 @@ with sync_playwright() as p:
     pg.click('#tlgoi');ok(pg.locator('#tlpet').is_visible(),'gọi nhân vật lại')
     ok(not errs,f'errors {errs[:3]}')
     b.close()
+srv.kill()
+
+# ---------- Nâng cao (admin), bộ hình, chuột phải ----------
+F2=[]
+MOCK=os.path.join(os.path.dirname(__file__),'mockfb')
+def fb(route):
+    n=route.request.url.rsplit('/',1)[-1];route.fulfill(status=200,content_type='text/javascript',headers={'Access-Control-Allow-Origin':'*'},body=open(os.path.join(MOCK,n)).read())
+srv=subprocess.Popen(['python3','-m','http.server','8815','-d',ROOT],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+with sync_playwright() as p:
+    b=p.chromium.launch()
+    c=b.new_context(viewport={'width':1280,'height':800});c.route('https://**',lambda r:r.abort());c.route('https://www.gstatic.com/firebasejs/**',fb)
+    pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('dialog',lambda d:d.accept())
+    pg.goto(U+'#tong-quan');pg.wait_for_timeout(2500)
+    bx=pg.locator('#tlpet').bounding_box();pg.mouse.click(bx['x']+bx['width']/2,bx['y']+bx['height']/2,button='right');pg.wait_for_timeout(300)
+    ok(pg.locator('#tlpanel').is_visible() and pg.locator('#tlpanel .tltabs [data-t="hoi"].on').count()==1,'chuột phải → mở khung chat')
+    ok(pg.locator('#tlpanel .tltabs [data-t="nc"]').is_hidden(),'khách: không thấy tab Nâng cao')
+    pg.evaluate("L2TL.closePanel()")
+    pg.goto(U+'#tai-khoan');pg.wait_for_timeout(900);pg.click('#tai-khoan button[data-mode="up"]');pg.fill('#tai-khoan [name=ten]','Admin');pg.fill('#tai-khoan [name=email]','ad@x.vn');pg.fill('#tai-khoan [name=pw]','matkhau1');pg.click('#tai-khoan [type=submit]');pg.wait_for_timeout(1500)
+    uid=pg.evaluate("localStorage.getItem('mockauth')");pg.evaluate(f"(()=>{{const s=JSON.parse(localStorage.getItem('mockfs'));s['users/{uid}'].role='admin';localStorage.setItem('mockfs',JSON.stringify(s))}})()");pg.reload();pg.wait_for_timeout(2500)
+    pg.evaluate("L2TL.openPanel('hom')");pg.wait_for_timeout(200)
+    ok(pg.locator('#tlpanel .tltabs [data-t="nc"]').is_visible(),'admin: thấy tab Nâng cao');pg.click('#tlpanel .tltabs [data-t="nc"]')
+    ok(pg.locator('#tlpanel [name="tl-skin"]').count()==3,'3 lựa chọn nhân vật (Sổ, Tactical Bee, Bee Hamster)')
+    pg.click('#tlpanel label:has([value="bee"])');pg.wait_for_timeout(300)
+    ok(pg.locator('#tlpet img.tlimg').count()==1,'chọn Tactical Bee → nhân vật đổi sang ảnh')
+    pg.fill('#tl-ngu','45');pg.click('#tlpanel [data-a="ncluu"]');pg.wait_for_timeout(800)
+    fs=pg.evaluate("JSON.parse(localStorage.getItem('mockfs'))");cfg=fs.get('cauhinh/troly',{})
+    ok(cfg.get('skin')=='bee' and cfg.get('nguSau')==45,f'lưu cấu hình chung lên Firestore {cfg.get("skin")}')
+    for st,fr in [('walk','di'),('sleep','ngu'),('climb','leo'),('sit','ngoi'),('drag','boiroi')]:
+        pg.evaluate(f"L2TL.setSt('{st}',1e9)");k=pg.evaluate("document.querySelector('#tlpet img.tlimg').dataset.k");ok(k.startswith(fr),f'trạng thái {st} → khung {k}')
+    pg.evaluate("L2TL.setSt('idle',100)");pg.wait_for_timeout(400);pg.screenshot(path=os.path.join(OUT,'troly_bee.png'))
+    # người dùng khác (không phải admin) nhận cấu hình chung
+    pg.goto(U+'#tai-khoan');pg.wait_for_timeout(500);pg.locator('#tai-khoan button',has_text='Đăng xuất').first.click();pg.wait_for_timeout(800)
+    pg.evaluate("localStorage.removeItem('tlht-tl-glob')");pg.reload();pg.wait_for_timeout(2500)
+    ok(pg.locator('#tlpet img.tlimg').count()==1 and pg.evaluate("L2TL.G().nguSau")==45,'khách nhận cấu hình chung từ Firestore (Tactical Bee)')
+    ok(not errs,f'errors {errs[:2]}')
+    c.close()
+    # điện thoại: giữ lâu → khung chat
+    c=b.new_context(viewport={'width':390,'height':780},is_mobile=True,has_touch=True);c.route('https://**',lambda r:r.abort());pg=c.new_page();pg.goto(U+'#tong-quan');pg.wait_for_timeout(2500)
+    bx=pg.locator('#tlpet').bounding_box();x,y=bx['x']+bx['width']/2,bx['y']+bx['height']/2
+    pg.evaluate(f"""(()=>{{const el=document.getElementById('tlpet');const o={{pointerId:7,pointerType:'touch',clientX:{x},clientY:{y},bubbles:true,isPrimary:true}};el.dispatchEvent(new PointerEvent('pointerdown',o));setTimeout(()=>el.dispatchEvent(new PointerEvent('pointerup',o)),800)}})()""")
+    pg.wait_for_timeout(1200);ok(pg.locator('#tlpanel').is_visible() and pg.locator('#tlpanel .tltabs [data-t="hoi"].on').count()==1,'điện thoại: giữ lâu → khung chat')
+    b.close()
 srv.kill();print('FAILS',F);sys.exit(1 if F else 0)

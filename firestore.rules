@@ -111,5 +111,10 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if isAdmin();
     }
+    // Cấu hình chung (vd. nhân vật trợ lý Sổ): ai cũng đọc, chỉ admin ghi.
+    match /cauhinh/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
   }
 }
