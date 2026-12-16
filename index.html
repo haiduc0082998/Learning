@@ -551,6 +551,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <script src="ui/tomtat.js"></script>
 <script src="theory.js"></script>
 <script src="eng.js"></script>
+<script src="ielts-vocab.js"></script>
 <script src="sgk-toan.js"></script>
 <script src="sgk-anh.js"></script>
 <script src="nguvan.js"></script>
@@ -804,13 +805,14 @@ const SGKT=window.SGK_TOAN||{};
 const vocabCount=ALLV.length;
 const gCount=ENG.reduce((n,l)=>n+l.g.length,0);
 const sayBtn=w=>`<button class="say" type="button" data-say="${esc(w)}" aria-label="Nghe ${esc(w)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none"/></svg>Nghe</button>`;
-const lname=l=>'Lesson '+l.n;
+const lname=l=>l.band?l.t.replace(/^.*· /,''):'Lesson '+l.n;
+const BANDL=ENG.filter(l=>l.band),READL=ENG.filter(l=>!l.band);
 $('#tieng-anh').innerHTML=`<div class="vh"><h1>Tiếng Anh · IELTS Reading</h1><p>Từ vựng và ngữ pháp chép từ sổ Report the lesson (A+ English). Bấm vào một bài để xem chi tiết.</p></div>
 <div class="enk"><div><b>${ENG.length}</b><span>bài</span></div><div><b>${vocabCount}</b><span>từ vựng</span></div><div><b>${gCount}</b><span>cấu trúc ngữ pháp</span></div><div><b>${GR.length}</b><span>chủ điểm SGK</span></div></div>
 <div class="engrid">
 <section class="panel"><h2>Tra từ nhanh</h2><input class="tin2" id="dictQ" type="search" placeholder="Gõ từ tiếng Anh hoặc nghĩa tiếng Việt…" autocomplete="off" aria-label="Tra từ">
 <div class="dict" id="dict"></div></section>
-<section class="panel"><h2>Kiểm tra nhanh</h2><p class="note" style="margin-top:0">Chọn nghĩa đúng của từ. Câu hỏi lấy ngẫu nhiên từ tất cả các bài.</p><div id="qzBox"></div>
+<section class="panel"><h2>Kiểm tra nhanh</h2><p class="note" style="margin-top:0">Chọn nghĩa đúng của từ, lấy ngẫu nhiên.</p><div class="seg" id="qzPool" role="group" aria-label="Nguồn câu hỏi" style="margin-bottom:10px"><button type="button" data-p="all" aria-pressed="true">Tất cả</button><button type="button" data-p="band" aria-pressed="false">IELTS 7.5–9.0</button><button type="button" data-p="read" aria-pressed="false">Bài Reading</button></div><div id="qzBox"></div>
 <div class="qzs" id="qzScore"></div></section></div>
 <h2 style="margin-top:28px">Ngữ pháp THCS theo SGK</h2>
 <p class="note" style="margin-top:0">${GR.length} chủ điểm từ lớp 6 đến lớp 9. Mỗi chủ điểm có cách dùng, cấu trúc, dấu hiệu nhận biết, ví dụ, lưu ý và bài luyện tập.</p>
@@ -823,16 +825,19 @@ $('#tieng-anh').innerHTML=`<div class="vh"><h1>Tiếng Anh · IELTS Reading</h1>
 <div class="box ud" style="margin-top:10px"><div class="lbl2">Lưu ý</div><p>${esc(g.note)}</p></div>
 <div class="lbl2">Luyện tập</div><ol class="lto">${g.lt.map(([q,a])=>`<li>${esc(q)} <button class="btn ans" type="button" data-a="${esc(a)}">Xem đáp án</button></li>`).join('')}</ol>
 ${rel.length?`<p class="used2">Gặp trong IELTS: ${rel.map(id=>`<a href="#${id}">Lesson ${esc(ENG.find(l=>l.id===id).n)}</a>`).join(', ')}</p>`:''}</div></div></details>`}).join('')}</div>
-<h2 style="margin-top:28px">Các bài IELTS đã học</h2>
-<div class="tiles entiles">${ENG.map(l=>`<a class="tile entile" href="#${l.id}"><div class="ln">${esc(l.n)}</div><div class="tb"><div class="eyebrow">${l.date?esc(l.date)+' · ':''}${esc(l.type)}</div><h3>${esc(l.t.replace('Report the lesson','Lesson'))}</h3><div class="tags">${l.vocab.length} từ · ${l.g.map(g=>esc(g.t)).join(' · ')}</div></div></a>`).join('')}</div>
+<h2 style="margin-top:28px">Từ vựng IELTS band 7.5–9.0</h2>
+<p class="note" style="margin-top:0">${BANDL.reduce((n,l)=>n+l.vocab.length,0)} từ và cụm từ nâng band, chia ${BANDL.length} chủ đề hay gặp trong Writing và Speaking. Mỗi từ có phiên âm, nghĩa, ví dụ và nút Nghe; bấm “Che nghĩa” để tự kiểm tra.</p>
+<div class="tiles entiles">${BANDL.map(l=>`<a class="tile entile" href="#${l.id}"><div class="ln">${esc(l.n)}</div><div class="tb"><div class="eyebrow">Band 7.5–9.0</div><h3>${esc(lname(l))}</h3><div class="tags">${l.vocab.length} từ</div></div></a>`).join('')}</div>
+<h2 style="margin-top:28px">Các bài IELTS Reading đã học</h2>
+<div class="tiles entiles">${READL.map(l=>`<a class="tile entile" href="#${l.id}"><div class="ln">${esc(l.n)}</div><div class="tb"><div class="eyebrow">${l.date?esc(l.date)+' · ':''}${esc(l.type)}</div><h3>${esc(l.t.replace('Report the lesson','Lesson'))}</h3><div class="tags">${l.vocab.length} từ · ${l.g.map(g=>esc(g.t)).join(' · ')}</div></div></a>`).join('')}</div>
 <h2 style="margin-top:28px">Mục lục ngữ pháp</h2>
-<div class="gidx">${ENG.flatMap(l=>l.g.map(g=>`<a href="#${l.id}"><b>${esc(g.t)}</b><span>${esc(lname(l))}</span></a>`)).join('')}</div>`;
+<div class="gidx">${READL.flatMap(l=>l.g.map(g=>`<a href="#${l.id}"><b>${esc(g.t)}</b><span>${esc(lname(l))}</span></a>`)).join('')}</div>`;
 
 /* trang chi tiết từng bài */
-$('main').insertAdjacentHTML('beforeend',ENG.map((l,i)=>{const prev=ENG[i+1],next=ENG[i-1];
+$('main').insertAdjacentHTML('beforeend',ENG.map((l,i)=>{const G=l.band?BANDL:READL,j=G.indexOf(l);const prev=l.band?G[j-1]:G[j+1],next=l.band?G[j+1]:G[j-1];
  return `<div class="view s detail" id="${l.id}" data-tab="tieng-anh" data-cat="Tiếng Anh">
 <a class="back" href="#tieng-anh">← Tiếng Anh</a>
-<div class="dh"><div class="eyebrow">IELTS Reading · ${esc(l.type)}${l.date?' · '+esc(l.date):''}${l.page?' · trang '+esc(l.page):''}</div><h1>${esc(l.t)}</h1><div class="tags">${l.vocab.length} từ vựng · ${l.g.length} cấu trúc</div>${(()=>{const r=GR.filter(g=>g.ielts.includes(l.id));return r.length?`<div class="relg"><span class="note" style="margin:0">Lý thuyết SGK:</span>${r.map(g=>`<a href="#${g.id}">${esc(g.t)}</a>`).join("")}</div>`:""})()}</div>
+<div class="dh"><div class="eyebrow">${l.band?'IELTS Vocabulary':'IELTS Reading'} · ${esc(l.type)}${l.date?' · '+esc(l.date):''}${l.page?' · trang '+esc(l.page):''}</div><h1>${esc(l.t)}</h1><div class="tags">${l.vocab.length} từ vựng${l.g.length?' · '+l.g.length+' cấu trúc':''}</div>${(()=>{const r=GR.filter(g=>g.ielts.includes(l.id));return r.length?`<div class="relg"><span class="note" style="margin:0">Lý thuyết SGK:</span>${r.map(g=>`<a href="#${g.id}">${esc(g.t)}</a>`).join("")}</div>`:""})()}</div>
 <section class="en"><div class="ens"><div class="enh"><h3>Từ vựng</h3><button class="btn hidebtn" type="button" aria-pressed="false">Che nghĩa</button></div>
 <div class="vgrid">${l.vocab.map(v=>`<div class="vc"><div class="vw"><b>${esc(v.w)}</b><span class="pos">(${esc(v.p)})</span>${sayBtn(v.w)}</div><div class="ipa">${esc(v.ipa)}</div><div class="vi">${esc(v.vi)}</div>${v.ex?`<div class="vex">${esc(v.ex)}</div>`:''}</div>`).join('')}</div></div>
 ${l.g.map(g=>`<div class="ens"><div class="enh"><h3>${esc(g.t)}</h3></div>
@@ -851,7 +856,9 @@ $('#dictQ').addEventListener('input',drawDict);drawDict();
 
 /* kiểm tra nhanh */
 let qz={ok:0,n:0};
-function newQ(){const pick=()=>ALLV[Math.floor(Math.random()*ALLV.length)];const a=pick();const opts=new Set([a.vi]);let guard=0;while(opts.size<4&&guard++<50)opts.add(pick().vi);
+let QP=ALLV;const BANDSET=new Set(BANDL.map(l=>l.id));
+document.getElementById('qzPool').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;QP=p==='band'?ALLV.filter(v=>BANDSET.has(v.lid)):p==='read'?ALLV.filter(v=>!BANDSET.has(v.lid)):ALLV;b.parentNode.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));newQ()});
+function newQ(){const pick=()=>QP[Math.floor(Math.random()*QP.length)];const a=pick();const opts=new Set([a.vi]);let guard=0;while(opts.size<4&&guard++<50)opts.add(pick().vi);
  const arr=[...opts].sort(()=>Math.random()-.5);
  $('#qzBox').innerHTML=`<div class="qw"><b>${esc(a.w)}</b> <span class="pos">(${esc(a.p)})</span> ${sayBtn(a.w)}</div><div class="ipa">${esc(a.ipa)}</div><div class="qo">${arr.map(o=>`<button class="btn opt" type="button" data-ok="${o===a.vi}">${esc(o)}</button>`).join('')}</div>`}
 $('#qzBox').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.closest('.done'))return;const ok=b.dataset.ok==='true';qz.n++;if(ok)qz.ok++;
