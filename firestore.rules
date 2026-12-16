@@ -177,17 +177,28 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['uid', 'name', 'score', 'answer', 'joinedAt'])
           && str(request.resource.data.name, 24)
           && request.resource.data.score == 0
-          && request.resource.data.answer == -1;
-        allow update: if signedIn()
-          && request.auth.uid == uid
-          && request.resource.data.uid == uid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer', 'score', 'answeredAt'])
-          && request.resource.data.answer is int
-          && request.resource.data.answer >= -1
-          && request.resource.data.answer <= 3
-          && request.resource.data.score is int
-          && request.resource.data.score >= resource.data.score
-          && request.resource.data.score <= 20000;
+          && request.resource.data.answer == -1\n          && get(/databases/$(database)/documents/gameRooms/$(roomId)).data.status == 'waiting';
+        allow update: if signedIn() && (
+          // Player may submit one answer; Firestore checks the correct option and score.
+          (request.auth.uid == uid
+            && request.resource.data.uid == uid
+            && resource.data.answer == -1
+            && get(/databases/$(database)/documents/gameRooms/$(roomId)).data.status == 'playing'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer', 'score', 'answeredAt'])
+            && request.resource.data.answer is int
+            && request.resource.data.answer >= 0
+            && request.resource.data.answer <= 3
+            && request.resource.data.score == resource.data.score
+              + (request.resource.data.answer == get(/databases/$(database)/documents/gameRooms/$(roomId)).data.questions[get(/databases/$(database)/documents/gameRooms/$(roomId)).data.index].answer ? 100 : 0)
+            && request.resource.data.answeredAt == request.time)
+          ||
+          // Host may reset answer slots between rounds, but cannot change scores.
+          (get(/databases/$(database)/documents/gameRooms/$(roomId)).data.hostUid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer'])
+            && resource.data.answer >= 0
+            && request.resource.data.answer == -1
+            && request.resource.data.score == resource.data.score)
+        );
         allow delete: if signedIn()
           && (request.auth.uid == uid
             || get(/databases/$(database)/documents/gameRooms/$(roomId)).data.hostUid == request.auth.uid);
