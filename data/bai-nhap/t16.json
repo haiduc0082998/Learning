@@ -1,0 +1,150 @@
+{
+ "from": "t16.json",
+ "lessons": [
+  {
+   "id": "bn-toan9-do-dai-cung-quat-16-12",
+   "mon": "Toán",
+   "t": "Toán 9 – Độ dài cung tròn, diện tích hình quạt & bài tập (16/12)",
+   "lop": "9",
+   "nguon": "Ảnh bảng lớp và vở ghi ngày 16/12 (bạn gửi); lời giải theo bảng/vở, Sổ ôn tập trình bày lại và kiểm tra số",
+   "tom": "- Độ dài cung n°: l = πRn/180\n- Diện tích hình quạt n°: S = πR²n/360 = l·R/2\n- Bài 4, 4.1: diện tích – chu vi hình ghép\n- Bài 4.2: tiếp tuyến, S tam giác ADB, độ dài cung DB\n- Bài 5: hai tiếp tuyến cắt nhau, hệ thức lượng",
+   "c": "Chép công thức, rồi tự làm từng bài trước khi mở lời giải.",
+   "sec": [
+    {
+     "h": "1. Công thức (bảng lớp)",
+     "c": "Chu vi đường tròn: **C = 2πR**.\n\nCả đường tròn ứng với 360° có độ dài 2πR, nên cung n° có độ dài\n\n**l = [2πRn|360] = [πRn|180]**\n\nDiện tích hình tròn πR² ứng với 360°, nên hình quạt tròn n° có diện tích\n\n**S(quạt) = [πR²n|360]** (hay S = [l·R|2]).\n\n*Lưu ý:* n là số đo cung (bằng số đo góc ở tâm chắn cung đó). Khi đề cho π = 3,14 thì thay số; nếu không, để kết quả theo π."
+    },
+    {
+     "h": "2. Bài 4 – Mảnh đất có giếng tròn",
+     "c": "Một mảnh đất hình chữ nhật có chiều dài (5x + 17) m. Ở giữa đào một giếng tròn bán kính R = 3 m; hai bên giếng còn hai dải đất rộng 1,5x m (như hình vẽ trong vở). Lấy π = 3,14.\n\na) Viết biểu thức thu gọn biểu thị diện tích phần đất còn lại theo x.\n\nb) Tính diện tích phần đất còn lại khi x = 1,3 m."
+    },
+    {
+     "h": "3. Bài 4.1 – Sân vận động",
+     "c": "Một sân vận động gồm một hình vuông ABCD cạnh x (m) và hai nửa hình tròn ở hai đầu (đường kính là cạnh hình vuông). Lấy π = 3,14.\n\na) Tính diện tích S và chu vi P của mặt sân theo x.\n\nb) Biết chu vi sân là 357 m. Tìm x."
+    },
+    {
+     "h": "4. Bài 4.2 – Tiếp tuyến, diện tích tam giác ADB, cung DB",
+     "c": "Cho (O; R), đường kính AB. Trên tiếp tuyến tại A lấy điểm M sao cho MA > R; BM cắt (O) tại C.\n\na) Tính góc ACB và chứng minh BC·BM = 4R².\n\nb) Vẽ dây AD vuông góc với MO tại H. Chứng minh MD là tiếp tuyến của (O).\n\nc) Biết MA = R√3. Tính diện tích tam giác ADB và độ dài cung nhỏ DB theo R."
+    },
+    {
+     "h": "5. Bài 5 – Hai tiếp tuyến cắt nhau",
+     "c": "Cho (O; R) và dây AB (không qua O). Tiếp tuyến tại A và B cắt nhau tại I; H là giao điểm của IO và AB. Vẽ đường kính AC của (O).\n\na) Chứng minh H là trung điểm của AB và HI·HO = [AB²|4].\n\nb) Gọi K là hình chiếu của B lên AC; IC cắt BK tại M. Chứng minh CK·CA = 4OH².\n\nc) Tính BM, biết OI = R√5.\n\n*Ghi chú của Sổ:* vở chép đầu bài “AB = R√3”. Nếu AB = R√3 thì OI = 2R, mâu thuẫn với OI = R√5 ở câu c. Vì vậy câu c ở đây dùng OI = R√5; lời giải cũng ghi đáp số cho trường hợp AB = R√3. Nên hỏi lại thầy cô đề đúng."
+    }
+   ],
+   "q": [
+    {
+     "de": "Độ dài cung n° của đường tròn bán kính R là:",
+     "sol": "Cả đường tròn 360° dài 2πR ⇒ cung n° dài 2πRn/360 = πRn/180.",
+     "kieu": "tn",
+     "opts": [
+      "πRn/360",
+      "πRn/180",
+      "πR²n/360",
+      "2πRn/180"
+     ],
+     "ans": 1,
+     "id": "nh-toan9-do-dai-cung-quat-16-12-1"
+    },
+    {
+     "de": "Diện tích hình quạt tròn n°, bán kính R là:",
+     "sol": "Hình tròn 360° có diện tích πR² ⇒ hình quạt n° có diện tích πR²n/360.",
+     "kieu": "tn",
+     "opts": [
+      "πR²n/180",
+      "πRn/180",
+      "πR²n/360",
+      "πR²/n"
+     ],
+     "ans": 2,
+     "id": "nh-toan9-do-dai-cung-quat-16-12-2"
+    },
+    {
+     "de": "Cung 60° của đường tròn bán kính R có độ dài:",
+     "sol": "l = πR·60/180 = πR/3.",
+     "kieu": "tn",
+     "opts": [
+      "πR/6",
+      "πR/3",
+      "πR/2",
+      "2πR/3"
+     ],
+     "ans": 1,
+     "id": "nh-toan9-do-dai-cung-quat-16-12-3"
+    },
+    {
+     "de": "Hình quạt 90°, bán kính 4 cm có diện tích:",
+     "sol": "S = π·4²·90/360 = 16π/4 = 4π (cm²).",
+     "kieu": "tn",
+     "opts": [
+      "4π cm²",
+      "8π cm²",
+      "16π cm²",
+      "2π cm²"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-do-dai-cung-quat-16-12-4"
+    },
+    {
+     "de": "Bài 4a. Viết biểu thức thu gọn biểu thị diện tích phần đất còn lại theo x (π = 3,14).",
+     "sol": "Chiều rộng = hai dải 1,5x cộng đường kính giếng 6 m (theo hình trong vở).",
+     "kieu": "tl",
+     "id": "nh-toan9-do-dai-cung-quat-16-12-5"
+    },
+    {
+     "de": "Bài 4b. Tính diện tích phần đất còn lại khi x = 1,3 m.",
+     "sol": "S = 15·(1,3)² + 81·1,3 + 73,74 = 15·1,69 + 105,3 + 73,74 = 25,35 + 105,3 + 73,74 = **204,39 (m²)**.",
+     "kieu": "tl",
+     "id": "nh-toan9-do-dai-cung-quat-16-12-6"
+    },
+    {
+     "de": "Bài 4.1a. Tính diện tích S và chu vi P của mặt sân theo x (π = 3,14).",
+     "sol": "Hai nửa hình tròn ghép lại thành một hình tròn đường kính d = x, bán kính x/2.\n\nChu vi: P = 2x + π·d = 2x + 3,14x = **5,14x (m)** (hai cạnh thẳng của hình vuông + một đường tròn).\n\nDiện tích: S = x² + π(x/2)² = x² + 3,14·[x²|4] = x² + 0,785x² = **1,785x² (m²)**.",
+     "kieu": "tl",
+     "id": "nh-toan9-do-dai-cung-quat-16-12-7"
+    },
+    {
+     "de": "Bài 4.1b. Biết chu vi sân là 357 m. Tìm x.",
+     "sol": "Kiểm tra: 5,14·69,46 ≈ 357,0.",
+     "kieu": "tl",
+     "id": "nh-toan9-do-dai-cung-quat-16-12-8"
+    },
+    {
+     "de": "Bài 4.2a. Tính góc ACB và chứng minh BC·BM = 4R².",
+     "sol": "• C thuộc đường tròn đường kính AB ⇒ **ACB = 90°** (góc nội tiếp chắn nửa đường tròn; hoặc trung tuyến OC = AB/2).\n\n• Xét ΔBCA và ΔBAM: góc B chung; BCA = BAM = 90° (MA là tiếp tuyến tại A nên MA ⊥ AB).\n⇒ ΔBCA ∽ ΔBAM (g.g) ⇒ [BC|BA] = [BA|BM] ⇒ BA² = BC·BM.\n\nMà BA = 2R ⇒ **BC·BM = 4R²**.",
+     "kieu": "tl",
+     "id": "nh-toan9-do-dai-cung-quat-16-12-9"
+    },
+    {
+     "de": "Bài 4.2b. Vẽ dây AD ⊥ MO tại H. Chứng minh MD là tiếp tuyến của (O).",
+     "sol": "• OA = OD = R ⇒ ΔAOD cân tại O; OH ⊥ AD nên OH vừa là đường cao vừa là phân giác ⇒ AOM = DOM.\n\n• Xét ΔAOM và ΔDOM: OA = OD; AOM = DOM; OM chung ⇒ ΔAOM = ΔDOM (c.g.c).\n⇒ MDO = MAO = 90° (MA là tiếp tuyến).\n\n• MD ⊥ OD tại D, D ∈ (O) ⇒ **MD là tiếp tuyến của (O)**.",
+     "kieu": "tl",
+     "id": "nh-toan9-do-dai-cung-quat-16-12-10"
+    },
+    {
+     "de": "Bài 4.2c. Biết MA = R√3. Tính diện tích tam giác ADB và độ dài cung nhỏ DB theo R.",
+     "sol": "• D thuộc đường tròn đường kính AB ⇒ ADB = 90° ⇒ S(ADB) = [AD·DB|2].\n\n• MA = MD (tiếp tuyến), OA = OD ⇒ MO là trung trực của AD ⇒ H là trung điểm AD.\n\n• tan AOM = [AM|OA] = [R√3|R] = √3 ⇒ AOM = 60°.\n\n• AH = OA·sin 60° = [R√3|2] ⇒ AD = 2AH = R√3.\n\n• DB = √(AB² − AD²) = √(4R² − 3R²) = R.\n\n⇒ **S(ADB) = [R√3·R|2] = [R²√3|2]**.\n\n• OM là phân giác góc AOD ⇒ AOD = 2·AOM = 120°; AOD + DOB = 180° (kề bù) ⇒ DOB = 60° ⇒ sđ cung nhỏ DB = 60°.\n\n⇒ **l(DB) = [πR·60|180] = [πR|3]**.",
+     "kieu": "tl",
+     "id": "nh-toan9-do-dai-cung-quat-16-12-11"
+    },
+    {
+     "de": "Bài 5a. Chứng minh H là trung điểm của AB và HI·HO = AB²/4.",
+     "sol": "• IA = IB (hai tiếp tuyến cắt nhau), OA = OB = R ⇒ IO là trung trực của AB ⇒ IO ⊥ AB tại H và **H là trung điểm AB**.\n\n• ΔIAO vuông tại A (IA là tiếp tuyến), AH là đường cao ⇒ AH² = HI·HO.\n\nMà AH = [AB|2] ⇒ **HI·HO = [AB²|4]**.",
+     "kieu": "tl",
+     "id": "nh-toan9-do-dai-cung-quat-16-12-12"
+    },
+    {
+     "de": "Bài 5b. Gọi K là hình chiếu của B lên AC; IC cắt BK tại M. Chứng minh CK·CA = 4OH².",
+     "sol": "• B thuộc đường tròn đường kính AC ⇒ ABC = 90°; BK là đường cao của ΔABC vuông tại B ⇒ CB² = CK·CA.\n\n• Trong ΔABC: O là trung điểm AC, H là trung điểm AB ⇒ OH là đường trung bình ⇒ OH = [CB|2] ⇒ CB = 2OH.\n\n⇒ **CK·CA = CB² = 4OH²**.",
+     "kieu": "tl",
+     "id": "nh-toan9-do-dai-cung-quat-16-12-13"
+    },
+    {
+     "de": "Bài 5c. Tính BM, biết OI = R√5.",
+     "sol": "Sổ ôn tập đã kiểm tra lại bằng tọa độ. Nếu đề đúng là AB = R√3 thì OI = 2R, BK = [R√3|2] và BM = [R√3|4].",
+     "kieu": "tl",
+     "id": "nh-toan9-do-dai-cung-quat-16-12-14"
+    }
+   ]
+  }
+ ]
+}

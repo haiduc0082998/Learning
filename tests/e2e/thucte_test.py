@@ -13,7 +13,7 @@ with sync_playwright() as p:
     # --- Bài tập: luyện đề ---
     pg.goto(U+'#bai-tap');pg.wait_for_timeout(800)
     ok(pg.locator('#bai-tap #list .tile').count()>0,'bài tập cũ vẫn còn')
-    ok(pg.locator('#bt-luyen-de .nhcard').count()==121,'Luyện đề trong Bài tập: 121 câu Toán')
+    ok(pg.locator('#bt-luyen-de .nhcard').count()==125,'Luyện đề trong Bài tập: 125 câu Toán')
     pg.click('#bt-luyen-de [data-bd="Căn thức"]');ok(pg.locator('#bt-luyen-de .nhcard').count()==19,'lọc dạng căn thức')
     pg.click('#bt-luyen-de [data-bd=""]');pg.select_option('#bt-luyen-de select','Toán 9 cuối kì I – Đề 04 (THCS Lê Văn Tám)');ok(pg.locator('#bt-luyen-de .nhcard').count()==13,'chọn một đề: 13 câu')
     pg.select_option('#bt-luyen-de select','Toán thực tế ôn HKI (tuyển sinh 10)');ok(pg.locator('#bt-luyen-de .nhcard').count()==16,'toán thực tế: 16 bài')
@@ -34,7 +34,7 @@ with sync_playwright() as p:
     pg.click('#bt-luyen-de [data-chua]');ok(pg.locator('#bt-luyen-de a[href="#tt-hki-b2"]').count()==0,'lọc “Chưa làm”')
     # --- Ngân hàng: tra cứu ---
     pg.goto(U+'#ngan-hang');pg.wait_for_timeout(400)
-    ok(pg.locator('#ngan-hang .nhrow').count()==489+pg.evaluate("(window.L2_BAINHAP||[]).reduce((a,b)=>a+b.q.length,0)"),'ngân hàng lưu đủ 489 câu + bài nhập')
+    ok(pg.locator('#ngan-hang .nhrow').count()==493+pg.evaluate("(window.L2_BAINHAP||[]).reduce((a,b)=>a+b.q.length,0)"),'ngân hàng lưu đủ 493 câu + bài nhập')
     pg.fill('#ngan-hang .nhq','COUNTIF');pg.wait_for_timeout(300);ok(pg.locator('#ngan-hang .nhrow').count()==3,'tìm “COUNTIF”: 3 câu')
     pg.fill('#ngan-hang .nhq','vanh khuyen');pg.wait_for_timeout(300);n=pg.locator('#ngan-hang .nhrow').count();ok(n>=4,f'tìm không dấu “vanh khuyen”: {n} câu')
     pg.fill('#ngan-hang .nhq','');pg.wait_for_timeout(300)
