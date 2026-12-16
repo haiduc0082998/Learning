@@ -78,12 +78,14 @@ with sync_playwright() as p:
     bx=pg.locator('#tlpet').bounding_box();pg.mouse.click(bx['x']+bx['width']/2,bx['y']+bx['height']/2,button='right');pg.wait_for_timeout(300)
     ok(pg.locator('#tlpanel').is_visible() and pg.locator('#tlpanel .tltabs [data-t="hoi"].on').count()==1,'chuột phải → mở khung chat')
     ok(pg.locator('#tlpanel .tltabs [data-t="nc"]').is_hidden(),'khách: không thấy tab Nâng cao')
+    ok(pg.evaluate("!window.TL_SKINS"),'nhân vật mặc định: không tải bộ hình 1,5 MB')
     pg.evaluate("L2TL.closePanel()")
     pg.goto(U+'#tai-khoan');pg.wait_for_timeout(900);pg.click('#tai-khoan button[data-mode="up"]');pg.fill('#tai-khoan [name=ten]','Admin');pg.fill('#tai-khoan [name=email]','ad@x.vn');pg.fill('#tai-khoan [name=pw]','matkhau1');pg.click('#tai-khoan [type=submit]');pg.wait_for_timeout(1500)
     uid=pg.evaluate("localStorage.getItem('mockauth')");pg.evaluate(f"(()=>{{const s=JSON.parse(localStorage.getItem('mockfs'));s['users/{uid}'].role='admin';localStorage.setItem('mockfs',JSON.stringify(s))}})()");pg.reload();pg.wait_for_timeout(2500)
     pg.evaluate("L2TL.openPanel('hom')");pg.wait_for_timeout(200)
     ok(pg.locator('#tlpanel .tltabs [data-t="nc"]').is_visible(),'admin: thấy tab Nâng cao');pg.click('#tlpanel .tltabs [data-t="nc"]')
-    ok(pg.locator('#tlpanel [name="tl-skin"]').count()==6,'6 lựa chọn nhân vật (Sổ, Tactical Bee, Bee Hamster, 67, Tactical Girl, Elf Girl)')
+    pg.wait_for_function("document.querySelectorAll('#tlpanel [name=\"tl-skin\"]').length>1",timeout=8000)
+    ok(pg.locator('#tlpanel [name="tl-skin"]').count()==9,'9 lựa chọn nhân vật')
     pg.click('#tlpanel label:has([value="bee"])');pg.wait_for_timeout(300)
     ok(pg.locator('#tlpet img.tlimg').count()==1,'chọn Tactical Bee → nhân vật đổi sang ảnh')
     pg.fill('#tl-ngu','45');pg.click('#tlpanel [data-a="ncluu"]');pg.wait_for_timeout(800)
@@ -92,16 +94,17 @@ with sync_playwright() as p:
     for st,fr in [('walk','di'),('sleep','ngu'),('climb','leo'),('sit','ngoi'),('drag','boiroi')]:
         pg.evaluate(f"L2TL.setSt('{st}',1e9)");k=pg.evaluate("document.querySelector('#tlpet img.tlimg').dataset.k");ok(k.startswith(fr),f'trạng thái {st} → khung {k}')
     pg.evaluate("L2TL.setSt('idle',100)");pg.wait_for_timeout(400);pg.screenshot(path=os.path.join(OUT,'troly_bee.png'))
-    for sk in ['so67','tac','elf']:
+    for sk in ['so67','tac','elf','beem14','girlm14','meo']:
         pg.evaluate(f"L2TL.apG(Object.assign({{}},L2TL.G(),{{skin:'{sk}'}}))")
-        for st in ['happy','carry','sad','tired','lie','hide']:
+        for st in ['happy','carry','sad','tired','lie','hide','walk','climb','fall','slide','idle','peek','love','alert','click']:
             pg.evaluate(f"L2TL.setSt('{st}',1e9)");src=pg.evaluate("document.querySelector('#tlpet img.tlimg').getAttribute('src')")
             ok(src.startswith('data:image/webp'),f'{sk}/{st}: khung thay thế hợp lệ')
-    pg.evaluate("L2TL.apG(Object.assign({},L2TL.G(),{skin:'elf'}));L2TL.setSt('idle',1e9)");pg.wait_for_timeout(300);pg.screenshot(path=os.path.join(OUT,'troly_elf.png'))
+    pg.evaluate("L2TL.apG(Object.assign({},L2TL.G(),{skin:'meo'}));L2TL.setSt('walk',1e9)");pg.wait_for_timeout(700);pg.screenshot(path=os.path.join(OUT,'troly_meo.png'))
     pg.evaluate("L2TL.apG(Object.assign({},L2TL.G(),{skin:'bee'}))")
     # người dùng khác (không phải admin) nhận cấu hình chung
     pg.goto(U+'#tai-khoan');pg.wait_for_timeout(500);pg.locator('#tai-khoan button',has_text='Đăng xuất').first.click();pg.wait_for_timeout(800)
     pg.evaluate("localStorage.removeItem('tlht-tl-glob')");pg.reload();pg.wait_for_timeout(2500)
+    pg.wait_for_selector('#tlpet img.tlimg',timeout=8000)
     ok(pg.locator('#tlpet img.tlimg').count()==1 and pg.evaluate("L2TL.G().nguSau")==45,'khách nhận cấu hình chung từ Firestore (Tactical Bee)')
     ok(not errs,f'errors {errs[:2]}')
     c.close()

@@ -227,17 +227,19 @@ const S={x:0,y:0,vx:0,vy:0,st:'fall',dir:1,until:0,drag:null,idleAt:Date.now(),c
 const size=()=>MOB.matches?Math.round(Math.min(64,G.size*.82)):G.size;
 const ground=()=>innerHeight-size()-(MOB.matches?8:6);
 const skin=()=>G.skin!=='so'&&window.TL_SKINS&&window.TL_SKINS[G.skin]?window.TL_SKINS[G.skin]:null;
-function renderSkin(){if(!pet)return;const k=skin();pet.classList.toggle('skin',!!k);
+/* bộ hình nặng (~1,5 MB) chỉ tải khi cần: đang dùng nhân vật ảnh, hoặc admin mở tab Nâng cao */
+let skinP=null;function loadSkins(){if(window.TL_SKINS)return Promise.resolve();return skinP||(skinP=new Promise(r=>{const e=document.createElement('script');e.src='ui/troly-skins.js';e.onload=r;e.onerror=()=>{skinP=null;r()};document.head.appendChild(e)}))}
+function renderSkin(){if(!pet)return;if(G.skin!=='so'&&!window.TL_SKINS){loadSkins().then(()=>{if(window.TL_SKINS)renderSkin()})}const k=skin();pet.classList.toggle('skin',!!k);
  if(k){if(!pet.querySelector('img.tlimg'))pet.innerHTML='<img class="tlimg" alt="" draggable="false">';showFrame(true)}else if(!pet.querySelector('svg'))pet.innerHTML=SVG;
  const hp=panel&&panel.querySelector('.tlava');if(hp)hp.innerHTML=k?`<img src="${k.f.binh[0]}" alt="" style="width:100%;height:100%;object-fit:contain">`:SVG}
-function showFrame(force){const k=skin();if(!k)return;let list=FR[S.st]||FR.idle;if(S.st==='carry'&&typeof k.f.mang==='string')list=FR.walk;const name=list[(S.st==='walk'||S.st==='carry')?frameK%list.length:(S.st==='happy'?S.happyF||0:0)%list.length];let f=k.f[name];if(typeof f==='string')f=k.f[f];f=f||k.f.binh;
- const img=pet.querySelector('img.tlimg');if(img&&(force||img.dataset.k!==name)){img.src=f[0];img.dataset.k=name}}
+function showFrame(force){const k=skin();if(!k)return;const an=k.anim&&k.anim[S.st];let list=an?an.f:(FR[S.st]||FR.idle);if(!an&&S.st==='carry'&&typeof k.f.mang==='string')list=(k.anim&&k.anim.walk)?k.anim.walk.f:FR.walk;const cyc=an||S.st==='walk'||S.st==='carry';const name=list[cyc?frameK%list.length:(S.st==='happy'?S.happyF||0:0)%list.length];let f=k.f[name];if(typeof f==='string')f=k.f[f];f=f||k.f.binh;
+ const img=pet.querySelector('img.tlimg');if(img&&(force||img.dataset.k!==name)){img.src=f[0];img.dataset.k=name;img.style.height=k.H?(f[2]/k.H*100).toFixed(1)+'%':''}}
 function setSt(st,ms){S.st=st;S.until=performance.now()+(ms||0);if(st==='happy')S.happyF=Math.random()<.5?0:1;pet.className=st+(S.dir<0?' trai':'')+(skin()?' skin':'');showFrame()}
 function pickNext(){const r=Math.random();if(RM.matches){S.x=innerWidth-size()-12;S.y=ground();setSt('sit',1e9);return}
  const W=innerWidth-size();if(skin()&&(S.x<=2||S.x>=W-2)&&r<.15){setSt('peek',2500);return}
  if(r<.42){S.dir=Math.random()<.5?-1:1;setSt(skin()&&Math.random()<.15?'carry':'walk',3000+Math.random()*5000)}else if(r<.7)setSt('idle',1500+Math.random()*2500);else if(r<.92)setSt(skin()&&Math.random()<.3?'lie':'sit',4000+Math.random()*6000);else setSt(skin()&&Math.random()<.4?'love':'happy',1100)}
 let raf=0;
-function step(t){raf=requestAnimationFrame(step);if(document.hidden||S.hidden)return;const dt=Math.min(.05,(t-(S.lastT||t))/1000);S.lastT=t;const W=innerWidth-size(),GR=ground();if(skin()&&t-frameT>(S.st==='carry'?260:180)){frameT=t;frameK++;showFrame()}
+function step(t){raf=requestAnimationFrame(step);if(document.hidden||S.hidden)return;const dt=Math.min(.05,(t-(S.lastT||t))/1000);S.lastT=t;const W=innerWidth-size(),GR=ground();{const k=skin();if(k){const an=k.anim&&(k.anim[S.st]||(S.st==='carry'&&k.anim.walk));if(t-frameT>(an&&an.ms||(S.st==='carry'?260:180))){frameT=t;frameK++;showFrame()}}}
  if(S.st==='drag'){}
  else if(S.st==='fall'){S.vy+=1600*dt;S.x+=S.vx*dt;S.y+=S.vy*dt;S.vx*=.99;if(S.x<0){S.x=0;S.vx=-S.vx*.4}if(S.x>W){S.x=W;S.vx=-S.vx*.4}
   if(S.y>=GR){S.y=GR;if(S.vy>700){S.vy=-S.vy*.3}else{const fast=Math.abs(S.vx)>250;S.vy=0;if(fast&&skin()){setSt('slide',500)}else{S.vx=0;setSt('idle',700)}}}}
@@ -296,7 +298,7 @@ function draw(){if(!panel||panel.hidden)return;const s=stats(),k=ngayThi();
  else if(tab==='gio'){const p=pomo();
   B.innerHTML=`<div class="tlbig" id="tl-pomo-t">--:--</div><p class="tlnote" style="text-align:center">${p?(p.mode==='hoc'?'Đang tập trung 🍅':'Đang nghỉ ☕'):'Pomodoro: học tập trung rồi nghỉ ngắn 5 phút.'}</p>
   <div class="tlbar" style="justify-content:center">${p?'<button class="tlbtn" type="button" data-a="dung">Dừng</button>':`<button class="tlbtn pri" type="button" data-a="pomo">Bắt đầu</button>`}<label class="tlnote" style="margin:0">Số phút <input type="number" id="tl-pl" min="5" max="120" value="${cfg().pomo||25}" style="width:70px"></label></div>`;kiemTraPomo()}
- else if(tab==='nc'){const SK=window.TL_SKINS||{};const opt=[['so','Sổ (mặc định)',null]].concat(Object.entries(SK).map(([k,v])=>[k,v.ten,v.f.binh[0]]));
+ else if(tab==='nc'){if(!window.TL_SKINS)loadSkins().then(()=>{if(window.TL_SKINS&&panel&&!panel.hidden)draw()});const SK=window.TL_SKINS||{};const opt=[['so','Sổ (mặc định)',null]].concat(Object.entries(SK).map(([k,v])=>[k,v.ten,v.f.binh[0]]));
   B.innerHTML=`<p class="tlnote">🔒 Chỉ admin thấy mục này. Bấm “Áp dụng cho cả trang” để mọi người cùng dùng cấu hình (lưu ở Firestore <code>cauhinh/troly</code>). “Xem thử” chỉ đổi trên máy bạn.</p>
   <div class="tlbar" role="radiogroup" aria-label="Nhân vật">${opt.map(([k,t,src])=>`<label style="display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid ${G.skin===k?'var(--acc,#3b6fd8)':'var(--line,#ddd)'};border-radius:12px;padding:6px 8px;cursor:pointer;font-size:13px"><input type="radio" name="tl-skin" value="${esc(k)}" ${G.skin===k?'checked':''} style="position:absolute;opacity:0">${src?`<img src="${src}" alt="" style="height:52px">`:`<span style="width:52px;height:52px">${SVG}</span>`}${esc(t)}</label>`).join('')}</div>
   <label class="tlnote">Kích thước: <b id="tl-v-size">${G.size}</b> px<br><input type="range" id="tl-size" min="40" max="120" step="2" value="${G.size}" style="width:100%"></label>
@@ -375,6 +377,6 @@ function init(){if(document.getElementById('tlpet'))return;document.head.insertA
   say(G.chao?G.chao:`${h<11?'Chào buổi sáng':h<18?'Chào bạn':'Chào buổi tối'}! Hôm nay có ${con} việc trong kế hoạch${k!=null&&k>=0&&k<=30?`, còn ${k} ngày thi`:''}. Bấm vào mình để xem nhé 📋`,'happy',9000)},2500)}
  // nhắc học buổi tối nếu chưa học
  setInterval(()=>{const h=new Date().getHours();const c=cfg();if(h>=19&&h<22&&stats().today.n===0&&c.toi!==today){setCfg({toi:today});say('Tối rồi mà hôm nay chưa làm câu nào. Làm 10 câu giữ chuỗi nhé? 🔥','alert',10000);if(skin())setTimeout(()=>setSt('tired',3000),3200)}},60000);
- window.L2TL={apG,G:()=>G,setSt,say,hoi,tra,parseNhac,lapKeHoach,nhac,openPanel,closePanel,anPet,S,kiemTraNhac,batPomo}}
+ window.L2TL={loadSkins,apG,G:()=>G,setSt,say,hoi,tra,parseNhac,lapKeHoach,nhac,openPanel,closePanel,anPet,S,kiemTraNhac,batPomo}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,50));else setTimeout(init,50);
 })();
