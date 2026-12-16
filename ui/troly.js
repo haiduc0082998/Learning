@@ -227,18 +227,10 @@ let pet,bub,pomoTag,panel,tab='hom';
 const S={x:0,y:0,vx:0,vy:0,st:'fall',dir:1,until:0,drag:null,idleAt:Date.now(),climbTo:0,lastT:0,hidden:false};
 const size=()=>MOB.matches?Math.round(Math.min(64,G.size*.82)):G.size;
 const ground=()=>innerHeight-size()-(MOB.matches?8:6);
-/* Ngoại hình: THƯỜNG (ai cũng chọn được cho máy mình) – Sổ, Mèo mướp, Bee Hamster, 67 Mascot;
-   CAO CẤP (quân đội, anime – chỉ admin & admin chỉ xem chọn được) – Tactical Bee/M14, Tactical Girl/M14, Elf Girl.
-   Lựa chọn riêng lưu ở tlht-tl-skin; để trống = theo mặc định của trang (admin đặt ở tab Nâng cao). */
-const CAOCAP=new Set(['bee','beem14','tac','girlm14','elf']);
-const SKIN_TEN={so:'Sổ',meo:'Mèo mướp',ham:'Bee Hamster',so67:'67 Mascot',bee:'Tactical Bee',beem14:'Tactical Bee M14',tac:'Tactical Girl',girlm14:'Tactical Girl M14',elf:'Elf Girl'};
-const duocDung=id=>!CAOCAP.has(id)||isStaff()||!!(window.L2Acc&&window.L2Acc.role&&window.L2Acc.role()==='local'); // bản offline không có tài khoản: như can()
-const mySkin=()=>{const v=LS.get('tlht-tl-skin','');return v&&SKIN_TEN[v]&&duocDung(v)?v:''};
-const effSkin=()=>mySkin()||G.skin||'so';
-const skin=()=>{const id=effSkin();return id!=='so'&&window.TL_SKINS&&window.TL_SKINS[id]?window.TL_SKINS[id]:null};
+const skin=()=>G.skin!=='so'&&window.TL_SKINS&&window.TL_SKINS[G.skin]?window.TL_SKINS[G.skin]:null;
 /* bộ hình nặng (~1,5 MB) chỉ tải khi cần: đang dùng nhân vật ảnh, hoặc admin mở tab Nâng cao */
 let skinP=null;function loadSkins(){if(window.TL_SKINS)return Promise.resolve();return skinP||(skinP=new Promise(r=>{const e=document.createElement('script');e.src='ui/troly-skins.js';e.onload=r;e.onerror=()=>{skinP=null;r()};document.head.appendChild(e)}))}
-function renderSkin(){if(!pet)return;if(effSkin()!=='so'&&!window.TL_SKINS){loadSkins().then(()=>{if(window.TL_SKINS)renderSkin()})}const k=skin();pet.classList.toggle('skin',!!k);
+function renderSkin(){if(!pet)return;if(G.skin!=='so'&&!window.TL_SKINS){loadSkins().then(()=>{if(window.TL_SKINS)renderSkin()})}const k=skin();pet.classList.toggle('skin',!!k);
  if(k){if(!pet.querySelector('img.tlimg'))pet.innerHTML='<img class="tlimg" alt="" draggable="false">';showFrame(true)}else if(!pet.querySelector('svg'))pet.innerHTML=SVG;
  const hp=panel&&panel.querySelector('.tlava');if(hp)hp.innerHTML=k?`<img src="${k.f.binh[0]}" alt="" style="width:100%;height:100%;object-fit:contain">`:SVG}
 function showFrame(force){const k=skin();if(!k)return;const an=k.anim&&k.anim[S.st];let list=an?an.f:(FR[S.st]||FR.idle);if(!an&&S.st==='carry'&&typeof k.f.mang==='string')list=(k.anim&&k.anim.walk)?k.anim.walk.f:FR.walk;const cyc=an||S.st==='walk'||S.st==='carry';const name=list[cyc?frameK%list.length:(S.st==='happy'?S.happyF||0:0)%list.length];let f=k.f[name];if(typeof f==='string')f=k.f[f];f=f||k.f.binh;
@@ -307,13 +299,6 @@ function draw(){if(!panel||panel.hidden)return;const s=stats(),k=ngayThi();
  else if(tab==='gio'){const p=pomo();
   B.innerHTML=`<div class="tlbig" id="tl-pomo-t">--:--</div><p class="tlnote" style="text-align:center">${p?(p.mode==='hoc'?'Đang tập trung 🍅':'Đang nghỉ ☕'):'Pomodoro: học tập trung rồi nghỉ ngắn 5 phút.'}</p>
   <div class="tlbar" style="justify-content:center">${p?'<button class="tlbtn" type="button" data-a="dung">Dừng</button>':`<button class="tlbtn pri" type="button" data-a="pomo">Bắt đầu</button>`}<label class="tlnote" style="margin:0">Số phút <input type="number" id="tl-pl" min="5" max="120" value="${cfg().pomo||25}" style="width:70px"></label></div>`;kiemTraPomo()}
- else if(tab==='nx'){if(!window.TL_SKINS)loadSkins().then(()=>{if(window.TL_SKINS&&panel&&!panel.hidden)draw()});const SK=window.TL_SKINS||{};const cur=mySkin();const st=isStaff();
-  const card=(id,label,src,lock)=>`<label style="position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid ${cur===id?'var(--acc,#3b6fd8)':'var(--line,#ddd)'};border-radius:12px;padding:6px 8px;cursor:${lock?'not-allowed':'pointer'};font-size:13px;${lock?'opacity:.5;':''}min-width:84px"><input type="radio" name="tl-my" value="${esc(id)}" ${cur===id?'checked':''} ${lock?'disabled':''} style="position:absolute;opacity:0">${src?`<img src="${src}" alt="" style="height:52px">`:id==='so'?`<span style="width:52px;height:52px">${SVG}</span>`:'<span style="height:52px;display:grid;place-items:center">🎭</span>'}${esc(label)}${lock?'<span style="font-size:11px">🔒 Admin</span>':''}</label>`;
-  const thuong=['so','meo','ham','so67'],cao=['bee','beem14','tac','girlm14','elf'];const img=id=>SK[id]&&SK[id].f.binh?SK[id].f.binh[0]:null;
-  B.innerHTML=`<p class="tlnote">Chọn ngoại hình cho trợ lý trên máy của bạn. Đang dùng: <b>${esc(SKIN_TEN[effSkin()]||'Sổ')}</b>${cur?'':' (mặc định của trang)'}.</p>
-  <div class="tlbar" role="radiogroup" aria-label="Ngoại hình">${card('','Theo trang',null,false).replace('🎭','🏠')}</div>
-  <h4 style="margin:8px 0 4px">Thường</h4><div class="tlbar" role="radiogroup" aria-label="Nhân vật thường">${thuong.map(id=>card(id,SKIN_TEN[id],img(id),false)).join('')}</div>
-  <h4 style="margin:8px 0 4px">Cao cấp – quân đội, anime ${duocDung('elf')?'':'<span class="tlnote">(chỉ admin)</span>'}</h4><div class="tlbar" role="radiogroup" aria-label="Nhân vật cao cấp">${cao.map(id=>card(id,SKIN_TEN[id],img(id),!duocDung(id))).join('')}</div>`}
  else if(tab==='nc'){if(!window.TL_SKINS)loadSkins().then(()=>{if(window.TL_SKINS&&panel&&!panel.hidden)draw()});const SK=window.TL_SKINS||{};const opt=[['so','Sổ (mặc định)',null]].concat(Object.entries(SK).map(([k,v])=>[k,v.ten,v.f.binh[0]]));
   B.innerHTML=`<p class="tlnote">🔒 Chỉ admin (và admin chỉ xem) thấy mục này. Bấm “Áp dụng cho cả trang” để mọi người cùng dùng cấu hình (lưu ở Firestore <code>cauhinh/troly</code>). “Xem thử” chỉ đổi trên máy bạn.</p>
   <div class="tlbar" role="radiogroup" aria-label="Nhân vật">${opt.map(([k,t,src])=>`<label style="display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid ${G.skin===k?'var(--acc,#3b6fd8)':'var(--line,#ddd)'};border-radius:12px;padding:6px 8px;cursor:pointer;font-size:13px"><input type="radio" name="tl-skin" value="${esc(k)}" ${G.skin===k?'checked':''} style="position:absolute;opacity:0">${src?`<img src="${src}" alt="" style="height:52px">`:`<span style="width:52px;height:52px">${SVG}</span>`}${esc(t)}</label>`).join('')}</div>
@@ -344,7 +329,6 @@ function wire(){panel.addEventListener('click',e=>{const t=e.target.closest('but
   if(a==='ncgoc'){apG(GDEF);LS.set('tlht-tl-glob',GDEF);draw()}
   if(a==='ncdemo'){closePanel();const seq=['walk','happy','alert','love','sit','lie','peek','carry','sleep','tired','sad','click','idle'];let i=0;const nx=()=>{if(i>=seq.length)return;const st=seq[i++];setSt(st,1e9);say({walk:'Đi dạo~',happy:'Vui quá!',alert:'Ơ!',love:'Thích lắm ❤',sit:'Ngồi nghỉ',lie:'Nằm một chút',peek:'Ú òa',carry:'Khuân đồ nè',sleep:'Zzz…',tired:'Mệt ghê',sad:'Huhu',click:'Bấm mình nè',idle:'Xong!'}[st],'',1300);setTimeout(nx,1500)};nx();setTimeout(()=>setSt('idle',1000),seq.length*1500+200)}
   if(t.name==='tl-skin'){const o=docNc();apG(o);draw()}
-  if(t.name==='tl-my'){const v=t.value;if(v&&!duocDung(v)){toast('🔒 Nhân vật cao cấp (quân đội, anime) chỉ dành cho admin','bad');draw();return}LS.set('tlht-tl-skin',v);renderSkin();say(v?'Trông mình thế nào? 😊':'Về lại nhân vật mặc định nhé!','happy',2500);draw()}
   if(t.dataset.xoa){setNhac(nhac().filter(r=>r.id!==t.dataset.xoa))}
   if(t.dataset.xl){LS.set('tlht-tl-lich',lich().filter(s=>s.id!==t.dataset.xl));draw()}
   if(t.type==='checkbox'&&t.dataset.i!=null){const P=lapKeHoach();P.items[+t.dataset.i].ok=t.checked?1:0;LS.set('tlht-tl-plan',P);if(t.checked)say('Tốt lắm! ✔','happy',2500);tickAuto();draw()}
@@ -374,13 +358,13 @@ function init(){if(document.getElementById('tlpet'))return;document.head.insertA
  document.body.insertAdjacentHTML('beforeend',`<div id="tlpet" role="button" tabindex="0" aria-label="Trợ lý học tập Sổ – bấm để mở" title="Bấm: mở trợ lý · Chuột phải (giữ lâu trên điện thoại): hỏi nhanh · Kéo thả được" style="--tls:${size()}px">${SVG}</div><div id="tlbub" hidden role="status" aria-live="polite"></div><div id="tlpomo" hidden></div>
  <button type="button" id="tlgoi" hidden aria-label="Gọi trợ lý Sổ" title="Gọi trợ lý Sổ">📓</button>
  <div id="tlpanel" hidden role="dialog" aria-label="Trợ lý học tập"><div class="tlh"><span class="tlava" style="width:38px;height:38px;flex:none">${SVG}</span><b>Sổ – trợ lý học tập<small class="tlsub"></small></b><button type="button" class="tlx" aria-label="Đóng">×</button></div>
- <div class="tltabs" role="tablist">${[['hom','📋 Hôm nay'],['nhac','⏰ Nhắc nhở'],['lich','🗓️ Lịch tuần'],['gio','🍅 Hẹn giờ'],['hoi','💬 Hỏi'],['nx','🎨 Ngoại hình'],['nc','⚙️ Nâng cao']].map(([k,v])=>`<button type="button" role="tab" data-t="${k}"${k==='nc'?' hidden':''}>${v}</button>`).join('')}</div>
+ <div class="tltabs" role="tablist">${[['hom','📋 Hôm nay'],['nhac','⏰ Nhắc nhở'],['lich','🗓️ Lịch tuần'],['gio','🍅 Hẹn giờ'],['hoi','💬 Hỏi'],['nc','⚙️ Nâng cao']].map(([k,v])=>`<button type="button" role="tab" data-t="${k}"${k==='nc'?' hidden':''}>${v}</button>`).join('')}</div>
  <div class="tlb"></div><form class="tlin"><input id="tlq" placeholder="Nhắn cho Sổ… (vd: nhắc tôi học toán lúc 20h)" autocomplete="off" aria-label="Nhắn cho trợ lý"><button class="tlbtn pri">Gửi</button></form></div>`);
  pet=document.getElementById('tlpet');bub=document.getElementById('tlbub');pomoTag=document.getElementById('tlpomo');panel=document.getElementById('tlpanel');
  if(!cfg().nutcu)document.body.classList.add('tlon');
  bub.addEventListener('click',()=>{bub.hidden=true;openPanel()});
  document.getElementById('tlgoi').addEventListener('click',()=>{anPet(false);say('Mình đây! 👋','happy',2500)});
- wire();dragWire();renderSkin();taiG();document.addEventListener('l2:account',()=>{taiG();renderSkin();draw()});
+ wire();dragWire();renderSkin();taiG();document.addEventListener('l2:account',()=>{taiG();draw()});
  S.x=innerWidth-size()-24;S.y=-size();S.vy=0;setSt('fall');
  if(cfg().an)anPet(true);
  ['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>{S.idleAt=Date.now();if(S.st==='sleep'&&ev!=='scroll')setSt('happy',900)},{passive:true}));
