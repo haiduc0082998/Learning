@@ -38,7 +38,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Mat
 const vocabQs=()=>shuffle(VOCAB).slice(0,15).map((v,i)=>{let opts=shuffle([v[3]].concat(shuffle(VOCAB.filter(x=>x!==v)).slice(0,3).map(x=>x[3])));return{prompt:'What does “'+v[0]+'” mean?',options:opts,answer:opts.indexOf(v[3]),explain:v[0]+' ('+v[1]+') '+v[2]+' — '+v[3]+'. Example: '+v[4]}});
 let maps=[],remoteMaps=[];try{maps=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){}
 const defaults=[{id:'ielts-core',title:'IELTS 8.0–8.5 · Core Vocabulary',desc:'15 câu từ vựng học thuật nâng cao',questions:vocabQs()},{id:'ielts-context',title:'IELTS · Meaning in Context',desc:'Luyện nghĩa từ và ngữ cảnh',questions:vocabQs()}];
-let solo=null,roomId=null,room=null,players=[],offRoom=null,offPlayers=null,locked=false,host=false;
+let solo=null,roomId=null,room=null,players=[],offRoom=null,offPlayers=null,offMaps=null,locked=false,host=false;
 const api=()=>window.L2Acc&&window.L2Acc.fb?window.L2Acc.fb():null, me=()=>window.L2Acc&&window.L2Acc.user?window.L2Acc.user():null;
 function say(t){let x=$('#ga-msg');if(x)x.textContent=t}
 function panel(html){let x=$('#ga-panel');if(x)x.innerHTML=html}
