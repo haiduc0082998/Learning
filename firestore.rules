@@ -119,5 +119,79 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
     }
+
+    // Learning Game Arena: user-created quiz maps.
+    match /gameMaps/{mapId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['id', 'title', 'desc', 'questions', 'uid', 'updatedAt'])
+        && str(request.resource.data.title, 70)
+        && str(request.resource.data.desc, 150)
+        && request.resource.data.questions is list
+        && request.resource.data.questions.size() > 0
+        && request.resource.data.questions.size() <= 30;
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'desc', 'questions', 'updatedAt'])
+        && str(request.resource.data.title, 70)
+        && str(request.resource.data.desc, 150)
+        && request.resource.data.questions is list
+        && request.resource.data.questions.size() > 0
+        && request.resource.data.questions.size() <= 30;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Multiplayer rooms: only the host changes the shared round state.
+    match /gameRooms/{roomId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.hostUid == request.auth.uid
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.index == 0
+        && request.resource.data.keys().hasOnly(['hostUid', 'hostName', 'mapTitle', 'questions', 'status', 'index', 'maxPlayers', 'createdAt'])
+        && str(request.resource.data.hostName, 40)
+        && str(request.resource.data.mapTitle, 70)
+        && request.resource.data.questions is list
+        && request.resource.data.questions.size() > 0
+        && request.resource.data.questions.size() <= 20
+        && request.resource.data.maxPlayers is int
+        && request.resource.data.maxPlayers >= 2
+        && request.resource.data.maxPlayers <= 30;
+      allow update: if signedIn()
+        && resource.data.hostUid == request.auth.uid
+        && request.resource.data.hostUid == resource.data.hostUid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'index'])
+        && request.resource.data.status in ['waiting', 'playing', 'finished']
+        && request.resource.data.index is int
+        && request.resource.data.index >= 0
+        && request.resource.data.index < resource.data.questions.size();
+      allow delete: if signedIn() && resource.data.hostUid == request.auth.uid;
+
+      match /players/{uid} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.uid == uid
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'score', 'answer', 'joinedAt'])
+          && str(request.resource.data.name, 24)
+          && request.resource.data.score == 0
+          && request.resource.data.answer == -1;
+        allow update: if signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer', 'score', 'answeredAt'])
+          && request.resource.data.answer is int
+          && request.resource.data.answer >= -1
+          && request.resource.data.answer <= 3
+          && request.resource.data.score is int
+          && request.resource.data.score >= resource.data.score
+          && request.resource.data.score <= 20000;
+        allow delete: if signedIn()
+          && (request.auth.uid == uid
+            || get(/databases/$(database)/documents/gameRooms/$(roomId)).data.hostUid == request.auth.uid);
+      }
+    }
   }
 }
