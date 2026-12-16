@@ -1,0 +1,756 @@
+{
+ "from": "dhnn9.json",
+ "lessons": [
+  {
+   "id": "bn-cn9-dhnn-b1",
+   "mon": "Công nghệ",
+   "t": "ĐHNN 9 – Bài 1. Nghề nghiệp trong lĩnh vực kĩ thuật và công nghệ",
+   "lop": "9",
+   "nguon": "Giáo án Công nghệ 9 – Định hướng nghề nghiệp (KNTT) do trường gửi (Bài 1, 3 tiết); câu luyện tập và đáp án lấy từ giáo á",
+   "tom": "- Nghề nghiệp: tập hợp các công việc được xã hội công nhận\n- Tầm quan trọng với con người và xã hội\n- Ý nghĩa chọn đúng nghề: cá nhân – gia đình – xã hội\n- Đặc điểm & yêu cầu chung (năng lực, phẩm chất) của nghề KT–CN",
+   "c": "Ghi bài theo phần “Nội dung cần đạt” của giáo án. Làm 8 câu trắc nghiệm luyện tập ở cuối.",
+   "sec": [
+    {
+     "h": "I. Khái quát về nghề nghiệp",
+     "c": "**1. Khái niệm.** Nghề nghiệp là tập hợp các công việc được xã hội công nhận; là việc làm có tính ổn định, gắn bó lâu dài, mang lại thu nhập và cơ hội phát triển giá trị bản thân, đóng góp cho cộng đồng.\n\n**2. Tầm quan trọng**\n- Với con người: thu nhập ổn định; môi trường phát triển nhân cách, phát huy năng lực, sở trường; thỏa mãn đam mê, đem lại niềm vui, hạnh phúc.\n- Với xã hội: tạo ra của cải vật chất, tinh thần; đáp ứng nhu cầu ngày càng cao; thúc đẩy phát triển kinh tế.\n\n**3. Ý nghĩa của việc chọn đúng nghề**\n- Cá nhân: có động lực học tập, nghiên cứu, sáng tạo; nền tảng thành công; nhanh thích ứng và phát triển nghề nghiệp.\n- Gia đình: sớm có việc làm, thu nhập; xây dựng kế hoạch gia đình tương lai chắc chắn.\n- Xã hội: thu nhập ổn định, tránh tệ nạn; giảm thất nghiệp, làm trái ngành; bảo đảm quy hoạch, phát triển thị trường lao động.\n\n*Ví dụ phiếu học tập 1 (giáo án):* Bố – kĩ sư xây dựng (ngoài trời, đại học); Mẹ – giáo viên THPT (trong nhà, đại học); Anh – kế toán (trong nhà, đại học)."
+    },
+    {
+     "h": "II.1. Đặc điểm của nghề KT–CN",
+     "c": "- **Sản phẩm lao động:** sản phẩm cơ khí, điện tử kĩ thuật cao; thiết bị tự động hóa; ứng dụng, phần mềm cho thiết bị điện tử.\n- **Đối tượng lao động:** vận dụng kiến thức toán, KHTN, kĩ thuật, công nghệ để thiết kế, bảo trì, sáng tạo phần mềm, thiết bị máy móc.\n- **Môi trường làm việc:** năng động, hiện đại, luôn thay đổi, thử thách; tiếp xúc thiết bị hiện đại, áp lực lớn; (lĩnh vực kĩ thuật) tiềm ẩn nguy cơ tai nạn cao.\n\n| Nghề | Sản phẩm | Đối tượng | Môi trường |\n|---|---|---|---|\n| Thợ cơ khí | Sản phẩm cơ khí | Thiết kế, bảo trì máy móc trong hệ thống cơ khí | Nguy cơ tai nạn cao |\n| Kĩ sư tự động hóa | Thiết bị tự động hóa | Thiết kế, sáng tạo ứng dụng, phần mềm cho công nghiệp | Năng động, hiện đại, thử thách |\n| Lập trình viên | Ứng dụng, phần mềm | Sáng tạo ứng dụng, phần mềm | Năng động, thiết bị hiện đại |\n| Kĩ sư điện | Linh kiện, động cơ, thiết bị | Xây dựng, bảo trì, sửa chữa hệ thống điện | Năng động, thiết bị hiện đại |\n| Kĩ sư điện tử | Hệ thống điện tử, thiết bị tự động hóa | Xây dựng, bảo trì, sửa chữa hệ thống điện tử | Năng động, thiết bị hiện đại |"
+    },
+    {
+     "h": "II.2. Yêu cầu chung của nghề KT–CN",
+     "c": "**Năng lực**\n- Trình độ chuyên môn: hiểu nguyên lí cơ bản của nghề; dùng phương tiện, thiết bị đúng cách, hiệu quả.\n- Làm việc độc lập và theo nhóm.\n- Tự học, tự nghiên cứu, đổi mới sáng tạo; học ngoại ngữ, tin học.\n- Đủ sức khỏe làm việc lâu dài; chống chỉ định với người bệnh phổi, hen phế quản, nhiễm xạ.\n\n**Phẩm chất**\n- Kỉ luật, tuân thủ quy định, quy trình; bảo vệ môi trường, an toàn lao động.\n- Cần cù, chăm chỉ, trung thực, chịu áp lực.\n- Có ý thức phấn đấu, rèn luyện, học tập phát triển chuyên môn."
+    }
+   ],
+   "q": [
+    {
+     "de": "Yêu cầu chung về **phẩm chất** của các ngành nghề trong lĩnh vực kĩ thuật, công nghệ là:",
+     "sol": "A, C, D là yêu cầu về năng lực.",
+     "kieu": "tn",
+     "opts": [
+      "có khả năng làm việc độc lập, làm việc nhóm.",
+      "có ý thức phấn đấu, rèn luyện, học tập và phát triển chuyên môn.",
+      "có năng lực tự học, tự nghiên cứu.",
+      "có khả năng sử dụng phương tiện, thiết bị đúng cách."
+     ],
+     "ans": 1,
+     "id": "nh-cn9-dhnn-b1-1"
+    },
+    {
+     "de": "Đặc điểm về **sản phẩm lao động** của các ngành nghề trong lĩnh vực kĩ thuật, công nghệ là",
+     "sol": "A, D nói về môi trường làm việc; B nói về đối tượng lao động.",
+     "kieu": "tn",
+     "opts": [
+      "tiếp xúc nhiều với các thiết bị công nghệ hiện đại.",
+      "sáng tạo những ứng dụng, phần mềm phục vụ cho các lĩnh vực đời sống.",
+      "trực tiếp tạo ra các phần mềm sử dụng cho các thiết bị điện tử.",
+      "hiện đại, luôn biến đổi và đầy thử thách."
+     ],
+     "ans": 2,
+     "id": "nh-cn9-dhnn-b1-2"
+    },
+    {
+     "de": "Nghề nghiệp là gì?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Nghề nghiệp là một công việc mang lại thu nhập không ổn định.",
+      "Nghề nghiệp là tập hợp các công việc gắn bó một thời gian với cá nhân.",
+      "Nghề nghiệp là một việc làm có tính chất không ổn định.",
+      "Nghề nghiệp là tập hợp các công việc được xã hội công nhận."
+     ],
+     "ans": 3,
+     "id": "nh-cn9-dhnn-b1-3"
+    },
+    {
+     "de": "Chọn phát biểu **sai** về đặc điểm môi trường làm việc của các ngành nghề trong lĩnh vực kĩ thuật, công nghệ?",
+     "sol": "B nói về đối tượng lao động, không phải môi trường làm việc.",
+     "kieu": "tn",
+     "opts": [
+      "Môi trường làm việc năng động, hiện đại, luôn biến đổi và đầy thử thách.",
+      "Vận dụng các nguyên lí vật lí, kĩ thuật, khoa học công nghệ cao.",
+      "Đối với lĩnh vực kĩ thuật môi trường làm việc tiềm ẩn nguy cơ tai nạn cao.",
+      "Tiếp xúc nhiều với các thiết bị, công nghệ hiện đại, áp lực công việc lớn."
+     ],
+     "ans": 1,
+     "id": "nh-cn9-dhnn-b1-4"
+    },
+    {
+     "de": "Chọn phát biểu đúng về ý nghĩa của việc chọn đúng nghề của mỗi người **đối với xã hội**?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Chọn đúng nghề, học đúng ngành và làm đúng chuyên môn sẽ giảm thiểu tình trạng thất nghiệp.",
+      "Chọn đúng nghề sẽ giúp cá nhân nhanh chóng có được cơ hội việc làm.",
+      "Có nghề nghiệp ổn định là cơ hội để mỗi cá nhân xây dựng được kế hoạch gia đình tương lai một cách chắc chắn.",
+      "Chọn nghề đúng sở thích, cá tính là nền tảng để có được sự hài lòng, hạnh phúc với công việc mình đã chọn."
+     ],
+     "ans": 0,
+     "id": "nh-cn9-dhnn-b1-5"
+    },
+    {
+     "de": "Tầm quan trọng của nghề nghiệp **đối với con người** là:",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "tạo ra sản phẩm vật chất đáp ứng nhu cầu ngày càng cao của xã hội.",
+      "tạo ra sản phẩm tinh thần đáp ứng nhu cầu ngày càng cao của xã hội.",
+      "tạo môi trường để chúng ta phát triển nhân cách, phát huy năng lực, sở trường.",
+      "góp phần thúc đẩy phát triển kinh tế, đem lại phồn vinh cho xã hội."
+     ],
+     "ans": 2,
+     "id": "nh-cn9-dhnn-b1-6"
+    },
+    {
+     "de": "Chọn phát biểu **sai** về nghề nghiệp?",
+     "sol": "Nghề nghiệp gắn bó lâu dài.",
+     "kieu": "tn",
+     "opts": [
+      "Là một việc làm có tính chất ổn định.",
+      "Mang lại thu nhập ổn định và tạo nên giá trị cho bản thân.",
+      "Tạo ra sản phẩm vật chất hay tinh thần đáp ứng nhu cầu xã hội.",
+      "Gắn bó tạm thời với mỗi người."
+     ],
+     "ans": 3,
+     "id": "nh-cn9-dhnn-b1-7"
+    },
+    {
+     "de": "Chọn phát biểu **sai** về ý nghĩa của việc chọn đúng nghề nghiệp đối với cá nhân?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Tăng các nguy cơ mất an toàn lao động.",
+      "Tạo nguồn thu nhập đảm bảo nuôi sống bản thân.",
+      "Tạo nguồn thu nhập đảm bảo nuôi sống gia đình.",
+      "Giúp nhanh chóng thích ứng và phát triển nghề nghiệp."
+     ],
+     "ans": 0,
+     "id": "nh-cn9-dhnn-b1-8"
+    }
+   ]
+  },
+  {
+   "id": "bn-cn9-dhnn-b2",
+   "mon": "Công nghệ",
+   "t": "ĐHNN 9 – Bài 2. Cơ cấu hệ thống giáo dục quốc dân",
+   "lop": "9",
+   "nguon": "Giáo án Công nghệ 9 – Định hướng nghề nghiệp (KNTT) do trường gửi (Bài 2, 2 tiết); câu luyện tập và đáp án lấy từ giáo á",
+   "tom": "- Khung: giáo dục chính quy + giáo dục thường xuyên\n- 2 thời điểm phân luồng: sau THCS, sau THPT\n- Cơ hội chọn nghề KT–CN ở cả 2 thời điểm\n- Hướng đi sau THCS",
+   "c": "Ghi bài theo phần “Nội dung cần đạt” của giáo án. Làm 10 câu trắc nghiệm luyện tập ở cuối.",
+   "sec": [
+    {
+     "h": "I. Cơ cấu hệ thống giáo dục quốc dân",
+     "c": "Khung gồm **giáo dục chính quy** và **giáo dục thường xuyên**.\n\n| Cấp/bậc | Nội dung |\n|---|---|\n| Mầm non | Nhà trẻ 3–36 tháng tuổi; mẫu giáo 3–5 tuổi |\n| Phổ thông | Tiểu học 5 lớp (1–5); THCS 4 lớp (6–9); THPT 3 lớp (10–12) |\n| Nghề nghiệp | Sơ cấp: 3 tháng – dưới 1 năm; trung cấp (tốt nghiệp THCS): 2–3 năm; cao đẳng: 2–3 năm (tốt nghiệp THPT) hoặc 1–2 năm (có trung cấp + bằng THPT) |\n| Đại học | Đại học 3–5 năm; thạc sĩ 1–2 năm; tiến sĩ 3–4 năm |\n| Thường xuyên | Cho người ở mọi lứa tuổi, trình độ: học tập, phát triển chuyên môn, tự tạo việc làm, chuyển đổi nghề |\n\n**Phân luồng** là biện pháp tổ chức giáo dục trên cơ sở thực hiện hướng nghiệp, tạo điều kiện để HS tốt nghiệp THCS, THPT học tiếp lên cao, học nghề hoặc đi làm phù hợp năng lực, điều kiện cá nhân và nhu cầu xã hội."
+    },
+    {
+     "h": "II. Phân luồng trong hệ thống giáo dục",
+     "c": "**Sau tốt nghiệp THCS:** học THPT (công lập/tư thục); học nghề sơ cấp, trung cấp tại cơ sở giáo dục nghề nghiệp; học tại cơ sở giáo dục thường xuyên, tham gia lao động phù hợp.\n\n**Sau tốt nghiệp THPT:** học nghề trình độ cao đẳng; học đại học."
+    },
+    {
+     "h": "III–IV. Cơ hội chọn nghề KT–CN và hướng đi sau THCS",
+     "c": "Cơ hội có ở **cả 2 thời điểm phân luồng**.\n- Sau THCS: cơ sở giáo dục nghề nghiệp (sơ cấp, trung cấp); cơ sở giáo dục thường xuyên (vừa học chương trình THPT vừa học nghề sơ cấp).\n- Sau THPT: cơ sở giáo dục nghề nghiệp (sơ cấp, trung cấp, cao đẳng…); cơ sở giáo dục đại học.\n\n**Hướng đi sau THCS liên quan nghề KT–CN:** học sơ cấp/trung cấp ngành KT–CN; học tại trung tâm GDNN–GDTX (THPT + một nghề); học tiếp THPT, chọn các môn liên quan đến kĩ thuật."
+    }
+   ],
+   "q": [
+    {
+     "de": "Khung cơ cấu hệ thống giáo dục quốc dân Việt Nam bao gồm?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Giáo dục chính quy và giáo dục thường xuyên.",
+      "Giáo dục mầm non và giáo dục phổ thông.",
+      "Giáo dục nghề nghiệp và giáo dục phổ thông.",
+      "Giáo dục mầm non và giáo dục đại học."
+     ],
+     "ans": 0,
+     "id": "nh-cn9-dhnn-b2-1"
+    },
+    {
+     "de": "Nội dung nào dưới đây **không đúng** khi nói về vai trò của việc phân luồng trong hệ thống giáo dục quốc dân?",
+     "sol": "Theo đáp án của giáo án. (Lưu ý: câu này dễ gây tranh cãi, nên hỏi lại thầy cô nếu gặp trong đề.)",
+     "kieu": "tn",
+     "opts": [
+      "Góp phần đào tạo nhân lực lao động làm việc, là tiền đề phát triển kinh tế đất nước.",
+      "Tham gia lao động phù hợp với năng lực, điều kiện cụ thể của cá nhân và nhu cầu xã hội.",
+      "Hướng nghiệp, tạo điều kiện cho học sinh tốt nghiệp trung học cơ sở, trung học phổ thông.",
+      "Góp phần điều tiết cơ cấu ngành nghề của lực lượng lao động phù hợp với yêu cầu phát triển của đất nước."
+     ],
+     "ans": 0,
+     "id": "nh-cn9-dhnn-b2-2"
+    },
+    {
+     "de": "Các trình độ đào tạo của nghề nghiệp thuộc lĩnh vực kĩ thuật, công nghệ là:",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Sơ cấp, trung cấp, cao đẳng, đại học.",
+      "Trung cấp, cao đẳng, đại học, thạc sĩ và tiến sĩ.",
+      "Sơ cấp, trung cấp, thạc sĩ và tiến sĩ.",
+      "Sơ cấp, trung cấp, cao đẳng, đại học, thạc sĩ và tiến sĩ."
+     ],
+     "ans": 3,
+     "id": "nh-cn9-dhnn-b2-3"
+    },
+    {
+     "de": "Hướng đi phù hợp với những học sinh mong muốn nhanh chóng tham gia vào thị trường là gì?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Học tập mô hình đào tạo 9+ theo Tổng cục Dạy nghề, Lao động – Thương binh và Xã hội ban hành.",
+      "Học tập mô hình 9+ theo Bộ Lao động – Thương binh và Xã hội ban hành.",
+      "Học tập mô hình 9+ theo Bộ Giáo dục và Đào tạo ban hành.",
+      "Học tập mô hình 9+ theo Tổng cục Dạy nghề, Lao động – Thương binh ban hành."
+     ],
+     "ans": 1,
+     "id": "nh-cn9-dhnn-b2-4"
+    },
+    {
+     "de": "Muốn trở thành nhà quản trị cơ sở dữ liệu và mạng máy tính có thể làm việc tại:",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Các công ty viễn thông lớn hay các ngân hàng.",
+      "Các công ty chuyên về dữ liệu, các bộ phận quản trị mạng và dữ liệu của công ty, các công ty viễn thông lớn hay các ngân hàng.",
+      "Cục an ninh mạng quốc gia.",
+      "Các công ty chuyên về dữ liệu, các bộ phận quản trị mạng và các cơ sở nghiên cứu khoa học."
+     ],
+     "ans": 1,
+     "id": "nh-cn9-dhnn-b2-5"
+    },
+    {
+     "de": "Giáo dục mẫu giáo có độ tuổi từ:",
+     "sol": "3–36 tháng tuổi là nhà trẻ.",
+     "kieu": "tn",
+     "opts": [
+      "3 đến 36 tháng tuổi.",
+      "3 đến 5 tuổi.",
+      "6 đến 12 tuổi.",
+      "13 tuổi trở lên."
+     ],
+     "ans": 1,
+     "id": "nh-cn9-dhnn-b2-6"
+    },
+    {
+     "de": "Điền từ còn thiếu: Phân luồng trong giáo dục là biện pháp tổ chức hoạt động giáo dục trên cơ sở thực hiện (1) ... trong giáo dục, tạo (2) ... để học sinh tốt nghiệp (3) ..., (4) ... tiếp tục học ở cấp học.",
+     "sol": "Theo đáp án của giáo án: C là phương án duy nhất có (1) hướng nghiệp, (3) THCS, (4) THPT. Lưu ý: định nghĩa chuẩn (tài liệu củng cố) là “tạo **điều kiện**”, không phải “tiền đề” — đề có chỗ chưa khớp.",
+     "kieu": "tn",
+     "opts": [
+      "(1) đào tạo; (2) điều kiện; (3) trung học phổ thông; (4) đại học.",
+      "(1) đào tạo; (2) điều kiện; (3) trung học cơ sở; (4) trung học phổ thông.",
+      "(1) hướng nghiệp; (2) tiền đề; (3) trung học cơ sở; (4) trung học phổ thông.",
+      "(1) hướng nghiệp; (2) điều kiện; (3) tiểu học; (4) trung học cơ sở."
+     ],
+     "ans": 2,
+     "id": "nh-cn9-dhnn-b2-7"
+    },
+    {
+     "de": "Nội dung nào dưới đây **không đúng** khi nói về giáo dục phổ thông?",
+     "sol": "Trình độ sơ cấp thuộc giáo dục nghề nghiệp, không phải giáo dục phổ thông.",
+     "kieu": "tn",
+     "opts": [
+      "Giáo dục tiểu học bao gồm 5 lớp (từ lớp 1 đến lớp 5).",
+      "Giáo dục trung học cơ sở bao gồm 4 lớp (từ lớp 6 đến lớp 9).",
+      "Giáo dục trung học phổ thông bao gồm 3 lớp (từ lớp 10 đến lớp 12).",
+      "Giáo dục trình độ sơ cấp đào tạo từ 3 tháng đến dưới 1 năm học."
+     ],
+     "ans": 3,
+     "id": "nh-cn9-dhnn-b2-8"
+    },
+    {
+     "de": "Giáo dục thường xuyên dành cho những đối tượng nào?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Người ở lứa tuổi từ lớp 10 đến lớp 12, có thể học tập, phát triển năng lực chuyên môn, tự tạo việc làm hoặc chuyển đổi ngành, nghề phù hợp.",
+      "Người ở các lứa tuổi và trình độ, có thể học tập, phát triển năng lực chuyên môn, tự tạo việc làm hoặc chuyển đổi ngành, nghề phù hợp.",
+      "Người ở lứa tuổi từ lớp 6 đến lớp 9, có thể học tập, phát triển năng lực chuyên môn, tự tạo việc làm hoặc chuyển đổi ngành, nghề phù hợp.",
+      "Người ở lứa tuổi từ năm 1 đến năm 2 đại học, có thể học tập, phát triển năng lực chuyên môn, tự tạo việc làm hoặc chuyển đổi ngành, nghề phù hợp."
+     ],
+     "ans": 1,
+     "id": "nh-cn9-dhnn-b2-9"
+    },
+    {
+     "de": "Nội dung nào dưới đây **không đúng** khi nói về hướng đi của học sinh sau khi tốt nghiệp trung học cơ sở?",
+     "sol": "Tốt nghiệp THCS chưa thể học đại học.",
+     "kieu": "tn",
+     "opts": [
+      "Vào học tại các trường trung học phổ thông (công lập hoặc tư thục).",
+      "Vào học tại các cơ sở giáo dục nghề nghiệp, hoặc vào học trình độ đại học tại các cơ sở giáo dục đại học.",
+      "Vào học các nghề nghiệp trình độ sơ cấp, trung cấp tại các cơ sở giáo dục nghề nghiệp.",
+      "Vừa học tại các cơ sở giáo dục thường xuyên, vừa tham gia lao động phù hợp với năng lực, điều kiện của bản thân."
+     ],
+     "ans": 1,
+     "id": "nh-cn9-dhnn-b2-10"
+    }
+   ]
+  },
+  {
+   "id": "bn-cn9-dhnn-b3",
+   "mon": "Công nghệ",
+   "t": "ĐHNN 9 – Bài 3. Thị trường lao động kĩ thuật, công nghệ tại Việt Nam",
+   "lop": "9",
+   "nguon": "Giáo án Công nghệ 9 – Định hướng nghề nghiệp (KNTT) do trường gửi (Bài 3, 4 tiết). Giáo án không có câu trắc nghiệm; câu",
+   "tom": "- Khái niệm thị trường lao động (bán: người lao động; mua: người sử dụng lao động)\n- 4 yếu tố ảnh hưởng\n- 3 vấn đề cơ bản của TTLĐ Việt Nam\n- 4 bước tìm thông tin TTLĐ",
+   "c": "Ghi bài theo giáo án và tài liệu củng cố của trường.",
+   "sec": [
+    {
+     "h": "1. Khái niệm",
+     "c": "Thị trường lao động là nơi trao đổi hàng hóa **“sức lao động”** giữa người lao động (**bên bán**) và người sử dụng lao động (**bên mua**), trên cơ sở thỏa thuận về tiền lương và các điều kiện làm việc khác. Hàng hóa sức lao động là toàn bộ thể lực và trí tuệ của con người được dùng trong lao động."
+    },
+    {
+     "h": "2. Các yếu tố ảnh hưởng",
+     "c": "- **Sự phát triển của khoa học, công nghệ:** làm thay đổi ngành nghề; nhiều công việc giảm cầu lao động; yêu cầu người lao động ngày càng cao.\n- **Sự chuyển dịch cơ cấu kinh tế** (giữa ngành, thành phần kinh tế, vùng): thay đổi nhu cầu lao động, kéo theo chuyển dịch cơ cấu lao động.\n- **Nhu cầu lao động:** do phát triển kinh tế – xã hội, nhu cầu sản xuất, tiêu dùng → số việc làm, khả năng tạo việc làm.\n- **Nguồn cung lao động:** số lượng, thời gian, chất lượng, cơ cấu lao động thay đổi theo thời gian và vùng, ngành."
+    },
+    {
+     "h": "3. Vai trò trong định hướng nghề nghiệp",
+     "c": "Bảng tin thị trường lao động cho biết xu hướng tuyển dụng (trình độ, vị trí, mức lương), đặc điểm người tìm việc, ngành đang cần người… → giúp người học chọn ngành nghề phù hợp nhu cầu xã hội. Ví dụ (giáo án, Quý 1/2023): 5 nhóm ngành tuyển nhiều nhất là thông tin – truyền thông; công nghiệp chế biến, chế tạo; tài chính – ngân hàng – bảo hiểm; bán buôn, bán lẻ, sửa chữa xe; hoạt động chuyên môn, khoa học – công nghệ."
+    },
+    {
+     "h": "4. Những vấn đề cơ bản của TTLĐ Việt Nam",
+     "c": "1. **Chất lượng lao động còn thấp, phân bố không đồng đều** (lao động vẫn tập trung ở nông thôn; thiếu lao động trình độ cao).\n2. **Cung lao động lớn hơn cầu** (mất cân đối giữa vùng, ngành; cung tăng nhanh nhưng chất lượng thấp).\n3. **Xu hướng tuyển người đã qua đào tạo, có kinh nghiệm** (đòi hỏi chuyên môn cao, ngoại ngữ, tin học, tự học)."
+    },
+    {
+     "h": "5. Tìm thông tin về TTLĐ (4 bước)",
+     "c": "Bước 1: Xác định mục tiêu tìm kiếm\n\nBước 2: Xác định nguồn thông tin (website, báo chí, kênh chính thức như tổ chức lao động quốc tế, trung tâm dịch vụ việc làm tỉnh/thành)\n\nBước 3: Xác định công cụ tìm kiếm\n\nBước 4: Tiến hành tìm kiếm"
+    }
+   ],
+   "q": [
+    {
+     "de": "Trên thị trường lao động, **bên bán** là ai?",
+     "sol": "Người lao động bán sức lao động; người sử dụng lao động là bên mua.",
+     "kieu": "tn",
+     "opts": [
+      "Người sử dụng lao động",
+      "Người lao động",
+      "Nhà nước",
+      "Trung tâm giới thiệu việc làm"
+     ],
+     "ans": 1,
+     "id": "nh-cn9-dhnn-b3-1"
+    },
+    {
+     "de": "Hàng hóa được trao đổi trên thị trường lao động là gì?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Tiền lương",
+      "Sản phẩm do người lao động làm ra",
+      "Sức lao động",
+      "Bằng cấp"
+     ],
+     "ans": 2,
+     "id": "nh-cn9-dhnn-b3-2"
+    },
+    {
+     "de": "Yếu tố nào **không** được nêu là yếu tố ảnh hưởng đến thị trường lao động?",
+     "sol": "4 yếu tố: KH–CN, chuyển dịch cơ cấu kinh tế, nhu cầu lao động, nguồn cung lao động.",
+     "kieu": "tn",
+     "opts": [
+      "Sự phát triển của khoa học, công nghệ",
+      "Sự chuyển dịch cơ cấu kinh tế",
+      "Nguồn cung lao động",
+      "Sở thích cá nhân của người lao động"
+     ],
+     "ans": 3,
+     "id": "nh-cn9-dhnn-b3-3"
+    },
+    {
+     "de": "Ý nào **không phải** vấn đề cơ bản của thị trường lao động Việt Nam hiện nay?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Chất lượng lao động thấp, phân bố không đồng đều",
+      "Cung lao động lớn hơn cầu",
+      "Xu hướng tuyển người đã qua đào tạo, có kinh nghiệm",
+      "Cầu lao động luôn lớn hơn cung, thiếu người ở mọi ngành"
+     ],
+     "ans": 3,
+     "id": "nh-cn9-dhnn-b3-4"
+    },
+    {
+     "de": "Bước đầu tiên trong quy trình tìm kiếm thông tin về thị trường lao động là:",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Xác định nguồn thông tin",
+      "Xác định mục tiêu tìm kiếm",
+      "Xác định công cụ tìm kiếm",
+      "Tiến hành tìm kiếm"
+     ],
+     "ans": 1,
+     "id": "nh-cn9-dhnn-b3-5"
+    },
+    {
+     "de": "Nêu 4 bước tìm kiếm thông tin về thị trường lao động.",
+     "sol": "(1) Xác định mục tiêu tìm kiếm → (2) Xác định nguồn thông tin → (3) Xác định công cụ tìm kiếm → (4) Tiến hành tìm kiếm.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-b3-6"
+    },
+    {
+     "de": "Thị trường lao động là gì?",
+     "sol": "Là nơi trao đổi hàng hóa “sức lao động” giữa người lao động (bên bán) và người sử dụng lao động (bên mua) trên cơ sở thỏa thuận tiền lương và các điều kiện làm việc khác.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-b3-7"
+    }
+   ]
+  },
+  {
+   "id": "bn-cn9-dhnn-b4",
+   "mon": "Công nghệ",
+   "t": "ĐHNN 9 – Bài 4. Quy trình lựa chọn nghề nghiệp",
+   "lop": "9",
+   "nguon": "Giáo án Công nghệ 9 – Định hướng nghề nghiệp (KNTT) do trường gửi (Bài 4, 3 tiết); phiếu bài tập lấy từ giáo án, đáp án ",
+   "tom": "- Lí thuyết mật mã Holland: 6 nhóm (R–I–A–S–E–C)\n- Lí thuyết cây nghề nghiệp: rễ (nền tảng) – quả (mong muốn)\n- Quy trình 3 bước: đánh giá bản thân → tìm hiểu TTLĐ → quyết định\n- Yếu tố chủ quan / khách quan",
+   "c": "Ghi bài theo giáo án và tài liệu củng cố của trường.",
+   "sec": [
+    {
+     "h": "1. Lí thuyết mật mã Holland",
+     "c": "Do nhà tâm lí học **John L. Holland** (1919–2008) phát triển.\n- Luận điểm: chọn được nghề hợp tính cách thì dễ thích ứng, hoàn thành tốt nhiệm vụ, dễ thành công và hài lòng.\n- Hầu như ai cũng xếp được vào 1 trong **6 kiểu tính cách**, tương ứng 6 môi trường nghề nghiệp; thực tế nhiều người kết hợp 2–3 nhóm.\n\n| Kí hiệu | Nhóm | Tóm tắt (diễn giải) |\n|---|---|---|\n| R | Kĩ thuật (thực tế) | Thích làm với vật cụ thể, máy móc, dụng cụ, cây cối, con vật, hoạt động ngoài trời |\n| I | Nghiên cứu (điều tra) | Thích quan sát, tìm tòi, khám phá, phân tích, giải quyết vấn đề |\n| A | Nghệ thuật (nghệ sĩ) | Sáng tạo, trực giác, thích tình huống không theo kế hoạch, giàu tưởng tượng |\n| S | Xã hội | Thích giúp đỡ, hướng dẫn, chăm sóc người khác; giỏi ngôn ngữ |\n| E | Quản lí (doanh nhân) | Thích tác động, thuyết phục, lãnh đạo người khác vì mục tiêu tổ chức, lợi ích kinh tế |\n| C | Nghiệp vụ (nguyên tắc) | Thích làm với dữ liệu, con số, văn phòng; tỉ mỉ, cẩn thận, làm theo hướng dẫn |\n\n**Ý nghĩa:** biết mình thuộc nhóm nào rồi đối chiếu với môi trường làm việc tương ứng → cơ sở định hướng nghề nghiệp, ngành học tương lai."
+    },
+    {
+     "h": "2. Lí thuyết cây nghề nghiệp",
+     "c": "Chỉ ra mối quan hệ chặt chẽ giữa **thành công nghề nghiệp** với năng lực, cá tính, sở thích, giá trị nghề nghiệp của cá nhân. Là một trong những lí thuyết cơ bản nhất của hướng nghiệp.\n- **Rễ** (nền tảng chọn nghề): sở thích, khả năng (năng lực), cá tính, giá trị nghề nghiệp.\n- **Quả** (mong muốn, thành công): cơ hội việc làm, môi trường làm việc tốt, lương cao, công việc ổn định, được nhiều người tôn trọng.\n\n**Áp dụng:** chọn nghề dựa vào “gốc rễ”; tránh chỉ nhìn vào “quả” (thu nhập, việc ổn định…) một cách cảm tính."
+    },
+    {
+     "h": "3. Quy trình lựa chọn nghề (3 bước)",
+     "c": "**Bước 1. Đánh giá bản thân:** sở thích, năng lực, tính cách, sức khỏe, hoàn cảnh gia đình, giá trị nghề mong muốn (qua trắc nghiệm, hỏi thầy cô, người thân, trải nghiệm).\n\n**Bước 2. Tìm hiểu thị trường lao động:** lập danh sách nghề quan tâm; tìm hiểu nhu cầu xã hội, vị trí việc làm, yêu cầu, môi trường, cơ hội phát triển, thu nhập.\n\n**Bước 3. Quyết định nghề nghiệp:** so sánh, đối chiếu kết quả bước 1 và 2 để chọn lĩnh vực phù hợp nhất."
+    },
+    {
+     "h": "4. Yếu tố ảnh hưởng đến quyết định chọn nghề",
+     "c": "- **Chủ quan:** năng lực, sở thích, cá tính.\n- **Khách quan:** gia đình, bạn bè, nhà trường, xã hội."
+    }
+   ],
+   "q": [
+    {
+     "de": "Chọn câu đúng mô tả về lí thuyết Holland.",
+     "sol": "Phiếu bài tập Câu 1 (giáo án). Đáp án do Sổ ôn tập xác định theo ý nghĩa lí thuyết Holland trong bài.",
+     "kieu": "tn",
+     "opts": [
+      "Việc tìm hiểu và nhận thức rõ về các đặc điểm tính cách của bản thân thuộc nhóm tính cách nào, rồi từ đó đối chiếu với môi trường làm việc tương ứng là cơ sở để định hướng chọn nghề nghiệp hay ngành học tương lai.",
+      "Việc tìm hiểu và nhận thức rõ về các đặc điểm bề ngoài như: màu tóc, trang phục rồi từ đó làm cơ sở để định hướng chọn nghề nghiệp hay ngành học tương lai.",
+      "Việc tìm hiểu và nhận thức rõ về các đặc điểm tính cách của bản thân thuộc nhóm tính cách nào, rồi từ đó đối chiếu với môi trường làm việc tương ứng là cơ sở để định hướng chọn trường học tương lai.",
+      "Việc tìm hiểu và nhận thức rõ về các yếu tố chủ quan và khách quan, rồi từ đó đối chiếu với môi trường làm việc tương ứng là cơ sở để định hướng chọn nghề nghiệp hay ngành học tương lai."
+     ],
+     "ans": 0,
+     "id": "nh-cn9-dhnn-b4-1"
+    },
+    {
+     "de": "Đâu **không phải** là các bước trong quy trình lựa chọn nghề nghiệp?",
+     "sol": "Phiếu bài tập Câu 3 (giáo án).",
+     "kieu": "tn",
+     "opts": [
+      "Tìm hiểu bản thân",
+      "Tìm hiểu thị trường lao động",
+      "Ra quyết định",
+      "Tìm hiểu trang phục phù hợp"
+     ],
+     "ans": 3,
+     "id": "nh-cn9-dhnn-b4-2"
+    },
+    {
+     "de": "Theo lí thuyết cây nghề nghiệp, phần **rễ** gồm:",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Lương cao, việc ổn định, môi trường tốt, được tôn trọng",
+      "Sở thích, khả năng, cá tính, giá trị nghề nghiệp",
+      "Gia đình, bạn bè, nhà trường, xã hội",
+      "Đánh giá bản thân, tìm hiểu TTLĐ, quyết định"
+     ],
+     "ans": 1,
+     "id": "nh-cn9-dhnn-b4-3"
+    },
+    {
+     "de": "Lí thuyết mật mã Holland chia con người thành bao nhiêu nhóm tính cách?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     "ans": 2,
+     "id": "nh-cn9-dhnn-b4-4"
+    },
+    {
+     "de": "Bạn An thích quan sát, tìm tòi, phân tích và giải quyết vấn đề. Theo Holland, An thuộc nhóm:",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Kĩ thuật (R)",
+      "Nghiên cứu (I)",
+      "Xã hội (S)",
+      "Nghiệp vụ (C)"
+     ],
+     "ans": 1,
+     "id": "nh-cn9-dhnn-b4-5"
+    },
+    {
+     "de": "Bạn Bình thích làm việc với số liệu, giấy tờ, tỉ mỉ và làm đúng quy định. Theo Holland, Bình thuộc nhóm:",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Nghệ thuật (A)",
+      "Quản lí (E)",
+      "Nghiệp vụ (C)",
+      "Kĩ thuật (R)"
+     ],
+     "ans": 2,
+     "id": "nh-cn9-dhnn-b4-6"
+    },
+    {
+     "de": "Yếu tố nào là yếu tố **chủ quan** ảnh hưởng đến quyết định chọn nghề?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Gia đình",
+      "Bạn bè",
+      "Năng lực bản thân",
+      "Nhà trường"
+     ],
+     "ans": 2,
+     "id": "nh-cn9-dhnn-b4-7"
+    },
+    {
+     "de": "Điền cây nghề nghiệp (tài liệu củng cố của trường): các ô 1–4 ở rễ và 5–9 ở quả ghi gì?",
+     "sol": "Thứ tự số trên hình của SGK có thể khác — hãy so lại với vở/SGK. Cần nhớ: 4 ô rễ là nền tảng, 5 ô quả là mong muốn/thành công.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-b4-8"
+    },
+    {
+     "de": "Nêu 3 bước của quy trình lựa chọn nghề nghiệp.",
+     "sol": "Bước 1: Đánh giá bản thân. Bước 2: Tìm hiểu thị trường lao động. Bước 3: Quyết định nghề nghiệp.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-b4-9"
+    }
+   ]
+  },
+  {
+   "id": "bn-cn9-dhnn-cung-co",
+   "mon": "Công nghệ",
+   "t": "ĐHNN 9 – Nội dung củng cố kiến thức (Bài 1–4) NH 26-27",
+   "lop": "9",
+   "nguon": "Tài liệu “NỘI DUNG CỦNG CỐ KIẾN THỨC ĐỊNH HƯỚNG NGHỀ NGHIỆP 9 NH: 26-27” của trường (chép nguyên văn phần lí thuyết); câ",
+   "tom": "- Bản tóm tắt chính thức của trường cho 4 bài ĐHNN\n- Học thuộc các định nghĩa, các bước, các yếu tố",
+   "c": "Đây là phần lí thuyết thầy cô yêu cầu học thuộc. Đọc kĩ rồi làm câu tự kiểm tra ở dưới.",
+   "sec": [
+    {
+     "h": "Bài 1",
+     "c": "**Khái niệm nghề nghiệp:** Nghề nghiệp là tập hợp các công việc được xã hội công nhận. Người lao động nhờ được đào tạo mà có năng lực, tri thức, kĩ năng để tạo ra sản phẩm vật chất hay tinh thần phục vụ cho đời sống cá nhân, gia đình và xã hội. Từ đó mang lại thu nhập ổn định và có giá trị cho bản thân.\n\n**Ý nghĩa của việc chọn đúng nghề nghiệp của mỗi người**\n- Đối với cá nhân: Có động lực trong học tập, nghiên cứu, sáng tạo. Là nền tảng để có được sự thành công trong công việc; sự hài lòng, hạnh phúc với công việc mình đã chọn. Thích ứng và phát triển nghề nghiệp.\n- Đối với gia đình: Tạo ra thu nhập đảm bảo chi phí cho cá nhân và một phần chi phí cho gia đình. Xây dựng được kế hoạch gia đình tương lai một cách chắc chắn.\n- Đối với xã hội: Tạo công việc ổn định, tránh xa tệ nạn xã hội. Giảm thiểu tình trạng thất nghiệp, làm trái ngành, trái nghề. Đảm bảo tạo nguồn nhân lực chất lượng cao, đáp ứng nhu cầu phát triển kinh tế, xã hội của đất nước.\n\n**Yêu cầu chung của các ngành nghề trong lĩnh vực kĩ thuật, công nghệ**\n- Về năng lực: Phải có trình độ chuyên môn phù hợp, khả năng tiếp cận công nghệ mới, có năng lực sáng tạo, tự học, tự nghiên cứu, làm việc độc lập hoặc theo nhóm, có khả năng học ngoại ngữ, tin học và có sức khoẻ tốt.\n- Về phẩm chất: Phải có tính cần cù, chăm chỉ, trách nhiệm, có tính kỉ luật, tuân thủ quy định, và có ý thức phấn đấu."
+    },
+    {
+     "h": "Bài 2",
+     "c": "**Cơ cấu hệ thống giáo dục quốc dân Việt Nam:** Khung cơ cấu bao gồm giáo dục chính quy và giáo dục thường xuyên (xem hình 2.2 trang 11 SGK).\n\n**Khái niệm phân luồng trong giáo dục:** Phân luồng trong giáo dục là biện pháp tổ chức hoạt động giáo dục trên cơ sở thực hiện hướng nghiệp trong giáo dục, tạo điều kiện để học sinh tốt nghiệp trung học cơ sở, trung học phổ thông tiếp tục học ở cấp học, trình độ cao hơn hoặc theo học giáo dục nghề nghiệp hoặc tham gia lao động phù hợp với năng lực, điều kiện cụ thể của cá nhân và nhu cầu xã hội.\n\n**Thời điểm phân luồng:** Có hai thời điểm: sau tốt nghiệp THCS và sau tốt nghiệp THPT.\n- Sau tốt nghiệp THCS: Học các trường THPT. Học nghề trình độ sơ cấp, trung cấp tại cơ sở giáo dục nghề nghiệp. Học tại cơ sở giáo dục thường xuyên.\n- Sau tốt nghiệp THPT: Học tiếp nghề nghiệp trình độ cao đẳng. Học trình độ đại học tại cơ sở giáo dục đại học."
+    },
+    {
+     "h": "Bài 3",
+     "c": "**Khái niệm thị trường lao động:** Là thị trường trao đổi hàng hoá “sức lao động” giữa người lao động và người sử dụng lao động trên cơ sở thoả thuận về tiền lương và các điều kiện làm việc khác. Trong đó người lao động là bên bán, người sử dụng lao động là bên mua; hàng hóa sức lao động là toàn bộ thể lực và trí tuệ của con người được vận dụng trong quá trình lao động.\n\n**Các yếu tố ảnh hưởng:** Sự phát triển của khoa học và công nghệ, sự chuyển dịch cơ cấu kinh tế, nhu cầu lao động và nguồn cung lao động.\n\n**Những vấn đề cơ bản về thị trường lao động Việt Nam:** Chất lượng lao động thấp, phân bố không đồng đều ở các lĩnh vực. Nguồn cung lao động lớn hơn nhu cầu tuyển dụng. Xu hướng tuyển dụng người đã qua đào tạo, có kinh nghiệm chiếm tỉ lệ cao.\n\n**Quy trình tìm kiếm thông tin về thị trường lao động (4 bước):** Bước 1: Xác định mục tiêu tìm kiếm. Bước 2: Xác định nguồn thông tin. Bước 3: Xác định công cụ tìm kiếm. Bước 4: Tiến hành tìm kiếm."
+    },
+    {
+     "h": "Bài 4",
+     "c": "**Lí thuyết cơ bản về lựa chọn nghề nghiệp:** gồm lí thuyết cây nghề nghiệp, lí thuyết mật mã Holland, triết lí Ikigai.\n\n**Lí thuyết cây nghề nghiệp** chỉ ra mối quan hệ chặt chẽ giữa thành công trong nghề nghiệp với năng lực, cá tính, khả năng, giá trị nghề nghiệp của cá nhân. Cây gồm 2 phần: “gốc rễ” biểu thị giá trị nghề, cá tính, sở thích và khả năng — chọn nghề dựa trên phần gốc rễ là quan trọng để thành công; “phần quả” thể hiện mong muốn, mục tiêu và thành tựu nghề nghiệp như lương cao, công việc ổn định, môi trường làm việc, cơ hội việc làm, được nhiều người tín nhiệm…\n- Ý nghĩa: Dùng trong công tác hướng nghiệp học sinh; lựa chọn nghề nghiệp phù hợp với bản thân.\n\n**Lí thuyết mật mã Holland** do nhà tâm lí học John Lewis Holland (1919–2008) phát triển: một người chọn được nghề nghiệp phù hợp với tính cách sẽ dễ thích ứng với yêu cầu công việc và hoàn thành nhiệm vụ được giao.\n- Có 6 nhóm tính cách: kĩ thuật, nghiên cứu, nghệ thuật, xã hội, quản lí, nghiệp vụ (xem Hình 4.2 trang 25 SGK).\n- Ý nghĩa: Là cơ sở để định hướng nghề nghiệp hay ngành học tương lai.\n\n**Quy trình lựa chọn nghề nghiệp (3 bước):** Bước 1: Đánh giá bản thân. Bước 2: Tìm hiểu thị trường lao động. Bước 3: Quyết định nghề nghiệp.\n\n**Yếu tố ảnh hưởng đến quyết định chọn nghề:** Chủ quan: năng lực, sở thích, cá tính. Khách quan: gia đình, bạn bè, nhà trường, xã hội.\n\n*Yêu cầu của tài liệu:* điền đầy đủ các số trên hình cây nghề nghiệp và hình mật mã Holland → xem câu hỏi ở bài “ĐHNN 9 – Bài 4”."
+    }
+   ],
+   "q": [
+    {
+     "de": "Nêu khái niệm nghề nghiệp.",
+     "sol": "Nghề nghiệp là tập hợp các công việc được xã hội công nhận. Người lao động nhờ được đào tạo mà có năng lực, tri thức, kĩ năng để tạo ra sản phẩm vật chất hay tinh thần phục vụ đời sống cá nhân, gia đình và xã hội, từ đó mang lại thu nhập ổn định và có giá trị cho bản thân.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-cung-co-1"
+    },
+    {
+     "de": "Nêu ý nghĩa của việc chọn đúng nghề đối với cá nhân, gia đình và xã hội.",
+     "sol": "Cá nhân: động lực học tập, nền tảng thành công, hài lòng, thích ứng và phát triển nghề. Gia đình: thu nhập trang trải cho mình và một phần cho gia đình; kế hoạch gia đình chắc chắn. Xã hội: việc làm ổn định, tránh tệ nạn; giảm thất nghiệp, làm trái nghề; tạo nhân lực chất lượng cao.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-cung-co-2"
+    },
+    {
+     "de": "Nêu yêu cầu chung về năng lực và phẩm chất của nghề kĩ thuật, công nghệ.",
+     "sol": "Năng lực: chuyên môn phù hợp, tiếp cận công nghệ mới, sáng tạo, tự học, tự nghiên cứu, làm việc độc lập/nhóm, ngoại ngữ, tin học, sức khỏe tốt. Phẩm chất: cần cù, chăm chỉ, trách nhiệm, kỉ luật, tuân thủ quy định, ý thức phấn đấu.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-cung-co-3"
+    },
+    {
+     "de": "Phân luồng trong giáo dục là gì? Có mấy thời điểm phân luồng?",
+     "sol": "Là biện pháp tổ chức giáo dục trên cơ sở thực hiện hướng nghiệp, tạo điều kiện để HS tốt nghiệp THCS, THPT học lên, học nghề hoặc đi làm phù hợp năng lực, điều kiện và nhu cầu xã hội. Có 2 thời điểm: sau THCS và sau THPT.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-cung-co-4"
+    },
+    {
+     "de": "Kể các hướng đi sau khi tốt nghiệp THCS và sau khi tốt nghiệp THPT.",
+     "sol": "Sau THCS: học THPT; học nghề sơ cấp, trung cấp; học tại cơ sở giáo dục thường xuyên. Sau THPT: học cao đẳng; học đại học.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-cung-co-5"
+    },
+    {
+     "de": "Kể 4 yếu tố ảnh hưởng đến thị trường lao động.",
+     "sol": "Sự phát triển của KH–CN; sự chuyển dịch cơ cấu kinh tế; nhu cầu lao động; nguồn cung lao động.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-cung-co-6"
+    },
+    {
+     "de": "Kể 3 lí thuyết cơ bản về lựa chọn nghề nghiệp.",
+     "sol": "Lí thuyết cây nghề nghiệp, lí thuyết mật mã Holland, triết lí Ikigai.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-cung-co-7"
+    },
+    {
+     "de": "Kể 6 nhóm tính cách theo Holland.",
+     "sol": "Kĩ thuật, nghiên cứu, nghệ thuật, xã hội, quản lí, nghiệp vụ.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-cung-co-8"
+    },
+    {
+     "de": "Yếu tố chủ quan và khách quan ảnh hưởng đến quyết định chọn nghề là gì?",
+     "sol": "Chủ quan: năng lực, sở thích, cá tính. Khách quan: gia đình, bạn bè, nhà trường, xã hội.",
+     "kieu": "tl",
+     "id": "nh-cn9-dhnn-cung-co-9"
+    }
+   ]
+  },
+  {
+   "id": "bn-cn9-kttx3",
+   "mon": "Công nghệ",
+   "t": "CN9 – Kiểm tra thường xuyên lần 3 HKI (mạch điện, ampe kìm) 26-27",
+   "lop": "9",
+   "nguon": "Đề “CÂU HỎI TRẮC NGHIỆM KTTX LẦN 3 HKI CN9 26-27” của trường, có sẵn đáp án",
+   "tom": "- Phần tử mạch điện, thiết bị đóng cắt\n- Sơ đồ nguyên lí: công dụng, quy trình 3 bước\n- Ampe kìm: cấu tạo (hàm kẹp), công dụng",
+   "c": "10 câu trắc nghiệm, đáp án theo đề của trường.",
+   "sec": [],
+   "q": [
+    {
+     "de": "Phần tử của mạch điện **không** bao gồm:",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Thiết bị điện",
+      "Dây dẫn",
+      "Nguồn điện",
+      "Băng dính điện"
+     ],
+     "ans": 3,
+     "id": "nh-cn9-kttx3-1"
+    },
+    {
+     "de": "Sơ đồ lắp đặt mạch điện **không** được sử dụng để:",
+     "sol": "Giải thích nguyên lí là việc của sơ đồ nguyên lí.",
+     "kieu": "tn",
+     "opts": [
+      "Sửa chữa mạch điện",
+      "Giải thích nguyên lí hoạt động của mạch điện",
+      "Tính toán số lượng",
+      "Dự trù vật tư lắp đặt các phần tử của mạch điện"
+     ],
+     "ans": 1,
+     "id": "nh-cn9-kttx3-2"
+    },
+    {
+     "de": "Cấu tạo của ampe kìm có bộ phận nào sau đây?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Vỏ VOM",
+      "Hàm kẹp",
+      "Các chốt tiếp điện",
+      "Các cực nối điện"
+     ],
+     "ans": 1,
+     "id": "nh-cn9-kttx3-3"
+    },
+    {
+     "de": "Thiết bị đóng cắt mạch điện bao gồm:",
+     "sol": "Ổ cắm, phích cắm là thiết bị lấy điện.",
+     "kieu": "tn",
+     "opts": [
+      "Cầu dao, ổ cắm điện, aptomat, công tắc",
+      "Cầu dao, phích cắm điện, ổ cắm điện",
+      "Phích cắm điện, ổ cắm điện, công tắc",
+      "Công tắc, cầu dao, aptomat"
+     ],
+     "ans": 3,
+     "id": "nh-cn9-kttx3-4"
+    },
+    {
+     "de": "Quy trình thiết kế sơ đồ nguyên lí gồm mấy bước?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "2 bước",
+      "3 bước",
+      "4 bước",
+      "5 bước"
+     ],
+     "ans": 1,
+     "id": "nh-cn9-kttx3-5"
+    },
+    {
+     "de": "Sơ đồ nguyên lí thường được dùng làm gì?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Sửa chữa mạch điện",
+      "Giải thích nguyên lí hoạt động của mạch điện",
+      "Tính toán số lượng thiết bị điện",
+      "Dự trù vật tư lắp đặt các phần tử của mạch điện"
+     ],
+     "ans": 1,
+     "id": "nh-cn9-kttx3-6"
+    },
+    {
+     "de": "Bước đầu tiên trong quy trình thiết kế sơ đồ nguyên lí là:",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Xác định nhiệm vụ thiết kế",
+      "Xác định thiết bị và mối liên hệ giữa các thiết bị",
+      "Nghiên cứu sơ đồ nguyên lí",
+      "Xác định vị trí lắp đặt các thiết bị"
+     ],
+     "ans": 0,
+     "id": "nh-cn9-kttx3-7"
+    },
+    {
+     "de": "Bước thứ hai trong quy trình thiết kế sơ đồ nguyên lí là:",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Xác định nhiệm vụ thiết kế",
+      "Xác định thiết bị và mối liên hệ giữa các thiết bị",
+      "Nghiên cứu sơ đồ nguyên lí",
+      "Xác định vị trí lắp đặt các thiết bị"
+     ],
+     "ans": 1,
+     "id": "nh-cn9-kttx3-8"
+    },
+    {
+     "de": "Ampe kìm được sử dụng vào những trường hợp nào trong lắp đặt mạng điện trong nhà?",
+     "sol": "A: thước cặp; B: đồng hồ vạn năng; D: bút thử điện.",
+     "kieu": "tn",
+     "opts": [
+      "Sử dụng để đo chiều dài, đo đường kính dây điện, kích thước, chiều sâu lỗ,…",
+      "Sử dụng để đo, kiểm tra điện áp xoay chiều, điện áp một chiều, đo điện trở và thông mạch",
+      "Sử dụng để đo, kiểm tra cường độ dòng điện xoay chiều, điện áp xoay chiều",
+      "Sử dụng để kiểm tra điện thế xoay chiều tại một điểm trên mạng điện trong nhà"
+     ],
+     "ans": 2,
+     "id": "nh-cn9-kttx3-9"
+    },
+    {
+     "de": "Trong quy trình thiết kế sơ đồ nguyên lí, ở bước xác định nhiệm vụ thiết kế cần đảm bảo yêu cầu nào?",
+     "sol": "",
+     "kieu": "tn",
+     "opts": [
+      "Xác định đúng chủng loại thiết bị và đủ về số lượng",
+      "Xác định đúng mối liên hệ giữa các thiết bị",
+      "Xác định đúng chức năng mạch điện cần thiết kế theo mục đích sử dụng",
+      "Xác định đúng vị trí lắp đặt trong thực tế"
+     ],
+     "ans": 2,
+     "id": "nh-cn9-kttx3-10"
+    }
+   ]
+  }
+ ]
+}
