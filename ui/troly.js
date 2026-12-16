@@ -230,7 +230,7 @@ const skin=()=>G.skin!=='so'&&window.TL_SKINS&&window.TL_SKINS[G.skin]?window.TL
 function renderSkin(){if(!pet)return;const k=skin();pet.classList.toggle('skin',!!k);
  if(k){if(!pet.querySelector('img.tlimg'))pet.innerHTML='<img class="tlimg" alt="" draggable="false">';showFrame(true)}else if(!pet.querySelector('svg'))pet.innerHTML=SVG;
  const hp=panel&&panel.querySelector('.tlava');if(hp)hp.innerHTML=k?`<img src="${k.f.binh[0]}" alt="" style="width:100%;height:100%;object-fit:contain">`:SVG}
-function showFrame(force){const k=skin();if(!k)return;const list=FR[S.st]||FR.idle;const name=list[(S.st==='walk'||S.st==='carry')?frameK%list.length:(S.st==='happy'?S.happyF||0:0)%list.length];const f=k.f[name]||k.f.binh;
+function showFrame(force){const k=skin();if(!k)return;let list=FR[S.st]||FR.idle;if(S.st==='carry'&&typeof k.f.mang==='string')list=FR.walk;const name=list[(S.st==='walk'||S.st==='carry')?frameK%list.length:(S.st==='happy'?S.happyF||0:0)%list.length];let f=k.f[name];if(typeof f==='string')f=k.f[f];f=f||k.f.binh;
  const img=pet.querySelector('img.tlimg');if(img&&(force||img.dataset.k!==name)){img.src=f[0];img.dataset.k=name}}
 function setSt(st,ms){S.st=st;S.until=performance.now()+(ms||0);if(st==='happy')S.happyF=Math.random()<.5?0:1;pet.className=st+(S.dir<0?' trai':'')+(skin()?' skin':'');showFrame()}
 function pickNext(){const r=Math.random();if(RM.matches){S.x=innerWidth-size()-12;S.y=ground();setSt('sit',1e9);return}
