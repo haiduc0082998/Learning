@@ -26,7 +26,17 @@ async function handleSessionState(s,u){const previous=s.user&&s.user.uid;s.user=
  app=s.app;auth=s.auth;db=s.db;user=u||null;prof=null;
  try{await loadProfile();await loadMine()}catch(e){err=viMsg(e)}
  ready=true;gate();updateAccountChip();draw();emit();
- if(user&&user.uid!==previous){if(localStorage.getItem(progressKey(user.uid)))restoreProgress(user.uid,false);else stashProgress(user.uid);sync(true)}
+ if(user&&user.uid!==previous){
+  let activeProgressUid=null,savedProgress=null;
+  try{activeProgressUid=localStorage.getItem(ACTIVE_PROGRESS_KEY);savedProgress=localStorage.getItem(progressKey(user.uid))}catch(_){}
+  if(activeProgressUid&&activeProgressUid!==user.uid&&!savedProgress){
+   // Local cache belongs to another account; never attach it to this UID.
+   clearProgressCache();
+   try{localStorage.setItem(ACTIVE_PROGRESS_KEY,user.uid)}catch(_){}
+  }else if(savedProgress)restoreProgress(user.uid,false);
+  else stashProgress(user.uid); // migrate legacy progress only when no account owner was recorded
+  sync(true)
+ }
 }
 function updateAccountChip(){const chip=document.querySelector('.accchip');if(!chip)return;const r=role();if(user){chip.className='accchip'+(r==='admin'||r==='adminxem'?' admin':'');chip.textContent=name().slice(0,1).toUpperCase();chip.title='Tài khoản: '+name()+(r==='admin'?' (admin)':r==='adminxem'?' (admin chỉ xem)':'')}else{chip.className='accchip off';chip.textContent='👤';chip.title='Đăng nhập'}}
 async function switchSession(target){if(syncing){if(window.L2Toast)window.L2Toast('Đợi đồng bộ hoàn tất rồi hãy chuyển tài khoản.','bad');return}if(!target||!target.user)return;const oldUid=user&&user.uid;if(oldUid){stashProgress(oldUid);clearProgressCache()}activeAppName=target.appName;try{localStorage.setItem(ACTIVE_KEY,activeAppName)}catch(_){}app=target.app;auth=target.auth;db=target.db;user=target.user;prof=null;ready=false;state='Đang chuyển tài khoản…';draw();restoreProgress(user.uid,!!oldUid);try{await loadProfile();await loadMine();err=''}catch(e){err=viMsg(e)}ready=true;gate();updateAccountChip();draw();emit();sync(true)}
