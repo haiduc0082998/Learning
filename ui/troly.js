@@ -23,7 +23,7 @@ const MOB=matchMedia('(max-width:720px)');
 const cfg=()=>LS.get('tlht-tl-cfg',{});const setCfg=o=>LS.set('tlht-tl-cfg',Object.assign(cfg(),o));
 const toast=(m,k)=>window.L2Toast?window.L2Toast(m,k):null;
 /* cấu hình nâng cao (admin) – lưu Firestore cauhinh/troly, mọi người cùng thấy; bản sao cục bộ tlht-tl-glob */
-const GDEF={skin:'so',size:64,speed:1,leo:true,keo:true,nguSau:90,khen:25,chao:''};
+const GDEF={skin:'so',size:64,speed:1,leo:true,keo:true,dau:false,nguSau:90,khen:25,chao:''};
 let G=Object.assign({},GDEF,LS.get('tlht-tl-glob',{}));
 const isAdmin=()=>!!(window.L2Acc&&window.L2Acc.isAdmin&&window.L2Acc.isAdmin());
 const isStaff=()=>!!(window.L2Acc&&(window.L2Acc.isStaff?window.L2Acc.isStaff():isAdmin()));
@@ -229,8 +229,8 @@ const size=()=>MOB.matches?Math.round(Math.min(64,G.size*.82)):G.size;
 const ground=()=>innerHeight-size()-(MOB.matches?8:6);
 const skin=()=>G.skin!=='so'&&window.TL_SKINS&&window.TL_SKINS[G.skin]?window.TL_SKINS[G.skin]:null;
 /* bộ hình nặng (~1,5 MB) chỉ tải khi cần: đang dùng nhân vật ảnh, hoặc admin mở tab Nâng cao */
-let skinP=null;function loadSkins(){if(skinP)return skinP;const script=src=>new Promise((resolve,reject)=>{const e=document.createElement('script');e.src=src;e.onload=resolve;e.onerror=reject;document.head.appendChild(e)});skinP=(async()=>{if(!window.TL_SKINS)await script('ui/troly-skins.js?v=20261216b');await script('ui/troly-femme.js?v=20261216c')})().catch(()=>{skinP=null;if(window.TL_SKINS)window.TL_FEMME_READY=true});return skinP}
-function renderSkin(){if(!pet)return;if(G.skin!=='so'&&!window.TL_FEMME_READY){loadSkins().then(()=>{if(window.TL_SKINS)renderSkin()})}const k=skin();pet.classList.toggle('skin',!!k);
+let skinP=null;function loadSkins(){if(window.TL_SKINS)return Promise.resolve();return skinP||(skinP=new Promise(r=>{const e=document.createElement('script');e.src='ui/troly-skins.js?v=20261216d';e.onload=r;e.onerror=()=>{skinP=null;r()};document.head.appendChild(e)}))}
+function renderSkin(){if(!pet)return;if(G.skin!=='so'&&!window.TL_SKINS){loadSkins().then(()=>{if(window.TL_SKINS)renderSkin()})}const k=skin();pet.classList.toggle('skin',!!k);
  if(k){if(!pet.querySelector('img.tlimg'))pet.innerHTML='<img class="tlimg" alt="" draggable="false">';showFrame(true)}else if(!pet.querySelector('svg'))pet.innerHTML=SVG;
  const hp=panel&&panel.querySelector('.tlava');if(hp)hp.innerHTML=k?`<img src="${k.f.binh[0]}" alt="" style="width:100%;height:100%;object-fit:contain">`:SVG}
 function showFrame(force){const k=skin();if(!k)return;const an=k.anim&&k.anim[S.st];let list=an?an.f:(FR[S.st]||FR.idle);if(!an&&S.st==='carry'&&typeof k.f.mang==='string')list=(k.anim&&k.anim.walk)?k.anim.walk.f:FR.walk;const cyc=an||S.st==='walk'||S.st==='carry';const name=list[cyc?frameK%list.length:(S.st==='happy'?S.happyF||0:0)%list.length];let f=k.f[name];if(typeof f==='string')f=k.f[f];f=f||k.f.binh;
@@ -242,7 +242,7 @@ function pickNext(){const r=Math.random();if(RM.matches){S.x=innerWidth-size()-1
 /* Dynamic DOM platforms: text, timers, SVG geometry and cards. */
 let tlPlatforms=[],tlPlatformAt=0,tlSupport=null;
 function tlScanPlatforms(t){
- if(t-tlPlatformAt<450)return;tlPlatformAt=t;
+ if(!G.dau){tlPlatforms=[];return}if(t-tlPlatformAt<450)return;tlPlatformAt=t;
  const selectors='h1,h2,h3,h4,h5,h6,p,li,blockquote,button,.tlbig,#tlpomo,time,svg,canvas,.katex,.math,figure,.card,.box,.timer,[class*="timer"],[class*="clock"],[class*="geometry"]';
  const found=[];let n=0;
  for(const el of document.querySelectorAll(selectors)){
@@ -325,14 +325,14 @@ function draw(){if(!panel||panel.hidden)return;const s=stats(),k=ngayThi();
  else if(tab==='gio'){const p=pomo();
   B.innerHTML=`<div class="tlbig" id="tl-pomo-t">--:--</div><p class="tlnote" style="text-align:center">${p?(p.mode==='hoc'?'Đang tập trung 🍅':'Đang nghỉ ☕'):'Pomodoro: học tập trung rồi nghỉ ngắn 5 phút.'}</p>
   <div class="tlbar" style="justify-content:center">${p?'<button class="tlbtn" type="button" data-a="dung">Dừng</button>':`<button class="tlbtn pri" type="button" data-a="pomo">Bắt đầu</button>`}<label class="tlnote" style="margin:0">Số phút <input type="number" id="tl-pl" min="5" max="120" value="${cfg().pomo||25}" style="width:70px"></label></div>`;kiemTraPomo()}
- else if(tab==='nc'){if(!window.TL_FEMME_READY)loadSkins().then(()=>{if(window.TL_SKINS&&panel&&!panel.hidden)draw()});const SK=window.TL_SKINS||{};const opt=[['so','Sổ (mặc định)',null]].concat(Object.entries(SK).map(([k,v])=>[k,v.ten,v.f.binh[0]]));
+ else if(tab==='nc'){if(!window.TL_SKINS)loadSkins().then(()=>{if(window.TL_SKINS&&panel&&!panel.hidden)draw()});const SK=window.TL_SKINS||{};const opt=[['so','Sổ (mặc định)',null]].concat(Object.entries(SK).map(([k,v])=>[k,v.ten,v.f.binh[0]]));
   B.innerHTML=`<p class="tlnote">🔒 Chỉ admin (và admin chỉ xem) thấy mục này. Bấm “Áp dụng cho cả trang” để mọi người cùng dùng cấu hình (lưu ở Firestore <code>cauhinh/troly</code>). “Xem thử” chỉ đổi trên máy bạn.</p>
   <div class="tlbar" role="radiogroup" aria-label="Nhân vật">${opt.map(([k,t,src])=>`<label style="display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid ${G.skin===k?'var(--acc,#3b6fd8)':'var(--line,#ddd)'};border-radius:12px;padding:6px 8px;cursor:pointer;font-size:13px"><input type="radio" name="tl-skin" value="${esc(k)}" ${G.skin===k?'checked':''} style="position:absolute;opacity:0">${src?`<img src="${src}" alt="" style="height:52px">`:`<span style="width:52px;height:52px">${SVG}</span>`}${esc(t)}</label>`).join('')}</div>
   <label class="tlnote">Kích thước: <b id="tl-v-size">${G.size}</b> px<br><input type="range" id="tl-size" min="40" max="120" step="2" value="${G.size}" style="width:100%"></label>
   <label class="tlnote">Tốc độ đi: <b id="tl-v-speed">${G.speed}</b>×<br><input type="range" id="tl-speed" min="0.3" max="3" step="0.1" value="${G.speed}" style="width:100%"></label>
   <label class="tlnote">Ngủ sau (giây không thao tác): <input type="number" id="tl-ngu" min="20" max="900" value="${G.nguSau}" style="width:80px"></label>
   <label class="tlnote">Tần suất khen khi làm bài: <input type="number" id="tl-khen" min="0" max="100" value="${G.khen}" style="width:70px"> %</label>
-  <div class="tlbar"><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-leo" ${G.leo?'checked':''}> Leo tường</label><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-keo" ${G.keo?'checked':''}> Cho kéo thả</label></div>
+  <div class="tlbar"><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-leo" ${G.leo?'checked':''}> Leo tường</label><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-keo" ${G.keo?'checked':''}> Cho kéo thả</label><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-dau" ${G.dau?'checked':''}> Đậu lên chữ, khung bài (thử nghiệm)</label></div>
   <label class="tlnote">Lời chào riêng đầu ngày (để trống = tự động):<input id="tl-chao" maxlength="160" value="${esc(G.chao)}" style="width:100%"></label>
   <div class="tlbar"><button class="tlbtn" type="button" data-a="ncthu">👀 Xem thử</button>${isAdmin()?'<button class="tlbtn pri" type="button" data-a="ncluu">✅ Áp dụng cho cả trang</button>':'<span class="tlnote">👁 Admin chỉ xem: thử trên máy mình được, không lưu cho cả trang.</span>'}<button class="tlbtn" type="button" data-a="ncgoc">↺ Mặc định</button></div>
   <div class="tlbar"><button class="tlbtn" type="button" data-a="ncdemo">🎬 Diễn thử các động tác</button></div>`}
@@ -340,7 +340,7 @@ function draw(){if(!panel||panel.hidden)return;const s=stats(),k=ngayThi();
   <div class="tlchips">${['Hôm nay học gì?','Tiến độ','Pomodoro 25','Còn bao nhiêu ngày thi?','Ôn câu sai','Tóm tắt trang này'].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
   <div class="tlbar"><button class="tlbtn tlhoiai" type="button">🤖 Hỏi AI (Claude/ChatGPT/Gemini)</button><button class="tlbtn" type="button" data-a="bp">💬 Botpress</button></div>`;B.scrollTop=1e9}
  panel.querySelector('.tlin').hidden=tab!=='hoi'}
-function docNc(){const q=x=>panel.querySelector(x);const sk=panel.querySelector('[name="tl-skin"]:checked');return{skin:sk?sk.value:G.skin,size:+(q('#tl-size')||{}).value||G.size,speed:+(q('#tl-speed')||{}).value||G.speed,nguSau:+(q('#tl-ngu')||{}).value||G.nguSau,khen:+((q('#tl-khen')||{}).value??G.khen),leo:!!(q('#tl-leo')||{}).checked,keo:!!(q('#tl-keo')||{}).checked,chao:((q('#tl-chao')||{}).value||'').slice(0,160)}}
+function docNc(){const q=x=>panel.querySelector(x);const sk=panel.querySelector('[name="tl-skin"]:checked');return{skin:sk?sk.value:G.skin,size:+(q('#tl-size')||{}).value||G.size,speed:+(q('#tl-speed')||{}).value||G.speed,nguSau:+(q('#tl-ngu')||{}).value||G.nguSau,khen:+((q('#tl-khen')||{}).value??G.khen),leo:!!(q('#tl-leo')||{}).checked,keo:!!(q('#tl-keo')||{}).checked,dau:!!(q('#tl-dau')||{}).checked,chao:((q('#tl-chao')||{}).value||'').slice(0,160)}}
 function wire(){panel.addEventListener('click',e=>{const t=e.target.closest('button,a,input');if(!t)return;
   if(t.dataset.t){tab=t.dataset.t;draw();return}
   if(t.matches('.tlx')){closePanel();return}

@@ -48,10 +48,12 @@ img,video,iframe{max-width:100%}img{height:auto}
 @media(max-width:380px){.top .brand{font-size:15.5px}}
 </style>`);
 /* thanh trên + nút nổi tự ẩn khi cuộn xuống */
-let lastY=scrollY,tick=false;
+let lastY=scrollY,tick=false,lastIn=0;
+/* chỉ ẩn khi chính người dùng cuộn (trình duyệt tự nhảy tới #mục lúc tải trang không tính) */
+['touchstart','touchmove','wheel','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>{lastIn=Date.now()},{passive:true,capture:true}));
 const busy=()=>{const a=document.activeElement;return(a&&a.id==='q')||document.querySelector('#khmenu:not([hidden]).on,.khmenu.open,#aipanel[style*="flex"]')};
 addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY;if(!MQ.matches||busy()){document.body.classList.remove('l2hd');lastY=y;return}
- if(y>lastY+8&&y>140)document.body.classList.add('l2hd');else if(y<lastY-8||y<60)document.body.classList.remove('l2hd');lastY=y})},{passive:true});
+ if(y>lastY+8&&y>140&&Date.now()-lastIn<1500)document.body.classList.add('l2hd');else if(y<lastY-8||y<60)document.body.classList.remove('l2hd');lastY=y})},{passive:true});
 addEventListener('hashchange',()=>document.body.classList.remove('l2hd'));
 /* sửa từng trang khi mở: bảng rộng có cuộn ngang riêng, chữ căn đều → căn trái */
 function fix(v){if(!v||!MQ.matches)return;
