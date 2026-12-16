@@ -13,7 +13,7 @@
    "q": [
     {
      "de": "Câu 1: Công suất là",
-     "sol": "",
+     "sol": "Công suất P = A/t: công thực hiện trong một đơn vị thời gian.",
      "kieu": "tn",
      "opts": [
       "công thực hiện được trong một tháng.",
@@ -39,7 +39,7 @@
     },
     {
      "de": "Câu 3: Phát biểu nào sau đây là đúng khi nói về thấu kính hội tụ?",
-     "sol": "",
+     "sol": "Hai tiêu điểm F, F′ nằm đối xứng qua quang tâm O nên O cách đều hai tiêu điểm. Tiêu cự là khoảng cách từ O đến một tiêu điểm (D sai).",
      "kieu": "tn",
      "opts": [
       "Trục chính của thấu kính là đường thẳng bất kì.",
@@ -52,7 +52,7 @@
     },
     {
      "de": "Câu 4: Điện năng là",
-     "sol": "",
+     "sol": "Điện năng là năng lượng của dòng điện.",
      "kieu": "tn",
      "opts": [
       "năng lượng điện trở.",
@@ -91,7 +91,7 @@
     },
     {
      "de": "Câu 7: Khi đưa một cực của nam châm lại gần hay ra xa đầu cuộn dây thì số đường sức từ xuyên qua tiết diện S của cuộn dây dẫn",
-     "sol": "",
+     "sol": "Đưa nam châm lại gần thì số đường sức tăng, ra xa thì giảm → biến thiên.",
      "kieu": "tn",
      "opts": [
       "không đổi.",
@@ -104,7 +104,7 @@
     },
     {
      "de": "Câu 8: Trong cuộn dây dẫn kín xuất hiện dòng điện cảm ứng xoay chiều khi số đường sức từ xuyên qua tiết diện S của cuộn dây",
-     "sol": "",
+     "sol": "Dòng điện cảm ứng xoay chiều xuất hiện khi số đường sức từ qua cuộn dây luân phiên tăng, giảm.",
      "kieu": "tn",
      "opts": [
       "luôn luôn tăng.",
@@ -117,7 +117,7 @@
     },
     {
      "de": "Câu 9: Phát biểu nào sau đây là đúng về tác dụng nhiệt của dòng điện xoay chiều?",
-     "sol": "",
+     "sol": "Dòng điện xoay chiều có tác dụng nhiệt: chạy qua vật dẫn làm vật dẫn nóng lên. Đèn LED sáng do tác dụng phát sáng, không phải tác dụng nhiệt.",
      "kieu": "tn",
      "opts": [
       "Dòng điện xoay chiều chạy qua vật dẫn làm vật dẫn nóng lên.",
@@ -143,7 +143,7 @@
     },
     {
      "de": "Câu 11: Cách làm nào dưới đây có thể tạo ra dòng điện cảm ứng trong một cuộn dây dẫn kín?",
-     "sol": "",
+     "sol": "Đưa nam châm vào trong cuộn dây làm số đường sức qua cuộn dây biến thiên → có dòng cảm ứng. Nam châm đứng yên (B, C) không tạo dòng; pin (A) tạo dòng không phải dòng cảm ứng.",
      "kieu": "tn",
      "opts": [
       "Mắc xen vào cuộn dây dẫn một chiếc pin.",
@@ -169,7 +169,7 @@
     },
     {
      "de": "Câu 13: Một bếp điện hoạt động nhờ dòng điện xoay chiều. Dây đốt nóng chuyển hóa điện năng chủ yếu thành dạng năng lượng nào?",
-     "sol": "",
+     "sol": "Dây đốt nóng của bếp điện chuyển điện năng chủ yếu thành nhiệt năng.",
      "kieu": "tn",
      "opts": [
       "Cơ năng.",
@@ -182,7 +182,7 @@
     },
     {
      "de": "Câu 14: Dãy nào sau đây bao gồm hoàn toàn các nguồn năng lượng tái tạo?",
-     "sol": "",
+     "sol": "Sinh khối, địa nhiệt, sóng biển đều tái tạo. Than đá, dầu mỏ, khí tự nhiên, hạt nhân là không tái tạo.",
      "kieu": "tn",
      "opts": [
       "Than đá, dầu mỏ, năng lượng mặt trời.",
@@ -195,7 +195,7 @@
     },
     {
      "de": "Câu 15: Vì sao năng lượng mặt trời được xem là nguồn năng lượng tái tạo?",
-     "sol": "",
+     "sol": "Năng lượng mặt trời được bổ sung liên tục từ bức xạ của Mặt Trời nên là nguồn tái tạo.",
      "kieu": "tn",
      "opts": [
       "Vì có thể sử dụng mãi mãi mà không cần thiết bị chuyển đổi.",
@@ -320,7 +320,7 @@
     },
     {
      "de": "Câu 19 (Năng lượng với cuộc sống) – ý 2: Các vòng năng lượng trên Trái Đất là quá trình chuyển hóa năng lượng mặt trời thành các dạng năng lượng khác.",
-     "sol": "",
+     "sol": "Đúng: các vòng năng lượng trên Trái Đất (vòng tuần hoàn nước, gió, quang hợp…) đều bắt nguồn từ năng lượng mặt trời chuyển thành các dạng khác.",
      "kieu": "tn",
      "opts": [
       "Đúng",

@@ -52,7 +52,7 @@
     },
     {
      "de": "Nghề nghiệp là gì?",
-     "sol": "",
+     "sol": "Nghề nghiệp là tập hợp các công việc được xã hội công nhận, có tính ổn định, gắn bó lâu dài, mang lại thu nhập.",
      "kieu": "tn",
      "opts": [
       "Nghề nghiệp là một công việc mang lại thu nhập không ổn định.",
@@ -78,7 +78,7 @@
     },
     {
      "de": "Chọn phát biểu đúng về ý nghĩa của việc chọn đúng nghề của mỗi người **đối với xã hội**?",
-     "sol": "",
+     "sol": "Ý nghĩa với XÃ HỘI: giảm thất nghiệp, làm trái nghề. B, D là ý nghĩa với cá nhân; C là với gia đình.",
      "kieu": "tn",
      "opts": [
       "Chọn đúng nghề, học đúng ngành và làm đúng chuyên môn sẽ giảm thiểu tình trạng thất nghiệp.",
@@ -91,7 +91,7 @@
     },
     {
      "de": "Tầm quan trọng của nghề nghiệp **đối với con người** là:",
-     "sol": "",
+     "sol": "Với con người: nghề tạo môi trường phát triển nhân cách, phát huy năng lực, sở trường. A, B, D là tầm quan trọng với xã hội.",
      "kieu": "tn",
      "opts": [
       "tạo ra sản phẩm vật chất đáp ứng nhu cầu ngày càng cao của xã hội.",
@@ -117,7 +117,7 @@
     },
     {
      "de": "Chọn phát biểu **sai** về ý nghĩa của việc chọn đúng nghề nghiệp đối với cá nhân?",
-     "sol": "",
+     "sol": "Chọn đúng nghề không làm tăng nguy cơ mất an toàn lao động – A sai.",
      "kieu": "tn",
      "opts": [
       "Tăng các nguy cơ mất an toàn lao động.",
@@ -155,7 +155,7 @@
    "q": [
     {
      "de": "Khung cơ cấu hệ thống giáo dục quốc dân Việt Nam bao gồm?",
-     "sol": "",
+     "sol": "Khung gồm giáo dục chính quy và giáo dục thường xuyên.",
      "kieu": "tn",
      "opts": [
       "Giáo dục chính quy và giáo dục thường xuyên.",
@@ -181,7 +181,7 @@
     },
     {
      "de": "Các trình độ đào tạo của nghề nghiệp thuộc lĩnh vực kĩ thuật, công nghệ là:",
-     "sol": "",
+     "sol": "Nghề KT–CN được đào tạo đủ 6 trình độ: sơ cấp, trung cấp, cao đẳng, đại học, thạc sĩ, tiến sĩ.",
      "kieu": "tn",
      "opts": [
       "Sơ cấp, trung cấp, cao đẳng, đại học.",
@@ -194,7 +194,7 @@
     },
     {
      "de": "Hướng đi phù hợp với những học sinh mong muốn nhanh chóng tham gia vào thị trường là gì?",
-     "sol": "",
+     "sol": "Theo giáo án: mô hình 9+ do Bộ Lao động – Thương binh và Xã hội ban hành.",
      "kieu": "tn",
      "opts": [
       "Học tập mô hình đào tạo 9+ theo Tổng cục Dạy nghề, Lao động – Thương binh và Xã hội ban hành.",
@@ -207,7 +207,7 @@
     },
     {
      "de": "Muốn trở thành nhà quản trị cơ sở dữ liệu và mạng máy tính có thể làm việc tại:",
-     "sol": "",
+     "sol": "Theo giáo án: B nêu đầy đủ các nơi làm việc của nhà quản trị cơ sở dữ liệu và mạng máy tính.",
      "kieu": "tn",
      "opts": [
       "Các công ty viễn thông lớn hay các ngân hàng.",
@@ -259,7 +259,7 @@
     },
     {
      "de": "Giáo dục thường xuyên dành cho những đối tượng nào?",
-     "sol": "",
+     "sol": "Giáo dục thường xuyên dành cho người ở mọi lứa tuổi và trình độ.",
      "kieu": "tn",
      "opts": [
       "Người ở lứa tuổi từ lớp 10 đến lớp 12, có thể học tập, phát triển năng lực chuyên môn, tự tạo việc làm hoặc chuyển đổi ngành, nghề phù hợp.",
@@ -331,7 +331,7 @@
     },
     {
      "de": "Hàng hóa được trao đổi trên thị trường lao động là gì?",
-     "sol": "",
+     "sol": "Hàng hóa trên thị trường lao động là sức lao động (thể lực + trí tuệ).",
      "kieu": "tn",
      "opts": [
       "Tiền lương",
@@ -357,7 +357,7 @@
     },
     {
      "de": "Ý nào **không phải** vấn đề cơ bản của thị trường lao động Việt Nam hiện nay?",
-     "sol": "",
+     "sol": "Thực tế cung lao động LỚN hơn cầu, nên D sai.",
      "kieu": "tn",
      "opts": [
       "Chất lượng lao động thấp, phân bố không đồng đều",
@@ -370,7 +370,7 @@
     },
     {
      "de": "Bước đầu tiên trong quy trình tìm kiếm thông tin về thị trường lao động là:",
-     "sol": "",
+     "sol": "Bước 1: xác định mục tiêu tìm kiếm.",
      "kieu": "tn",
      "opts": [
       "Xác định nguồn thông tin",
@@ -450,7 +450,7 @@
     },
     {
      "de": "Theo lí thuyết cây nghề nghiệp, phần **rễ** gồm:",
-     "sol": "",
+     "sol": "Rễ: sở thích, khả năng, cá tính, giá trị nghề nghiệp. A là quả; C là yếu tố khách quan; D là quy trình chọn nghề.",
      "kieu": "tn",
      "opts": [
       "Lương cao, việc ổn định, môi trường tốt, được tôn trọng",
@@ -463,7 +463,7 @@
     },
     {
      "de": "Lí thuyết mật mã Holland chia con người thành bao nhiêu nhóm tính cách?",
-     "sol": "",
+     "sol": "6 nhóm: R, I, A, S, E, C.",
      "kieu": "tn",
      "opts": [
       "4",
@@ -476,7 +476,7 @@
     },
     {
      "de": "Bạn An thích quan sát, tìm tòi, phân tích và giải quyết vấn đề. Theo Holland, An thuộc nhóm:",
-     "sol": "",
+     "sol": "Quan sát, tìm tòi, phân tích, giải quyết vấn đề → Nghiên cứu (I).",
      "kieu": "tn",
      "opts": [
       "Kĩ thuật (R)",
@@ -489,7 +489,7 @@
     },
     {
      "de": "Bạn Bình thích làm việc với số liệu, giấy tờ, tỉ mỉ và làm đúng quy định. Theo Holland, Bình thuộc nhóm:",
-     "sol": "",
+     "sol": "Làm việc với dữ liệu, giấy tờ, tỉ mỉ, đúng quy định → Nghiệp vụ (C).",
      "kieu": "tn",
      "opts": [
       "Nghệ thuật (A)",
@@ -502,7 +502,7 @@
     },
     {
      "de": "Yếu tố nào là yếu tố **chủ quan** ảnh hưởng đến quyết định chọn nghề?",
-     "sol": "",
+     "sol": "Năng lực bản thân là yếu tố chủ quan; gia đình, bạn bè, nhà trường là khách quan.",
      "kieu": "tn",
      "opts": [
       "Gia đình",
@@ -622,7 +622,7 @@
    "q": [
     {
      "de": "Phần tử của mạch điện **không** bao gồm:",
-     "sol": "",
+     "sol": "Phần tử mạch điện: nguồn điện, dây dẫn, thiết bị điện. Băng dính điện là vật liệu cách điện, không phải phần tử mạch.",
      "kieu": "tn",
      "opts": [
       "Thiết bị điện",
@@ -648,7 +648,7 @@
     },
     {
      "de": "Cấu tạo của ampe kìm có bộ phận nào sau đây?",
-     "sol": "",
+     "sol": "Ampe kìm có hàm kẹp để kẹp quanh dây dẫn khi đo dòng điện.",
      "kieu": "tn",
      "opts": [
       "Vỏ VOM",
@@ -674,7 +674,7 @@
     },
     {
      "de": "Quy trình thiết kế sơ đồ nguyên lí gồm mấy bước?",
-     "sol": "",
+     "sol": "3 bước: xác định nhiệm vụ thiết kế → xác định thiết bị và mối liên hệ → vẽ sơ đồ nguyên lí.",
      "kieu": "tn",
      "opts": [
       "2 bước",
@@ -687,7 +687,7 @@
     },
     {
      "de": "Sơ đồ nguyên lí thường được dùng làm gì?",
-     "sol": "",
+     "sol": "Sơ đồ nguyên lí dùng để giải thích nguyên lí hoạt động của mạch; các việc còn lại dùng sơ đồ lắp đặt.",
      "kieu": "tn",
      "opts": [
       "Sửa chữa mạch điện",
@@ -700,7 +700,7 @@
     },
     {
      "de": "Bước đầu tiên trong quy trình thiết kế sơ đồ nguyên lí là:",
-     "sol": "",
+     "sol": "Bước 1: xác định nhiệm vụ thiết kế.",
      "kieu": "tn",
      "opts": [
       "Xác định nhiệm vụ thiết kế",
@@ -713,7 +713,7 @@
     },
     {
      "de": "Bước thứ hai trong quy trình thiết kế sơ đồ nguyên lí là:",
-     "sol": "",
+     "sol": "Bước 2: xác định thiết bị và mối liên hệ giữa các thiết bị.",
      "kieu": "tn",
      "opts": [
       "Xác định nhiệm vụ thiết kế",
@@ -739,7 +739,7 @@
     },
     {
      "de": "Trong quy trình thiết kế sơ đồ nguyên lí, ở bước xác định nhiệm vụ thiết kế cần đảm bảo yêu cầu nào?",
-     "sol": "",
+     "sol": "Xác định nhiệm vụ thiết kế = xác định đúng chức năng của mạch theo mục đích sử dụng.",
      "kieu": "tn",
      "opts": [
       "Xác định đúng chủng loại thiết bị và đủ về số lượng",

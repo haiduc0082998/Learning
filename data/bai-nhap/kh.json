@@ -26,7 +26,7 @@
     },
     {
      "de": "Dãy kim loại nào đều tác dụng với nước ở nhiệt độ thường?",
-     "sol": "",
+     "sol": "Na, K, Ca (kim loại rất mạnh, đứng đầu dãy hoạt động) tác dụng với nước ở nhiệt độ thường tạo bazơ và H₂. Mg, Al, Zn, Fe, Cu, Ag không phản ứng ở điều kiện thường.",
      "kieu": "tn",
      "opts": [
       "Na, K, Ca",
@@ -52,7 +52,7 @@
     },
     {
      "de": "Sắp xếp theo chiều giảm dần mức độ hoạt động: Na, Cu, Fe, Mg, K.",
-     "sol": "",
+     "sol": "Dãy hoạt động: K > Na > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au → K, Na, Mg, Fe, Cu.",
      "kieu": "tn",
      "opts": [
       "K, Na, Mg, Fe, Cu",
@@ -113,7 +113,7 @@
     },
     {
      "de": "Phương pháp thích hợp để điều chế Na từ NaCl là",
-     "sol": "",
+     "sol": "Na là kim loại rất mạnh, chỉ điều chế được bằng điện phân nóng chảy muối NaCl: 2NaCl →(đpnc) 2Na + Cl₂.",
      "kieu": "tn",
      "opts": [
       "Nhiệt luyện với CO",
@@ -126,7 +126,7 @@
     },
     {
      "de": "Phản ứng nào là nhiệt luyện điều chế sắt?",
-     "sol": "",
+     "sol": "Nhiệt luyện = dùng chất khử (CO, H₂, C) ở nhiệt độ cao khử oxit kim loại: Fe₂O₃ + 3CO → 2Fe + 3CO₂. B là điện phân; C là thủy luyện; D không điều chế Fe.",
      "kieu": "tn",
      "opts": [
       "Fe₂O₃ + 3CO →(t°) 2Fe + 3CO₂",

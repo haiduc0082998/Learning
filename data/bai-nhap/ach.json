@@ -65,7 +65,7 @@
     },
     {
      "de": "Tiêu đề báo nào dùng đúng “historic present”?",
-     "sol": "",
+     "sol": "Tiêu đề báo dùng thì hiện tại đơn (historic present) để kể sự việc vừa xảy ra: “Student wins…”.",
      "kieu": "tn",
      "opts": [
       "Student won national science prize",
@@ -130,7 +130,7 @@
     },
     {
      "de": "“Is Minh here?” – “No, he's ___ left. You missed him by a minute.”",
-     "sol": "",
+     "sol": "“just” + hiện tại hoàn thành = vừa mới (he’s just left – anh ấy vừa đi). “yet” dùng trong câu phủ định/nghi vấn; “ever”, “since” không hợp nghĩa.",
      "kieu": "tn",
      "opts": [
       "yet",
@@ -156,7 +156,7 @@
     },
     {
      "de": "How long ___ English?",
-     "sol": "",
+     "sol": "“How long…?” hỏi khoảng thời gian kéo dài đến hiện tại → hiện tại hoàn thành: How long have you learned English? (D sai ngữ pháp: did + learned.)",
      "kieu": "tn",
      "opts": [
       "do you learn",
@@ -221,7 +221,7 @@
     },
     {
      "de": "I'm not sure, but we ___ go to the zoo this weekend.",
-     "sol": "",
+     "sol": "“I’m not sure” → khả năng không chắc chắn → might + V. “will definitely” mâu thuẫn với “not sure”.",
      "kieu": "tn",
      "opts": [
       "might",

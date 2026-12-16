@@ -95,7 +95,7 @@
     },
     {
      "de": "10. Tom: Why do families here still hold that ceremony every spring? – Mai: It's a ___ tradition that has lasted for centuries.",
-     "sol": "",
+     "sol": "a deep-rooted tradition = truyền thống lâu đời, ăn sâu (“lasted for centuries”).",
      "kieu": "tn",
      "opts": [
       "unfamiliar",
@@ -147,7 +147,7 @@
     },
     {
      "de": "14. Hoa: These boxes look heavy. Shall I carry one? – Ben: ___ I can't manage both at once.",
-     "sol": "",
+     "sol": "Nhận lời đề nghị giúp đỡ → “Yes, please.”",
      "kieu": "tn",
      "opts": [
       "That's all right.",
@@ -160,7 +160,7 @@
     },
     {
      "de": "15. CITY CYCLE HIRE – RETURN BIKES TO A DOCK BEFORE 8 P.M. What does the notice mean?",
-     "sol": "",
+     "sol": "Biển báo: trả xe đạp về trạm (dock) trước 8 giờ tối.",
      "kieu": "tn",
      "opts": [
       "Leave your bike beside any bus stop.",
@@ -173,7 +173,7 @@
     },
     {
      "de": "16. HERITAGE WALK – MEET AT THE WEST GATE 15 MINUTES BEFORE START.",
-     "sol": "",
+     "sol": "Tập trung ở cổng phía Tây trước giờ bắt đầu 15 phút.",
      "kieu": "tn",
      "opts": [
       "Meet at the west gate 15 minutes early.",
@@ -212,7 +212,7 @@
     },
     {
      "de": "19. This kept the price (19) ___ for families who could not afford new shoes.",
-     "sol": "",
+     "sol": "Giữ giá THẤP cho những gia đình không đủ tiền mua giày mới.",
      "kieu": "tn",
      "opts": [
       "high",
@@ -225,7 +225,7 @@
     },
     {
      "de": "20. Others stayed to watch (20) ___ they wanted to learn how he worked.",
-     "sol": "",
+     "sol": "Nêu lí do ở lại xem → because they wanted to learn.",
      "kieu": "tn",
      "opts": [
       "but",
@@ -264,7 +264,7 @@
     },
     {
      "de": "Đoạn văn (Test 4 – Part IV):\nBefore her first visit to a planetarium, Kate expected to spend the evening looking through a telescope. Instead, the presenter invited everyone to sit under a large dome. Points of light appeared above them. At first, Kate thought she was looking at the sky outside, but the presenter explained that a machine was producing the images.\nThe presenter then showed the same patch of sky at different times of year. Kate noticed that some groups of stars were easier to find in winter than in summer. She had assumed that they would always appear in the same place at the same time each night. The demonstration helped her see why a star chart is usually marked with a month as well as a time.\nThat evening, Kate borrowed a chart and went outside with her brother. Street lights made it hard to see much at first, so they moved to a darker spot. They found only one of the groups shown in the planetarium, but Kate was pleased that this time she had worked out where to look on her own.\n\n23. Kate expected to use a telescope before she arrived.",
-     "sol": "",
+     "sol": "True: “Kate expected to spend the evening looking through a telescope.”",
      "kieu": "tn",
      "opts": [
       "True",
@@ -308,7 +308,7 @@
     },
     {
      "de": "27. What is the main idea of the passage?",
-     "sol": "",
+     "sol": "Bài kể Kate học được điều gì ở buổi xem planetarium đầu tiên và tự áp dụng khi ngắm sao ngoài trời.",
      "kieu": "tn",
      "opts": [
       "How star charts were made before planetariums existed.",
@@ -321,7 +321,7 @@
     },
     {
      "de": "28. Which of the following is NOT mentioned?",
-     "sol": "",
+     "sol": "Bài không nói hai chị em ra ngoài lúc mấy giờ (chỉ nói “That evening”). A, B, C đều có trong bài.",
      "kieu": "tn",
      "opts": [
       "What Kate thought she would do at the planetarium.",
@@ -417,7 +417,7 @@
     },
     {
      "de": "T3-10. It's a ___ roof. The builders used dry straw.",
-     "sol": "",
+     "sol": "thatched roof = mái tranh (lợp bằng rơm khô).",
      "kieu": "tn",
      "opts": [
       "thatched",
@@ -430,7 +430,7 @@
     },
     {
      "de": "T3-11. Are you satisfied ___ your new study routine?",
-     "sol": "",
+     "sol": "be satisfied with = hài lòng với.",
      "kieu": "tn",
      "opts": [
       "in",
@@ -443,7 +443,7 @@
     },
     {
      "de": "T3-12. Can you ___ to my place and help sort books?",
-     "sol": "",
+     "sol": "come over (to sb’s place) = ghé qua nhà ai.",
      "kieu": "tn",
      "opts": [
       "come over",
@@ -469,7 +469,7 @@
     },
     {
      "de": "T3-14. Mia: Thanks for lending me your booklet on local customs. – Dan: ___ You can keep it until next week.",
-     "sol": "",
+     "sol": "Đáp lại lời cảm ơn → “You’re welcome.”",
      "kieu": "tn",
      "opts": [
       "You're welcome.",
@@ -482,7 +482,7 @@
     },
     {
      "de": "T3-15. CITY BUS – FOLD BICYCLES BEFORE BOARDING. What does the notice mean?",
-     "sol": "",
+     "sol": "Biển báo: gập xe đạp trước khi lên xe buýt.",
      "kieu": "tn",
      "opts": [
       "Fold your bicycle before you get on.",
@@ -495,7 +495,7 @@
     },
     {
      "de": "T3-16. ARCHIVE READING ROOM – NO FOOD OR DRINK INSIDE THE ROOM.",
-     "sol": "",
+     "sol": "Cấm đồ ăn và đồ uống trong phòng → không được mang đồ uống vào.",
      "kieu": "tn",
      "opts": [
       "You can bring drinks in bottles with lids.",
@@ -547,7 +547,7 @@
     },
     {
      "de": "T3-20. People could have watched from their balconies, (20) ___ most preferred to sit together in the square.",
-     "sol": "",
+     "sol": "Hai vế đối lập (có thể xem từ ban công NHƯNG phần lớn thích ngồi ở quảng trường) → but.",
      "kieu": "tn",
      "opts": [
       "because",
@@ -586,7 +586,7 @@
     },
     {
      "de": "Đoạn văn (Test 3 – Part IV):\nOn his first birdwatching trip, Leo brought a camera and hoped to take a close-up of a kingfisher. At the hide, a small shelter beside the river, he kept moving from window to window. Every time he moved, his chair scraped the wooden floor. The group leader showed him how to lift the chair and asked him to choose a single spot.\nFor a while, Leo saw nothing. Then he noticed that a bird often landed on a branch above a bend in the river. Instead of trying to follow it with his camera, he pointed the lens at that branch and waited. The bird came back, and Leo managed to take one clear photograph before it flew away.\nOn the way home, Leo said the photograph mattered less to him than what he had learned about waiting and paying attention. The following weekend, he returned without his camera and spent half an hour simply watching the birds.\n\nT3-23. Leo hoped to photograph a kingfisher on his first trip.",
-     "sol": "",
+     "sol": "True: “Leo … hoped to take a close-up of a kingfisher.”",
      "kieu": "tn",
      "opts": [
       "True",
@@ -608,7 +608,7 @@
     },
     {
      "de": "T3-25. Leo aimed his camera at the branch where the bird often landed.",
-     "sol": "",
+     "sol": "True: “he pointed the lens at that branch and waited.”",
      "kieu": "tn",
      "opts": [
       "True",
@@ -630,7 +630,7 @@
     },
     {
      "de": "T3-27. What is the main idea of the passage?",
-     "sol": "",
+     "sol": "Ý chính: Leo học được cách kiên nhẫn, chú ý khi ngắm chim.",
      "kieu": "tn",
      "opts": [
       "How a group leader chose the best camera for a trip.",
@@ -643,7 +643,7 @@
     },
     {
      "de": "T3-28. Which of the following is NOT mentioned?",
-     "sol": "",
+     "sol": "Bài không nói có bao nhiêu người trong chuyến đi đầu tiên.",
      "kieu": "tn",
      "opts": [
       "What made a noise inside the hide.",
