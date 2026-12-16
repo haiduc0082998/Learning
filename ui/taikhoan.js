@@ -123,7 +123,7 @@ function draw(){const v=VV();if(!v)return;
   <label>Email<input class="accin" name="email" type="email" required autocomplete="email" inputmode="email"></label>
   <label>Mật khẩu<input class="accin" name="pw" type="password" required minlength="6" autocomplete="${mode==='up'?'new-password':'current-password'}" placeholder="ít nhất 6 kí tự"></label>
   <button class="btn" type="submit">${mode==='up'?'Tạo tài khoản':'Đăng nhập'}</button> ${mode==='in'?'<button type="button" class="btn ghost sm" data-acc="forgot">Quên mật khẩu?</button>':''}
-  <div id="accmsg" aria-live="polite">${err?`<div class="olmsg bad">${esc(err)}</div>`:''}</div></form>\${v.dataset.adding?'<p><button type="button" class="btn ghost" data-acc="cancel-add">← Quay lại tài khoản trước</button></p>':''}`}
+  <div id="accmsg" aria-live="polite">${err?`<div class="olmsg bad">${esc(err)}</div>`:''}</div></form>${v.dataset.adding?'<p><button type="button" class="btn ghost" data-acc="cancel-add">← Quay lại tài khoản trước</button></p>':''}`}
 /* ---------- khởi động ---------- */
 document.addEventListener('DOMContentLoaded',()=>{
  document.head.insertAdjacentHTML('beforeend',`<style>
