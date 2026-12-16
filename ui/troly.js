@@ -392,7 +392,8 @@ function init(){if(document.getElementById('tlpet'))return;document.head.insertA
  document.getElementById('tlgoi').addEventListener('click',()=>{anPet(false);say('Mình đây! 👋','happy',2500)});
  wire();dragWire();renderSkin();taiG();document.addEventListener('l2:account',()=>{taiG();draw()});
  S.x=innerWidth-size()-24;S.y=-size();S.vy=0;setSt('fall');
- if(cfg().an)anPet(true);
+ // Recover Shimeji visibility after older saved settings hid the character.
+ if(cfg().an)anPet(false);
  ['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>{S.idleAt=Date.now();if(S.st==='sleep'&&ev!=='scroll')setSt('happy',900)},{passive:true}));
  addEventListener('resize',()=>{pet.style.setProperty('--tls',size()+'px');S.y=Math.min(S.y,ground())});
  raf=requestAnimationFrame(step);
