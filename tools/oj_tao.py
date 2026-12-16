@@ -26,11 +26,11 @@ bai('tong-hai-so','Tổng hai số',1,['nhập xuất'],'Cho hai số nguyên <i
 bai('chan-le','Chẵn hay lẻ',1,['rẽ nhánh'],'Cho số nguyên <i>n</i>. In <code>CHAN</code> nếu n chẵn, ngược lại in <code>LE</code>.','Một số nguyên n (|n| ≤ 10<sup>9</sup>).','CHAN hoặc LE.',
  lambda s:('CHAN' if int(s)%2==0 else 'LE')+'\n',['4\n','7\n'],['0\n','-3\n','-8\n']+[f'{R.randint(-10**9,10**9)}\n' for _ in range(5)],goiy='Với số âm, trong C++ <code>-3 % 2 == -1</code> (không phải 1) – nên kiểm tra <code>n % 2 == 0</code>.')
 bai('max-ba-so','Số lớn nhất trong ba số',1,['rẽ nhánh'],'Cho ba số nguyên <i>a</i>, <i>b</i>, <i>c</i>. In ra số lớn nhất.','Một dòng ba số nguyên (|x| ≤ 10<sup>9</sup>).','Số lớn nhất.',
- lambda s:str(max(map(int,s.split())))+'\n',['1 9 4\n','-5 -2 -9\n'],[' '.join(str(R.randint(-10**9,10**9)) for _ in range(3))+'\n' for _ in range(6)]+['7 7 7\n'])
+ lambda s:str(max(map(int,s.split())))+'\n',['1 9 4\n','-5 -2 -9\n'],[' '.join(str(R.randint(-10**9,10**9)) for _ in range(3))+'\n' for _ in range(6)]+['7 7 7\n'],goiy='So sánh lần lượt: m = a; nếu b > m thì m = b; nếu c > m thì m = c. Hoặc dùng <code>max({a, b, c})</code> (C++) / <code>max(a, b, c)</code> (Python). Giá trị tới 10<sup>9</sup>, số âm vẫn đúng.')
 bai('tong-1-den-n','Tổng từ 1 đến n',1,['công thức','vòng lặp'],'Tính S = 1 + 2 + … + <i>n</i>.','Một số nguyên n (1 ≤ n ≤ 10<sup>9</sup>).','Giá trị S.',
  lambda s:str(int(s)*(int(s)+1)//2)+'\n',['5\n','1\n'],['1000000000\n']+[f'{R.randint(1,10**9)}\n' for _ in range(6)],goiy='n tới 10<sup>9</sup> thì vòng lặp vẫn chạy kịp nhưng sát giờ; dùng công thức n(n+1)/2 với <code>long long</code>.')
 bai('chu-so','Đếm và cộng chữ số',1,['vòng lặp'],'Cho số nguyên dương <i>n</i>. In số chữ số của n và tổng các chữ số của n.','Một số nguyên n (1 ≤ n ≤ 10<sup>18</sup>).','Hai số trên một dòng: số chữ số, tổng chữ số.',
- lambda s:f'{len(s.strip())} {sum(map(int,s.strip()))}\n',['2026\n','7\n'],['1000000000000000000\n']+[f'{R.randint(1,10**18)}\n' for _ in range(6)])
+ lambda s:f'{len(s.strip())} {sum(map(int,s.strip()))}\n',['2026\n','7\n'],['1000000000000000000\n']+[f'{R.randint(1,10**18)}\n' for _ in range(6)],goiy='n tới 10<sup>18</sup> nên đọc n dưới dạng <b>xâu</b>: số chữ số = độ dài xâu; tổng = cộng (kí tự − \'0\'). Hoặc dùng <code>long long</code>/<code>unsigned long long</code> rồi lặp: lấy n % 10, chia n cho 10.')
 bai('nguyen-to','Kiểm tra số nguyên tố',2,['số học'],'Cho số nguyên <i>n</i>. In <code>YES</code> nếu n là số nguyên tố, ngược lại in <code>NO</code>.','Một số nguyên n (1 ≤ n ≤ 10<sup>9</sup>).','YES hoặc NO.',
  lambda s:('YES' if isp(int(s)) else 'NO')+'\n',['7\n','1\n'],['2\n','999999937\n','1000000000\n','999999929\n','961\n']+[f'{R.randint(1,10**9)}\n' for _ in range(3)],goiy='Chỉ cần thử ước tới √n (khoảng 31623 lần) – thử tới n sẽ quá thời gian.')
 bai('dem-uoc','Đếm ước',2,['số học'],'Cho số nguyên dương <i>n</i>. Đếm số ước dương của n.','Một số nguyên n (1 ≤ n ≤ 10<sup>12</sup>).','Số ước của n.',
@@ -41,7 +41,7 @@ def ds(s):
     a=list(map(int,s.split()))[1:];return f'{sum(a)} {max(a)} {min(a)}\n'
 def gen_ds(n):return f'{n}\n'+' '.join(str(R.randint(-10**9,10**9)) for _ in range(n))+'\n'
 bai('day-so','Tổng, lớn nhất, nhỏ nhất',1,['mảng'],'Cho dãy <i>n</i> số nguyên. In tổng, giá trị lớn nhất và nhỏ nhất của dãy.','Dòng 1: n (1 ≤ n ≤ 10<sup>5</sup>). Dòng 2: n số nguyên (|x| ≤ 10<sup>9</sup>).','Ba số trên một dòng: tổng, lớn nhất, nhỏ nhất.',
- ds,['5\n3 -1 4 1 5\n','1\n-7\n'],[gen_ds(n) for n in (3,10,1000)],lon=[{'g':'day','n':100000,'s':11},{'g':'day','n':100000,'s':12}])
+ ds,['5\n3 -1 4 1 5\n','1\n-7\n'],[gen_ds(n) for n in (3,10,1000)],lon=[{'g':'day','n':100000,'s':11},{'g':'day','n':100000,'s':12}],goiy='Duyệt một lượt: cộng dồn vào tổng, cập nhật lớn nhất/nhỏ nhất (khởi tạo bằng phần tử đầu tiên, không phải 0). Tổng tới 10<sup>5</sup>·10<sup>9</sup> = 10<sup>14</sup> nên dùng <code>long long</code>.')
 def sx(s):
     a=sorted(map(int,s.split()[1:]));return ' '.join(map(str,a))+'\n'
 bai('sap-xep','Sắp xếp dãy',2,['mảng','sắp xếp'],'Cho dãy <i>n</i> số nguyên. In dãy theo thứ tự không giảm.','Dòng 1: n (1 ≤ n ≤ 10<sup>5</sup>). Dòng 2: n số nguyên (|x| ≤ 10<sup>9</sup>).','Dãy đã sắp xếp, các số cách nhau một dấu cách.',
@@ -56,10 +56,10 @@ def ht(s):
     n=int(s);t=sum(i+(n//i if i*i!=n and i!=1 else 0) for i in range(1,int(math.isqrt(n))+1) if n%i==0) if n>1 else 0
     return ('YES' if t==n else 'NO')+'\n'
 bai('so-hoan-hao','Số hoàn hảo',2,['số học'],'Số hoàn hảo là số nguyên dương bằng tổng các ước dương nhỏ hơn nó (ví dụ 6 = 1 + 2 + 3). Cho <i>n</i>, in <code>YES</code> nếu n là số hoàn hảo, ngược lại <code>NO</code>.','Một số nguyên n (1 ≤ n ≤ 10<sup>12</sup>).','YES hoặc NO.',
- ht,['6\n','12\n'],['1\n','28\n','496\n','8128\n','33550336\n','8589869056\n','999999999999\n'])
+ ht,['6\n','12\n'],['1\n','28\n','496\n','8128\n','33550336\n','8589869056\n','999999999999\n'],goiy='Tính tổng các ước nhỏ hơn n bằng cách duyệt i từ 1 tới √n: nếu n % i == 0 thì cộng i và n/i (trừ khi n/i == n hoặc i·i == n). Chú ý n = 1 không phải số hoàn hảo; n tới 10<sup>12</sup> nên dùng <code>long long</code>.')
 def dn(s):return s.strip()[::-1]+'\n'
 bai('dao-chuoi','Đảo ngược chuỗi',1,['xâu'],'Cho một xâu <i>s</i> gồm chữ cái và chữ số, không có dấu cách. In xâu đảo ngược.','Một dòng là xâu s (1 ≤ độ dài ≤ 10<sup>5</sup>).','Xâu đảo ngược.',
- dn,['abc123\n','x\n'],[''.join(R.choice('abcxyzABC0123456789') for _ in range(n))+'\n' for n in (2,50,1000)],lon=[{'g':'xau','n':100000,'s':31}])
+ dn,['abc123\n','x\n'],[''.join(R.choice('abcxyzABC0123456789') for _ in range(n))+'\n' for n in (2,50,1000)],lon=[{'g':'xau','n':100000,'s':31}],goiy='Đọc cả dòng thành xâu rồi in từ cuối về đầu: C++ <code>reverse(s.begin(), s.end())</code>; Python <code>s[::-1]</code>. Độ dài tới 10<sup>5</sup> nên dùng nhập/xuất nhanh, không cộng xâu từng kí tự trong vòng lặp (Python).')
 src='/* Sinh tự động bởi tools/oj_tao.py – đừng sửa tay (sửa trong tools/oj_tao.py rồi chạy lại). Bài tập chấm tự động (#oj). */\nwindow.OJ_BAI='+json.dumps(BAI,ensure_ascii=False,separators=(',',':'))+';\n'
 out=os.path.join(os.path.dirname(__file__),'..','oj-data.js');open(out,'w').write(src)
 print(len(BAI),'bài',sum(len(b['test']) for b in BAI),'test',len(src)//1024,'KB')

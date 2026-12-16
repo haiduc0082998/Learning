@@ -50,7 +50,9 @@ const api=()=>window.L2Acc&&window.L2Acc.fb?window.L2Acc.fb():null, me=()=>windo
 function say(t){let x=$('#ga-msg');if(x)x.textContent=t}
 function panel(html){let x=$('#ga-panel');if(x)x.innerHTML=html}
 function home(){
- let r=$('#tro-choi');if(!r)return;
+ let t=$('#tro-choi');if(!t)return;
+ /* Giữ nguyên các trò chơi cũ trong #tro-choi (Kho hóa chất, Sàn thử nghiệm… do hoachat.js chuyển vào) – Arena chỉ vẽ trong #ga-root. */
+ let r=$('#ga-root');if(!r){t.insertAdjacentHTML('afterbegin','<div id="ga-root"></div>');r=$('#ga-root')}
  r.innerHTML='<div class="ga"><section class="ga-hero"><div><small>LEARNING · GAME ARENA</small><h1>Choose your world.</h1><p>Chọn bản đồ dựng sẵn, vào trận và cạnh tranh cùng bạn bè.</p><button class="ga-btn primary" data-a="host-panel">＋ Tạo phòng</button> <button class="ga-btn light" data-a="join-panel">Tham gia bằng PIN</button></div><div class="ga-emblem">🏆<b>PLAY</b><i>LEARN</i></div></section><div class="ga-stats"><span><b>4</b>Bản đồ dựng sẵn</span><span><b>30</b>Từ IELTS nâng cao</span><span><b>30</b>Người / phòng</span></div><h2>Chọn bản đồ</h2><div class="ga-maps">'+MAPS.map(m=>'<article class="ga-map-card '+m.theme+'"><div class="ga-map-art"><span>'+m.icon+'</span><i></i><i></i><i></i></div><div class="ga-map-info"><b>'+esc(m.title)+'</b><small>'+esc(m.desc)+'</small><span class="ga-tag">'+({race:'RACE',explore:'EXPEDITION',battle:'BATTLE',quest:'QUEST'}[m.mode])+'</span></div><button class="ga-btn primary" data-play="'+m.id+'">Chơi map →</button></article>').join('')+'</div><h2>IELTS Advanced Vocabulary</h2><div class="ga-panel"><p>30 từ học thuật kèm IPA, nghĩa tiếng Việt, ví dụ và từ đồng nghĩa.</p><button class="ga-btn primary" data-a="vocab-play">Luyện từ vựng →</button> <button class="ga-btn" data-a="vocab">Xem danh sách</button></div><div id="ga-panel"></div><h2>Tiến độ</h2><div class="ga-progress" id="ga-progress"></div><p class="ga-note">Multiplayer realtime cần đăng nhập và Firestore Rules đã được publish trong Firebase.</p></div>';
  drawProgress();
 }
