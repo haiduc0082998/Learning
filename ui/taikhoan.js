@@ -10,6 +10,27 @@
 const CFG=window.L2_FB||{},ON=!!(CFG.projectId&&CFG.apiKey);const V=CFG.sdk||'13.5.0',BASE=`https://www.gstatic.com/firebasejs/${V}/`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let F=null,app=null,auth=null,db=null,user=null,prof=null,ready=false,failed=false,err='',state='',syncing=false,lastSync=0;
+let sessions=[],activeAppName='[DEFAULT]';
+const SESSION_KEY='l2-auth-sessions-v1',ACTIVE_KEY='l2-active-auth-session';
+const readSessions=()=>{try{const x=JSON.parse(localStorage.getItem(SESSION_KEY)||'[]');return Array.isArray(x)?x:[]}catch(_){return[]}};
+const saveSessions=()=>{try{localStorage.setItem(SESSION_KEY,JSON.stringify(sessions.filter(s=>s.user).map(s=>({appName:s.appName,uid:s.user.uid,email:s.user.email||'',name:s.user.displayName||''}))))}catch(_){}};
+const accountConfig=()=>({apiKey:CFG.apiKey,authDomain:CFG.authDomain,projectId:CFG.projectId,storageBucket:CFG.storageBucket,messagingSenderId:CFG.messagingSenderId,appId:CFG.appId});
+const progressKey=uid=>'l2-account-progress-v1:'+uid;
+function stashProgress(uid){if(!uid||!window.L2Sync)return;try{localStorage.setItem(progressKey(uid),JSON.stringify(window.L2Sync.collect()))}catch(_){}}
+function clearProgressCache(){if(!window.L2Sync)return;try{Object.keys(window.L2Sync.collect()||{}).forEach(k=>localStorage.removeItem(k))}catch(_){}}
+function restoreProgress(uid,hadPrevious){if(!window.L2Sync)return;let data=null;try{data=JSON.parse(localStorage.getItem(progressKey(uid))||'null')}catch(_){}if(!data){if(hadPrevious)clearProgressCache();return}clearProgressCache();try{const v=window.L2Sync.validate({app:'so-on-tap',v:1,data});window.L2Sync.merge(v.data,'mine',true)}catch(_){}}
+function makeSession(appName,appRef){const a=appRef||F.initializeApp(accountConfig(),appName),au=F.getAuth(a),d=F.getFirestore(a),s={appName,app:a,auth:au,db:d,user:null,wasSignedIn:false};sessions.push(s);F.onAuthStateChanged(au,u=>handleSessionState(s,u));return s;}
+async function handleSessionState(s,u){const previous=s.user&&s.user.uid;s.user=u||null;if(u){s.wasSignedIn=true;saveSessions()}else if(s.appName!=='[DEFAULT]'){sessions=sessions.filter(x=>x!==s);saveSessions()}
+ if(s.appName!==activeAppName)return;
+ if(!u&&s.wasSignedIn){const other=sessions.find(x=>x!==s&&x.user);if(other){await switchSession(other);return}}
+ app=s.app;auth=s.auth;db=s.db;user=u||null;prof=null;
+ try{await loadProfile();await loadMine()}catch(e){err=viMsg(e)}
+ ready=true;gate();updateAccountChip();draw();emit();
+ if(user&&user.uid!==previous){if(!localStorage.getItem(progressKey(user.uid)))stashProgress(user.uid);sync(true)}
+}
+function updateAccountChip(){const chip=document.querySelector('.accchip');if(!chip)return;const r=role();if(user){chip.className='accchip'+(r==='admin'||r==='adminxem'?' admin':'');chip.textContent=name().slice(0,1).toUpperCase();chip.title='Tài khoản: '+name()+(r==='admin'?' (admin)':r==='adminxem'?' (admin chỉ xem)':'')}else{chip.className='accchip off';chip.textContent='👤';chip.title='Đăng nhập'}}
+async function switchSession(target){if(!target||!target.user)return;const oldUid=user&&user.uid;if(oldUid){stashProgress(oldUid);clearProgressCache()}activeAppName=target.appName;try{localStorage.setItem(ACTIVE_KEY,activeAppName)}catch(_){}app=target.app;auth=target.auth;db=target.db;user=target.user;prof=null;ready=false;state='Đang chuyển tài khoản…';draw();restoreProgress(user.uid,!!oldUid);try{await loadProfile();await loadMine();err=''}catch(e){err=viMsg(e)}ready=true;gate();updateAccountChip();draw();emit();sync(true)}
+function addAccountSession(){const id='learning-account-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);const s=makeSession(id);activeAppName=id;try{localStorage.setItem(ACTIVE_KEY,id)}catch(_){}app=s.app;auth=s.auth;db=s.db;user=null;prof=null;ready=true;err='';state='';const v=document.getElementById('tai-khoan');if(v){v.dataset.mode='in';v.dataset.adding='1'}draw();}
 /* Vai trò: 'admin' (toàn quyền) · 'adminxem' (Admin chỉ xem: hưởng mọi quyền lợi của admin – mở hết nội dung, xem bảng quản trị, bài nộp, cấu hình – nhưng KHÔNG thay đổi/thêm/xóa gì; firestore.rules chặn ghi) · 'user'. */
 const role=()=>!ready||failed?'local':user?(prof&&prof.role==='admin'?'admin':prof&&prof.role==='adminxem'?'adminxem':'user'):'guest';
 const staff=()=>{const r=role();return r==='admin'||r==='adminxem'};
@@ -28,6 +49,7 @@ async function load(){if(F)return F;const [a,b,c]=await Promise.all([import(BASE
 async function loadProfile(){if(!user){prof=null;return}const r=F.doc(db,'users',user.uid);let s=await F.getDoc(r);
  if(!s.exists()){const d={name:(user.displayName||String(user.email||'').split('@')[0]).slice(0,40),email:user.email||'',role:'user',createdAt:F.serverTimestamp()};await F.setDoc(r,d);s=await F.getDoc(r)}
  prof=s.data()||{role:'user'}}
+
 /* ---------- đồng bộ tiến độ: progress/{uid}/k/{khóa} = {v: chuỗi JSON, at} ---------- */
 const MAXV=900000;
 async function sync(force){if(!user||syncing||!window.L2Sync)return;if(!force&&Date.now()-lastSync<4000)return;syncing=true;state='Đang đồng bộ…';paintState();
@@ -84,16 +106,17 @@ function paintState(){const st=document.getElementById('acst');if(st)st.textCont
 function draw(){const v=VV();if(!v)return;
  if(!ON||failed){v.innerHTML=`<div class="vh"><h1>Tài khoản</h1><p>${failed?'Không tải được hệ thống tài khoản ở đây (trang trong claude.ai, tệp offline hoặc mất mạng). Mở trang trên GitHub để đăng nhập: <a href="https://haiduc0082998.github.io/Learning/#tai-khoan" target="_blank" rel="noopener">haiduc0082998.github.io/Learning</a>.':'Tính năng tài khoản đang tắt.'} Trong lúc đó bạn vẫn học đầy đủ và chuyển tiến độ bằng <a href="#dong-bo">Đồng bộ</a>.</p></div>`;return}
  if(!ready){v.innerHTML='<div class="vh"><h1>Tài khoản</h1><p>Đang tải…</p></div>';return}
- if(user){const r=role();v.innerHTML=`<div class="vh"><h1>Tài khoản</h1><p>Tiến độ (bài làm, đáp án, lịch sử, câu cần ôn, thi thử…) tự đồng bộ giữa mọi máy bạn đăng nhập.</p></div>
+ if(user){const r=role();const signed=sessions.filter(s=>s.user);const switcher=signed.length>1?`<section class="accswitch"><h2>Tài khoản trên thiết bị này</h2><div class="accswitch-list">${signed.map(s=>`<button type="button" class="accswitch-item" data-acc="switch" data-session="${esc(s.appName)}" ${s.appName===activeAppName?'aria-current="true"':''}><span class="accswitch-avatar">${esc((s.user.displayName||s.user.email||'?').slice(0,1).toUpperCase())}</span><span><b>${esc(s.user.displayName||String(s.user.email||'').split('@')[0])}</b><small>${esc(s.user.email||'')}</small></span>${s.appName===activeAppName?'<em>Đang dùng</em>':''}</button>`).join('')}</div></section>`:'';v.innerHTML=`<div class="vh"><h1>Tài khoản</h1><p>Tiến độ (bài làm, đáp án, lịch sử, câu cần ôn, thi thử…) tự đồng bộ giữa mọi máy bạn đăng nhập.</p></div>
   <div class="accbox"><div class="accav" aria-hidden="true">${esc(name().slice(0,1).toUpperCase())}</div><div><b>${esc(name())}</b> <span class="accrole ${r==='adminxem'?'admin':r}">${r==='admin'?'Admin':r==='adminxem'?'Admin (chỉ xem)':(prof&&prof.quyen&&prof.quyen.length?'Thành viên · mở rộng':'Thành viên miễn phí')}</span><br><small>${esc(user.email||'')}</small></div></div>
+  ${switcher}<p><button type="button" class="btn ghost" data-acc="add">＋ Thêm tài khoản</button></p>
   <p id="acst" class="note" aria-live="polite">${esc(state)}</p>${err?`<div class="olmsg bad">${esc(err)}</div>`:''}
-  <p><button type="button" class="btn" data-acc="sync"${syncing?' disabled':''}>☁️ Đồng bộ ngay</button> <button type="button" class="btn ghost" data-acc="out">Đăng xuất</button></p>
+  <p><button type="button" class="btn" data-acc="sync"${syncing?' disabled':''}>☁️ Đồng bộ ngay</button> <button type="button" class="btn ghost" data-acc="out">Đăng xuất tài khoản này</button></p>
   <details class="qz"><summary>Đổi tên hiển thị</summary><div class="dc"><input class="accin" id="acname" maxlength="40" value="${esc(name())}"> <button type="button" class="btn sm" data-acc="rename">Lưu</button></div></details>
   <section id="acc-quyen">${quyenHTML()}</section><section id="acc-req"></section>${r==='admin'||r==='adminxem'?'<section id="acc-admin"></section>':''}
   <p class="note">Đăng xuất không xóa dữ liệu trên máy này. Tài liệu trong Thư viện (ảnh, PDF) không đồng bộ qua tài khoản – dùng Thư viện › Sao lưu.</p>`;
   document.dispatchEvent(new CustomEvent('l2:acc-drawn'));return}
  const mode=v.dataset.mode||'in';
- v.innerHTML=`<div class="vh"><h1>Tài khoản</h1><p>${v.dataset.hint?'<b>🔒 Phần bạn vừa mở cần đăng nhập.</b> ':''}Khách xem được tài liệu; <b>đăng nhập</b> để xem lời giải – đáp án, làm bài, thi thử, nhận xét, gửi yêu cầu thêm nội dung và đồng bộ tiến độ giữa các máy.</p></div>
+ v.innerHTML=`<div class="vh"><h1>${v.dataset.adding?'Thêm tài khoản':'Tài khoản'}</h1><p>${v.dataset.adding?'Đăng nhập tài khoản thứ hai. Tài khoản hiện tại vẫn được giữ phiên riêng trên thiết bị này.':'Khách xem được tài liệu; <b>đăng nhập</b> để xem lời giải – đáp án, làm bài, thi thử, nhận xét, gửi yêu cầu thêm nội dung và đồng bộ tiến độ giữa các máy.'}</p></div>
  <form class="accform" id="accform" autocomplete="on"><div class="seg"><button type="button" data-mode="in" aria-pressed="${mode==='in'}">Đăng nhập</button><button type="button" data-mode="up" aria-pressed="${mode==='up'}">Tạo tài khoản</button></div>
   <button type="button" class="btn ghost" data-acc="google">Đăng nhập bằng Google</button><div class="accor">hoặc dùng email</div>
   ${mode==='up'?'<label>Tên hiển thị<input class="accin" name="ten" maxlength="40" autocomplete="nickname" placeholder="VD: Đức"></label>':''}
@@ -108,6 +131,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  .accin{font:inherit;font-size:16px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);max-width:100%}
  #tai-khoan .accbox{display:flex;gap:12px;align-items:center;margin:6px 0}#tai-khoan .accav{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 21px/1 inherit;background:var(--acc,#3b6fd8);color:#fff}
  .accrole{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--tint);margin-left:4px}.accrole.admin{background:#e9b949;color:#222}
+ .accswitch{max-width:520px;margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:14px}.accswitch h2{font-size:16px;margin:0 0 10px}.accswitch-list{display:grid;gap:7px}.accswitch-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.accswitch-item[aria-current=true]{border-color:var(--acc);background:var(--tint)}.accswitch-item>span:nth-child(2){display:grid;flex:1}.accswitch-item small{font-size:12px;opacity:.7}.accswitch-item em{font-size:11px;font-style:normal;color:var(--accInk);white-space:nowrap}.accswitch-avatar{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--board);color:var(--chalk);font-weight:700}
  #tai-khoan .olmsg,.l2cd .olmsg{padding:8px 12px;border-radius:10px;margin:6px 0}.olmsg.bad{background:#d045451a}.olmsg.ok{background:#2c9c6a1f}
  .accchip{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc,#3b6fd8);color:#fff;font-weight:700;font-size:14px;text-decoration:none;margin-left:8px;flex:none}.accchip.off{background:transparent;border:1.5px solid currentColor;color:inherit;opacity:.85;font-size:15px}.accchip.admin{box-shadow:0 0 0 2px #e9b949}.l2r1{position:relative}@media(max-width:760px){.l2r1 .accchip{position:absolute;right:0;top:0;margin:0}.l2r1 .brand{padding-right:40px;max-width:100%;overflow:hidden;text-overflow:ellipsis}}
  body.l2guest details.l2lock>:not(summary){display:none!important}body.l2guest details.l2lock>summary::after{content:"  🔒 Đăng nhập để xem";font-weight:600;color:var(--acc,#3b6fd8)}
@@ -118,7 +142,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  </style>`);
  const brand=document.querySelector('.brand');const chip=document.createElement('a');chip.className='accchip off';chip.href='#tai-khoan';chip.title='Đăng nhập';chip.setAttribute('aria-label','Tài khoản');chip.textContent='👤';
  const r1=brand&&brand.parentNode;if(r1){r1.appendChild(chip);r1.classList.add('l2r1')}
- const upChip=()=>{const r=role();if(user){chip.className='accchip'+(r==='admin'||r==='adminxem'?' admin':'');chip.textContent=name().slice(0,1).toUpperCase();chip.title='Tài khoản: '+name()+(r==='admin'?' (admin)':r==='adminxem'?' (admin chỉ xem)':'')}else{chip.className='accchip off';chip.textContent='👤';chip.title='Đăng nhập'}};
+ const upChip=()=>{const r=role();if(user){chip.className='accchip'+(r==='admin'||r==='adminxem'?' admin':'');chip.textContent=name().slice(0,1).toUpperCase();chip.title='Tài khoản: '+name()+(r==='admin'?' (admin)':r==='adminxem'?' (admin chỉ xem)':'')}else{chip.className='accchip off';chip.textContent='👤';chip.title='Đăng nhập'}};updateAccountChip();
  draw();
  // khách: chặn mở lời giải / làm trắc nghiệm / thi thử / ôn câu sai
  document.addEventListener('click',e=>{const xb=e.target.closest('[data-xin]');if(xb){e.preventDefault();xinQuyen(xb.dataset.xin);return}
@@ -131,24 +155,24 @@ document.addEventListener('DOMContentLoaded',()=>{
   const sm=t.closest('details.l2lock>summary');if(sm){e.preventDefault();needLogin();return}
   if(t.closest('.nhopt,.olopt,.bnopt,[data-thi],[data-onstart],[data-nhself]')){e.preventDefault();e.stopPropagation();needLogin('🔒 Đăng nhập để làm bài và xem đáp án');return}},true);
  if(!ON){ready=true;failed=true;draw();return}
- load().then(F=>{app=F.initializeApp({apiKey:CFG.apiKey,authDomain:CFG.authDomain,projectId:CFG.projectId,storageBucket:CFG.storageBucket,messagingSenderId:CFG.messagingSenderId,appId:CFG.appId});
-  auth=F.getAuth(app);db=F.getFirestore(app);
-  F.onAuthStateChanged(auth,async u=>{const was=user&&user.uid;user=u||null;try{await loadProfile();await loadMine()}catch(e){err=viMsg(e)}ready=true;gate();upChip();draw();emit();if(user&&user.uid!==was)sync(true)})})
+ load().then(F=>{const defaultApp=F.initializeApp(accountConfig());const def=makeSession('[DEFAULT]',defaultApp);const metas=readSessions();for(const m of metas){if(!m||!m.appName||m.appName==='[DEFAULT]')continue;try{makeSession(m.appName,F.initializeApp(accountConfig(),m.appName))}catch(_){}}let wanted='[DEFAULT]';try{wanted=localStorage.getItem(ACTIVE_KEY)||'[DEFAULT]'}catch(_){}const active=sessions.find(s=>s.appName===wanted)||def;activeAppName=active.appName;app=active.app;auth=active.auth;db=active.db})
  .catch(e=>{failed=true;ready=true;err=viMsg(e);gate();draw();emit()});
  addEventListener('hashchange',()=>{setTimeout(()=>{deCheck();if(role()==='guest'||(role()==='user'&&!can('sau')))markLocks(document.querySelector('.view.on'));advancedCheck()},200)});
  const v=VV();
  v.addEventListener('click',async e=>{const m=e.target.closest('button[data-mode]');if(m){v.dataset.mode=m.dataset.mode;err='';draw();return}
   const b=e.target.closest('[data-acc]');if(!b||!F||!auth)return;const a=b.dataset.acc;
   try{if(a==='sync')return sync(true);
+   if(a==='add'){addAccountSession();return}
+   if(a==='switch'){const target=sessions.find(s=>s.appName===b.dataset.session&&s.user);if(target)await switchSession(target);return}
    if(a==='google'){await F.signInWithPopup(auth,new F.GoogleAuthProvider());return}
-   if(a==='out'){await F.signOut(auth);state='';if(window.L2Toast)window.L2Toast('Đã đăng xuất – dữ liệu vẫn còn trên máy này');return}
+   if(a==='out'){await F.signOut(auth);state='';if(window.L2Toast)window.L2Toast('Đã đăng xuất tài khoản này; các tài khoản khác vẫn được giữ.');return}
    if(a==='rename'){const t=document.getElementById('acname').value.trim().slice(0,40);if(!t)return;await F.updateDoc(F.doc(db,'users',user.uid),{name:t});prof=Object.assign({},prof,{name:t});draw();upChip();return}
    if(a==='forgot'){const em=v.querySelector('[name=email]').value.trim();if(!em){err='Nhập email trước rồi bấm “Quên mật khẩu?”.';return draw()}await F.sendPasswordResetEmail(auth,em);document.getElementById('accmsg').innerHTML='<div class="olmsg ok">Đã gửi email đặt lại mật khẩu – kiểm tra hộp thư (cả mục Spam).</div>'}}
   catch(x){err=viMsg(x);draw()}});
  v.addEventListener('submit',async e=>{e.preventDefault();if(!F||!auth)return;const f=e.target;const em=f.email.value.trim(),pw=f.pw.value,mode=v.dataset.mode||'in';const btn=f.querySelector('[type=submit]');btn.disabled=true;
   try{if(mode==='up'){const c=await F.createUserWithEmailAndPassword(auth,em,pw);const t=(f.ten&&f.ten.value.trim().slice(0,40))||'';if(t){await F.updateProfile(c.user,{displayName:t});try{await F.updateDoc(F.doc(db,'users',c.user.uid),{name:t})}catch(_){};if(prof)prof.name=t;draw();upChip()}}
    else await F.signInWithEmailAndPassword(auth,em,pw);
-   err='';delete v.dataset.hint;v.dataset.mode='in';if(window.L2Toast)window.L2Toast('Chào '+(name()||'bạn')+'! Đang đồng bộ tiến độ…','ok')}
+   err='';delete v.dataset.hint;delete v.dataset.adding;v.dataset.mode='in';if(window.L2Toast)window.L2Toast('Chào '+(name()||'bạn')+'! Đang đồng bộ tiến độ…','ok')}
   catch(x){err=viMsg(x);draw()}});
  document.addEventListener('l2:progress',soon);document.addEventListener('input',e=>{if(e.target.closest('.nvta,.olta,.nv30link'))soon()});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user&&Date.now()-lastSync>60000)sync(false)});
