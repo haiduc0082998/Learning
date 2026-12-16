@@ -25,6 +25,7 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `nguvan-kttx3.js` | Ngữ văn: cấu trúc KTTX 3, ghi nhớ lời dẫn – luận điểm, 4 đề mẫu có đáp án |
 | `ghinho.js` | Mục Ghi nhớ: thẻ lật theo môn; bảng công thức ghép tự động |
 | `game-hoa.js` | Trò chơi “Phòng thí nghiệm ảo”: ghép nguyên tố, dụng cụ, 61 chất, 67 phản ứng, 15 nhiệm vụ |
+| `ui/game-arena.js` | **Learning Game Arena**: 4 map dựng sẵn (Sky Run, Deep Sea Expedition, Neon City Clash, Forest Temple), quiz theo hành trình 15 chặng, phòng multiplayer bằng PIN, bảng điểm realtime, lưu XP cục bộ; 30 từ IELTS nâng cao có IPA, nghĩa, ví dụ và synonym. |
 | `kttx3-plus.js` | Nâng cấp KTTX 3: kiểm tra nhanh câu 1–3, đếm câu câu 4, tự chấm theo thang điểm, chế độ thi thật có đồng hồ, tô màu luận điểm/lí lẽ/bằng chứng, từ khóa ăn điểm, thẻ lật theo đề |
 | `lsdl.js` | Lịch sử và Địa lí 9: hướng dẫn ôn tập cuối kì I có đáp án, Đúng – Sai tự chấm, biểu đồ GRDP mẫu, nhận xét bài làm, thẻ ghi nhớ |
 | `nguvan-tho.js` | Ngữ văn 9 – Đọc hiểu thơ: 20 dạng câu hỏi theo cấp độ, 12 biện pháp tu từ, công cụ nhận diện thể thơ (đếm tiếng, nhịp, vần), 7 đề luyện có gợi ý trả lời theo phiếu, dàn ý nghị luận “vấn đề cần giải quyết” |
@@ -51,6 +52,14 @@ Mở `index.html` bằng trình duyệt để dùng (không cần cài đặt).
 | `hoachat-data.js` | 169 chất nội bộ, sinh tự động từ `data/chemistry/*.json` |
 
 Hai mươi lăm file `.js`/`.html` phải nằm cùng một thư mục.
+
+### Learning Game Arena
+- Mở tab **Trò chơi** hoặc đường dẫn `#tro-choi`.
+- Chơi solo trên một trong bốn bản đồ dựng sẵn; mỗi lượt gồm 15 câu. Tiến độ bản đồ chạy theo từng câu, câu đúng giúp tích điểm/thu thập vật phẩm.
+- Mục **IELTS Advanced Vocabulary** có 30 từ học thuật; mỗi lượt luyện chọn ngẫu nhiên 15 câu.
+- Multiplayer: đăng nhập, tạo phòng, chia sẻ PIN cho bạn bè; cần ít nhất 2 người để host bắt đầu. Host điều khiển chuyển câu và kết thúc trận.
+- **Thiết lập Firebase:** sau khi cập nhật `firestore.rules`, dán toàn bộ nội dung file vào Firebase Console → Firestore Database → Rules → Publish. Nếu chưa Publish, multiplayer có thể báo thiếu quyền.
+- Lưu ý: bản hiện tại dùng Firestore client để đồng bộ câu hỏi và điểm; đây là chế độ chơi nhóm/lớp, chưa phải hệ thống thi đấu chống gian lận. Muốn chấm điểm có thẩm quyền và giấu đáp án cần bổ sung backend/Cloud Functions.
 
 ### Dữ liệu hóa học
 - `data/chemistry/*.json`: bản gốc dữ liệu nội bộ (schema theo PRD), kèm `index.json`, `metadata.json`.
