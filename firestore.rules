@@ -167,10 +167,25 @@ service cloud.firestore {
         && resource.data.hostUid == request.auth.uid
         && request.resource.data.hostUid == resource.data.hostUid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'index'])
-        && request.resource.data.status in ['waiting', 'playing', 'finished']
         && request.resource.data.index is int
         && request.resource.data.index >= 0
-        && request.resource.data.index < resource.data.questions.size();
+        && request.resource.data.index < resource.data.questions.size()
+        && (
+          // Waiting -> playing: host starts the match at round zero.
+          (resource.data.status == 'waiting'
+            && request.resource.data.status == 'playing'
+            && request.resource.data.index == 0)
+          ||
+          // Playing -> playing: host advances exactly one round.
+          (resource.data.status == 'playing'
+            && request.resource.data.status == 'playing'
+            && request.resource.data.index == resource.data.index + 1)
+          ||
+          // Playing -> finished: host ends the match without changing the round.
+          (resource.data.status == 'playing'
+            && request.resource.data.status == 'finished'
+            && request.resource.data.index == resource.data.index)
+        );
       allow delete: if signedIn() && resource.data.hostUid == request.auth.uid;
 
       match /players/{uid} {
