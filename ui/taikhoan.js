@@ -20,7 +20,7 @@ function stashProgress(uid){if(!uid||!window.L2Sync)return;try{localStorage.setI
 function clearProgressCache(){if(!window.L2Sync)return;try{Object.keys(window.L2Sync.collect()||{}).forEach(k=>localStorage.removeItem(k))}catch(_){}}
 function restoreProgress(uid,hadPrevious){if(!window.L2Sync)return;let data=null;try{data=JSON.parse(localStorage.getItem(progressKey(uid))||'null')}catch(_){}if(!data){if(hadPrevious)clearProgressCache();return}clearProgressCache();try{const v=window.L2Sync.validate({app:'so-on-tap',v:1,data});window.L2Sync.merge(v.data,'mine',true)}catch(_){}}
 function makeSession(appName,appRef){const a=appRef||F.initializeApp(accountConfig(),appName),au=F.getAuth(a),d=F.getFirestore(a),s={appName,app:a,auth:au,db:d,user:null,wasSignedIn:false};sessions.push(s);F.onAuthStateChanged(au,u=>handleSessionState(s,u));return s;}
-async function handleSessionState(s,u){const previous=s.user&&s.user.uid;s.user=u||null;if(u){s.wasSignedIn=true;saveSessions()}else if(s.appName!=='[DEFAULT]'&&s.appName!==activeAppName){sessions=sessions.filter(x=>x!==s);saveSessions()}
+async function handleSessionState(s,u){const previous=s.user&&s.user.uid;s.user=u||null;if(u){s.wasSignedIn=true;saveSessions()}else{if(s.appName!=='[DEFAULT]'&&s.appName!==activeAppName)sessions=sessions.filter(x=>x!==s);saveSessions()}
  if(s.appName!==activeAppName)return;
  if(!u&&s.wasSignedIn){const other=sessions.find(x=>x!==s&&x.user);if(other){await switchSession(other);return}}
  app=s.app;auth=s.auth;db=s.db;user=u||null;prof=null;
