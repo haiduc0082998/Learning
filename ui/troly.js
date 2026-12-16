@@ -26,6 +26,7 @@ const toast=(m,k)=>window.L2Toast?window.L2Toast(m,k):null;
 const GDEF={skin:'so',size:64,speed:1,leo:true,keo:true,nguSau:90,khen:25,chao:''};
 let G=Object.assign({},GDEF,LS.get('tlht-tl-glob',{}));
 const isAdmin=()=>!!(window.L2Acc&&window.L2Acc.isAdmin&&window.L2Acc.isAdmin());
+const isStaff=()=>!!(window.L2Acc&&(window.L2Acc.isStaff?window.L2Acc.isStaff():isAdmin()));
 function apG(o){G=Object.assign({},GDEF,o||{});G.size=Math.max(40,Math.min(120,+G.size||64));G.speed=Math.max(.3,Math.min(3,+G.speed||1));G.nguSau=Math.max(20,Math.min(900,+G.nguSau||90));G.khen=Math.max(0,Math.min(100,+G.khen));
  if(pet){pet.style.setProperty('--tls',size()+'px');renderSkin();S.y=Math.min(S.y,ground())}}
 async function taiG(){try{const a=window.L2Acc;const f=a&&a.fb&&a.fb();if(!f)return;const d=await f.F.getDoc(f.F.doc(f.db,'cauhinh','troly'));if(d.exists()){const v=d.data();delete v.at;delete v.by;LS.set('tlht-tl-glob',v);apG(v)}}catch(e){}}
@@ -274,7 +275,7 @@ function hoiAI(q){closePanel();const aq=document.getElementById('aiq');const mor
 function moBotpress(){closePanel();const b=document.getElementById('aibtn');if(b)b.click()}
 function draw(){if(!panel||panel.hidden)return;const s=stats(),k=ngayThi();
  panel.querySelector('.tlsub').textContent=`Hôm nay ${s.today.n} câu · chuỗi ${s.streak} ngày${k!=null&&k>=0?` · còn ${k} ngày thi`:''}`;
- const nc=panel.querySelector('.tltabs [data-t="nc"]');if(nc)nc.hidden=!isAdmin();if(tab==='nc'&&!isAdmin())tab='hom';
+ const nc=panel.querySelector('.tltabs [data-t="nc"]');if(nc)nc.hidden=!isStaff();if(tab==='nc'&&!isStaff())tab='hom';
  panel.querySelectorAll('.tltabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.setAttribute('aria-selected',b.dataset.t===tab)});
  const B=panel.querySelector('.tlb');
  if(tab==='hom'){const P=lapKeHoach();const tong=P.items.reduce((a,x)=>a+(x.ok?0:x.m||0),0);
@@ -299,7 +300,7 @@ function draw(){if(!panel||panel.hidden)return;const s=stats(),k=ngayThi();
   B.innerHTML=`<div class="tlbig" id="tl-pomo-t">--:--</div><p class="tlnote" style="text-align:center">${p?(p.mode==='hoc'?'Đang tập trung 🍅':'Đang nghỉ ☕'):'Pomodoro: học tập trung rồi nghỉ ngắn 5 phút.'}</p>
   <div class="tlbar" style="justify-content:center">${p?'<button class="tlbtn" type="button" data-a="dung">Dừng</button>':`<button class="tlbtn pri" type="button" data-a="pomo">Bắt đầu</button>`}<label class="tlnote" style="margin:0">Số phút <input type="number" id="tl-pl" min="5" max="120" value="${cfg().pomo||25}" style="width:70px"></label></div>`;kiemTraPomo()}
  else if(tab==='nc'){if(!window.TL_SKINS)loadSkins().then(()=>{if(window.TL_SKINS&&panel&&!panel.hidden)draw()});const SK=window.TL_SKINS||{};const opt=[['so','Sổ (mặc định)',null]].concat(Object.entries(SK).map(([k,v])=>[k,v.ten,v.f.binh[0]]));
-  B.innerHTML=`<p class="tlnote">🔒 Chỉ admin thấy mục này. Bấm “Áp dụng cho cả trang” để mọi người cùng dùng cấu hình (lưu ở Firestore <code>cauhinh/troly</code>). “Xem thử” chỉ đổi trên máy bạn.</p>
+  B.innerHTML=`<p class="tlnote">🔒 Chỉ admin (và admin chỉ xem) thấy mục này. Bấm “Áp dụng cho cả trang” để mọi người cùng dùng cấu hình (lưu ở Firestore <code>cauhinh/troly</code>). “Xem thử” chỉ đổi trên máy bạn.</p>
   <div class="tlbar" role="radiogroup" aria-label="Nhân vật">${opt.map(([k,t,src])=>`<label style="display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid ${G.skin===k?'var(--acc,#3b6fd8)':'var(--line,#ddd)'};border-radius:12px;padding:6px 8px;cursor:pointer;font-size:13px"><input type="radio" name="tl-skin" value="${esc(k)}" ${G.skin===k?'checked':''} style="position:absolute;opacity:0">${src?`<img src="${src}" alt="" style="height:52px">`:`<span style="width:52px;height:52px">${SVG}</span>`}${esc(t)}</label>`).join('')}</div>
   <label class="tlnote">Kích thước: <b id="tl-v-size">${G.size}</b> px<br><input type="range" id="tl-size" min="40" max="120" step="2" value="${G.size}" style="width:100%"></label>
   <label class="tlnote">Tốc độ đi: <b id="tl-v-speed">${G.speed}</b>×<br><input type="range" id="tl-speed" min="0.3" max="3" step="0.1" value="${G.speed}" style="width:100%"></label>
@@ -307,7 +308,7 @@ function draw(){if(!panel||panel.hidden)return;const s=stats(),k=ngayThi();
   <label class="tlnote">Tần suất khen khi làm bài: <input type="number" id="tl-khen" min="0" max="100" value="${G.khen}" style="width:70px"> %</label>
   <div class="tlbar"><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-leo" ${G.leo?'checked':''}> Leo tường</label><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-keo" ${G.keo?'checked':''}> Cho kéo thả</label></div>
   <label class="tlnote">Lời chào riêng đầu ngày (để trống = tự động):<input id="tl-chao" maxlength="160" value="${esc(G.chao)}" style="width:100%"></label>
-  <div class="tlbar"><button class="tlbtn" type="button" data-a="ncthu">👀 Xem thử</button><button class="tlbtn pri" type="button" data-a="ncluu">✅ Áp dụng cho cả trang</button><button class="tlbtn" type="button" data-a="ncgoc">↺ Mặc định</button></div>
+  <div class="tlbar"><button class="tlbtn" type="button" data-a="ncthu">👀 Xem thử</button>${isAdmin()?'<button class="tlbtn pri" type="button" data-a="ncluu">✅ Áp dụng cho cả trang</button>':'<span class="tlnote">👁 Admin chỉ xem: thử trên máy mình được, không lưu cho cả trang.</span>'}<button class="tlbtn" type="button" data-a="ncgoc">↺ Mặc định</button></div>
   <div class="tlbar"><button class="tlbtn" type="button" data-a="ncdemo">🎬 Diễn thử các động tác</button></div>`}
  else{B.innerHTML=`<div class="tlmsgs">${msgs.map(m=>`<div class="tlmsg ${m.who==='toi'?'toi':''}">${esc(m.t)}</div>`).join('')||'<div class="tlmsg">Chào bạn! Mình là Sổ 📓 Hỏi mình: “hôm nay học gì”, “nhắc tôi học toán lúc 20h”, “pomodoro 25”, “còn bao nhiêu ngày thi”, “tiến độ”, “tìm phương trình bậc hai”…</div>'}</div>
   <div class="tlchips">${['Hôm nay học gì?','Tiến độ','Pomodoro 25','Còn bao nhiêu ngày thi?','Ôn câu sai','Tóm tắt trang này'].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>

@@ -1,16 +1,19 @@
 rules_version = '2';
 // Sổ ôn tập – Firestore Security Rules (dán vào Firebase Console › Firestore Database › Rules › Publish).
-// Vai trò: khách (chưa đăng nhập) không đọc/ghi gì; thành viên miễn phí (role 'user', quyền mở rộng trong users/{uid}.quyen); admin (role 'admin', đặt tay lần đầu trong Console).
+// Vai trò: khách (chưa đăng nhập) không đọc/ghi gì; thành viên miễn phí (role 'user', quyền mở rộng trong users/{uid}.quyen); admin (role 'admin', đặt tay lần đầu trong Console);
+// admin chỉ xem (role 'adminxem', admin gán): đọc như admin, không ghi.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function isMe(uid) { return signedIn() && request.auth.uid == uid; }
     function isAdmin() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'; }
+    // Admin chỉ xem ('adminxem'): ĐỌC được mọi thứ admin đọc, KHÔNG ghi/xóa gì (mọi quyền ghi vẫn dùng isAdmin()).
+    function isStaff() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'adminxem']; }
     function str(v, max) { return v is string && v.size() <= max; }
 
     // Hồ sơ: tự tạo với role 'user'; tự đổi tên (không đổi được role/email); admin đọc tất cả và đổi role.
     match /users/{uid} {
-      allow read: if isMe(uid) || isAdmin();
+      allow read: if isMe(uid) || isStaff();
       allow create: if isMe(uid)
         && request.resource.data.role == 'user'
         && request.resource.data.keys().hasOnly(['name', 'email', 'role', 'createdAt'])
@@ -19,7 +22,7 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
           && str(request.resource.data.name, 40))
         || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'quyen'])
-          && request.resource.data.role in ['user', 'admin']
+          && request.resource.data.role in ['user', 'admin', 'adminxem']
           && (!('quyen' in request.resource.data) || (request.resource.data.quyen is list && request.resource.data.quyen.size() <= 10)));
       allow delete: if false;
     }
@@ -46,7 +49,7 @@ service cloud.firestore {
 
     // Yêu cầu thêm/sửa nội dung: thành viên tạo (status 'cho'); đọc: của mình, đã duyệt, hoặc admin; chỉ admin duyệt/từ chối.
     match /requests/{id} {
-      allow read: if signedIn() && (resource.data.uid == request.auth.uid || resource.data.status == 'duyet' || isAdmin());
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || resource.data.status == 'duyet' || isStaff());
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'cho'
@@ -65,7 +68,7 @@ service cloud.firestore {
     // Xin quyền mở rộng (de = đề không giới hạn, thithu = thi thử không giới hạn, sau = xem sâu, chuyensau = tài liệu chuyên sâu): người dùng gửi, chỉ admin duyệt.
     // Khi duyệt, admin thêm quyền vào users/{uid}.quyen (luật users ở trên chỉ cho admin sửa 'quyen').
     match /xinquyen/{id} {
-      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isStaff());
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'cho'
@@ -102,7 +105,7 @@ service cloud.firestore {
     }
     // Code của bài nộp: chỉ người nộp và admin đọc.
     match /nopcode/{id} {
-      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isStaff());
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid', 'bai', 'lang', 'code', 'at'])

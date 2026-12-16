@@ -94,6 +94,16 @@ with sync_playwright() as p:
     # khách cũng bị giới hạn đề
     pg.goto(U+'#tai-khoan');pg.wait_for_timeout(400);pg.click('[data-acc="out"]');pg.wait_for_timeout(800);pg.goto(U+'#ck1-05');pg.wait_for_timeout(500);ok(pg.is_visible('#ck1-05 .l2depanel') and 'Đăng nhập' in pg.inner_text('#ck1-05 .l2depanel'),'khách: đề 05 khóa, mời đăng nhập')
     login(pg,'duc@example.com','matkhau1')
+    # 4c) vai trò Admin (chỉ xem): admin gán cho Bình
+    pg.goto(U+'#tai-khoan');pg.wait_for_timeout(900);pg.select_option('#acc-admin select[data-cdrole="uid1"]','adminxem');pg.wait_for_timeout(900)
+    fs=pg.evaluate("JSON.parse(localStorage.getItem('mockfs'))");ok(fs['users/uid1'].get('role')=='adminxem','admin gán vai trò Admin (chỉ xem)')
+    pg.click('[data-acc="out"]');pg.wait_for_timeout(800);login(pg,'binh@example.com','matkhau2');pg.goto(U+'#tai-khoan');pg.wait_for_timeout(1200)
+    t2=pg.inner_text('#tai-khoan');ok('Admin (chỉ xem)' in t2 and pg.locator('#acc-admin').count()==1 and 'Thành viên (' in pg.inner_text('#acc-admin'),'adminxem: thấy bảng Quản trị và danh sách thành viên')
+    ok(pg.locator('#acc-admin [data-cd="q-duyet"],#acc-admin [data-cd="duyet"],#acc-admin select[data-cdrole]').count()==0 and pg.locator('#acc-admin .cdq .chip:not([disabled])').count()==0,'adminxem: không có nút duyệt/cấp quyền/đổi vai trò')
+    ok(pg.evaluate("L2Acc.can('de')&&L2Acc.can('chuyensau')&&!L2Acc.isAdmin()&&L2Acc.isStaff()"),'adminxem: có mọi quyền lợi, nhưng không phải admin ghi')
+    pg.goto(U+'#ck1-05');pg.wait_for_timeout(500);ok(not pg.evaluate("document.getElementById('ck1-05').classList.contains('l2delock')"),'adminxem: đề 05 mở như admin')
+    pg.evaluate("L2TL.openPanel('nc')");pg.wait_for_timeout(400);ok(pg.locator('#tlpanel .tltabs [data-t="nc"]').is_visible() and pg.locator('#tlpanel [data-a="ncluu"]').count()==0,'adminxem: thấy tab Nâng cao, không có nút lưu cho cả trang');pg.evaluate("L2TL.closePanel()")
+    pg.goto(U+'#tai-khoan');pg.wait_for_timeout(500);pg.click('[data-acc="out"]');pg.wait_for_timeout(800);login(pg,'duc@example.com','matkhau1')
     # 5) trang động
     pg.goto(U+'#tong-quan');pg.wait_for_timeout(1200);t=pg.inner_text('#l2today')
     ok('Đức' in t and pg.locator('#l2today .l2ring').count()==1,'bảng Hôm nay: chào tên + vòng mục tiêu')
