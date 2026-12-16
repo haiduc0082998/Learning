@@ -229,7 +229,7 @@ const size=()=>MOB.matches?Math.round(Math.min(64,G.size*.82)):G.size;
 const ground=()=>innerHeight-size()-(MOB.matches?8:6);
 const skin=()=>G.skin!=='so'&&window.TL_SKINS&&window.TL_SKINS[G.skin]?window.TL_SKINS[G.skin]:null;
 /* bộ hình nặng (~1,5 MB) chỉ tải khi cần: đang dùng nhân vật ảnh, hoặc admin mở tab Nâng cao */
-let skinP=null;function loadSkins(){if(window.TL_SKINS)return Promise.resolve();return skinP||(skinP=new Promise(r=>{const e=document.createElement('script');e.src='ui/troly-skins.js?v=20261216d';e.onload=r;e.onerror=()=>{skinP=null;r()};document.head.appendChild(e)}))}
+let skinP=null;function loadSkins(){if(window.TL_SKINS)return Promise.resolve();return skinP||(skinP=new Promise(r=>{const e=document.createElement('script');e.src='ui/troly-skins.js?v=20261216e';e.onload=r;e.onerror=()=>{skinP=null;r()};document.head.appendChild(e)}))}
 function renderSkin(){if(!pet)return;if(G.skin!=='so'&&!window.TL_SKINS){loadSkins().then(()=>{if(window.TL_SKINS)renderSkin()})}const k=skin();pet.classList.toggle('skin',!!k);
  if(k){if(!pet.querySelector('img.tlimg'))pet.innerHTML='<img class="tlimg" alt="" draggable="false">';showFrame(true)}else if(!pet.querySelector('svg'))pet.innerHTML=SVG;
  const hp=panel&&panel.querySelector('.tlava');if(hp)hp.innerHTML=k?`<img src="${k.f.binh[0]}" alt="" style="width:100%;height:100%;object-fit:contain">`:SVG}
