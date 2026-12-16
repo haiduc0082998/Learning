@@ -239,14 +239,40 @@ function setSt(st,ms){S.st=st;S.until=performance.now()+(ms||0);if(st==='happy')
 function pickNext(){const r=Math.random();if(RM.matches){S.x=innerWidth-size()-12;S.y=ground();setSt('sit',1e9);return}
  const W=innerWidth-size();if(skin()&&(S.x<=2||S.x>=W-2)&&r<.15){setSt('peek',2500);return}
  if(r<.42){S.dir=Math.random()<.5?-1:1;setSt(skin()&&Math.random()<.15?'carry':'walk',3000+Math.random()*5000)}else if(r<.7)setSt('idle',1500+Math.random()*2500);else if(r<.92)setSt(skin()&&Math.random()<.3?'lie':'sit',4000+Math.random()*6000);else setSt(skin()&&Math.random()<.4?'love':'happy',1100)}
+/* Dynamic DOM platforms: text, timers, SVG geometry and cards. */
+let tlPlatforms=[],tlPlatformAt=0,tlSupport=null;
+function tlScanPlatforms(t){
+ if(t-tlPlatformAt<450)return;tlPlatformAt=t;
+ const selectors='h1,h2,h3,h4,h5,h6,p,li,blockquote,button,.tlbig,#tlpomo,time,svg,canvas,.katex,.math,figure,.card,.box,.timer,[class*="timer"],[class*="clock"],[class*="geometry"]';
+ const found=[];let n=0;
+ for(const el of document.querySelectorAll(selectors)){
+  if(++n>650)break;
+  if(el.closest('#tlpet,#tlpanel,#tlbub,#tlgoi')||!el.getClientRects().length)continue;
+  const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||cs.opacity==='0')continue;
+  const rects=(el.matches('p,li,blockquote,h1,h2,h3,h4,h5,h6')&&el.firstChild&&el.firstChild.nodeType===3)?(()=>{const rg=document.createRange();rg.selectNodeContents(el);return [...rg.getClientRects()].slice(0,8)})():[el.getBoundingClientRect()];
+  for(const r of rects){if(r.width<20||r.height<6||r.top<0||r.top>innerHeight||r.bottom<0||r.left>=innerWidth||r.right<=0)continue;
+   found.push({el,x:r.left,right:r.right,y:r.top,bottom:r.bottom});}
+ }
+ tlPlatforms=found;
+}
+function tlFindLanding(oldFeet,newFeet,cx){
+ let best=null;
+ for(const p of tlPlatforms){if(p.y<oldFeet-2||p.y>newFeet+3||cx<p.x+5||cx>p.right-5)continue;
+  if(!best||p.y<best.y)best=p;}
+ return best;
+}
+function tlFindSupport(feet,cx){
+ for(const p of tlPlatforms){if(Math.abs(p.y-feet)<=7&&cx>=p.x+5&&cx<=p.right-5)return p;}
+ return null;
+}
 let raf=0;
-function step(t){raf=requestAnimationFrame(step);if(document.hidden||S.hidden)return;const dt=Math.min(.05,(t-(S.lastT||t))/1000);S.lastT=t;const W=innerWidth-size(),GR=ground();{const k=skin();if(k){const an=k.anim&&(k.anim[S.st]||(S.st==='carry'&&k.anim.walk));if(t-frameT>(an&&an.ms||(S.st==='carry'?260:180))){frameT=t;frameK++;showFrame()}}}
+function step(t){raf=requestAnimationFrame(step);if(document.hidden||S.hidden)return;const dt=Math.min(.05,(t-(S.lastT||t))/1000);S.lastT=t;const W=innerWidth-size(),GR=ground();tlScanPlatforms(t);{const k=skin();if(k){const an=k.anim&&(k.anim[S.st]||(S.st==='carry'&&k.anim.walk));if(t-frameT>(an&&an.ms||(S.st==='carry'?260:180))){frameT=t;frameK++;showFrame()}}}
  if(S.st==='drag'){}
- else if(S.st==='fall'){S.vy+=1600*dt;S.x+=S.vx*dt;S.y+=S.vy*dt;S.vx*=.99;if(S.x<0){S.x=0;S.vx=-S.vx*.4}if(S.x>W){S.x=W;S.vx=-S.vx*.4}
+ else if(S.st==='fall'){const oldFeet=S.y+size();S.vy+=1600*dt;S.x+=S.vx*dt;S.y+=S.vy*dt;S.vx*=.99;const landing=S.vy>=0?tlFindLanding(oldFeet,S.y+size(),S.x+size()/2):null;if(landing){S.y=landing.y-size();S.vy=0;S.vx=0;tlSupport=landing;setSt('idle',700)}if(S.x<0){S.x=0;S.vx=-S.vx*.4}if(S.x>W){S.x=W;S.vx=-S.vx*.4}
   if(S.y>=GR){S.y=GR;if(S.vy>700){S.vy=-S.vy*.3}else{const fast=Math.abs(S.vx)>250;S.vy=0;if(fast&&skin()){setSt('slide',500)}else{S.vx=0;setSt('idle',700)}}}}
  else if(S.st==='slide'){S.x+=S.vx*dt;S.vx*=.9;if(t>S.until||Math.abs(S.vx)<20){S.vx=0;setSt('idle',600)}}
  else if(S.st==='climb'){S.y-=34*G.speed*dt;if(S.y<=S.climbTo){S.y=S.climbTo;if(t>S.until){S.vx=-S.dir*60;S.vy=-80;setSt('fall')}}}
- else{if(S.y<GR-1){S.vy=0;setSt('fall')}
+ else{const support=tlFindSupport(S.y+size(),S.x+size()/2);if(support){tlSupport=support;S.y=support.y-size()}else if(S.y<GR-1){tlSupport=null;S.vy=0;setSt('fall')}
   if(S.st==='walk'||S.st==='carry'){S.x+=S.dir*(MOB.matches?28:38)*G.speed*(S.st==='carry'?.6:1)*dt;if(S.x<=0||S.x>=W){S.x=Math.max(0,Math.min(W,S.x));if(G.leo&&S.st==='walk'&&Math.random()<.4&&!MOB.matches){S.climbTo=Math.max(80,GR-(120+Math.random()*innerHeight*.45));setSt('climb',2500)}else{S.dir=-S.dir;pet.classList.toggle('trai',S.dir<0)}}}
   if(Date.now()-S.idleAt>G.nguSau*1000&&S.st!=='sleep'&&S.st!=='alert'){setSt('sleep',1e9)}
   else if(t>S.until&&S.st!=='sleep')pickNext()}
@@ -349,7 +375,7 @@ function dragWire(){let down=null,lpT=0;
  pet.addEventListener('pointerdown',e=>{if(e.button>0)return;if(e.pointerType==='mouse')e.preventDefault();clearTimeout(lpT);if(e.pointerType!=='mouse')lpT=setTimeout(()=>{if(down&&!down.moved){down.lp=true;bub.hidden=true;openPanel('hoi')}},550);down={x:e.clientX,y:e.clientY,ox:e.clientX-S.x,oy:e.clientY-S.y,t:performance.now(),moved:false,px:e.clientX,pt:performance.now()};pet.setPointerCapture(e.pointerId);thuc()});
  pet.addEventListener('pointermove',e=>{if(!down)return;if(!down.moved&&G.keo&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){clearTimeout(lpT);down.moved=true;setSt('drag',1e9);pet.style.cursor='grabbing'}
   if(down.moved){const now=performance.now();S.vx=(e.clientX-down.px)/Math.max(.016,(now-down.pt)/1000);down.px=e.clientX;down.pt=now;S.x=e.clientX-down.ox;S.y=Math.max(0,Math.min(ground(),e.clientY-down.oy));pet.style.transform=`translate(${S.x}px,${S.y}px)`;place()}});
- const up=e=>{clearTimeout(lpT);if(!down)return;const d=down;down=null;if(d.lp)return;pet.style.cursor='';if(d.moved){S.vx=Math.max(-900,Math.min(900,S.vx));S.vy=0;setSt('fall');say(['Á á, chóng mặt quá!','Wiii~','Đặt mình nhẹ thôi nha 😵'][Math.floor(Math.random()*3)],'happy',2000)}else{bub.hidden=true;if(skin())setSt('click',700);panel.hidden?openPanel():closePanel()}};
+ const up=e=>{clearTimeout(lpT);if(!down)return;const d=down;down=null;if(d.lp)return;pet.style.cursor='';if(d.moved){S.vx=Math.max(-900,Math.min(900,S.vx));S.vy=0;tlSupport=null;setSt('fall');say(['Á á, chóng mặt quá!','Wiii~','Đặt mình nhẹ thôi nha 😵'][Math.floor(Math.random()*3)],'happy',2000)}else{bub.hidden=true;if(skin())setSt('click',700);panel.hidden?openPanel():closePanel()}};
  pet.addEventListener('pointerup',up);pet.addEventListener('pointercancel',up);
  pet.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();panel.hidden?openPanel():closePanel()}})}
 
