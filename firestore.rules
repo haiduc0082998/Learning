@@ -177,7 +177,8 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['uid', 'name', 'score', 'answer', 'joinedAt'])
           && str(request.resource.data.name, 24)
           && request.resource.data.score == 0
-          && request.resource.data.answer == -1\n          && get(/databases/$(database)/documents/gameRooms/$(roomId)).data.status == 'waiting';
+          && request.resource.data.answer == -1
+          && get(/databases/$(database)/documents/gameRooms/$(roomId)).data.status == 'waiting';
         allow update: if signedIn() && (
           // Player may submit one answer; Firestore checks the correct option and score.
           (request.auth.uid == uid
