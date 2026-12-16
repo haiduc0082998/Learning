@@ -243,30 +243,30 @@ function pickNext(){const r=Math.random();if(RM.matches){S.x=innerWidth-size()-1
 let tlPlatforms=[],tlPlatformAt=0,tlSupport=null;
 function tlScanPlatforms(t){
  if(t-tlPlatformAt<450)return;tlPlatformAt=t;
- const selectors='h1,h2,h3,h4,h5,h6,p,li,blockquote,button,.tlbig,#tlpomo,time,svg,canvas,.katex,.math,figure,.card,.box,.timer,[class*="timer"],[class*="clock"],[class*="geometry"]';
+ const selectors='h1,h2,h3,h4,h5,h6,p,li,blockquote,button,label,strong,b,span,a,td,th,input,textarea,select,.tlbig,#tlpomo,time,svg,canvas,.katex,.math,figure,.card,.box,.timer,[class*="timer"],[class*="clock"],[class*="geometry"],[data-shimeji-platform]';
  const found=[];let n=0;
  for(const el of document.querySelectorAll(selectors)){
-  if(++n>650)break;
+  if(++n>1100)break;
   if(el.closest('#tlpet,#tlpanel,#tlbub,#tlgoi')||!el.getClientRects().length)continue;
   const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||cs.opacity==='0')continue;
-  const rects=(el.matches('p,li,blockquote,h1,h2,h3,h4,h5,h6')&&el.firstChild&&el.firstChild.nodeType===3)?(()=>{const rg=document.createRange();rg.selectNodeContents(el);return [...rg.getClientRects()].slice(0,8)})():[el.getBoundingClientRect()];
-  for(const r of rects){if(r.width<20||r.height<6||r.top<0||r.top>innerHeight||r.bottom<0||r.left>=innerWidth||r.right<=0)continue;
+  const textLike=el.matches('p,li,blockquote,h1,h2,h3,h4,h5,h6,span,strong,b,a,label');const rects=(textLike&&[...el.childNodes].some(x=>x.nodeType===3&&x.textContent.trim()))?(()=>{const out=[];for(const node of el.childNodes){if(node.nodeType!==3||!node.textContent.trim())continue;const rg=document.createRange();rg.selectNode(node);out.push(...rg.getClientRects());if(out.length>=12)break;}return out.slice(0,12)})():[el.getBoundingClientRect()];
+  for(const r of rects){if(r.width<14||r.height<5||r.top<0||r.top>innerHeight||r.bottom<0||r.left>=innerWidth||r.right<=0)continue;
    found.push({el,x:r.left,right:r.right,y:r.top,bottom:r.bottom});}
  }
  tlPlatforms=found;
 }
 function tlFindLanding(oldFeet,newFeet,cx){
  let best=null;
- for(const p of tlPlatforms){if(p.y<oldFeet-2||p.y>newFeet+3||cx<p.x+5||cx>p.right-5)continue;
+ for(const p of tlPlatforms){if(p.y<oldFeet-3||p.y>newFeet+4||cx<p.x+Math.min(5,(p.right-p.x)/4)||cx>p.right-Math.min(5,(p.right-p.x)/4))continue;
   if(!best||p.y<best.y)best=p;}
  return best;
 }
 function tlFindSupport(feet,cx){
- for(const p of tlPlatforms){if(Math.abs(p.y-feet)<=7&&cx>=p.x+5&&cx<=p.right-5)return p;}
+ for(const p of tlPlatforms){if(Math.abs(p.y-feet)<=9&&cx>=p.x+Math.min(5,(p.right-p.x)/4)&&cx<=p.right-Math.min(5,(p.right-p.x)/4))return p;}
  return null;
 }
 let raf=0;
-function step(t){raf=requestAnimationFrame(step);if(document.hidden||S.hidden)return;const dt=Math.min(.05,(t-(S.lastT||t))/1000);S.lastT=t;const W=innerWidth-size(),GR=ground();tlScanPlatforms(t);{const k=skin();if(k){const an=k.anim&&(k.anim[S.st]||(S.st==='carry'&&k.anim.walk));if(t-frameT>(an&&an.ms||(S.st==='carry'?260:180))){frameT=t;frameK++;showFrame()}}}
+function step(t){raf=requestAnimationFrame(step);if(document.hidden||S.hidden){S.lastT=t;return;}const dt=Math.min(.05,(t-(S.lastT||t))/1000);S.lastT=t;const W=innerWidth-size(),GR=ground();tlScanPlatforms(t);{const k=skin();if(k){const an=k.anim&&(k.anim[S.st]||(S.st==='carry'&&k.anim.walk));if(t-frameT>(an&&an.ms||(S.st==='carry'?260:180))){frameT=t;frameK++;showFrame()}}}
  if(S.st==='drag'){}
  else if(S.st==='fall'){const oldFeet=S.y+size();S.vy+=1600*dt;S.x+=S.vx*dt;S.y+=S.vy*dt;S.vx*=.99;const landing=S.vy>=0?tlFindLanding(oldFeet,S.y+size(),S.x+size()/2):null;if(landing){S.y=landing.y-size();S.vy=0;S.vx=0;tlSupport=landing;setSt('idle',700)}if(S.x<0){S.x=0;S.vx=-S.vx*.4}if(S.x>W){S.x=W;S.vx=-S.vx*.4}
   if(S.y>=GR){S.y=GR;if(S.vy>700){S.vy=-S.vy*.3}else{const fast=Math.abs(S.vx)>250;S.vy=0;if(fast&&skin()){setSt('slide',500)}else{S.vx=0;setSt('idle',700)}}}}
