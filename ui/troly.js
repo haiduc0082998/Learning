@@ -197,7 +197,7 @@ const CSS=`<style id="tlcss">
 #tlpanel .tlin{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line,#ddd)}#tlpanel .tlin[hidden]{display:none}#tlpanel .tlin input{flex:1}
 #tlpanel .tlbig{font:700 42px/1 ui-monospace,Menlo,monospace;text-align:center;margin:12px 0}
 #tlpanel .tldays label{display:inline-flex;gap:3px;align-items:center;margin-right:6px;font-size:14px}
-@media(max-width:720px){#tlpanel{left:0;right:0;bottom:0;width:auto;max-height:82dvh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:900px){#tlpanel{right:24px;bottom:24px;width:min(760px,calc(100vw - 48px));height:min(760px,calc(100dvh - 48px));max-height:calc(100dvh - 48px)}#tlpanel .tlh{padding:14px 18px}#tlpanel .tltabs{gap:7px;padding:12px 16px 0}#tlpanel .tlb{padding:16px 20px;font-size:15.5px}#tlpanel .tlin{padding:12px 16px}}\n@media(max-width:720px){#tlpanel{left:0;right:0;bottom:0;width:auto;max-height:82dvh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
  body.l2hd #tlpet,body.l2hd #tlbub,body.l2hd #tlpomo{opacity:0;pointer-events:none;transition:opacity .2s}}
 @media print{#tlpet,#tlbub,#tlpanel,#tlgoi,#tlpomo{display:none!important}}
 body.tlon #aibtn,body.tlon #aimore{display:none!important}
