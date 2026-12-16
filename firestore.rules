@@ -150,9 +150,13 @@ service cloud.firestore {
         && request.resource.data.hostUid == request.auth.uid
         && request.resource.data.status == 'waiting'
         && request.resource.data.index == 0
-        && request.resource.data.keys().hasOnly(['hostUid', 'hostName', 'mapTitle', 'questions', 'status', 'index', 'maxPlayers', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['hostUid', 'hostName', 'mapId', 'mapTitle', 'theme', 'mode', 'questions', 'status', 'index', 'maxPlayers', 'createdAt'])
         && str(request.resource.data.hostName, 40)
+        && str(request.resource.data.mapId, 30)
+        && request.resource.data.mapId in ['sky-run', 'deep-sea', 'neon-city', 'forest-temple']
         && str(request.resource.data.mapTitle, 70)
+        && request.resource.data.theme in ['sky', 'sea', 'city', 'forest']
+        && request.resource.data.mode in ['race', 'explore', 'battle', 'quest']
         && request.resource.data.questions is list
         && request.resource.data.questions.size() > 0
         && request.resource.data.questions.size() <= 20
