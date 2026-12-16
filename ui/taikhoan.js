@@ -10,7 +10,7 @@
 const CFG=window.L2_FB||{},ON=!!(CFG.projectId&&CFG.apiKey);const V=CFG.sdk||'13.5.0',BASE=`https://www.gstatic.com/firebasejs/${V}/`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let F=null,app=null,auth=null,db=null,user=null,prof=null,ready=false,failed=false,err='',state='',syncing=false,lastSync=0;
-let sessions=[],activeAppName='[DEFAULT]';
+let sessions=[],activeAppName='[DEFAULT]',pendingPreviousAppName='[DEFAULT]';
 const SESSION_KEY='l2-auth-sessions-v1',ACTIVE_KEY='l2-active-auth-session';
 const readSessions=()=>{try{const x=JSON.parse(localStorage.getItem(SESSION_KEY)||'[]');return Array.isArray(x)?x:[]}catch(_){return[]}};
 const saveSessions=()=>{try{localStorage.setItem(SESSION_KEY,JSON.stringify(sessions.filter(s=>s.user).map(s=>({appName:s.appName,uid:s.user.uid,email:s.user.email||'',name:s.user.displayName||''}))))}catch(_){}};
@@ -20,7 +20,7 @@ function stashProgress(uid){if(!uid||!window.L2Sync)return;try{localStorage.setI
 function clearProgressCache(){if(!window.L2Sync)return;try{Object.keys(window.L2Sync.collect()||{}).forEach(k=>localStorage.removeItem(k));localStorage.removeItem('tlht-thi-cur')}catch(_){}}
 function restoreProgress(uid,hadPrevious){if(!window.L2Sync)return;let saved=null;try{saved=JSON.parse(localStorage.getItem(progressKey(uid))||'null')}catch(_){}const data=saved&&saved.data&&typeof saved.data==='object'?saved.data:saved;if(!data){if(hadPrevious)clearProgressCache();return}clearProgressCache();try{const v=window.L2Sync.validate({app:'so-on-tap',v:1,data});window.L2Sync.merge(v.data,'mine',true);if(saved&&typeof saved.thiCur==='string')localStorage.setItem('tlht-thi-cur',saved.thiCur)}catch(_){}}
 function makeSession(appName,appRef){const a=appRef||F.initializeApp(accountConfig(),appName),au=F.getAuth(a),d=F.getFirestore(a),s={appName,app:a,auth:au,db:d,user:null,wasSignedIn:false};sessions.push(s);F.onAuthStateChanged(au,u=>handleSessionState(s,u));return s;}
-async function handleSessionState(s,u){const previous=s.user&&s.user.uid;s.user=u||null;if(u){s.wasSignedIn=true;saveSessions()}else{if(s.appName!=='[DEFAULT]'&&s.appName!==activeAppName)sessions=sessions.filter(x=>x!==s);saveSessions();if(previous&&s.appName===activeAppName&&user&&user.uid===previous){stashProgress(previous);clearProgressCache();user=null;prof=null}}
+async function handleSessionState(s,u){const previous=s.user&&s.user.uid;s.user=u||null;if(u){s.wasSignedIn=true;saveSessions();if(s.appName===activeAppName)try{localStorage.setItem(ACTIVE_KEY,s.appName)}catch(_){}}else{if(s.appName!=='[DEFAULT]'&&s.appName!==activeAppName)sessions=sessions.filter(x=>x!==s);saveSessions();if(previous&&s.appName===activeAppName&&user&&user.uid===previous){stashProgress(previous);clearProgressCache();user=null;prof=null}}
  if(s.appName!==activeAppName)return;
  if(!u&&s.wasSignedIn){const other=sessions.find(x=>x!==s&&x.user);if(other){await switchSession(other);return}}
  app=s.app;auth=s.auth;db=s.db;user=u||null;prof=null;
@@ -30,7 +30,7 @@ async function handleSessionState(s,u){const previous=s.user&&s.user.uid;s.user=
 }
 function updateAccountChip(){const chip=document.querySelector('.accchip');if(!chip)return;const r=role();if(user){chip.className='accchip'+(r==='admin'||r==='adminxem'?' admin':'');chip.textContent=name().slice(0,1).toUpperCase();chip.title='Tài khoản: '+name()+(r==='admin'?' (admin)':r==='adminxem'?' (admin chỉ xem)':'')}else{chip.className='accchip off';chip.textContent='👤';chip.title='Đăng nhập'}}
 async function switchSession(target){if(syncing){if(window.L2Toast)window.L2Toast('Đợi đồng bộ hoàn tất rồi hãy chuyển tài khoản.','bad');return}if(!target||!target.user)return;const oldUid=user&&user.uid;if(oldUid){stashProgress(oldUid);clearProgressCache()}activeAppName=target.appName;try{localStorage.setItem(ACTIVE_KEY,activeAppName)}catch(_){}app=target.app;auth=target.auth;db=target.db;user=target.user;prof=null;ready=false;state='Đang chuyển tài khoản…';draw();restoreProgress(user.uid,!!oldUid);try{await loadProfile();await loadMine();err=''}catch(e){err=viMsg(e)}ready=true;gate();updateAccountChip();draw();emit();sync(true)}
-function addAccountSession(){if(syncing){if(window.L2Toast)window.L2Toast('Đợi đồng bộ hoàn tất rồi hãy thêm tài khoản.','bad');return}const oldUid=user&&user.uid;if(oldUid){stashProgress(oldUid);clearProgressCache()}const id='learning-account-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);const s=makeSession(id);activeAppName=id;try{localStorage.setItem(ACTIVE_KEY,id)}catch(_){}app=s.app;auth=s.auth;db=s.db;user=null;prof=null;ready=true;err='';state='';const v=document.getElementById('tai-khoan');if(v){v.dataset.mode='in';v.dataset.adding='1'}draw();}
+function addAccountSession(){if(syncing){if(window.L2Toast)window.L2Toast('Đợi đồng bộ hoàn tất rồi hãy thêm tài khoản.','bad');return}pendingPreviousAppName=activeAppName;const oldUid=user&&user.uid;if(oldUid){stashProgress(oldUid);clearProgressCache()}const id='learning-account-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);const s=makeSession(id);activeAppName=id;app=s.app;auth=s.auth;db=s.db;user=null;prof=null;ready=true;err='';state='';const v=document.getElementById('tai-khoan');if(v){v.dataset.mode='in';v.dataset.adding='1'}draw();}
 /* Vai trò: 'admin' (toàn quyền) · 'adminxem' (Admin chỉ xem: hưởng mọi quyền lợi của admin – mở hết nội dung, xem bảng quản trị, bài nộp, cấu hình – nhưng KHÔNG thay đổi/thêm/xóa gì; firestore.rules chặn ghi) · 'user'. */
 const role=()=>!ready||failed?'local':user?(prof&&prof.role==='admin'?'admin':prof&&prof.role==='adminxem'?'adminxem':'user'):'guest';
 const staff=()=>{const r=role();return r==='admin'||r==='adminxem'};
@@ -123,7 +123,7 @@ function draw(){const v=VV();if(!v)return;
   <label>Email<input class="accin" name="email" type="email" required autocomplete="email" inputmode="email"></label>
   <label>Mật khẩu<input class="accin" name="pw" type="password" required minlength="6" autocomplete="${mode==='up'?'new-password':'current-password'}" placeholder="ít nhất 6 kí tự"></label>
   <button class="btn" type="submit">${mode==='up'?'Tạo tài khoản':'Đăng nhập'}</button> ${mode==='in'?'<button type="button" class="btn ghost sm" data-acc="forgot">Quên mật khẩu?</button>':''}
-  <div id="accmsg" aria-live="polite">${err?`<div class="olmsg bad">${esc(err)}</div>`:''}</div></form>`}
+  <div id="accmsg" aria-live="polite">${err?`<div class="olmsg bad">${esc(err)}</div>`:''}</div></form>\${v.dataset.adding?'<p><button type="button" class="btn ghost" data-acc="cancel-add">← Quay lại tài khoản trước</button></p>':''}`}
 /* ---------- khởi động ---------- */
 document.addEventListener('DOMContentLoaded',()=>{
  document.head.insertAdjacentHTML('beforeend',`<style>
@@ -163,6 +163,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const b=e.target.closest('[data-acc]');if(!b||!F||!auth)return;const a=b.dataset.acc;
   try{if(a==='sync')return sync(true);
    if(a==='add'){addAccountSession();return}
+   if(a==='cancel-add'){const target=sessions.find(s=>s.appName===pendingPreviousAppName&&s.user);if(target)await switchSession(target);return}
    if(a==='switch'){const target=sessions.find(s=>s.appName===b.dataset.session&&s.user);if(target)await switchSession(target);return}
    if(a==='google'){await F.signInWithPopup(auth,new F.GoogleAuthProvider());return}
    if(a==='out'){if(syncing){if(window.L2Toast)window.L2Toast('Đợi đồng bộ hoàn tất rồi hãy đăng xuất.','bad');return}await F.signOut(auth);state='';if(window.L2Toast)window.L2Toast('Đã đăng xuất tài khoản này; các tài khoản khác vẫn được giữ.');return}
