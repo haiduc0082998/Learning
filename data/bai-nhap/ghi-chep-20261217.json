@@ -1,0 +1,153 @@
+{
+ "from": "ghi-chep-20261217.json",
+ "lessons": [
+  {
+   "id": "bn-toan9-tiep-tuyen-20261217",
+   "mon": "Toán",
+   "t": "Toán 9 – Hai tiếp tuyến, hệ thức lượng trong tam giác vuông (17/12)",
+   "lop": "9",
+   "nguon": "Ảnh bảng và vở ngày 17/12/2026; đề được dựng lại từ hình và các bước ghi trong vở.",
+   "tom": "- IA = IB, OA = OB ⇒ IO là đường trung trực của AB.\n- AH² = HI · OH ⇒ AB² = 4HI · OH.\n- BC² = AC · KC; BC = 2OH ⇒ 4OH² = AC · KC.\n- Nhớ: tiếp tuyến vuông góc bán kính tại tiếp điểm; góc nội tiếp chắn đường kính bằng 90°.",
+   "c": "## Đề bài (dựng lại theo ảnh)\nCho điểm I nằm ngoài đường tròn tâm O. Kẻ hai tiếp tuyến IA, IB với đường tròn (A, B là các tiếp điểm). Đường thẳng IO cắt AB tại H. Kẻ đường kính AC. Gọi K là hình chiếu vuông góc của B trên AC; M là giao điểm BK và IC.\n- a) Chứng minh IO vuông góc AB tại H và AB² = 4HI · OH.\n- b) Chứng minh tam giác ABC vuông tại B và 4OH² = AC · KC.\nHai kết quả trên đọc được từ bài làm trong vở. Phần liên quan đến M không có câu hỏi rõ trong ảnh, được bổ sung riêng cuối bài.\n\n![Hình vẽ chính xác: I, A, B, C, H, O, K, M](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzg4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IsSQxrDhu51uZyB0csOybiB0w6JtIE8sIHRp4bq/cCB0dXnhur9uIElBIHbDoCBJQiwgQUMgbMOgIMSRxrDhu51uZyBrw61uaCwgSCBsw6AgZ2lhbyBBQiB24bubaSBJTywgSyBsw6AgaMOsbmggY2hp4bq/dSBj4bunYSBCLCBNIGzDoCBnaWFvIEJLIHbhu5tpIElDIj48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjM4OCIgcng9IjE2IiBmaWxsPSIjZjNmYWY3Ii8+PGcgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIj48Y2lyY2xlIGN4PSIzMjAiIGN5PSIyMDAiIHI9IjE1MCIgc3Ryb2tlPSIjMTg4MTZiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0xMCAyNDVMMzEwIDIwTTEwIDE1NUwzMTAgMzgwIiBzdHJva2U9IiMxNzNmMzciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yMzAgODBWMzIwSDQxMEwyMzAgODBNNzAgMjAwSDMyME0yMzAgMzIwTDMyMCAyMDAiIHN0cm9rZT0iIzE3M2YzNyIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48cGF0aCBkPSJNNzAgMjAwTDQxMCAzMjBNMjMwIDMyMEwzNDUuMiAyMzMuNiIgc3Ryb2tlPSIjYWE1NzMwIiBzdHJva2Utd2lkdGg9IjIuNCIvPjxwYXRoIGQ9Ik0yMzAgNzBMMjM4IDgwTDIzMCA4NiIgc3Ryb2tlPSIjMTczZjM3IiBzdHJva2Utd2lkdGg9IjEuNSIgdmlzaWJpbGl0eT0iaGlkZGVuIi8+PHBhdGggZD0iTTIzMCAyMDBoMTB2LTEwaC0xME0yMzAgMzEwaDEwdjEwTTM0NS4yIDIzMy42bC04IDYtNi04IDgtNiIgc3Ryb2tlPSIjMTczZjM3IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0yMjIgMTQwaDE2TTIyMiAyNjBoMTYiIHN0cm9rZT0iI2FhNTczMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE0MyAxMzRsOSAxMk0xNDMgMjY2bDktMTIiIHN0cm9rZT0iIzE3M2YzNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTIwMCAxMDJsNyAxMCAxMC03TTIyMCAzMDhsOC02IDYgOCIgc3Ryb2tlPSIjMTczZjM3IiBzdHJva2Utd2lkdGg9IjEuNSIgdmlzaWJpbGl0eT0iaGlkZGVuIi8+PC9nPjxnIGZpbGw9IiMxNzNmMzciPjxjaXJjbGUgY3g9IjcwIiBjeT0iMjAwIiByPSIzLjUiLz48Y2lyY2xlIGN4PSIyMzAiIGN5PSI4MCIgcj0iMy41Ii8+PGNpcmNsZSBjeD0iMjMwIiBjeT0iMzIwIiByPSIzLjUiLz48Y2lyY2xlIGN4PSI0MTAiIGN5PSIzMjAiIHI9IjMuNSIvPjxjaXJjbGUgY3g9IjMyMCIgY3k9IjIwMCIgcj0iMy41Ii8+PGNpcmNsZSBjeD0iMjMwIiBjeT0iMjAwIiByPSIzLjUiLz48Y2lyY2xlIGN4PSIzNDUuMiIgY3k9IjIzMy42IiByPSIzLjUiLz48Y2lyY2xlIGN4PSIyODcuNiIgY3k9IjI3Ni44IiByPSIzLjUiLz48L2c+PGcgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTczZjM3IiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2U9IiNmM2ZhZjciIHN0cm9rZS13aWR0aD0iMyI+PHRleHQgeD0iNDkiIHk9IjIwNSI+STwvdGV4dD48dGV4dCB4PSIyMTIiIHk9IjY3Ij5BPC90ZXh0Pjx0ZXh0IHg9IjIxNCIgeT0iMzQzIj5CPC90ZXh0Pjx0ZXh0IHg9IjQxNyIgeT0iMzQwIj5DPC90ZXh0Pjx0ZXh0IHg9IjMyNiIgeT0iMTk0Ij5PPC90ZXh0Pjx0ZXh0IHg9IjIxMSIgeT0iMTkzIj5IPC90ZXh0Pjx0ZXh0IHg9IjM1MyIgeT0iMjMwIj5LPC90ZXh0Pjx0ZXh0IHg9IjI5MCIgeT0iMzAxIj5NPC90ZXh0PjwvZz48L3N2Zz4K)\nHình dựng lại theo bảng. Các vị trí và quan hệ hình học được giữ đúng.",
+   "sec": [
+    {
+     "h": "a) Chứng minh AB² = 4HI · OH",
+     "c": "Ta có IA = IB (tính chất hai tiếp tuyến cắt nhau) và OA = OB (= R).\nSuy ra I và O đều thuộc đường trung trực của AB. Do đó IO ⟂ AB tại H, đồng thời H là trung điểm AB ⇒ AH = HB = AB/2.\nVì IA là tiếp tuyến tại A nên IA ⟂ OA.\nXét ΔAHI và ΔOHA, có:\n- ∠AHI = ∠OHA = 90° (IO ⟂ AB).\n- ∠AIH = ∠HAO (cùng phụ với ∠IAH vì ∠AHI = ∠IAO = 90°).\nSuy ra ΔAHI ∽ ΔOHA (g.g).\n⇒ [AH|OH] = [HI|HA] ⇒ AH² = HI · OH.\nMà AH = [AB|2] nên [AB²|4] = HI · OH.\n**Vậy AB² = 4HI · OH.** (đpcm)\nCách ngắn hơn: ΔIAO vuông tại A, AH là đường cao xuống cạnh huyền IO. Áp dụng hệ thức lượng: AH² = IH · HO."
+    },
+    {
+     "h": "b) Chứng minh 4OH² = AC · KC",
+     "c": "Vì AC là đường kính của (O), B nằm trên (O), nên ∠ABC = 90° (góc nội tiếp chắn nửa đường tròn). Vậy ΔABC vuông tại B.\nXét ΔABC và ΔBKC, có:\n- ∠ABC = ∠BKC = 90° (BK ⟂ AC).\n- ∠ACB = ∠BCK (K thuộc AC).\nSuy ra ΔABC ∽ ΔBKC (g.g).\n⇒ [AC|BC] = [BC|KC] ⇒ BC² = AC · KC (1).\nXét ΔABC: H là trung điểm AB (câu a), O là trung điểm AC (đường kính).\nSuy ra OH là đường trung bình của ΔABC.\n⇒ OH ∥ BC và OH = [BC|2] ⇒ BC = 2OH.\n⇒ BC² = 4OH² (2).\nTừ (1) và (2), suy ra **4OH² = AC · KC.** (đpcm)"
+    },
+    {
+     "h": "Mở rộng (không phải câu hỏi đã xác nhận): M là trung điểm BK",
+     "c": "Vì IA ⟂ AC và BK ⟂ AC nên IA ∥ BK. Xét ΔCIA và ΔCMK: có ∠C chung và các góc tương ứng bằng nhau, suy ra ΔCIA ∽ ΔCMK.\n⇒ [MK|IA] = [KC|AC].\nTừ câu b, KC = [BC²|AC], do đó MK = IA · [BC²|AC²] (3).\nMặt khác, ΔIHA ∽ ΔABC (∠IHA = ∠ABC = 90°, ∠AIH = ∠BAC). Suy ra [IA|AC] = [AH|BC] = [AB|2BC].\nTrong ΔABC vuông tại B, tính diện tích theo hai cách: AB · BC = AC · BK ⇒ BK = [AB·BC|AC].\nThế vào (3): MK = [AB·BC|2AC] = [BK|2].\nVì H nằm giữa I và O, I và B ở cùng một nửa mặt phẳng bờ AC. Do M thuộc đoạn IC (đường qua K song song IA trong ΔCIA), M nằm trên tia KB. Mà MK = BK/2 nên M nằm giữa B và K, do đó BM = MK. Vậy M là trung điểm BK.\nGhi chú: ảnh không cho thấy đề câu c, nên đây chỉ là kết quả bổ sung để luyện tập."
+    }
+   ],
+   "q": [
+    {
+     "id": "nh-toan9-tiep-tuyen-20261217-1",
+     "kieu": "tn",
+     "dang": "Tính chất tiếp tuyến",
+     "de": "Vì sao I và O đều thuộc đường trung trực của AB?",
+     "opts": [
+      "IA = IB và OA = OB",
+      "IA = OA",
+      "AB ∥ IO",
+      "A, O, B thẳng hàng"
+     ],
+     "ans": 0,
+     "sol": "IA = IB theo tính chất hai tiếp tuyến từ cùng một điểm; OA = OB là bán kính. Mỗi điểm cách đều A và B đều thuộc đường trung trực của AB."
+    },
+    {
+     "id": "nh-toan9-tiep-tuyen-20261217-2",
+     "kieu": "tn",
+     "dang": "Hệ thức lượng",
+     "de": "Nếu HI = 8 cm và OH = 2 cm thì AB bằng bao nhiêu?",
+     "opts": [
+      "4 cm",
+      "8 cm",
+      "16 cm",
+      "32 cm"
+     ],
+     "ans": 1,
+     "sol": "AB² = 4·8·2 = 64 ⇒ AB = 8 cm."
+    },
+    {
+     "id": "nh-toan9-tiep-tuyen-20261217-3",
+     "kieu": "tl",
+     "dang": "Chứng minh hình học",
+     "de": "Tự chứng minh 4OH² = AC · KC mà không nhìn lời giải.",
+     "sol": "∠ABC = 90° (AC là đường kính), ∠BKC = 90°, ∠ACB = ∠BCK ⇒ ΔABC ∽ ΔBKC ⇒ BC² = AC·KC. Vì H và O lần lượt là trung điểm AB, AC nên OH = BC/2 ⇒ 4OH² = BC² = AC·KC."
+    }
+   ]
+  },
+  {
+   "id": "bn-khtn9-bai21-20261217",
+   "mon": "KHTN",
+   "t": "Hóa học 9 – Bài 21: Sự khác nhau cơ bản giữa phi kim và kim loại",
+   "lop": "9",
+   "nguon": "Ghi chép vở 17/12/2026. Các phần bị mờ/thiếu được bổ sung theo kiến thức KHTN lớp 9.",
+   "tom": "- Carbon: kim cương, than chì, carbon vô định hình; lưu huỳnh dùng sản xuất sulfuric acid; chlorine dùng khử trùng và sản xuất hóa chất.\n- Kim loại thường dẫn điện, dẫn nhiệt tốt, có ánh kim, dẻo. Phi kim thường dẫn điện và dẫn nhiệt kém, giòn khi ở thể rắn; than chì là ngoại lệ dẫn điện.\n- Kim loại có xu hướng nhường electron, phi kim thường nhận hoặc góp chung electron.\n- Oxide kim loại thường là oxide base; oxide phi kim thường là oxide acid (có ngoại lệ).",
+   "c": "Bài 21 – Sự khác nhau cơ bản giữa phi kim và kim loại.\nCác phi kim quen thuộc: C (carbon), H (hydrogen), O (oxygen), N (nitrogen), S (sulfur), P (phosphorus), Cl (chlorine). Silicon (Si) thường được xếp vào nhóm á kim, là vật liệu bán dẫn; không nên coi là kim loại dẫn điện tốt.\nẢnh vở khá mờ ở một số dòng. Đây là bản ghi chép hoàn chỉnh được bổ sung bằng kiến thức cùng chủ đề, không phải bản chép nguyên văn từng chữ.",
+   "sec": [
+    {
+     "h": "I. Ứng dụng của một số phi kim quan trọng",
+     "c": "### 1. Carbon (C)\nCarbon tồn tại dưới nhiều dạng như kim cương, than chì và carbon vô định hình (than gỗ, than hoạt tính, muội than).\n- Kim cương: rất cứng; dùng làm đồ trang sức, mũi khoan, dụng cụ cắt và mài.\n- Than chì: mềm, có khả năng dẫn điện; làm ruột bút chì, điện cực và vật liệu bôi trơn.\n- Than hoạt tính: có cấu trúc nhiều lỗ xốp và khả năng hấp phụ tốt; dùng lọc nước, lọc khí và khử mùi.\n- Than đá và than cốc: dùng làm nhiên liệu; than cốc còn được dùng trong luyện kim.\n### 2. Lưu huỳnh (sulfur, S)\n- Nguyên liệu để sản xuất sulfuric acid (H₂SO₄).\n- Dùng trong lưu hóa cao su và sản xuất một số hóa chất, thuốc bảo vệ thực vật.\n### 3. Chlorine (Cl₂)\n- Khử trùng nước trong hệ thống xử lí nước với liều lượng được kiểm soát.\n- Sản xuất chất tẩy trắng, chất khử trùng, nhựa PVC và nhiều hóa chất.\nLưu ý: khí chlorine độc; không tự điều chế hoặc hít khí này, không trộn chất tẩy rửa chứa chlorine với acid."
+    },
+    {
+     "h": "II. Sự khác nhau giữa phi kim và kim loại",
+     "c": "### 1. Tính chất vật lí\n| Tính chất | Kim loại | Phi kim |\n| --- | --- | --- |\n| Dẫn điện, dẫn nhiệt | Thường tốt | Thường kém; than chì dẫn điện |\n| Ánh kim | Thường có | Thường không có |\n| Tính dẻo | Thường dẻo, dễ dát mỏng, kéo sợi | Nhiều phi kim rắn giòn |\n| Trạng thái ở điều kiện thường | Chủ yếu rắn; mercury (Hg) lỏng | Rắn (C, S), lỏng (Br₂), khí (O₂, N₂, Cl₂…) |\n| Nhiệt độ nóng chảy, sôi | Nhiều kim loại tương đối cao | Nhiều phi kim thấp hơn, nhưng có ngoại lệ |\n| Khối lượng riêng | Thường lớn hơn phi kim | Thường nhỏ hơn kim loại |\nKhông dùng một đặc điểm duy nhất để kết luận: than chì dẫn điện, kim cương dẫn nhiệt rất tốt, mercury là kim loại lỏng, một số kim loại nhẹ có khối lượng riêng nhỏ.\n### 2. Tính chất hóa học\n**a) Phản ứng với oxygen**\n- Nhiều kim loại tác dụng với oxygen tạo oxide kim loại (thường là oxide base). Ví dụ: 2Mg + O₂ → 2MgO.\n- Nhiều phi kim tác dụng với oxygen tạo oxide phi kim (thường là oxide acid). Ví dụ: C + O₂ → CO₂; S + O₂ → SO₂.\n- Có ngoại lệ: Al₂O₃, ZnO là oxide lưỡng tính; CO là oxide trung tính.\n**b) Phản ứng giữa kim loại với phi kim**\n- Nhiều kim loại tác dụng với phi kim tạo muối hoặc hợp chất khác. Ví dụ: 2Na + Cl₂ → 2NaCl; Fe + S → FeS (đun nóng).\n- Kim loại có xu hướng nhường electron tạo ion dương; phi kim có xu hướng nhận electron tạo ion âm, hoặc góp chung electron khi liên kết với phi kim khác.\nVí dụ: Na → Na⁺ + e⁻; Cl + e⁻ → Cl⁻. Trong NaCl có ion Na⁺ và Cl⁻.\n**c) Phản ứng với dung dịch acid (kiến thức liên hệ)**\nKim loại đứng trước hydrogen trong dãy hoạt động hóa học thường phản ứng với acid loãng như HCl, H₂SO₄ loãng tạo muối và H₂. Ví dụ: Zn + 2HCl → ZnCl₂ + H₂. Phi kim thường không đẩy hydrogen khỏi các dung dịch acid loãng này."
+    },
+    {
+     "h": "Ghi nhớ nhanh",
+     "c": "- Kim loại: dẫn điện tốt, dẻo, thường nhường electron.\n- Phi kim: thường không dẫn điện (trừ than chì), giòn ở trạng thái rắn, thường nhận hoặc góp chung electron.\n- Học ứng dụng theo tính chất: kim cương cứng ⇒ cắt/mài; than chì dẫn điện ⇒ điện cực; than hoạt tính hấp phụ ⇒ lọc; chlorine ⇒ khử trùng; sulfur ⇒ sản xuất sulfuric acid."
+    }
+   ],
+   "q": [
+    {
+     "id": "nh-khtn9-bai21-20261217-1",
+     "kieu": "tn",
+     "dang": "Ứng dụng phi kim",
+     "de": "Vì sao than hoạt tính được dùng trong máy lọc nước?",
+     "opts": [
+      "Dẫn điện tốt",
+      "Có khả năng hấp phụ chất bẩn và mùi",
+      "Có ánh kim",
+      "Dễ dát mỏng"
+     ],
+     "ans": 1,
+     "sol": "Than hoạt tính có nhiều lỗ xốp, diện tích bề mặt lớn và khả năng hấp phụ tốt."
+    },
+    {
+     "id": "nh-khtn9-bai21-20261217-2",
+     "kieu": "tn",
+     "dang": "Tính chất vật lí",
+     "de": "Phi kim quen thuộc nào dẫn điện?",
+     "opts": [
+      "Sulfur",
+      "Oxygen",
+      "Than chì",
+      "Chlorine"
+     ],
+     "ans": 2,
+     "sol": "Than chì là một dạng của carbon có khả năng dẫn điện."
+    },
+    {
+     "id": "nh-khtn9-bai21-20261217-3",
+     "kieu": "tn",
+     "dang": "Tính chất hóa học",
+     "de": "Sản phẩm khi đốt magnesium trong oxygen là chất nào?",
+     "opts": [
+      "MgCl₂",
+      "Mg(OH)₂",
+      "CO₂",
+      "MgO"
+     ],
+     "ans": 3,
+     "sol": "2Mg + O₂ → 2MgO."
+    },
+    {
+     "id": "nh-khtn9-bai21-20261217-4",
+     "kieu": "tn",
+     "dang": "Ứng dụng phi kim",
+     "de": "Phi kim nào là nguyên liệu quan trọng để sản xuất sulfuric acid?",
+     "opts": [
+      "Sulfur",
+      "Chlorine",
+      "Nitrogen",
+      "Hydrogen"
+     ],
+     "ans": 0,
+     "sol": "Sulfur (S) là nguyên liệu chính trong nhiều quy trình sản xuất H₂SO₄."
+    },
+    {
+     "id": "nh-khtn9-bai21-20261217-5",
+     "kieu": "tl",
+     "dang": "So sánh kim loại và phi kim",
+     "de": "Nêu ba điểm khác nhau về tính chất vật lí và một điểm khác nhau về tính chất hóa học của kim loại và phi kim.",
+     "sol": "Kim loại thường dẫn điện và nhiệt tốt, có ánh kim, dẻo; phi kim thường dẫn điện và nhiệt kém, ít ánh kim, giòn nếu rắn. Kim loại có xu hướng nhường electron, phi kim có xu hướng nhận hoặc góp chung electron. Lưu ý ngoại lệ như than chì dẫn điện."
+    }
+   ]
+  }
+ ]
+}
