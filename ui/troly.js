@@ -34,7 +34,7 @@ function savePersonal(o){LS.set(personalKey(),Object.fromEntries(PERSONAL_KEYS.f
 const isAdmin=()=>!!(window.L2Acc&&(window.L2Acc.canManage?window.L2Acc.canManage():window.L2Acc.isAdmin&&window.L2Acc.isAdmin()));
 const isStaff=()=>!!(window.L2Acc&&(window.L2Acc.isStaff?window.L2Acc.isStaff():isAdmin()));
 function apG(o){const old=G,oldSize=pet?size():0;G=Object.assign({},GDEF,o||{});if(!CATALOG.some(([k])=>k===G.skin))G.skin='so';G.size=Math.max(40,Math.min(120,+G.size||64));G.speed=Math.max(.3,Math.min(3,+G.speed||1));G.nguSau=Math.max(20,Math.min(900,+G.nguSau||90));G.khen=Math.max(0,Math.min(100,+G.khen||0));
- if(pet){pet.style.setProperty('--tls',size()+'px');S.y=Math.min(S.y+oldSize-size(),ground());if(old.dau!==G.dau){tlSupport=null;tlPlatformAt=-Infinity}if(old.skin!==G.skin){frameK=0;frameT=performance.now();renderSkin()}else renderSkin()}}
+ if(pet){pet.style.setProperty('--tls',size()+'px');S.y=Math.min(S.y+oldSize-size(),ground());if(old.dau!==G.dau){tlSupport=null;tlPlatformAt=-Infinity}if(old.skin!==G.skin){frameK=0;frameT=performance.now();renderSkin()}else renderSkin();announceAvatar()}}
 async function taiG(){try{const a=window.L2Acc;const f=a&&a.fb&&a.fb();if(!f){apG(effective());return}const d=await f.F.getDoc(f.F.doc(f.db,'cauhinh','troly'));if(d.exists()){const v=d.data();delete v.at;delete v.by;GShared={...GDEF,...v};LS.set('tlht-tl-glob',GShared)}if(tab!=='nc'||!panel||panel.hidden)apG(effective());else apG(GShared)}catch(e){}}
 async function luuG(o){const a=window.L2Acc;const f=a&&a.fb&&a.fb();if(!f||!isAdmin()){toast('Chỉ admin mới lưu được cấu hình chung','bad');return false}
  try{await f.F.setDoc(f.F.doc(f.db,'cauhinh','troly'),Object.assign({},o,{by:a.user().uid,at:f.F.serverTimestamp()}));GShared={...GDEF,...o};LS.set('tlht-tl-glob',GShared);apG(GShared);toast('✅ Đã áp dụng mặc định chung','ok');return true}catch(e){toast('Không lưu được: '+(e.code||e.message)+' – kiểm tra firestore.rules (mục cauhinh)','bad');return false}}
@@ -156,6 +156,9 @@ const CSS=`<style id="tlcss">
 #tlpet.fall .tay,#tlpet.jump .tay{transform:rotate(-150deg)}
 #tlpet.jump{filter:drop-shadow(0 8px 5px #0002)}
 #tlpet.parked{filter:drop-shadow(0 2px 4px #0003)}
+.l2-game-avatar{display:inline-grid!important;place-items:center;box-sizing:border-box;width:var(--game-avatar-size,42px);height:var(--game-avatar-size,42px);min-width:var(--game-avatar-size,42px);flex:0 0 auto;padding:3px!important;margin:0;border:1px solid var(--line,#d6dce0)!important;border-radius:12px!important;background:var(--game-avatar-bg,#dce9ec)!important;overflow:hidden;vertical-align:middle;line-height:1!important}
+.l2-game-avatar img,.l2-game-avatar svg{display:block!important;width:100%!important;height:100%!important;object-fit:contain;max-width:100%;max-height:100%;pointer-events:none}
+.l2-game-avatar[data-avatar-loaded="0"]{opacity:.7}
 @media(prefers-reduced-motion:reduce){#tlpet,#tlpet *{animation:none!important;transition:none!important}}
 #tlpet .tay{transform-box:fill-box;transform-origin:50% 10%;transition:transform .2s}
 #tlpet.happy svg{animation:tlhop .35s 3 ease-out}
@@ -251,9 +254,30 @@ function loadSkins(retry=false){
  if(window.TL_SKINS&&window.TL_SKINS_EXTRA_READY)return Promise.resolve(true);
  if(skinP)return skinP;if(skinFailed&&!retry)return Promise.resolve(false);skinFailed=false;
  const script=src=>new Promise(resolve=>{const e=document.createElement('script');let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);if(!ok)e.remove();resolve(ok)};const timer=setTimeout(()=>finish(false),20000);e.src=src;e.onload=()=>finish(true);e.onerror=()=>finish(false);document.head.appendChild(e)});
- skinP=(async()=>{if(!window.TL_SKINS&&!(await script('ui/troly-skins.js?v=20261216f'))){skinFailed=true;return false}renderSkin(false);refreshCatalog();
- if(!window.TL_SKINS_EXTRA_READY&&!(await script('ui/troly-skins-extra.js?v=20261217a'))){skinFailed=true;return false}return true})().finally(()=>{skinP=null;renderSkin(false);refreshCatalog()});return skinP;
+ skinP=(async()=>{if(!window.TL_SKINS&&!(await script('ui/troly-skins.js?v=20261216f'))){skinFailed=true;return false}renderSkin(false);refreshCatalog();renderGameAvatars();
+ if(!window.TL_SKINS_EXTRA_READY&&!(await script('ui/troly-skins-extra.js?v=20261217a'))){skinFailed=true;return false}return true})().finally(()=>{skinP=null;renderSkin(false);refreshCatalog();renderGameAvatars()});return skinP;
 }
+// Game portraits use the saved personal choice, not a temporary admin preview.
+const validAvatar=id=>CATALOG.some(([k])=>k===id)?id:'so';
+const avatarSkin=()=>validAvatar(effective().skin);
+let announcedAvatar=null;
+function renderGameAvatars(root=document){
+ if(!root||!root.querySelectorAll)return;
+ const own=avatarSkin();let needsAssets=false;
+ const getId=el=>validAvatar(el==='self'?own:el);
+ const name=id=>(window.TL_SKINS&&window.TL_SKINS[id]?.ten)||CATALOG.find(([k])=>k===id)?.[1]||'Sổ';
+ for(const el of root.querySelectorAll('[data-l2-avatar]')){
+  const id=getId(el.dataset.l2Avatar),f=id==='so'?null:resolveFrame(window.TL_SKINS?.[id],'binh');
+  if(id!=='so'&&!window.TL_SKINS_EXTRA_READY)needsAssets=true;
+  el.dataset.avatarSkin=id;el.dataset.avatarLoaded=id==='so'||f?'1':'0';
+  el.setAttribute('aria-label','Shimeji: '+name(id));
+  if(f){let img=el.querySelector('img');if(!img){el.textContent='';img=document.createElement('img');img.alt='';img.draggable=false;el.appendChild(img)}if(img.getAttribute('src')!==f[0])img.src=f[0]}
+  else if(!el.querySelector('svg'))el.innerHTML=SVG;
+ }
+ for(const el of root.querySelectorAll('[data-l2-avatar-name]'))el.textContent=name(getId(el.dataset.l2AvatarName));
+ if(needsAssets&&!skinFailed&&!skinP)loadSkins()
+}
+function announceAvatar(force=false){const id=avatarSkin();renderGameAvatars();if(force||id!==announcedAvatar){announcedAvatar=id;document.dispatchEvent(new CustomEvent('l2:shimeji-avatar',{detail:{id}}))}}
 function renderSkin(request=true){if(!pet)return;if(request&&G.skin!=='so'&&!window.TL_SKINS_EXTRA_READY&&!skinFailed)loadSkins();const k=skin(),f=resolveFrame(k,'binh');pet.classList.toggle('skin',!!f);
  if(f){if(!pet.querySelector('img.tlimg'))pet.innerHTML='<img class="tlimg" alt="" draggable="false">';showFrame(true)}else if(!pet.querySelector('svg'))pet.innerHTML=SVG;
  const hp=panel&&panel.querySelector('.tlava');if(hp)hp.innerHTML=f?`<img src="${f[0]}" alt="" style="width:100%;height:100%;object-fit:contain">`:SVG}
@@ -484,6 +508,6 @@ function init(){if(document.getElementById('tlpet'))return;document.head.insertA
   say(G.chao?G.chao:`${h<11?'Chào buổi sáng':h<18?'Chào bạn':'Chào buổi tối'}! Hôm nay có ${con} việc trong kế hoạch${k!=null&&k>=0&&k<=30?`, còn ${k} ngày thi`:''}. Bấm vào mình để xem nhé 📋`,'happy',9000)},2500)}
  // nhắc học buổi tối nếu chưa học
  setInterval(()=>{const h=new Date().getHours();const c=cfg();if(h>=19&&h<22&&stats().today.n===0&&c.toi!==today){setCfg({toi:today});say('Tối rồi mà hôm nay chưa làm câu nào. Làm 10 câu giữ chuỗi nhé? 🔥','alert',10000);if(skin())setTimeout(()=>setSt('tired',3000),3200)}},60000);
- window.L2TL={loadSkins,apG,G:()=>G,setSt,say,hoi,tra,parseNhac,lapKeHoach,nhac,openPanel,closePanel,anPet,S,kiemTraNhac,batPomo,jumpToSurface,parkPet,recallPet}}
+ window.L2TL={loadSkins,apG,G:()=>G,setSt,say,hoi,tra,parseNhac,lapKeHoach,nhac,openPanel,closePanel,anPet,S,kiemTraNhac,batPomo,jumpToSurface,parkPet,recallPet,avatarSkin,renderAvatars:renderGameAvatars};announceAvatar(true)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,50));else setTimeout(init,50);
 })();

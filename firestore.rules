@@ -179,6 +179,11 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
+    // Only the 16 bundled Shimeji identifiers are accepted, never URLs or image data.
+    function validGameAvatar(v) {
+      return v is string && v in ['so','bee','ham','so67','tac','elf','beem14','girlm14','meo','pilot','opnu','femme','gojo','sukuna','awm','ump45'];
+    }
+
     // Multiplayer rooms: only the host changes the shared round state.
     match /gameRooms/{roomId} {
       allow read: if signedIn();
@@ -229,12 +234,21 @@ service cloud.firestore {
         allow create: if signedIn()
           && request.auth.uid == uid
           && request.resource.data.uid == uid
-          && request.resource.data.keys().hasOnly(['uid', 'name', 'score', 'answer', 'joinedAt'])
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'score', 'answer', 'joinedAt', 'avatarSkin'])
+          && (!('avatarSkin' in request.resource.data) || validGameAvatar(request.resource.data.avatarSkin))
           && str(request.resource.data.name, 24)
           && request.resource.data.score == 0
           && request.resource.data.answer == -1
           && get(/databases/$(database)/documents/gameRooms/$(roomId)).data.status == 'waiting';
         allow update: if signedIn() && (
+          // A player may change only their own bundled avatar while the room is active.
+          (request.auth.uid == uid
+            && resource.data.uid == uid
+            && request.resource.data.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatarSkin'])
+            && validGameAvatar(request.resource.data.avatarSkin)
+            && get(/databases/$(database)/documents/gameRooms/$(roomId)).data.status in ['waiting', 'playing'])
+          ||
           // Player may submit one answer; Firestore checks the correct option and score.
           (request.auth.uid == uid
             && request.resource.data.uid == uid

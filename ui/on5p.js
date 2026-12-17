@@ -23,19 +23,21 @@ function deck(mode){const N=poolNH(),V=poolVocab();let L=[];
  else L=shuffle(N.filter(x=>x.mon===mode)).slice(0,200).map(nhQ);
  return L}
 let G=null,tick=0,box=null;
+const avatar=(cls='')=>'<span class="l2-game-avatar '+cls+'" data-l2-avatar="self" data-shimeji-ignore role="img" aria-label="Shimeji">📓</span>';
+const renderAvatar=()=>window.L2TL?.renderAvatars?.(box);
 function view(){let v=document.getElementById('on-5p');if(v)return v;
  document.querySelector('main').insertAdjacentHTML('beforeend',`<div class="view s detail" id="on-5p" data-tab="tro-choi" data-cat="Trò chơi · Ôn nhanh 5 phút"><a class="back" href="#tong-quan">← Tổng quan</a><div id="o5"></div></div>`);return document.getElementById('on-5p')}
 function best(){return LS.get('tlht-5p-best',{})}
 function setup(){if(!box)return;clearInterval(tick);G=null;const B=best(),M=modes();
  box.innerHTML=`<div class="vh"><h1>⚡ Ôn nhanh 5 phút</h1><p>Trả lời càng nhiều câu đúng càng tốt trong 5 phút. Đúng liên tiếp để nhân điểm (tối đa ×5). Ai cũng chơi được – không cần đăng nhập.</p></div>
- <div class="o5modes">${M.map(([k,t,n])=>`<button type="button" class="o5mode" data-m="${esc(k)}"><b>${esc(t)}</b><small>${n} câu · kỉ lục ${B[k]?B[k].d:0}</small></button>`).join('')}</div>
- <p class="note">Mẹo: bấm phím 1–4 để chọn nhanh, phím S để bỏ qua. Câu sai được đưa vào mục <a href="#on-sai">Ôn câu sai</a>.</p>`}
+ <div class="o5profile">${avatar()}<div><b data-l2-avatar-name="self">Sổ</b><small>Nhân vật của bạn</small></div></div><div class="o5modes">${M.map(([k,t,n])=>`<button type="button" class="o5mode" data-m="${esc(k)}"><b>${esc(t)}</b><small>${n} câu · kỉ lục ${B[k]?B[k].d:0}</small></button>`).join('')}</div>
+ <p class="note">Mẹo: bấm phím 1–4 để chọn nhanh, phím S để bỏ qua. Câu sai được đưa vào mục <a href="#on-sai">Ôn câu sai</a>.</p>`;renderAvatar()}
 function start(mode){const L=deck(mode);if(L.length<4){window.L2Toast&&window.L2Toast('Chưa đủ câu cho chế độ này','bad');return}
  G={mode,L,i:0,score:0,ok:0,n:0,streak:0,maxStreak:0,wrong:[],end:Date.now()+DUR*1000,lock:false};
  const title=(modes().find(x=>x[0]===mode)||[,'' ])[1];
- box.innerHTML=`<div class="o5top"><span class="o5time" aria-live="off">5:00</span><span class="o5score">0 điểm</span><span class="o5combo">×1</span><button type="button" class="btn sm ghost" data-o5="quit">Dừng</button></div>
+ box.innerHTML=`<div class="o5top">${avatar("o5-avatar-small")}<span class="o5time" aria-live="off">5:00</span><span class="o5score">0 điểm</span><span class="o5combo">×1</span><button type="button" class="btn sm ghost" data-o5="quit">Dừng</button></div>
  <div class="o5bar"><i></i></div><div class="note o5mode-t">${esc(title)}</div><div class="o5card" aria-live="polite"></div>`;
- clearInterval(tick);tick=setInterval(timer,250);timer();ask()}
+ renderAvatar();clearInterval(tick);tick=setInterval(timer,250);timer();ask()}
 function mult(){return Math.min(5,1+Math.floor(G.streak/3))}
 function timer(){if(!G)return;const left=Math.max(0,G.end-Date.now()),s=Math.ceil(left/1000);const t=box.querySelector('.o5time');if(t){t.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;t.classList.toggle('warn',s<=30)}
  const b=box.querySelector('.o5bar i');if(b)b.style.width=(left/DUR/10)+'%';if(left<=0)finish()}
@@ -56,11 +58,11 @@ function skip(){if(!G||G.lock)return;G.streak=0;G.i++;ask()}
 function finish(){if(!G)return;clearInterval(tick);const g=G;G=null;const B=best(),old=B[g.mode]?B[g.mode].d:0,rec=g.score>old;if(rec){B[g.mode]={d:g.score,at:Date.now()};LS.set('tlht-5p-best',B)}
  const H=LS.get('tlht-5p-hist',[]);H.push({m:g.mode,d:g.score,ok:g.ok,n:g.n,at:Date.now()});LS.set('tlht-5p-hist',H.slice(-50));
  const acc=g.n?Math.round(g.ok/g.n*100):0;
- box.innerHTML=`<div class="o5end"><div class="o5big">${g.score}</div><div>điểm${rec?' · <b>🏆 Kỉ lục mới!</b>':` · kỉ lục ${old}`}</div>
+ box.innerHTML=`<div class="o5end">${avatar("o5-avatar-result")}<div class="o5big">${g.score}</div><div>điểm${rec?' · <b>🏆 Kỉ lục mới!</b>':` · kỉ lục ${old}`}</div>
  <div class="o5stat"><span>✅ ${g.ok}/${g.n} câu đúng</span><span>🎯 ${acc}%</span><span>🔥 chuỗi dài nhất ${g.maxStreak}</span></div>
  <div class="o5act"><button type="button" class="btn" data-m="${esc(g.mode)}">Chơi lại</button><button type="button" class="btn ghost" data-o5="menu">Đổi chế độ</button></div>
  ${g.wrong.length?`<h3>Câu làm sai (${g.wrong.length})</h3><ol class="o5wrong">${g.wrong.slice(0,30).map(q=>`<li><div>${q.de}</div><div class="note">Đáp án: <b>${q.opts[q.ans]}</b>${q.href?` · <a href="#${esc(q.href)}">xem lời giải</a>`:''}</div></li>`).join('')}</ol>`:'<p>Không sai câu nào – xuất sắc! 🎉</p>'}</div>`;
- if(rec&&window.L2Toast)window.L2Toast('🏆 Kỉ lục mới: '+g.score+' điểm','ok');
+ renderAvatar();if(rec&&window.L2Toast)window.L2Toast('🏆 Kỉ lục mới: '+g.score+' điểm','ok');
  if(window.L2TL&&window.L2TL.say)window.L2TL.say(rec?`Kỉ lục mới ${g.score} điểm! Giỏi quá 🎉`:`Được ${g.score} điểm, đúng ${g.ok}/${g.n} câu. Chơi thêm ván nữa không?`,rec?'happy':'',6000)}
 function speak(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function promo(){const html=`<a class="o5promo" href="#on-5p"><span>⚡</span><div><b>Ôn nhanh 5 phút</b><small>Trả lời thật nhanh, nhân điểm theo chuỗi – ai cũng chơi được</small></div><span aria-hidden="true">→</span></a>`;
@@ -69,7 +71,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.head.insertAdjacentHTML('beforeend',`<style id="o5css">
  .o5promo{display:flex;gap:12px;align-items:center;padding:12px 16px;margin:0 0 16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,#ffcf4a33,#ff7a5922);color:inherit;text-decoration:none}.o5promo>span:first-child{font-size:28px}.o5promo div{flex:1;display:grid}.o5promo small{opacity:.75}
  .o5modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:14px 0}.o5mode{display:grid;gap:3px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit;cursor:pointer}.o5mode:hover{border-color:var(--acc,#3b6fd8)}.o5mode small{opacity:.7}
- .o5top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700}.o5time{font:700 28px/1 ui-monospace,Menlo,monospace}.o5time.warn{color:#d23b3b}.o5score{flex:1}.o5combo{padding:2px 10px;border-radius:999px;background:var(--soft)}.o5combo.hot{background:#ff7a59;color:#fff}
+ .o5profile{display:flex;align-items:center;gap:9px;margin:6px 0}.o5profile>div{display:grid;gap:2px}.o5profile small{opacity:.7}.o5-avatar-small{--game-avatar-size:34px}.o5-avatar-result{--game-avatar-size:72px}.o5top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700}.o5time{font:700 28px/1 ui-monospace,Menlo,monospace}.o5time.warn{color:#d23b3b}.o5score{flex:1}.o5combo{padding:2px 10px;border-radius:999px;background:var(--soft)}.o5combo.hot{background:#ff7a59;color:#fff}
  .o5bar{height:6px;border-radius:9px;background:var(--soft);margin:10px 0 4px;overflow:hidden}.o5bar i{display:block;height:100%;background:linear-gradient(90deg,#2c9c6a,#e9b949);transition:width .25s linear}
  .o5card{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:8px;background:var(--card,var(--bg))}.o5q{font-size:18px;line-height:1.5;margin-bottom:12px;overflow-wrap:anywhere}.o5w{font-size:26px;font-weight:800}
  .o5opts{display:grid;gap:8px}.o5opt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit;cursor:pointer;min-height:44px}.o5opt kbd{font:600 12px ui-monospace,monospace;opacity:.6;padding-top:3px}

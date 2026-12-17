@@ -18,6 +18,28 @@ FIXTURE = """<!doctype html><meta charset="utf-8"><meta name="viewport" content=
 <div class="view" hidden><button>Hidden</button></div>
 <script>Math.random=()=>.5;window.L2Acc={user:()=>null,isStaff:()=>false,canManage:()=>false}</script>
 <script src="/ui/troly.js"></script>"""
+
+GAME_FIXTURE = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0;padding:10px;font:16px Arial;--ink:#192b2a;--bg:#fff;--line:#ced8dc;--soft:#f2f6f6;--mut:#556565;--acc:#326eaf;--okInk:#176743;--tint:#e2ecea}*{box-sizing:border-box}button{cursor:pointer}</style>
+<main><div class="view on" id="tro-choi"></div></main>
+<script>
+window.NH_ITEMS=Array.from({length:8},(_,i)=>({id:'q'+i,mon:'Toán',kieu:'tn',de:'Câu thử '+i,opts:['1','2','3','4'],ans:0,sol:'Giải'}));
+window.ENG=[];
+const game=window.__gameTest={docs:{},writes:[],listeners:[],legacy:false};
+const snap=ref=>({id:ref.split('/').pop(),exists:()=>!!game.docs[ref],data:()=>game.docs[ref]});
+const collect=ref=>{let a=Object.keys(game.docs).filter(k=>k.startsWith(ref+'/')&&!k.slice(ref.length+1).includes('/')).map(snap);return {size:a.length,forEach:cb=>a.forEach(cb)}};
+const current=ref=>ref.endsWith('/players')||ref==='gameMaps'?collect(ref):snap(ref);
+const notify=()=>game.listeners.forEach(x=>queueMicrotask(()=>x.cb(current(x.ref))));
+const deny=()=>{let e=new Error('legacy rules');e.code='permission-denied';throw e};
+const F={doc:(_, ...p)=>p.join('/'),collection:(_, ...p)=>p.join('/'),serverTimestamp:()=>1,
+ getDoc:async ref=>snap(ref),getDocs:async ref=>collect(ref),
+ setDoc:async(ref,d)=>{game.writes.push({op:'set',ref,d});if(game.legacy&&'avatarSkin' in d)deny();game.docs[ref]={...d};notify()},
+ updateDoc:async(ref,d)=>{game.writes.push({op:'update',ref,d});if(game.legacy&&'avatarSkin' in d)deny();game.docs[ref]={...game.docs[ref],...d};notify()},
+ onSnapshot:(ref,cb)=>{let x={ref,cb};game.listeners.push(x);queueMicrotask(()=>cb(current(ref)));return ()=>game.listeners=game.listeners.filter(y=>y!==x)}};
+game.other=(skin)=>{let key=Object.keys(game.docs).find(k=>k.startsWith('gameRooms/')&&k.split('/').length===2);game.docs[key+'/players/u2']={uid:'u2',name:'Bạn chơi',score:0,answer:-1,avatarSkin:skin};notify()};
+window.L2Acc={user:()=>({uid:'u1',displayName:'Test'}),name:()=> 'Test',fb:()=>({F,db:{}}),isStaff:()=>false,canManage:()=>false};
+</script>
+<script src="/ui/game-arena.js"></script><script src="/ui/on5p.js"></script><script src="/ui/troly.js"></script>"""
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args): pass
 srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
@@ -168,6 +190,61 @@ try:
     p.wait_for_function("window.L2TL && L2TL.G().nhay===false")
     check(True,"personal auto-jump preference persists")
     check(not errors,f"mobile page errors: {errors}")
+    # V5: real games and a minimal Firestore mock (no external account or writes).
+    context.close()
+    context=browser.new_context(viewport={"width":1000,"height":820})
+    p=context.new_page()
+    errors=[]
+    p.on("pageerror",lambda e:errors.append(str(e)))
+    p.route("**/__shimeji_fixture__",lambda r:r.fulfill(body=GAME_FIXTURE,content_type="text/html"))
+    p.goto(URL)
+    p.wait_for_function("!!window.L2TL && document.querySelector('.ga-hero-avatar')?.dataset.avatarSkin==='so'")
+    check(p.locator(".ga-hero-avatar svg").count()==1,"default Shimeji is the Game Arena portrait")
+    p.click('[data-play="sky-run"]')
+    p.wait_for_selector('.ga-board-avatar svg')
+    prompt=p.locator('#ga-panel h2').inner_text()
+    p.click('[data-a="avatar"]')
+    p.wait_for_function("document.querySelectorAll('[name=tl-skin]:not(:disabled)').length===16")
+    p.click('label[data-skin-card="femme"]')
+    p.evaluate("L2TL.closePanel()")
+    p.wait_for_function("Array.from(document.querySelectorAll('#ga-root [data-l2-avatar=self]')).every(el=>el.dataset.avatarSkin==='femme'&&el.querySelector('img')?.naturalWidth>0)")
+    check(p.locator('#ga-panel h2').inner_text()==prompt,"changing Shimeji updates game portrait without restarting round")
+    for mode in ['deep-sea','neon-city','forest-temple']:
+        p.click('[data-play="'+mode+'"]')
+        p.wait_for_selector('.ga-board-avatar[data-avatar-skin="femme"] img')
+    check(True,"all four maps use the chosen Shimeji as their board token")
+    p.click('[data-a="host-panel"]')
+    p.click('[data-a="host"]')
+    p.wait_for_selector('.ga-roster .ga-small-avatar[data-avatar-skin="femme"] img')
+    check(p.evaluate("__gameTest.writes.some(x=>x.op==='set'&&x.ref.endsWith('/players/u1')&&x.d.avatarSkin==='femme'&&!JSON.stringify(x.d).includes('data:image'))"),"multiplayer join stores only bundled skin ID")
+    p.evaluate("__gameTest.other('gojo')")
+    p.wait_for_selector('.ga-roster [data-avatar-skin="gojo"] img')
+    check(True,"other players render their own Shimeji portraits")
+    p.evaluate("L2TL.openPanel('skin')")
+    p.click('label[data-skin-card="bee"]')
+    p.evaluate("L2TL.closePanel()")
+    p.wait_for_function("__gameTest.writes.some(x=>x.op==='update'&&x.d.avatarSkin==='bee'&&Object.keys(x.d).length===1)")
+    check(True,"avatar change syncs one field only, never name or score")
+    p.evaluate("__gameTest.other('https://invalid.example/avatar.jpg')")
+    p.wait_for_selector('.ga-roster [data-avatar-skin="so"] svg')
+    check(True,"unrecognized remote skin falls back to the default")
+    p.evaluate("L2O5.start('all')")
+    p.wait_for_selector('.o5top [data-avatar-skin="bee"] img')
+    check(True,"quick quiz also uses personal Shimeji")
+    check(not errors,f"game page errors: {errors}")
+    context.close()
+    context=browser.new_context(viewport={"width":390,"height":780},is_mobile=True,has_touch=True)
+    p=context.new_page()
+    p.route("**/__shimeji_fixture__",lambda r:r.fulfill(body=GAME_FIXTURE,content_type="text/html"))
+    p.goto(URL)
+    p.wait_for_function("!!window.L2TL")
+    p.evaluate("__gameTest.legacy=true")
+    p.click('[data-a="host-panel"]')
+    p.click('[data-a="host"]')
+    p.wait_for_selector('.ga-roster [data-avatar-skin="so"] svg')
+    check(p.evaluate("__gameTest.writes.filter(x=>x.op==='set'&&x.ref.endsWith('/players/u1')).length===2 && Object.values(__gameTest.docs).some(x=>x.uid==='u1'&&!('avatarSkin' in x))"),"old Firestore rules do not block creating a game room")
+    check(p.locator('.ga-profile').is_visible() and p.evaluate("document.documentElement.scrollWidth===innerWidth"),"game avatar profile fits mobile")
+    context.close()
     browser.close()
 finally:
     srv.shutdown()
