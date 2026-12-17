@@ -28,7 +28,7 @@ const MONORD=['Toán','Ngữ văn','KHTN','Lịch sử – Địa lí','Tiếng 
 const L='ABCDEFGH';
 // đưa câu hỏi vào ngân hàng để tra cứu/tìm kiếm (href về trang bài – không nhân đôi ở tab Bài tập)
 (window.NH_ITEMS=window.NH_ITEMS||[]);
-for(const B of D)B.q.forEach((q,j)=>{if(window.NH_ITEMS.some(x=>x.id===q.id))return;window.NH_ITEMS.push(Object.assign({id:q.id,mon:B.mon,dang:q.dang||'Bài học mới',nguon:B.t,so:'Câu '+(j+1),href:'#'+B.id+'-c'+(j+1)},q.kieu==='tn'?{kieu:'tn',de:q.de,opts:q.opts,ans:q.ans,sol:q.sol||''}:{kieu:'tl',de:q.de,sol:q.sol||''}))});
+for(const B of D)B.q.forEach((q,j)=>{if(window.NH_ITEMS.some(x=>x.id===q.id))return;window.NH_ITEMS.push(Object.assign({id:q.id,mon:B.mon,dang:q.dang||'Bài học mới',nguon:B.t,so:q.so||'Câu '+(j+1),href:'#'+B.id+'-c'+(j+1)},q.kieu==='tn'?{kieu:'tn',de:q.de,opts:q.opts,ans:q.ans,sol:q.sol||''}:{kieu:'tl',de:q.de,sol:q.sol||''}))});
 document.addEventListener('DOMContentLoaded',()=>{
  const main=document.querySelector('main')||document.body;const home=document.getElementById('bai-nhap');if(!home)return;
  document.head.insertAdjacentHTML('beforeend',`<style>
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   ${B.tom?`<div class="l2sum"><b>📌 Tóm tắt</b><div class="bnbody">${md(B.tom)}</div></div>`:''}
   <div class="bnbody">${md(B.c)}${B.sec.map((s,i)=>`${s.h?`<h2 id="${B.id}-m${i+1}">${inline(s.h)}</h2>`:''}${md(s.c)}`).join('')}</div>
   ${B.q.length?`<h2>Luyện tập (${B.q.length} câu)</h2>${B.q.map((q,j)=>{const id=B.id+'-c'+(j+1);const pick=TN[q.id];
-   return`<section class="bnq" id="${id}" data-q="${esc(q.id)}"><div class="k">Câu ${j+1}${q.diem?' · '+q.diem+' điểm':''}${q.dang?' · '+esc(q.dang):''}</div><div class="bnbody">${md(q.de)}</div>
+   return`<section class="bnq" id="${id}" data-q="${esc(q.id)}"><div class="k">${esc(q.so||"Câu "+(j+1))}${q.diem?' · '+q.diem+' điểm':''}${q.dang?' · '+esc(q.dang):''}</div><div class="bnbody">${md(q.de)}</div>
    ${q.kieu==='tn'?q.opts.map((o,t)=>`<button type="button" class="bnopt${pick!=null&&t===q.ans?' right':''}${pick===t&&t!==q.ans?' wrong':''}" data-i="${t}"><b>${L[t]}</b><div>${inline(o)}</div></button>`).join('')+`<details class="qz"${pick!=null?' open':''}><summary>Đáp án và giải thích</summary><div class="dc"><p><b>Đáp án ${L[q.ans]}</b></p><div class="bnbody">${md(q.sol)}</div></div></details>`
    :`<textarea class="nvta" data-k="${esc(q.id)}" placeholder="Làm bài vào đây – tự lưu…">${esc(A[q.id]||'')}</textarea>${S(q.sol)}<details class="qz"><summary>Lời giải</summary><div class="dc bnbody">${md(q.sol)||'<p class="note">Chưa có lời giải.</p>'}<p>Tự chấm: <button type="button" class="btn sm" data-nhself="1" data-nhid="${esc(q.id)}">Làm đúng</button> <button type="button" class="btn sm ghost" data-nhself="0" data-nhid="${esc(q.id)}">Chưa đúng</button></p></div></details>`}</section>`}).join('')}`:''}`;
   home.parentNode.appendChild(v)}

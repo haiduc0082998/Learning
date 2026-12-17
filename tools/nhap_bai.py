@@ -77,6 +77,8 @@ def norm_q(q, where, R):
         except ValueError: R.w(where, f'điểm “{diem}” không phải số – bỏ qua')
     dang = text(pick(q, 'dang', 'type name', 'chu de', 'topic', 'tag'))
     if dang: item['dang'] = dang[:60]
+    so = text(pick(q, 'so', 'number', 'question_number'))
+    if so: item['so'] = so[:40]
     if opts:
         opts = [text(o) for o in opts]
         opts = [re.sub(r'^\s*[A-Ha-h][.):]\s+', '', o) for o in opts]
