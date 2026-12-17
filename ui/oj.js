@@ -73,6 +73,8 @@ const pct=R=>R.length?Math.round(100*R.filter(r=>r.v==='AC').length/R.length):0;
 const tong=R=>{const o=R.find(r=>r.v!=='AC');return o?o.v:'AC'};
 /* ---------- tài khoản / Firestore ---------- */
 const ACC=()=>window.L2Acc;const role=()=>ACC()?ACC().role():'local';const FB=()=>ACC()&&ACC().fb();
+const canManage=()=>['admin','adminnhanh'].includes(role());
+const canViewCode=()=>['admin','adminxem','adminnhanh'].includes(role());
 const msOf=x=>x&&x.toMillis?x.toMillis():typeof x==='number'?x:x&&x.seconds?x.seconds*1000:0;
 let GIAO=[];
 async function loadCloud(){const f=FB();if(!f||!ACC().user())return;
@@ -120,17 +122,17 @@ function drawGiao(){if(!home||cur!=='giao')return;const r=role();
  pane.innerHTML=(GIAO.length?GIAO.map(g=>{const han=+g.han||0,con=han-Date.now();const bs=(g.bai||[]).map(byId).filter(Boolean);
   return`<div class="ojcard" data-g="${esc(g.id)}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="font-size:17px">${esc(g.ten)}</b><span class="ojnote">${con>0?`⏳ còn ${con>86400000?Math.floor(con/86400000)+' ngày ':''}${Math.floor(con%86400000/3600000)} giờ`:'⛔ đã hết hạn'} · hạn ${esc(new Date(han).toLocaleString('vi-VN'))}</span></div>
   ${g.ghichu?`<p class="ojnote">${esc(g.ghichu)}</p>`:''}<table class="ojt"><tbody>${bs.map(b=>`<tr><td><a href="#oj-${b.id}">${esc(b.ten)}</a></td><td>${best[b.id]==null?'<span class="ojnote">chưa nộp</span>':best[b.id]===100?vtag('AC'):'<b>'+best[b.id]+'</b>'}</td></tr>`).join('')}</tbody></table>
-  <div class="ojbar"><button class="btn sm" type="button" data-bxh="${esc(g.id)}">🏆 Bảng điểm</button>${r==='admin'?`<button class="btn sm" type="button" data-xoa="${esc(g.id)}">Xóa</button>`:''}</div><div class="ojbxh"></div></div>`}).join(''):'<p class="ojnote">Chưa có bài nào được giao.</p>')
-  +(r==='admin'?adminHTML():'');
+  <div class="ojbar"><button class="btn sm" type="button" data-bxh="${esc(g.id)}">🏆 Bảng điểm</button>${canManage()?`<button class="btn sm" type="button" data-xoa="${esc(g.id)}">Xóa</button>`:''}</div><div class="ojbxh"></div></div>`}).join(''):'<p class="ojnote">Chưa có bài nào được giao.</p>')
+  +(canManage()?adminHTML():'');
  pane.querySelectorAll('[data-bxh]').forEach(b=>b.onclick=()=>bxh(GIAO.find(g=>g.id===b.dataset.bxh),b.closest('.ojcard').querySelector('.ojbxh')));
  pane.querySelectorAll('[data-xoa]').forEach(b=>b.onclick=async()=>{if(!confirm('Xóa đợt giao bài này? (bài nộp vẫn giữ)'))return;const f=FB();try{await f.F.deleteDoc(f.F.doc(f.db,'giaobai',b.dataset.xoa));GIAO=GIAO.filter(g=>g.id!==b.dataset.xoa);drawGiao()}catch(e){toast('Không xóa được: '+(e.code||e.message),'bad')}});
- if(r==='admin')adminWire()}
+ if(canManage())adminWire()}
 async function bxh(g,box){const f=FB();if(!f||!g)return;box.innerHTML='<p class="ojnote">Đang tải…</p>';
  try{const s=await f.F.getDocs(f.F.query(f.F.collection(f.db,'nopbai'),f.F.where('giao','==',g.id)));const U={};const han=+g.han||0;
   s.forEach(d=>{const x=d.data();const t=msOf(x.at);const u=U[x.uid]=U[x.uid]||{name:x.name,b:{},n:0,late:0,last:0,subs:[]};u.subs.push(Object.assign({id:d.id,t},x));
    if(han&&t>han){u.late++;return}u.n++;const old=u.b[x.bai]??-1;if(x.diem>old){u.b[x.bai]=x.diem;u.last=Math.max(u.last,t)}});
   const R=Object.entries(U).map(([uid,u])=>Object.assign({uid,tong:Object.values(u.b).reduce((a,b)=>a+b,0)},u)).sort((a,b)=>b.tong-a.tong||a.last-b.last);
-  const adm=role()==='admin'||role()==='adminxem'; // admin chỉ xem cũng xem được bài nộp và code
+  const adm=canViewCode(); // admin chỉ xem cũng xem được bài nộp và code
   box.innerHTML=R.length?`<div class="ojwrap"><table class="ojt"><thead><tr><th>#</th><th>Tên</th>${g.bai.map((id,i)=>`<th title="${esc((byId(id)||{}).ten||id)}">${String.fromCharCode(65+i)}</th>`).join('')}<th>Tổng</th><th class="ojhide">Lần nộp</th></tr></thead><tbody>
   ${R.map((u,i)=>`<tr><td>${i+1}</td><td>${esc(u.name)}${adm?` <button class="ojcp" type="button" data-u="${esc(u.uid)}">bài nộp</button>`:''}</td>${g.bai.map(id=>`<td>${u.b[id]==null?'<span class="ojnote">·</span>':u.b[id]===100?'<b style="color:#1f7a52">100</b>':u.b[id]}</td>`).join('')}<td><b>${u.tong}</b></td><td class="ojhide">${u.n}${u.late?` <span class="ojnote">(+${u.late} muộn)</span>`:''}</td></tr>
   ${adm?`<tr hidden data-subs="${esc(u.uid)}"><td></td><td colspan="${g.bai.length+3}">${u.subs.sort((a,b)=>b.t-a.t).map(x=>`<div>${vtag(x.kq)} <b>${x.diem}</b> · ${esc((byId(x.bai)||{}).ten||x.bai)} · ${esc(LANG[x.lang]?LANG[x.lang].ten:x.lang)} · ${esc(new Date(x.t).toLocaleString('vi-VN'))}${han&&x.t>han?' · muộn':''} <button class="ojcp" type="button" data-code="${esc(x.id)}">xem code</button><pre class="ojpre" hidden></pre></div>`).join('')}</td></tr>`:''}`).join('')}</tbody></table></div>

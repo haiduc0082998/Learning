@@ -125,11 +125,13 @@ python3 tools/nhap_bai.py --xoa bn-<id>    # bỏ một bài
 - Kiểm tra trước khi ghi; có lỗi thì không ghi gì. Id trùng với nguồn khác bị từ chối (trừ `--ghi-de`). Nội dung được escape – không chạy HTML/JS; ảnh/link chỉ nhận `https://` (ảnh thêm `data:image/…`).
 - Mẫu: `tools/nhap_bai_mau.json`. Kết quả hiện ở Khóa học › **Bài học mới** (`#bai-nhap`, mỗi bài `#bn-…`); câu hỏi vào ngân hàng tra cứu, làm bài ghi tiến độ/Ôn câu sai.
 
-## Vai trò Admin phân nhánh
+## Vai trò Admin phân nhánh (nâng cao)
 
-- `admin`: admin chính, duyệt nội dung và quản lý tài khoản/quyền, cấu hình, giao bài.
-- `adminnhanh`: kiểm duyệt yêu cầu thêm/sửa nội dung trên toàn web. Chỉ chuyển yêu cầu đang chờ của người khác sang đã duyệt hoặc từ chối, kèm ghi chú và UID người duyệt; không được sửa nội dung gốc, xóa yêu cầu hoặc tự duyệt yêu cầu của chính mình. Không được đọc danh sách tài khoản, yêu cầu xin quyền của người khác hoặc code bài nộp của người khác. Quyền học cá nhân như thành viên, do admin chính cấp riêng.
-- `adminxem`: giữ nguyên admin chỉ xem; không được duyệt hoặc ghi quản trị.
-- `user`: thành viên thường.
+- `admin`: admin chính, toàn quyền quản trị, bao gồm đổi vai trò quản trị và cấu hình bảo mật.
+- `adminnhanh`: toàn bộ quyền lợi học tập (đề, thi thử, xem sâu, tài liệu chuyên sâu); duyệt/xóa yêu cầu nội dung, xóa bình luận, đọc danh sách thành viên và bài nộp/code, cấp/thu hồi quyền học của thành viên thường, giao bài/thêm bài lập trình, chỉnh cấu hình giao diện trợ lý. Không đổi vai trò tài khoản, không chỉnh cấu hình bảo mật hoặc xóa lịch sử xin quyền của người khác. Không tự duyệt yêu cầu hoặc xử lý lại yêu cầu nội dung đã có quyết định.
+- `adminxem`: toàn bộ quyền đọc và học tập như admin, không ghi quản trị.
+- `user`: thành viên thường, quyền học theo gói và quyền được cấp.
 
-Admin chính vào **Tài khoản → Quản trị → Thành viên → Vai trò → Admin phân nhánh**; thu hồi bằng cách đổi lại Thành viên. Không cần thay đổi tài khoản hiện tại. **Quan trọng:** sau khi cập nhật web, phải Publish tệp `firestore.rules` trong Firebase Console → Firestore Database → Rules trước khi gán vai trò mới. GitHub Pages không tự triển khai Firestore Rules.
+Admin chính vào **Tài khoản → Quản trị → Thành viên → Vai trò → Admin phân nhánh**; thu hồi bằng cách đổi lại Thành viên. **Phải Publish lại `firestore.rules` trong Firebase Console → Firestore Database → Rules để đồng bộ với web.** GitHub Pages không tự triển khai Firestore Rules.
+
+Kiểm thử UI: `npm test`. Kiểm thử quyền phía máy chủ bằng Firestore Emulator (chỉ project mô phỏng `demo-learning-rules`): `npm install --prefix tests/firestore --no-audit --no-fund`, sau đó `./tests/firestore/node_modules/.bin/firebase emulators:exec --project demo-learning-rules --config firebase.test.json --only firestore "node --test tests/firestore/adminnhanh.rules.mjs"`. Không dùng dữ liệu hay tài khoản thật.

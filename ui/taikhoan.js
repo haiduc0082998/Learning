@@ -1,7 +1,7 @@
 /* Tài khoản (Firebase Auth + Firestore) – các vai trò:
    • Khách (chưa đăng nhập): xem tài liệu, KHÔNG xem chi tiết (lời giải, đáp án, hướng dẫn chấm, tóm tắt lời giải), không làm trắc nghiệm/thi thử, không nhận xét.
    • Tài khoản thường: dùng đầy đủ, nhận xét, gửi yêu cầu thêm/sửa nội dung cho admin duyệt, tiến độ tự đồng bộ giữa các máy.
-   • Admin chính: toàn quyền quản trị. Admin chỉ xem: đọc quản trị. Admin phân nhánh: chỉ kiểm duyệt yêu cầu nội dung.
+   • Admin chính: toàn quyền quản trị. Admin chỉ xem: đọc quản trị. Admin phân nhánh: quản trị nội dung và quyền học, không đổi vai trò quản trị hoặc bảo mật.
    Vai trò đọc từ users/{uid}.role ('user' | 'admin' | 'adminxem' | 'adminnhanh'); người dùng KHÔNG tự đổi được (firestore.rules). Admin đầu tiên đặt tay trong Firebase Console.
    Giới hạn khách chỉ ở giao diện: mã nguồn trang là công khai trên GitHub.
    Nếu không tải được Firebase (trang trong claude.ai, tệp offline, mất mạng) thì KHÔNG khóa gì – trang chạy như trước.
@@ -41,12 +41,13 @@ async function handleSessionState(s,u){const previous=s.user&&s.user.uid;s.user=
 function updateAccountChip(){const chip=document.querySelector('.accchip');if(!chip)return;const r=role();if(user){chip.className='accchip'+(r==='admin'||r==='adminxem'||r==='adminnhanh'?' admin':'');chip.textContent=name().slice(0,1).toUpperCase();chip.title='Tài khoản: '+name()+(r==='admin'?' (admin chính)':r==='adminxem'?' (admin chỉ xem)':r==='adminnhanh'?' (admin phân nhánh)':'')}else{chip.className='accchip off';chip.textContent='👤';chip.title='Đăng nhập'}}
 async function switchSession(target){if(syncing){if(window.L2Toast)window.L2Toast('Đợi đồng bộ hoàn tất rồi hãy chuyển tài khoản.','bad');return}if(!target||!target.user)return;const oldUid=user&&user.uid;if(oldUid){stashProgress(oldUid);clearProgressCache()}activeAppName=target.appName;try{localStorage.setItem(ACTIVE_KEY,activeAppName)}catch(_){}app=target.app;auth=target.auth;db=target.db;user=target.user;prof=null;ready=false;state='Đang chuyển tài khoản…';draw();restoreProgress(user.uid,!!oldUid);try{await loadProfile();await loadMine();err=''}catch(e){err=viMsg(e)}ready=true;gate();updateAccountChip();draw();emit();sync(true)}
 function addAccountSession(){if(syncing){if(window.L2Toast)window.L2Toast('Đợi đồng bộ hoàn tất rồi hãy thêm tài khoản.','bad');return}pendingPreviousAppName=activeAppName;const oldUid=user&&user.uid;if(oldUid){stashProgress(oldUid);clearProgressCache()}const id='learning-account-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);const s=makeSession(id);activeAppName=id;app=s.app;auth=s.auth;db=s.db;user=null;prof=null;ready=true;err='';state='';const v=document.getElementById('tai-khoan');if(v){v.dataset.mode='in';v.dataset.adding='1'}draw();}
-/* Vai trò: admin chính (toàn quyền), adminxem (chỉ xem), adminnhanh (chỉ kiểm duyệt nội dung), user (thành viên). Firestore Rules là lớp kiểm soát quyền thực sự. */
+/* Vai trò: admin chính (toàn quyền), adminxem (chỉ xem), adminnhanh (quản trị gần đầy đủ, không đổi vai trò/bảo mật), user (thành viên). Firestore Rules là lớp kiểm soát quyền thực sự. */
 const role=()=>!ready||failed?'local':user?(['admin','adminxem','adminnhanh'].includes(prof&&prof.role)?prof.role:'user'):'guest';
-const staff=()=>{const r=role();return r==='admin'||r==='adminxem'};
+const staff=()=>['admin','adminxem','adminnhanh'].includes(role());
 const branchAdmin=()=>role()==='adminnhanh';
-const canModerateContent=()=>role()==='admin'||branchAdmin();
-const member=()=>role()==='user'||branchAdmin();
+const canManage=()=>role()==='admin'||branchAdmin();
+const canModerateContent=canManage;
+const member=()=>role()==='user';
 const name=()=>user?(prof&&prof.name)||user.displayName||String(user.email||'').split('@')[0]:'';
 const emit=()=>document.dispatchEvent(new CustomEvent('l2:account',{detail:{role:role()}}));
 /* Gói miễn phí & quyền mở rộng (admin cấp qua yêu cầu “Xin quyền” hoặc trực tiếp trong Quản trị). Đổi giới hạn ở window.L2_GOI (fb-config.js). */
@@ -55,8 +56,8 @@ const QUYEN={de:{ten:'Đề thi không giới hạn',mo:`Mở tất cả đề t
  thithu:{ten:'Thi thử không giới hạn',mo:`Thi thử bao nhiêu lần cũng được (miễn phí: ${GOI.thiThuMoiNgay} lần/ngày)`},
  sau:{ten:'Xem sâu',mo:'Lời giải tự luận đầy đủ, hướng dẫn chấm, dàn ý, cách trình bày (miễn phí: xem tóm tắt + đáp án trắc nghiệm)'},
  chuyensau:{ten:'Tài liệu chuyên sâu',mo:'Mở các tài liệu được đánh dấu Chuyên sâu; tài liệu thông thường luôn mở miễn phí'}};
-const can=q=>{const r=role();if(r==='admin'||r==='adminxem'||r==='local')return true;if(r==='guest')return false;if(q==='sau'&&!GOI.khoaLoiGiai)return true;return Array.isArray(prof&&prof.quyen)&&prof.quyen.includes(q)};
-window.L2Acc={role,name,user:()=>user,fb:()=>F&&db?{F,db,auth}:null,sync:()=>sync(true),isAdmin:()=>role()==='admin',isStaff:staff,isBranchAdmin:branchAdmin,canModerateContent,readOnly:()=>role()==='adminxem',canFull:()=>role()!=='guest',can,QUYEN,GOI,xin:q=>xinQuyen(q),refresh:()=>loadProfile().then(()=>{gate();draw()})};
+const can=q=>{const r=role();if(staff()||r==='local')return true;if(r==='guest')return false;if(q==='sau'&&!GOI.khoaLoiGiai)return true;return Array.isArray(prof&&prof.quyen)&&prof.quyen.includes(q)};
+window.L2Acc={role,name,user:()=>user,fb:()=>F&&db?{F,db,auth}:null,sync:()=>sync(true),isAdmin:()=>role()==='admin',isStaff:staff,isBranchAdmin:branchAdmin,canManage,canModerateContent,readOnly:()=>role()==='adminxem',canFull:()=>role()!=='guest',can,QUYEN,GOI,xin:q=>xinQuyen(q),refresh:()=>loadProfile().then(()=>{gate();draw()})};
 async function load(){if(F)return F;const [a,b,c]=await Promise.all([import(BASE+'firebase-app.js'),import(BASE+'firebase-auth.js'),import(BASE+'firebase-firestore.js')]);F=Object.assign({},a,b,c);return F}
 /* ---------- hồ sơ & vai trò ---------- */
 async function loadProfile(){if(!user){prof=null;return}const r=F.doc(db,'users',user.uid);let s=await F.getDoc(r);
@@ -109,9 +110,9 @@ async function xinQuyen(q,lydo){if(role()==='guest'){needLogin('🔒 Đăng nh�
  if(lydo==null){lydo=prompt(`Xin quyền “${QUYEN[q].ten}”.\nLí do / bạn cần dùng để làm gì? (không bắt buộc)`,'');if(lydo===null)return}
  try{await F.addDoc(F.collection(db,'xinquyen'),{uid:user.uid,name:name().slice(0,40),email:String(user.email||'').slice(0,120),quyen:q,lydo:String(lydo||'').trim().slice(0,500),at:F.serverTimestamp(),status:'cho'});await loadMine();draw();window.L2Toast&&window.L2Toast('Đã gửi yêu cầu – admin sẽ duyệt ⏳','ok')}
  catch(e){window.L2Toast&&window.L2Toast('Không gửi được: '+viMsg(e),'bad')}}
-function quyenHTML(){const r=role();if(r==='admin')return`<h2>Quyền của tôi</h2><p class="note">Admin có mọi quyền.</p>`;if(r==='adminxem')return`<h2>Quyền của tôi</h2><p class="note">Admin (chỉ xem): có mọi quyền lợi của admin – mở toàn bộ nội dung, xem bảng quản trị, bài nộp và cấu hình – nhưng không thay đổi, thêm hoặc xóa được gì.</p>`;const st=q=>can(q)?'<span class="qok">✓ Đã có</span>':mine&&mine.some(x=>x.quyen===q&&x.status==='cho')?'<span class="qwait">⏳ Chờ duyệt</span>':`<button type="button" class="btn sm" data-xin="${q}">Xin quyền</button>`;
+function quyenHTML(){const r=role();if(r==='admin')return`<h2>Quyền của tôi</h2><p class="note">Admin có mọi quyền.</p>`;if(r==='adminnhanh')return`<h2>Quyền của tôi</h2><p class="note">Admin phân nhánh: mở toàn bộ quyền lợi học tập, quản trị nội dung, quyền học thành viên, giao bài và cấu hình trợ lý. Chỉ admin chính được đổi vai trò tài khoản hoặc cấu hình bảo mật.</p>`;if(r==='adminxem')return`<h2>Quyền của tôi</h2><p class="note">Admin (chỉ xem): có mọi quyền lợi của admin – mở toàn bộ nội dung, xem bảng quản trị, bài nộp và cấu hình – nhưng không thay đổi, thêm hoặc xóa được gì.</p>`;const st=q=>can(q)?'<span class="qok">✓ Đã có</span>':mine&&mine.some(x=>x.quyen===q&&x.status==='cho')?'<span class="qwait">⏳ Chờ duyệt</span>':`<button type="button" class="btn sm" data-xin="${q}">Xin quyền</button>`;
  const last=(mine||[]).filter(x=>x.status==='tu-choi').slice(-3);
- return`<h2>Quyền của tôi <small class="note">${r==='adminnhanh'?'Admin phân nhánh':'gói miễn phí'}</small></h2>${r==='adminnhanh'?'<p class="note">Duyệt hoặc từ chối yêu cầu nội dung trên toàn web (trừ yêu cầu của chính mình). Không quản lý tài khoản, cấp quyền, xóa nội dung hay thay đổi cấu hình. Quyền học tập cá nhân vẫn theo quyền được cấp.</p>':''}<div class="qlist">${Object.entries(QUYEN).map(([q,x])=>`<div class="qrow"><div><b>${esc(x.ten)}</b><br><small>${esc(x.mo)}</small></div>${st(q)}</div>`).join('')}</div>${last.map(x=>`<p class="note">❌ Yêu cầu “${esc((QUYEN[x.quyen]||{}).ten||x.quyen)}” bị từ chối${x.note?': '+esc(x.note):''}.</p>`).join('')}`}
+ return`<h2>Quyền của tôi <small class="note">gói miễn phí</small></h2><div class="qlist">${Object.entries(QUYEN).map(([q,x])=>`<div class="qrow"><div><b>${esc(x.ten)}</b><br><small>${esc(x.mo)}</small></div>${st(q)}</div>`).join('')}</div>${last.map(x=>`<p class="note">❌ Yêu cầu “${esc((QUYEN[x.quyen]||{}).ten||x.quyen)}” bị từ chối${x.note?': '+esc(x.note):''}.</p>`).join('')}`}
 const needLogin=msg=>{if(window.L2Toast)window.L2Toast(msg||'🔒 Đăng nhập để xem chi tiết','bad');const v=document.getElementById('tai-khoan');if(v)v.dataset.hint='1'};
 /* ---------- giao diện trang Tài khoản ---------- */
 const VV=()=>document.getElementById('tai-khoan');

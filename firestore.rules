@@ -2,17 +2,25 @@ rules_version = '2';
 // Sổ ôn tập – Firestore Security Rules (dán vào Firebase Console › Firestore Database › Rules › Publish).
 // Vai trò: khách (chưa đăng nhập) không đọc/ghi gì; thành viên miễn phí (role 'user', quyền mở rộng trong users/{uid}.quyen); admin (role 'admin', đặt tay lần đầu trong Console);
 // admin chỉ xem (role 'adminxem', admin gán): đọc như admin, không ghi quản trị.
-// admin phân nhánh (role 'adminnhanh', admin gán): chỉ duyệt/từ chối yêu cầu nội dung trên toàn web; quyền khác như thành viên.
+// admin phân nhánh (role 'adminnhanh', admin gán): quản trị nội dung, quyền học thành viên và cấu hình trợ lý; không đổi role hay bảo mật.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function isMe(uid) { return signedIn() && request.auth.uid == uid; }
     function isAdmin() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'; }
-    // Admin chỉ xem ('adminxem'): ĐỌC được mọi thứ admin đọc, KHÔNG ghi/xóa gì (mọi quyền ghi vẫn dùng isAdmin()).
-    function isStaff() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'adminxem']; }
-    // Không đưa adminnhanh vào isStaff: không đọc danh sách tài khoản, yêu cầu cấp quyền hay code người khác.
+    // Admin chỉ xem: đọc như admin, không ghi quản trị; admin phân nhánh cũng đọc được bảng quản trị.
+    function isStaff() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'adminxem', 'adminnhanh']; }
+    // Chỉ isAdmin() được đổi role và cấu hình bảo mật. isManager() dùng cho nghiệp vụ quản trị.
     function isBranchAdmin() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'adminnhanh'; }
+    function isManager() { return isAdmin() || isBranchAdmin(); }
+    function isOrdinaryMember(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data.role == 'user';
+    }
+    function learningRights(v) {
+      return v is list && v.size() <= 4 && v.hasOnly(['de','thithu','sau','chuyensau']);
+    }
     function str(v, max) { return v is string && v.size() <= max; }
+    function num(v, lo, hi) { return (v is int || v is float) && v >= lo && v <= hi; }
 
     // Hồ sơ: tự tạo với role 'user'; tự đổi tên (không đổi được role/email); admin đọc tất cả và đổi role.
     match /users/{uid} {
@@ -26,7 +34,10 @@ service cloud.firestore {
           && str(request.resource.data.name, 40))
         || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'quyen'])
           && request.resource.data.role in ['user', 'admin', 'adminxem', 'adminnhanh']
-          && (!('quyen' in request.resource.data) || (request.resource.data.quyen is list && request.resource.data.quyen.size() <= 10)));
+          && (!('quyen' in request.resource.data) || (request.resource.data.quyen is list && request.resource.data.quyen.size() <= 10)))
+        || (isBranchAdmin() && uid != request.auth.uid && resource.data.role == 'user'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quyen'])
+          && learningRights(request.resource.data.quyen));
       allow delete: if false;
     }
 
@@ -46,13 +57,13 @@ service cloud.firestore {
         && str(request.resource.data.page, 120) && str(request.resource.data.name, 40)
         && str(request.resource.data.text, 2000) && request.resource.data.text.size() > 0
         && request.resource.data.at == request.time;
-      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isManager());
       allow update: if false;
     }
 
     // Yêu cầu thêm/sửa nội dung: thành viên tạo (status 'cho'); admin phân nhánh đọc và xử lý yêu cầu, không được tự duyệt yêu cầu của mình, sửa nội dung hay xóa.
     match /requests/{id} {
-      allow read: if signedIn() && (resource.data.uid == request.auth.uid || resource.data.status == 'duyet' || isStaff() || isBranchAdmin());
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || resource.data.status == 'duyet' || isStaff());
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'cho'
@@ -69,11 +80,11 @@ service cloud.firestore {
           && request.resource.data.decidedAt == request.time))
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'note', 'by', 'decidedAt'])
         && request.resource.data.status in ['duyet', 'tu-choi'] && str(request.resource.data.note, 500);
-      allow delete: if isAdmin();
+      allow delete: if isManager();
     }
 
-    // Xin quyền mở rộng (de = đề không giới hạn, thithu = thi thử không giới hạn, sau = xem sâu, chuyensau = tài liệu chuyên sâu): người dùng gửi, chỉ admin duyệt.
-    // Khi duyệt, admin thêm quyền vào users/{uid}.quyen (luật users ở trên chỉ cho admin sửa 'quyen').
+    // Xin quyền mở rộng (de = đề không giới hạn, thithu = thi thử không giới hạn, sau = xem sâu, chuyensau = tài liệu chuyên sâu): người dùng gửi, admin chính hoặc admin phân nhánh duyệt cho thành viên thường.
+    // Khi admin phân nhánh duyệt, quyền học phải được cấp trong cùng batch; không đổi vai trò.
     match /xinquyen/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || isStaff());
       allow create: if signedIn()
@@ -83,7 +94,15 @@ service cloud.firestore {
         && request.resource.data.quyen in ['de', 'thithu', 'sau', 'chuyensau']
         && str(request.resource.data.name, 40) && str(request.resource.data.email, 120) && str(request.resource.data.lydo, 500)
         && request.resource.data.at == request.time;
-      allow update: if isAdmin()
+      allow update: if (isAdmin() || (isBranchAdmin()
+          && resource.data.uid != request.auth.uid
+          && resource.data.status == 'cho'
+          && isOrdinaryMember(resource.data.uid)
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.decidedAt == request.time
+          && resource.data.quyen in ['de', 'thithu', 'sau', 'chuyensau']
+          && (request.resource.data.status == 'tu-choi' ||
+            getAfter(/databases/$(database)/documents/users/$(resource.data.uid)).data.quyen.hasAny([resource.data.quyen]))))
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'note', 'by', 'decidedAt'])
         && request.resource.data.status in ['duyet', 'tu-choi'] && str(request.resource.data.note, 500);
       allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
@@ -91,11 +110,11 @@ service cloud.firestore {
     // Chấm bài lập trình (#oj). Bài của lớp và đợt giao bài: thành viên đọc, admin ghi.
     match /ojbai/{id} {
       allow read: if signedIn();
-      allow write: if isAdmin() && id.matches('[a-z0-9-]{2,40}');
+      allow write: if isManager() && id.matches('[a-z0-9-]{2,40}');
     }
     match /giaobai/{id} {
       allow read: if signedIn();
-      allow write: if isAdmin();
+      allow write: if isManager();
     }
     // Bài nộp: ai đăng nhập cũng đọc được (bảng điểm); chỉ tạo cho chính mình; không sửa; admin xóa.
     match /nopbai/{id} {
@@ -108,7 +127,7 @@ service cloud.firestore {
         && request.resource.data.kq in ['AC', 'WA', 'TLE', 'RE', 'CE'] && str(request.resource.data.giao, 40)
         && str(request.resource.data.name, 40) && request.resource.data.at == request.time;
       allow update: if false;
-      allow delete: if isAdmin();
+      allow delete: if isManager();
     }
     // Code của bài nộp: chỉ người nộp và admin đọc.
     match /nopcode/{id} {
@@ -119,12 +138,22 @@ service cloud.firestore {
         && str(request.resource.data.code, 65536) && str(request.resource.data.bai, 40)
         && request.resource.data.at == request.time;
       allow update: if false;
-      allow delete: if isAdmin();
+      allow delete: if isManager();
     }
-    // Cấu hình chung (vd. nhân vật trợ lý Sổ): ai cũng đọc, chỉ admin ghi.
+    // Cấu hình: admin chính quản lý mọi mục; phân nhánh chỉ chỉnh giao diện trợ lý (troly), không chỉnh bảo mật.
     match /cauhinh/{id} {
       allow read: if true;
       allow write: if isAdmin();
+      allow create, update: if isBranchAdmin() && id == 'troly'
+        && request.resource.data.keys().hasOnly(['skin','size','speed','nguSau','khen','leo','keo','dau','chao','by','at'])
+        && str(request.resource.data.skin, 80)
+        && num(request.resource.data.size, 40, 120)
+        && num(request.resource.data.speed, 0.3, 3)
+        && num(request.resource.data.nguSau, 20, 900)
+        && num(request.resource.data.khen, 0, 100)
+        && request.resource.data.leo is bool && request.resource.data.keo is bool
+        && request.resource.data.dau is bool && str(request.resource.data.chao, 160)
+        && request.resource.data.by == request.auth.uid && request.resource.data.at == request.time;
     }
 
     // Learning Game Arena: user-created quiz maps.
