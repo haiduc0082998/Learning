@@ -25,7 +25,7 @@ const toast=(m,k)=>window.L2Toast?window.L2Toast(m,k):null;
 /* cấu hình nâng cao (admin) – lưu Firestore cauhinh/troly, mọi người cùng thấy; bản sao cục bộ tlht-tl-glob */
 const GDEF={skin:'so',size:64,speed:1,leo:true,keo:true,dau:true,nhay:true,yen:true,nguSau:90,khen:25,chao:''};
 const PERSONAL_KEYS=['skin','size','speed','leo','keo','dau','nhay','yen'];
-const CATALOG=[['so','Sổ (mặc định)'],['bee','Tactical Bee'],['ham','Bee Hamster'],['so67','67 Mascot'],['tac','Tactical Girl'],['elf','Elf Girl'],['beem14','Tactical Bee M14'],['girlm14','Tactical Girl M14'],['meo','Mèo mướp'],['pilot','Phi công thám hiểm'],['opnu','Nữ đặc nhiệm'],['femme','Femme Soule'],['gojo','Gojo'],['sukuna','Sukuna'],['awm','AWM'],['ump45','UMP45']];
+const CATALOG=[['so','Sổ (mặc định)'],['bee','Tactical Bee'],['ham','Bee Hamster'],['so67','67 Mascot'],['tac','Tactical Girl'],['elf','Elf Girl'],['beem14','Vyron'],['girlm14','Tactical Girl M14'],['meo','Mèo mướp'],['pilot','Phi công thám hiểm'],['opnu','Nữ đặc nhiệm'],['femme','Femme Soule'],['gojo','Gojo'],['sukuna','Sukuna'],['awm','AWM'],['ump45','UMP45']];
 let GShared=Object.assign({},GDEF,LS.get('tlht-tl-glob',{})),G={...GShared};
 const personalKey=()=> 'learning-shimeji-v1:'+((window.L2Acc&&window.L2Acc.user&&window.L2Acc.user()||{}).uid||'guest');
 function personal(){const p=LS.get(personalKey(),{});return Object.fromEntries(PERSONAL_KEYS.filter(k=>Object.prototype.hasOwnProperty.call(p,k)).map(k=>[k,p[k]]))}
@@ -260,7 +260,7 @@ function loadSkins(retry=false){
  if(window.TL_SKINS&&window.TL_SKINS_EXTRA_READY)return Promise.resolve(true);
  if(skinP)return skinP;if(skinFailed&&!retry)return Promise.resolve(false);skinFailed=false;
  const script=src=>new Promise(resolve=>{const e=document.createElement('script');let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);if(!ok)e.remove();resolve(ok)};const timer=setTimeout(()=>finish(false),20000);e.src=src;e.onload=()=>finish(true);e.onerror=()=>finish(false);document.head.appendChild(e)});
- skinP=(async()=>{if(!window.TL_SKINS&&!(await script('ui/troly-skins.js?v=20261216f'))){skinFailed=true;return false}renderSkin(false);refreshCatalog();renderGameAvatars();
+ skinP=(async()=>{if(!window.TL_SKINS&&!(await script('ui/troly-skins.js?v=vyron1'))){skinFailed=true;return false}renderSkin(false);refreshCatalog();renderGameAvatars();
  if(!window.TL_SKINS_EXTRA_READY&&!(await script('ui/troly-skins-extra.js?v=20261217a'))){skinFailed=true;return false}return true})().finally(()=>{skinP=null;renderSkin(false);refreshCatalog();renderGameAvatars()});return skinP;
 }
 // Game portraits use the saved personal choice, not a temporary admin preview.
