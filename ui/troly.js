@@ -23,13 +23,14 @@ const MOB=matchMedia('(max-width:720px)');
 const cfg=()=>LS.get('tlht-tl-cfg',{});const setCfg=o=>LS.set('tlht-tl-cfg',Object.assign(cfg(),o));
 const toast=(m,k)=>window.L2Toast?window.L2Toast(m,k):null;
 /* cấu hình nâng cao (admin) – lưu Firestore cauhinh/troly, mọi người cùng thấy; bản sao cục bộ tlht-tl-glob */
-const GDEF={skin:'so',size:64,speed:1,leo:true,keo:true,dau:true,nguSau:90,khen:25,chao:''};
+const GDEF={skin:'so',size:64,speed:1,leo:true,keo:true,dau:true,nhay:true,yen:true,nguSau:90,khen:25,chao:''};
+const PERSONAL_KEYS=['skin','size','speed','leo','keo','dau','nhay','yen'];
 const CATALOG=[['so','Sổ (mặc định)'],['bee','Tactical Bee'],['ham','Bee Hamster'],['so67','67 Mascot'],['tac','Tactical Girl'],['elf','Elf Girl'],['beem14','Tactical Bee M14'],['girlm14','Tactical Girl M14'],['meo','Mèo mướp'],['pilot','Phi công thám hiểm'],['opnu','Nữ đặc nhiệm'],['femme','Femme Soule'],['gojo','Gojo'],['sukuna','Sukuna'],['awm','AWM'],['ump45','UMP45']];
 let GShared=Object.assign({},GDEF,LS.get('tlht-tl-glob',{})),G={...GShared};
 const personalKey=()=> 'learning-shimeji-v1:'+((window.L2Acc&&window.L2Acc.user&&window.L2Acc.user()||{}).uid||'guest');
-function personal(){const p=LS.get(personalKey(),{});return Object.fromEntries(['skin','size','speed','leo','keo','dau'].filter(k=>Object.prototype.hasOwnProperty.call(p,k)).map(k=>[k,p[k]]))}
+function personal(){const p=LS.get(personalKey(),{});return Object.fromEntries(PERSONAL_KEYS.filter(k=>Object.prototype.hasOwnProperty.call(p,k)).map(k=>[k,p[k]]))}
 function effective(){return {...GShared,...personal()}}
-function savePersonal(o){LS.set(personalKey(),Object.fromEntries(['skin','size','speed','leo','keo','dau'].map(k=>[k,o[k]])));apG(effective())}
+function savePersonal(o){LS.set(personalKey(),Object.fromEntries(PERSONAL_KEYS.filter(k=>Object.prototype.hasOwnProperty.call(o,k)).map(k=>[k,o[k]])));apG(effective())}
 const isAdmin=()=>!!(window.L2Acc&&(window.L2Acc.canManage?window.L2Acc.canManage():window.L2Acc.isAdmin&&window.L2Acc.isAdmin()));
 const isStaff=()=>!!(window.L2Acc&&(window.L2Acc.isStaff?window.L2Acc.isStaff():isAdmin()));
 function apG(o){const old=G,oldSize=pet?size():0;G=Object.assign({},GDEF,o||{});if(!CATALOG.some(([k])=>k===G.skin))G.skin='so';G.size=Math.max(40,Math.min(120,+G.size||64));G.speed=Math.max(.3,Math.min(3,+G.speed||1));G.nguSau=Math.max(20,Math.min(900,+G.nguSau||90));G.khen=Math.max(0,Math.min(100,+G.khen||0));
@@ -38,7 +39,7 @@ async function taiG(){try{const a=window.L2Acc;const f=a&&a.fb&&a.fb();if(!f){ap
 async function luuG(o){const a=window.L2Acc;const f=a&&a.fb&&a.fb();if(!f||!isAdmin()){toast('Chỉ admin mới lưu được cấu hình chung','bad');return false}
  try{await f.F.setDoc(f.F.doc(f.db,'cauhinh','troly'),Object.assign({},o,{by:a.user().uid,at:f.F.serverTimestamp()}));GShared={...GDEF,...o};LS.set('tlht-tl-glob',GShared);apG(GShared);toast('✅ Đã áp dụng mặc định chung','ok');return true}catch(e){toast('Không lưu được: '+(e.code||e.message)+' – kiểm tra firestore.rules (mục cauhinh)','bad');return false}}
 /* khung hình theo trạng thái (bộ hình ảnh) */
-const FR={idle:['binh'],walk:['di1','di2','di3'],sit:['ngoi'],sleep:['ngu'],drag:['boiroi'],fall:['nhay'],climb:['leo'],happy:['vui','cuoi'],alert:['ngac'],love:['thich'],tired:['met'],sad:['khoc'],click:['nhap'],slide:['truot'],peek:['ngora'],carry:['mang'],lie:['nam'],hide:['nup']};
+const FR={idle:['binh'],walk:['di1','di2','di3'],sit:['ngoi'],sleep:['ngu'],drag:['boiroi'],fall:['nhay'],jump:['nhay'],climb:['leo'],happy:['vui','cuoi'],alert:['ngac'],love:['thich'],tired:['met'],sad:['khoc'],click:['nhap'],slide:['truot'],peek:['ngora'],carry:['mang'],lie:['nam'],hide:['nup']};
 let frameK=0,frameT=0;
 
 /* ---------------- dữ liệu học tập ---------------- */
@@ -152,7 +153,10 @@ const CSS=`<style id="tlcss">
 #tlpet.sleep .than{animation:tlbreath 2.4s infinite ease-in-out}
 #tlpet .zz{display:none}#tlpet.sleep .zz{display:inline;animation:tlzz 2.4s infinite}
 #tlpet.drag svg{animation:tlwig .3s infinite alternate}#tlpet.drag .tay{transform:rotate(-120deg)}
-#tlpet.fall .tay{transform:rotate(-150deg)}
+#tlpet.fall .tay,#tlpet.jump .tay{transform:rotate(-150deg)}
+#tlpet.jump{filter:drop-shadow(0 8px 5px #0002)}
+#tlpet.parked{filter:drop-shadow(0 2px 4px #0003)}
+@media(prefers-reduced-motion:reduce){#tlpet,#tlpet *{animation:none!important;transition:none!important}}
 #tlpet .tay{transform-box:fill-box;transform-origin:50% 10%;transition:transform .2s}
 #tlpet.happy svg{animation:tlhop .35s 3 ease-out}
 #tlpet.climb svg{transform:rotate(-90deg)}#tlpet.climb.trai svg{transform:scaleX(-1) rotate(-90deg)}
@@ -237,7 +241,7 @@ const SVG=`<svg viewBox="0 0 64 64" aria-hidden="true">
 <g class="ch1"><rect x="24" y="50" width="5" height="11" rx="2.5" fill="#2b3a55"/><ellipse cx="27.5" cy="61" rx="5" ry="2.4" fill="#2b3a55"/></g>
 </svg>`;
 let pet,bub,pomoTag,panel,tab='hom';
-const S={x:0,y:0,vx:0,vy:0,st:'fall',dir:1,until:0,drag:null,idleAt:Date.now(),climbTo:0,lastT:0,hidden:false};
+const S={x:0,y:0,vx:0,vy:0,st:'fall',dir:1,until:0,drag:null,idleAt:Date.now(),climbTo:0,lastT:0,hidden:false,park:false,jumpCD:0,quiet:false};
 const size=()=>MOB.matches?Math.round(Math.min(64,G.size*.82)):G.size;
 const ground=()=>Math.max(0,innerHeight-size()-(MOB.matches?8:6));
 const skin=()=>G.skin!=='so'&&window.TL_SKINS&&window.TL_SKINS[G.skin]?window.TL_SKINS[G.skin]:null;
@@ -255,23 +259,27 @@ function renderSkin(request=true){if(!pet)return;if(request&&G.skin!=='so'&&!win
  const hp=panel&&panel.querySelector('.tlava');if(hp)hp.innerHTML=f?`<img src="${f[0]}" alt="" style="width:100%;height:100%;object-fit:contain">`:SVG}
 function showFrame(force){const k=skin();if(!k)return;let an=k.anim&&k.anim[S.st];if(!an&&S.st==='carry'&&typeof k.f.mang==='string')an=k.anim&&k.anim.walk;let list=an&&Array.isArray(an.f)&&an.f.length?an.f:(FR[S.st]||FR.idle);if(!an&&S.st==='carry'&&typeof k.f.mang==='string')list=FR.walk;
  const cyc=an||S.st==='walk'||S.st==='carry';const name=list[cyc?frameK%list.length:(S.st==='happy'?S.happyF||0:0)%list.length];const f=resolveFrame(k,name)||resolveFrame(k,'binh');const img=pet.querySelector('img.tlimg');if(f&&img&&(force||img.dataset.k!==name||img.dataset.skin!==G.skin)){img.src=f[0];img.dataset.k=name;img.dataset.skin=G.skin;img.style.height=k.H?(f[2]/k.H*100).toFixed(1)+'%':''}}
-function setSt(st,ms){if(S.st!==st){frameK=0;frameT=performance.now()}S.st=st;S.until=performance.now()+(ms||0);if(st==='happy')S.happyF=Math.random()<.5?0:1;if(['fall','climb','drag'].includes(st))tlSupport=null;pet.className=st+(S.dir<0?' trai':'')+(skin()?' skin':'');showFrame()}
+function setSt(st,ms){if(S.st!==st){frameK=0;frameT=performance.now()}S.st=st;S.until=performance.now()+(ms||0);if(st==='happy')S.happyF=Math.random()<.5?0:1;if(['fall','jump','climb','drag'].includes(st))tlSupport=null;pet.className=st+(S.dir<0?' trai':'')+(skin()?' skin':'')+(S.park?' parked':'');showFrame()}
 function pickNext(){const r=Math.random();if(RM.matches){setSt('sit',1e9);return}
+ if(r<.24&&G.nhay&&G.dau&&performance.now()>S.jumpCD&&jumpToSurface(false))return;
  const W=innerWidth-size();if(skin()&&(S.x<=2||S.x>=W-2)&&r<.15){setSt('peek',2500);return}
  if(r<.42){S.dir=Math.random()<.5?-1:1;setSt(skin()&&Math.random()<.15?'carry':'walk',3000+Math.random()*5000)}else if(r<.7)setSt('idle',1500+Math.random()*2500);else if(r<.92)setSt(skin()&&Math.random()<.3?'lie':'sit',4000+Math.random()*6000);else setSt(skin()&&Math.random()<.4?'love':'happy',1100)}
 /* DOM platforms: real text lines and visible element edges, kept current on scroll and layout changes. */
 let tlPlatforms=[],tlPlatformAt=-Infinity,tlSupport=null;
-const platformSelector='h1,h2,h3,h4,h5,h6,p,li,blockquote,button,time,svg,canvas,.katex,.math,figure,.card,.box,.timer,[class*="timer"],[class*="clock"],[class*="geometry"],[id*="timer"],[id*="clock"],[data-shimeji-platform],#tl-pomo-t';
+const platformSelector='h1,h2,h3,h4,h5,h6,p,li,blockquote,button,time,svg,canvas,figure,img,math,pre,summary,.katex,.math,.fr,.l2sum,.card,.box,.timer,[class*="timer"],[class*="clock"],[class*="geometry"],[id*="timer"],[id*="clock"],[data-shimeji-platform],#tl-pomo-t';
 const textPlatform='h1,h2,h3,h4,h5,h6,p,li,blockquote';
 function tlRects(el){
- if(!el.isConnected||el.closest('#tlpet,#tlbub,#tlgoi,#tlpomo,[hidden],[aria-hidden="true"],[data-shimeji-ignore]')||el.closest('#tlpanel')&&!el.matches('#tl-pomo-t')||!el.getClientRects().length)return [];
+ if(!el.isConnected||el.closest('#tlpet,#tlbub,#tlgoi,#tlpomo,[hidden],[aria-hidden="true"],[data-shimeji-ignore],.view:not(.on)')||el.closest('#tlpanel')&&!el.matches('#tl-pomo-t')||!el.getClientRects().length)return [];
  const cs=getComputedStyle(el);if(cs.visibility!=='visible'||cs.display==='none'||cs.opacity==='0')return [];
  if(!el.matches(textPlatform))return [el.getBoundingClientRect()];
  const range=document.createRange(),walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),rects=[];let node;
  while((node=walker.nextNode())&&rects.length<80){if(!node.textContent.trim()||node.parentElement.closest('script,style,[hidden],[aria-hidden="true"]'))continue;range.selectNodeContents(node);for(const r of range.getClientRects()){if(r.width<2||r.height<4)continue;const same=rects.find(x=>Math.abs(x.top-r.top)<3&&Math.abs(x.bottom-r.bottom)<5&&r.left<=x.right+8&&r.right>=x.left-8);if(same){same.left=Math.min(same.left,r.left);same.right=Math.max(same.right,r.right);same.width=same.right-same.left}else rects.push({left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height})}}
  return rects.length?rects:[el.getBoundingClientRect()];
 }
-function tlEdges(el){return tlRects(el).map((r,i)=>({el,i,x:Math.max(0,r.left),right:Math.min(innerWidth,r.right),y:r.top,bottom:r.bottom})).filter(p=>p.right-p.x>=16&&p.y>=size()&&p.y<=ground()+size()&&p.bottom>0);}
+function tlEdges(el){const rects=tlRects(el);if(!rects.length)return [];
+ let left=0,right=innerWidth,top=0,bot=innerHeight;
+ for(let p=el.parentElement;p&&p!==document.body&&p!==document.documentElement;p=p.parentElement){const cs=getComputedStyle(p);if(!/(auto|scroll|hidden|clip)/.test(cs.overflowX+' '+cs.overflowY))continue;const r=p.getBoundingClientRect();if(/(auto|scroll|hidden|clip)/.test(cs.overflowX)){left=Math.max(left,r.left+p.clientLeft);right=Math.min(right,r.left+p.clientLeft+p.clientWidth)}if(/(auto|scroll|hidden|clip)/.test(cs.overflowY)){top=Math.max(top,r.top+p.clientTop);bot=Math.min(bot,r.top+p.clientTop+p.clientHeight)}}
+ return rects.map((r,i)=>({el,i,x:Math.max(left,r.left),right:Math.min(right,r.right),y:r.top,bottom:r.bottom})).filter(p=>p.right-p.x>=16&&p.y>=Math.max(size(),top)&&p.y<=Math.min(ground()+size(),bot)&&p.bottom>top);}
 function tlScanPlatforms(t,force=false){
  if(!G.dau){tlPlatforms=[];tlSupport=null;return}if(!force&&t-tlPlatformAt<200)return;tlPlatformAt=t;
  const found=[];let n=0;for(const el of document.querySelectorAll(platformSelector)){
@@ -283,16 +291,39 @@ function tlScanPlatforms(t,force=false){
 const tlOver=(p,cx)=>cx>=p.x+Math.min(5,(p.right-p.x)/4)&&cx<=p.right-Math.min(5,(p.right-p.x)/4);
 function tlFindLanding(oldFeet,newFeet,cx){let best=null;for(const p of tlPlatforms){if(p.y<oldFeet-2||p.y>newFeet+3||!tlOver(p,cx))continue;if(!best||p.y<best.y)best=p}return best}
 function tlFindNear(feet,cx,tol=7){let best=null;for(const p of tlPlatforms){if(!tlOver(p,cx)||Math.abs(p.y-feet)>tol)continue;if(!best||Math.abs(p.y-feet)<Math.abs(best.y-feet))best=p}return best}
-function tlLand(p,ms=1200){S.y=p.y-size();S.vx=S.vy=0;tlSupport=p;setSt('idle',ms)}
+function tlLand(p,ms=1200){S.y=p.y-size();S.vx=S.vy=0;tlSupport=p;setSt('idle',ms);S.jumpCD=Math.max(S.jumpCD,performance.now()+1500)}
 function tlFollow(){if(!tlSupport)return false;const old=tlSupport;const p=tlEdges(old.el).find(x=>x.i===old.i);if(!p){tlSupport=null;return false}const cx=S.x+size()/2+(p.x-old.x);if(!tlOver(p,cx)||cx<size()/2||cx>innerWidth-size()/2){tlSupport=null;return false}S.x=cx-size()/2;S.y=p.y-size();tlSupport=p;return true}
 function tlInvalidate(){tlPlatformAt=-Infinity}
-let raf=0;
+const TL_GRAVITY=1600;
+function jumpToSurface(manual=false){
+ if(!pet||S.hidden||S.park||['drag','jump','fall','climb'].includes(S.st)||S.quiet&&!manual)return false;
+ const t=performance.now(),cx=S.x+size()/2,feet=S.y+size();
+ if(G.dau)tlScanPlatforms(t,true);
+ const maxRise=MOB.matches?110:160,maxDx=MOB.matches?175:265;
+ let goal=null,best=Infinity;
+ if(G.dau)for(const p of tlPlatforms){const rise=feet-p.y;if(rise<16||rise>maxRise||p.y<size()+14)continue;
+  const x=Math.min(innerWidth-size()/2,Math.max(size()/2,Math.max(p.x+8,Math.min(p.right-8,cx+S.dir*65))));
+  if(!tlOver(p,x)||Math.abs(x-cx)>maxDx)continue;
+  const v=-Math.sqrt(2*TL_GRAVITY*(rise+Math.max(23,size()*.38))),time=(-v+Math.sqrt(v*v-2*TL_GRAVITY*rise))/TL_GRAVITY;
+  const vx=(x-cx)/time;if(Math.abs(vx)>460)continue;
+  const score=rise*.78+Math.abs(x-cx)*.72+(Math.sign(x-cx)===S.dir?0:28);
+  if(score<best){best=score;goal={vx,vy:v}}}
+ if(!goal&&!manual)return false;
+ if(!goal)goal={vx:S.dir*65,vy:-Math.sqrt(2*TL_GRAVITY*Math.min(56,Math.max(18,S.y)))};
+ S.vx=goal.vx;S.vy=goal.vy;if(Math.abs(S.vx)>10)S.dir=Math.sign(S.vx);S.jumpCD=t+4000;setSt('jump');return true;
+}
+function parkPet(on){S.park=!!on;cancelDemo();if(S.park&&!['fall','jump','drag','climb'].includes(S.st)){S.vx=S.vy=0;setSt('sit',700)}else if(!S.park&&S.st==='sit')setSt('idle',700);pet.classList.toggle('parked',S.park)}
+function recallPet(){cancelDemo();S.park=false;S.x=Math.max(0,innerWidth-size()-24);S.y=ground();S.vx=S.vy=0;tlSupport=null;S.jumpCD=performance.now()+3500;setSt('sit',5000);pet.style.transform='translate('+S.x+'px,'+S.y+'px)';place()}
+let raf=0,pomoAt=-Infinity,pomoFocus=false;
 function step(t){raf=requestAnimationFrame(step);if(document.hidden||S.hidden){S.lastT=t;return}const dt=Math.max(0,Math.min(.05,(t-(S.lastT||t))/1000));S.lastT=t;const W=Math.max(0,innerWidth-size()),GR=ground();
- if(G.dau&&(S.st==='fall'||S.st==='drag'||S.y<GR-1&&!tlSupport))tlScanPlatforms(t);
+ if(G.dau&&(['fall','jump','drag'].includes(S.st)||S.y<GR-1&&!tlSupport))tlScanPlatforms(t);
+ if(t-pomoAt>=250){pomoAt=t;pomoFocus=pomo()?.mode==='hoc'}
+ const quiet=!!(!demoT&&(S.park||panel&&!panel.hidden||(G.yen&&pomoFocus)));if(S.quiet&&!quiet&&S.st==='sit')S.until=t+700;S.quiet=quiet;
+ if(S.quiet&&['walk','carry','slide','climb'].includes(S.st)){S.vx=S.vy=0;setSt(S.st==='climb'?'fall':'sit',700)}
  const k=skin();if(k){const an=k.anim&&(k.anim[S.st]||(S.st==='carry'&&k.anim.walk));if(t-frameT>(an&&an.ms||(S.st==='carry'?260:180))){frameT=t;frameK++;showFrame()}}
  if(S.st==='drag'){}
- else if(S.st==='fall'){const oldFeet=S.y+size();S.vy+=1600*dt;S.x+=S.vx*dt;S.y+=S.vy*dt;S.vx*=.99;S.x=Math.max(0,Math.min(W,S.x));const landing=S.vy>=0?tlFindLanding(oldFeet,S.y+size(),S.x+size()/2):null;
-  if(landing&&G.dau)tlLand(landing);else if(S.y>=GR){S.y=GR;if(!RM.matches&&S.vy>700){S.vy=-S.vy*.25}else{const fast=Math.abs(S.vx)>250;S.vy=0;if(fast&&skin()&&!RM.matches)setSt('slide',500);else{S.vx=0;setSt('idle',700)}}}}
+ else if(S.st==='fall'||S.st==='jump'){const oldFeet=S.y+size(),jumping=S.st==='jump';S.y+=S.vy*dt+TL_GRAVITY*dt*dt/2;S.vy+=TL_GRAVITY*dt;S.x+=S.vx*dt;if(!jumping)S.vx*=Math.pow(.99,dt*60);S.x=Math.max(0,Math.min(W,S.x));if(S.y<0&&S.vy<0){S.y=0;S.vy=0}const landing=S.vy>=0?tlFindLanding(oldFeet,S.y+size(),S.x+size()/2):null;
+  if(landing&&G.dau)tlLand(landing,1500);else if(S.y>=GR&&S.vy>=0){S.y=GR;if(!RM.matches&&!S.quiet&&S.vy>700){S.vy=-S.vy*.25}else{const fast=Math.abs(S.vx)>250;S.vy=0;if(fast&&skin()&&!RM.matches&&!S.quiet)setSt('slide',500);else{S.vx=0;setSt(S.quiet?'sit':'idle',700)}}}}
  else if(S.st==='slide'){S.x+=S.vx*dt;S.vx*=.9;if(t>S.until||Math.abs(S.vx)<20){S.vx=0;setSt('idle',600)}}
  else if(S.st==='climb'){S.y-=34*G.speed*dt;if(S.y<=S.climbTo){S.y=S.climbTo;if(t>S.until){S.vx=-S.dir*60;S.vy=-80;setSt('fall')}}}
  else{
@@ -302,7 +333,7 @@ function step(t){raf=requestAnimationFrame(step);if(document.hidden||S.hidden){S
   if(S.st==='walk'||S.st==='carry'){S.x+=S.dir*(MOB.matches?28:38)*G.speed*(S.st==='carry'?.6:1)*dt;
    if(tlSupport&&!tlOver(tlSupport,S.x+size()/2)){S.vy=0;setSt('fall')}
    else if(S.x<=0||S.x>=W){S.x=Math.max(0,Math.min(W,S.x));if(!tlSupport&&G.leo&&S.st==='walk'&&Math.random()<.4&&!MOB.matches&&!RM.matches){S.climbTo=Math.max(0,GR-(120+Math.random()*innerHeight*.45));setSt('climb',2500)}else{S.dir=-S.dir;pet.classList.toggle('trai',S.dir<0)}}}
-  if(!['fall','climb','drag'].includes(S.st)){if(!demoT&&Date.now()-S.idleAt>G.nguSau*1000&&S.st!=='sleep'&&S.st!=='alert')setSt('sleep',1e9);else if(!demoT&&t>S.until&&S.st!=='sleep')pickNext()}
+  if(!['fall','jump','climb','drag'].includes(S.st)){if(!demoT&&Date.now()-S.idleAt>G.nguSau*1000&&S.st!=='sleep'&&S.st!=='alert')setSt('sleep',1e9);else if(!demoT&&!S.quiet&&t>S.until&&S.st!=='sleep')pickNext();else if(!demoT&&S.quiet&&t>S.until&&S.st!=='sleep'&&S.st!=='sit')setSt('sit',700)}
  }
  S.x=Math.max(0,Math.min(W,S.x));S.y=Math.min(GR,S.y);pet.style.transform=`translate(${S.x}px,${S.y}px)`;place()
 }
@@ -368,6 +399,7 @@ function draw(){if(!panel||panel.hidden)return;const s=stats(),k=ngayThi();
   ${global?`<label class="tlnote">Ngủ sau (giây không thao tác): <input type="number" id="tl-ngu" min="20" max="900" value="${G.nguSau}" style="width:80px"></label>
   <label class="tlnote">Tần suất khen khi làm bài: <input type="number" id="tl-khen" min="0" max="100" value="${G.khen}" style="width:70px"> %</label>`:''}
   <div class="tlbar"><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-leo" ${G.leo?'checked':''}> Leo tường</label><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-keo" ${G.keo?'checked':''}> Cho kéo thả</label><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-dau" ${G.dau?'checked':''}> Đậu lên chữ, đồng hồ, hình học</label></div>
+  ${!global?`<div class="tlbar"><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-nhay" ${G.nhay?'checked':''}> Tự nhảy lên bề mặt</label><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-yen" ${G.yen?'checked':''}> Đứng yên khi tập trung</label></div><div class="tlbar"><button class="tlbtn" type="button" data-a="petjump">↗ Nhảy lên</button><button class="tlbtn" type="button" data-a="petpark" aria-pressed="${S.park}">${S.park?'▶ Cho di chuyển':'📍 Ghim vị trí'}</button><button class="tlbtn" type="button" data-a="petrecall">⌂ Về góc màn hình</button></div><p class="tlnote">Ghim giữ nhân vật tại chỗ; vẫn bám theo bề mặt khi cuộn. Kéo nhẹ để đặt, kéo nhanh để ném.</p>`:''}
   ${global?`<label class="tlnote">Lời chào riêng đầu ngày (để trống = tự động):<input id="tl-chao" maxlength="160" value="${esc(G.chao)}" style="width:100%"></label>
   <div class="tlbar"><button class="tlbtn" type="button" data-a="ncthu">👀 Xem thử</button>${isAdmin()?'<button class="tlbtn pri" type="button" data-a="ncluu">✅ Áp dụng cho cả trang</button>':'<span class="tlnote">👁 Chỉ được xem và thử; không được lưu mặc định chung.</span>'}<button class="tlbtn" type="button" data-a="ncgoc">↺ Mặc định</button></div>`:`<div class="tlbar"><button class="tlbtn pri" type="button" data-a="personsave">Lưu riêng</button><button class="tlbtn" type="button" data-a="personreset">Dùng mặc định chung</button></div>`}
   <div class="tlbar"><button class="tlbtn" type="button" data-a="ncdemo">🎬 Diễn thử các động tác</button><button class="tlbtn" type="button" data-a="pethide">Ẩn Shimeji</button></div>`;refreshCatalog();loadSkins();
@@ -376,7 +408,7 @@ function draw(){if(!panel||panel.hidden)return;const s=stats(),k=ngayThi();
   <div class="tlchips">${['Hôm nay học gì?','Tiến độ','Pomodoro 25','Còn bao nhiêu ngày thi?','Ôn câu sai','Tóm tắt trang này'].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
   <div class="tlbar"><button class="tlbtn tlhoiai" type="button">🤖 Hỏi AI (Claude/ChatGPT/Gemini)</button><button class="tlbtn" type="button" data-a="bp">💬 Botpress</button></div>`;B.scrollTop=1e9}
  panel.querySelector('.tlin').hidden=tab!=='hoi'}
-function docNc(){const q=x=>panel.querySelector(x);const sk=panel.querySelector('[name="tl-skin"]:checked');return{skin:sk?sk.value:G.skin,size:+(q('#tl-size')||{}).value||G.size,speed:+(q('#tl-speed')||{}).value||G.speed,nguSau:+(q('#tl-ngu')||{}).value||G.nguSau,khen:+((q('#tl-khen')||{}).value??G.khen),leo:!!(q('#tl-leo')||{}).checked,keo:!!(q('#tl-keo')||{}).checked,dau:!!(q('#tl-dau')||{}).checked,chao:((q('#tl-chao')||{}).value??G.chao??'').slice(0,160)}}
+function docNc(){const q=x=>panel.querySelector(x);const sk=panel.querySelector('[name="tl-skin"]:checked');return{skin:sk?sk.value:G.skin,size:+(q('#tl-size')||{}).value||G.size,speed:+(q('#tl-speed')||{}).value||G.speed,nguSau:+(q('#tl-ngu')||{}).value||G.nguSau,khen:+((q('#tl-khen')||{}).value??G.khen),leo:!!(q('#tl-leo')||{}).checked,keo:!!(q('#tl-keo')||{}).checked,dau:!!(q('#tl-dau')||{}).checked,...(tab==='skin'?{nhay:!!q('#tl-nhay')?.checked,yen:!!q('#tl-yen')?.checked}:{}),chao:((q('#tl-chao')||{}).value??G.chao??'').slice(0,160)}}
 function wire(){panel.addEventListener('click',e=>{const t=e.target.closest('button,a,input');if(!t)return;
   if(t.dataset.t){const old=tab;tab=t.dataset.t;if(tab==='nc'&&isStaff())apG(GShared);else if(old==='nc')apG(effective());draw();return}
   if(t.matches('.tlx')){closePanel();return}
@@ -392,6 +424,9 @@ function wire(){panel.addEventListener('click',e=>{const t=e.target.closest('but
   if(a==='personsave'&&tab==='skin'){savePersonal(docNc());toast('Đã lưu Shimeji của bạn','ok');draw()}
   if(a==='personreset'&&tab==='skin'){LS.set(personalKey(),{});apG(effective());draw()}
   if(a==='skinretry'){loadSkins(true);refreshCatalog()}
+  if(a==='petjump'&&tab==='skin'){parkPet(false);closePanel();if(!jumpToSurface(true))toast('Đợi Shimeji chạm bề mặt rồi nhảy nhé.')}
+  if(a==='petpark'&&tab==='skin'){parkPet(!S.park);closePanel();say(S.park?'Mình ở đây nhé.':'Đi dạo tiếp thôi!','',1700,false)}
+  if(a==='petrecall'&&tab==='skin'){closePanel();recallPet();say('Mình về góc rồi!','',1700,false)}
   if(a==='pethide'){closePanel();anPet(true)}
   if(a==='ncdemo'){if(tab==='skin')savePersonal(docNc());else if(tab==='nc')apG(docNc());closePanel(true);runDemo()}
   if(t.name==='tl-skin'&&!t.disabled){const o=docNc();if(tab==='skin')savePersonal(o);else apG(o);refreshCatalog()}
@@ -400,7 +435,7 @@ function wire(){panel.addEventListener('click',e=>{const t=e.target.closest('but
   if(t.type==='checkbox'&&t.dataset.i!=null){const P=lapKeHoach();P.items[+t.dataset.i].ok=t.checked?1:0;LS.set('tlht-tl-plan',P);if(t.checked)say('Tốt lắm! ✔','happy',2500);tickAuto();draw()}
   if(t.id==='tl-am'){setCfg({amthanh:t.checked})}});
  panel.addEventListener('input',e=>{const t=e.target;if(t.id==='tl-size'){panel.querySelector('#tl-v-size').textContent=t.value;apG(Object.assign({},G,{size:+t.value}))}if(t.id==='tl-speed'){panel.querySelector('#tl-v-speed').textContent=t.value;apG(Object.assign({},G,{speed:+t.value}))}});
- panel.addEventListener('change',e=>{const t=e.target;if(tab==='skin'&&['tl-size','tl-speed','tl-leo','tl-keo','tl-dau'].includes(t.id))savePersonal(docNc());if(t.id==='tl-thi'){LS.set('tlht-thi-ngay',t.value);lapKeHoach(true);draw()}if(t.id==='tl-goal'){LS.set('tlht-goal',Math.max(5,+t.value||20));lapKeHoach(true);draw()}});
+ panel.addEventListener('change',e=>{const t=e.target;if(tab==='skin'&&['tl-size','tl-speed','tl-leo','tl-keo','tl-dau','tl-nhay','tl-yen'].includes(t.id))savePersonal(docNc());if(t.id==='tl-thi'){LS.set('tlht-thi-ngay',t.value);lapKeHoach(true);draw()}if(t.id==='tl-goal'){LS.set('tlht-goal',Math.max(5,+t.value||20));lapKeHoach(true);draw()}});
  panel.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   if(f.id==='tl-fnhac'){const v=f.querySelector('#tl-nhac').value;const r=parseNhac(/nhắc|nhac/i.test(v)?v:'nhắc '+v);if(!r){toast('Chưa hiểu giờ nhắc – thử “… lúc 20h” hoặc “… sau 30 phút”','bad');return}setNhac([...nhac(),r]);xinThongBao();say(`Đã đặt: ${r.text} – ${moTa(r)}`,'happy')}
   if(f.id==='tl-flich'){const days=[...f.querySelectorAll('.tldays input:checked')].map(x=>+x.value);const mon=f.querySelector('#tl-mon').value.trim()||'Tự học';const hm2=f.querySelector('#tl-gio').value||'19:30';const phut=Math.max(10,+f.querySelector('#tl-phut').value||45);
@@ -410,17 +445,17 @@ function wire(){panel.addEventListener('click',e=>{const t=e.target.closest('but
 
 /* Animation preview uses one cancelable timer; speech must never replace the preview pose. */
 let demoT=0;
-function cancelDemo(){if(demoT){clearTimeout(demoT);demoT=0;if(pet&&!['drag','fall','climb'].includes(S.st))setSt('idle',700)}}
+function cancelDemo(){if(demoT){clearTimeout(demoT);demoT=0;if(pet&&!['drag','fall','jump','climb'].includes(S.st))setSt('idle',700)}}
 function runDemo(){cancelDemo();const seq=['walk','happy','alert','love','sit','lie','peek','carry','sleep','tired','sad','click','idle'];let i=0;const labels=['Đi dạo~','Vui quá!','Ơ!','Thích lắm ❤','Ngồi nghỉ','Nằm một chút','Ú òa','Khuân đồ nè','Zzz…','Mệt ghê','Huhu','Bấm mình nè','Xong!'];const next=()=>{if(i>=seq.length){demoT=0;if(tab==='nc')apG(effective());setSt('idle',700);return}setSt(seq[i],1e9);say(labels[i++],'',1300,false);demoT=setTimeout(next,1500)};next()}
 /* kéo thả */
 function dragWire(){let down=null,lpT=0;
  pet.addEventListener('dragstart',e=>e.preventDefault());
  pet.addEventListener('contextmenu',e=>{e.preventDefault();cancelDemo();clearTimeout(lpT);down=null;bub.hidden=true;openPanel('hoi');S.idleAt=Date.now();if(S.st==='sleep')setSt('happy',900)});
- pet.addEventListener('pointerdown',e=>{if(e.button>0||down)return;cancelDemo();if(e.pointerType==='mouse')e.preventDefault();clearTimeout(lpT);down={id:e.pointerId,x:e.clientX,y:e.clientY,ox:e.clientX-S.x,oy:e.clientY-S.y,moved:false,px:e.clientX,pt:performance.now()};if(e.pointerType!=='mouse')lpT=setTimeout(()=>{if(down&&!down.moved){down.lp=true;bub.hidden=true;openPanel('hoi')}},550);try{pet.setPointerCapture(e.pointerId)}catch(_){}thuc()});
- pet.addEventListener('pointermove',e=>{if(!down||down.id!==e.pointerId||down.lp)return;if(!down.moved&&G.keo&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){clearTimeout(lpT);down.moved=true;setSt('drag',1e9);pet.style.cursor='grabbing'}
-  if(down.moved){const now=performance.now();S.vx=(e.clientX-down.px)/Math.max(.016,(now-down.pt)/1000);down.px=e.clientX;down.pt=now;S.x=Math.max(0,Math.min(innerWidth-size(),e.clientX-down.ox));S.y=Math.max(0,Math.min(ground(),e.clientY-down.oy));pet.style.transform=`translate(${S.x}px,${S.y}px)`;place()}});
- const up=(e,cancel=false)=>{if(!down||down.id!==e.pointerId)return;clearTimeout(lpT);const d=down;down=null;pet.style.cursor='';if(d.lp)return;if(d.moved){S.vx=cancel||performance.now()-d.pt>80?0:Math.max(-600,Math.min(600,S.vx));S.vy=0;tlSupport=null;tlScanPlatforms(performance.now(),true);
-  const ledge=G.dau&&!cancel&&tlFindNear(S.y+size(),S.x+size()/2,24);if(ledge){tlLand(ledge,2600);say('Đứng được rồi!', '',1200,false)}else{setSt('fall');if(!cancel)say('Wiii~','',1200,false)}}else if(!cancel){bub.hidden=true;if(skin())setSt('click',700);panel.hidden?openPanel():closePanel()}};
+ pet.addEventListener('pointerdown',e=>{if(e.button>0||down)return;cancelDemo();if(e.pointerType==='mouse')e.preventDefault();clearTimeout(lpT);down={id:e.pointerId,x:e.clientX,y:e.clientY,ox:e.clientX-S.x,oy:e.clientY-S.y,moved:false,px:e.clientX,py:e.clientY,pt:performance.now()};if(e.pointerType!=='mouse')lpT=setTimeout(()=>{if(down&&!down.moved){down.lp=true;bub.hidden=true;openPanel('hoi')}},550);try{pet.setPointerCapture(e.pointerId)}catch(_){}thuc()});
+ pet.addEventListener('pointermove',e=>{if(!down||down.id!==e.pointerId||down.lp)return;if(!down.moved&&G.keo&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){clearTimeout(lpT);down.moved=true;S.vx=S.vy=0;setSt('drag',1e9);pet.style.cursor='grabbing'}
+  if(down.moved){const now=performance.now();const span=Math.max(.016,(now-down.pt)/1000);S.vx=.3*S.vx+.7*(e.clientX-down.px)/span;S.vy=.3*S.vy+.7*(e.clientY-down.py)/span;down.px=e.clientX;down.py=e.clientY;down.pt=now;S.x=Math.max(0,Math.min(innerWidth-size(),e.clientX-down.ox));S.y=Math.max(0,Math.min(ground(),e.clientY-down.oy));pet.style.transform=`translate(${S.x}px,${S.y}px)`;place()}});
+ const up=(e,cancel=false)=>{if(!down||down.id!==e.pointerId)return;clearTimeout(lpT);const d=down;down=null;pet.style.cursor='';if(d.lp)return;if(d.moved){const stop=cancel||S.park||RM.matches||performance.now()-d.pt>110;S.jumpCD=performance.now()+3500;S.vx=stop?0:Math.max(-600,Math.min(600,S.vx));S.vy=stop?0:Math.max(-550,Math.min(450,S.vy));tlSupport=null;tlScanPlatforms(performance.now(),true);
+  const ledge=G.dau&&!cancel&&tlFindNear(S.y+size(),S.x+size()/2,24);if(ledge){tlLand(ledge,2600);say('Đứng được rồi!', '',1200,false)}else{setSt(S.vy<0?'jump':'fall');if(!cancel)say('Wiii~','',1200,false)}}else if(!cancel){bub.hidden=true;if(skin())setSt('click',700);panel.hidden?openPanel():closePanel()}};
  pet.addEventListener('pointerup',e=>up(e));pet.addEventListener('pointercancel',e=>up(e,true));pet.addEventListener('lostpointercapture',e=>up(e,true));
  pet.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cancelDemo();panel.hidden?openPanel():closePanel()}})}
 /* khởi động */
@@ -441,7 +476,7 @@ function init(){if(document.getElementById('tlpet'))return;document.head.insertA
  ['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>{S.idleAt=Date.now();if(S.st==='sleep'&&ev!=='scroll')setSt('happy',900)},{passive:true}));
  addEventListener('resize',()=>{pet.style.setProperty('--tls',size()+'px');S.y=Math.min(S.y,ground());tlInvalidate()});addEventListener('scroll',tlInvalidate,{capture:true,passive:true});addEventListener('hashchange',tlInvalidate);
  raf=requestAnimationFrame(step);
- document.addEventListener('l2:progress',e=>{const d=e.detail||{};tickAuto();if(!d.ok&&skin()&&!['fall','climb','drag'].includes(S.st)&&Math.random()<G.khen/100)setSt('sad',1500);if(Math.random()<G.khen/100)say(d.ok?['Chuẩn luôn! ✨','Đúng rồi 👍','Giỏi quá!'][Math.floor(Math.random()*3)]:['Không sao, ghi nhớ lại nhé 💪','Sai thì ôn lại – mình đã cho vào “Ôn câu sai”.'][Math.floor(Math.random()*2)],d.ok?'happy':'idle',2500)});
+ document.addEventListener('l2:progress',e=>{const d=e.detail||{};tickAuto();if(!d.ok&&skin()&&!['fall','jump','climb','drag'].includes(S.st)&&Math.random()<G.khen/100)setSt('sad',1500);if(Math.random()<G.khen/100)say(d.ok?['Chuẩn luôn! ✨','Đúng rồi 👍','Giỏi quá!'][Math.floor(Math.random()*3)]:['Không sao, ghi nhớ lại nhé 💪','Sai thì ôn lại – mình đã cho vào “Ôn câu sai”.'][Math.floor(Math.random()*2)],d.ok?'happy':'idle',2500)});
  addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(/^bn-/.test(h)){const s=LS.get('tlht-tl-seen',{});s[h]=Date.now();LS.set('tlht-tl-seen',s)}setTimeout(tickAuto,300)});
  kiemTraNhac(true);setInterval(()=>{kiemTraNhac(false);kiemTraPomo()},1000*(window.__TL_TICK||15));setInterval(kiemTraPomo,1000);
  // chào đầu ngày
@@ -449,6 +484,6 @@ function init(){if(document.getElementById('tlpet'))return;document.head.insertA
   say(G.chao?G.chao:`${h<11?'Chào buổi sáng':h<18?'Chào bạn':'Chào buổi tối'}! Hôm nay có ${con} việc trong kế hoạch${k!=null&&k>=0&&k<=30?`, còn ${k} ngày thi`:''}. Bấm vào mình để xem nhé 📋`,'happy',9000)},2500)}
  // nhắc học buổi tối nếu chưa học
  setInterval(()=>{const h=new Date().getHours();const c=cfg();if(h>=19&&h<22&&stats().today.n===0&&c.toi!==today){setCfg({toi:today});say('Tối rồi mà hôm nay chưa làm câu nào. Làm 10 câu giữ chuỗi nhé? 🔥','alert',10000);if(skin())setTimeout(()=>setSt('tired',3000),3200)}},60000);
- window.L2TL={loadSkins,apG,G:()=>G,setSt,say,hoi,tra,parseNhac,lapKeHoach,nhac,openPanel,closePanel,anPet,S,kiemTraNhac,batPomo}}
+ window.L2TL={loadSkins,apG,G:()=>G,setSt,say,hoi,tra,parseNhac,lapKeHoach,nhac,openPanel,closePanel,anPet,S,kiemTraNhac,batPomo,jumpToSurface,parkPet,recallPet}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,50));else setTimeout(init,50);
 })();
