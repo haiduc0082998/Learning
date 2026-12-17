@@ -46,7 +46,7 @@ def drop(p, sel, offset=0):
     p.evaluate("L2TL.apG({...L2TL.G(),dau:true});L2TL.setSt('sit',1e9)")
     box=p.locator("#tlpet").bounding_box()
     target=p.evaluate("""sel=>{const e=document.querySelector(sel);let r=e.getBoundingClientRect();
-      if(e.tagName==='P'){const range=document.createRange();range.selectNodeContents(e.querySelector('span'));r=range.getBoundingClientRect()[0]||range.getBoundingClientRect()}
+      if(e.tagName==='P'){const range=document.createRange();range.selectNodeContents(e.querySelector('span'));r=range.getBoundingClientRect()}
       return {x:(r.left+r.right)/2,y:r.top}}""",sel)
     # Initial pointer at the center, feet at platform top (or slightly below).
     p.mouse.move(box["x"]+box["width"]/2,box["y"]+box["height"]/2)
@@ -76,7 +76,7 @@ try:
     p.click('label[data-skin-card="femme"]')
     check(p.evaluate("L2TL.G().skin")== "femme","member chooses personal avatar")
     p.reload()
-    p.wait_for_function("L2TL.G().skin==='femme' && document.querySelector('#tlpet img')?.naturalWidth>0")
+    p.wait_for_function("window.L2TL && L2TL.G().skin==='femme' && document.querySelector('#tlpet img')?.naturalWidth>0")
     check(True,"personal selection survives reload")
     p.evaluate("L2TL.openPanel('skin')")
     p.click('[data-a="personreset"]')
