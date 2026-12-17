@@ -275,7 +275,7 @@ function tlEdges(el){return tlRects(el).map((r,i)=>({el,i,x:Math.max(0,r.left),r
 function tlScanPlatforms(t,force=false){
  if(!G.dau){tlPlatforms=[];tlSupport=null;return}if(!force&&t-tlPlatformAt<200)return;tlPlatformAt=t;
  const found=[];let n=0;for(const el of document.querySelectorAll(platformSelector)){
-  if(!el.getClientRects().length||el.closest('.view:not(.on)'))continue;
+  if(el.closest('.view:not(.on)')||!el.getClientRects().length)continue;
   const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)continue;
   if(++n>750)break;found.push(...tlEdges(el));
  }tlPlatforms=found;
@@ -288,7 +288,7 @@ function tlFollow(){if(!tlSupport)return false;const old=tlSupport;const p=tlEdg
 function tlInvalidate(){tlPlatformAt=-Infinity}
 let raf=0;
 function step(t){raf=requestAnimationFrame(step);if(document.hidden||S.hidden){S.lastT=t;return}const dt=Math.max(0,Math.min(.05,(t-(S.lastT||t))/1000));S.lastT=t;const W=Math.max(0,innerWidth-size()),GR=ground();
- if(G.dau&&(S.st==='fall'||S.st==='drag'||t-tlPlatformAt>=200))tlScanPlatforms(t);
+ if(G.dau&&(S.st==='fall'||S.st==='drag'||S.y<GR-1&&!tlSupport))tlScanPlatforms(t);
  const k=skin();if(k){const an=k.anim&&(k.anim[S.st]||(S.st==='carry'&&k.anim.walk));if(t-frameT>(an&&an.ms||(S.st==='carry'?260:180))){frameT=t;frameK++;showFrame()}}
  if(S.st==='drag'){}
  else if(S.st==='fall'){const oldFeet=S.y+size();S.vy+=1600*dt;S.x+=S.vx*dt;S.y+=S.vy*dt;S.vx*=.99;S.x=Math.max(0,Math.min(W,S.x));const landing=S.vy>=0?tlFindLanding(oldFeet,S.y+size(),S.x+size()/2):null;
@@ -297,7 +297,7 @@ function step(t){raf=requestAnimationFrame(step);if(document.hidden||S.hidden){S
  else if(S.st==='climb'){S.y-=34*G.speed*dt;if(S.y<=S.climbTo){S.y=S.climbTo;if(t>S.until){S.vx=-S.dir*60;S.vy=-80;setSt('fall')}}}
  else{
   const supported=G.dau&&tlFollow();
-  if(!supported&&S.y<GR-1){const near=G.dau&&tlFindNear(S.y+size(),S.x+size()/2);if(near)tlLand(near);else{S.vy=0;setSt('fall')}}
+  if(!supported&&S.y<GR-1){if(G.dau)tlScanPlatforms(t,true);const near=G.dau&&tlFindNear(S.y+size(),S.x+size()/2);if(near)tlLand(near);else{S.vy=0;setSt('fall')}}
   else if(!supported)S.y=GR;
   if(S.st==='walk'||S.st==='carry'){S.x+=S.dir*(MOB.matches?28:38)*G.speed*(S.st==='carry'?.6:1)*dt;
    if(tlSupport&&!tlOver(tlSupport,S.x+size()/2)){S.vy=0;setSt('fall')}

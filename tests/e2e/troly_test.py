@@ -13,15 +13,17 @@ with sync_playwright() as p:
     for W,H,mob in [(1280,800,False),(390,780,True)]:
         c=b.new_context(viewport={'width':W,'height':H},is_mobile=mob,has_touch=mob);pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.route('https://**',lambda r:r.abort())
         pg.clock.install(time=time.mktime((2026,12,15,10,0,0,0,0,-1)))
-        pg.add_init_script("Math.random=()=>0.5;localStorage.setItem('tlht-tl-glob',JSON.stringify({dau:false}))");pg.goto(U+'#tong-quan');pg.wait_for_timeout(300);pg.clock.run_for(4000)
+        pg.add_init_script("Math.random=()=>0.5;localStorage.setItem('learning-shimeji-v1:guest',JSON.stringify({skin:'so',size:64,speed:1,dau:false,leo:false,keo:true}))");pg.goto(U+'#tong-quan');pg.wait_for_timeout(300);pg.clock.run_for(300)
+        pg.evaluate("L2TL.apG({...L2TL.G(),skin:'so',size:64,dau:false,leo:false,keo:true});L2TL.S.y=0;L2TL.S.vx=L2TL.S.vy=0;L2TL.setSt('fall')")
+        pg.clock.run_for(4000)
         tag=f'[{W}px] '
         ok(pg.locator('#tlpet').is_visible(),tag+'nhân vật xuất hiện')
-        y=pg.evaluate('L2TL.S.y');G=pg.evaluate(f'innerHeight-{52 if mob else 64}-{8 if mob else 6}');ok(abs(y-G)<2,tag+f'rơi xuống chạm đáy ({y:.0f}/{G})')
+        y=pg.evaluate('L2TL.S.y');G=pg.evaluate(f'innerHeight-document.querySelector("#tlpet").offsetHeight-{8 if mob else 6}');ok(abs(y-G)<2,tag+f'rơi xuống chạm đáy ({y:.0f}/{G})')
         ok(not pg.locator('#aibtn').is_visible(),tag+'nút 💬 cũ được ẩn')
         if not mob:
             pg.evaluate("L2TL.S.dir=1;L2TL.S.x=300;document.getElementById('tlpet').className='walk';L2TL.S.st='walk';L2TL.S.until=performance.now()+5000");x0=pg.evaluate('L2TL.S.x');pg.clock.run_for(1500);x1=pg.evaluate('L2TL.S.x');ok(x1>x0+10,tag+f'đi bộ ({x0:.0f}→{x1:.0f})')
             pg.evaluate("L2TL.S.st='sit';L2TL.S.until=performance.now()+1e6");pg.clock.run_for(100);bx=pg.locator('#tlpet').bounding_box();pg.mouse.move(bx['x']+30,bx['y']+30);pg.mouse.down();pg.mouse.move(600,250,steps=8);pg.clock.run_for(100)
-            st=pg.evaluate('L2TL.S.st')+' '+str(pg.evaluate('[L2TL.S.x,L2TL.S.y]'))+' '+str(bx);ok(st.startswith('drag '),tag+'kéo nhân vật '+st);pg.mouse.up();pg.clock.run_for(3000);ok(abs(pg.evaluate('L2TL.S.y')-G)<2,tag+'thả ra thì rơi xuống đáy')
+            st=pg.evaluate('L2TL.S.st')+' '+str(pg.evaluate('[L2TL.S.x,L2TL.S.y]'))+' '+str(bx);ok(st.startswith('drag '),tag+'kéo nhân vật '+st);pg.mouse.up();pg.clock.run_for(3000);G=pg.evaluate('innerHeight-document.querySelector("#tlpet").offsetHeight-6');ok(abs(pg.evaluate('L2TL.S.y')-G)<2,tag+'thả ra thì rơi xuống đáy')
             pg.evaluate("L2TL.S.idleAt=Date.now()-100000");pg.clock.run_for(800);ok(pg.evaluate('L2TL.S.st')=='sleep',tag+'để yên lâu thì ngủ')
         # mở bảng
         pg.evaluate("L2TL.S.st='sit'");bx=pg.locator('#tlpet').bounding_box();pg.mouse.click(bx['x']+bx['width']/2,bx['y']+bx['height']/2);pg.clock.run_for(300)
