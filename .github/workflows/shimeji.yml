@@ -1,0 +1,25 @@
+name: Shimeji browser checks
+on:
+  push:
+    branches: [main, shimeji-v3]
+    paths:
+      - 'ui/troly*.js'
+      - 'tests/e2e/shimeji_test.py'
+      - 'tests/e2e/troly_test.py'
+      - '.github/workflows/shimeji.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shimeji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/e2e/shimeji_test.py
+      - run: python tests/e2e/troly_test.py

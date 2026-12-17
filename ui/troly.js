@@ -23,15 +23,20 @@ const MOB=matchMedia('(max-width:720px)');
 const cfg=()=>LS.get('tlht-tl-cfg',{});const setCfg=o=>LS.set('tlht-tl-cfg',Object.assign(cfg(),o));
 const toast=(m,k)=>window.L2Toast?window.L2Toast(m,k):null;
 /* cấu hình nâng cao (admin) – lưu Firestore cauhinh/troly, mọi người cùng thấy; bản sao cục bộ tlht-tl-glob */
-const GDEF={skin:'so',size:64,speed:1,leo:true,keo:true,dau:false,nguSau:90,khen:25,chao:''};
-let G=Object.assign({},GDEF,LS.get('tlht-tl-glob',{}));
+const GDEF={skin:'so',size:64,speed:1,leo:true,keo:true,dau:true,nguSau:90,khen:25,chao:''};
+const CATALOG=[['so','Sổ (mặc định)'],['bee','Tactical Bee'],['ham','Bee Hamster'],['so67','67 Mascot'],['tac','Tactical Girl'],['elf','Elf Girl'],['beem14','Tactical Bee M14'],['girlm14','Tactical Girl M14'],['meo','Mèo mướp'],['pilot','Phi công thám hiểm'],['opnu','Nữ đặc nhiệm'],['femme','Femme Soule'],['gojo','Gojo'],['sukuna','Sukuna'],['awm','AWM'],['ump45','UMP45']];
+let GShared=Object.assign({},GDEF,LS.get('tlht-tl-glob',{})),G={...GShared};
+const personalKey=()=> 'learning-shimeji-v1:'+((window.L2Acc&&window.L2Acc.user&&window.L2Acc.user()||{}).uid||'guest');
+function personal(){const p=LS.get(personalKey(),{});return Object.fromEntries(['skin','size','speed','leo','keo','dau'].filter(k=>Object.prototype.hasOwnProperty.call(p,k)).map(k=>[k,p[k]]))}
+function effective(){return {...GShared,...personal()}}
+function savePersonal(o){LS.set(personalKey(),Object.fromEntries(['skin','size','speed','leo','keo','dau'].map(k=>[k,o[k]])));apG(effective())}
 const isAdmin=()=>!!(window.L2Acc&&(window.L2Acc.canManage?window.L2Acc.canManage():window.L2Acc.isAdmin&&window.L2Acc.isAdmin()));
 const isStaff=()=>!!(window.L2Acc&&(window.L2Acc.isStaff?window.L2Acc.isStaff():isAdmin()));
-function apG(o){G=Object.assign({},GDEF,o||{});G.size=Math.max(40,Math.min(120,+G.size||64));G.speed=Math.max(.3,Math.min(3,+G.speed||1));G.nguSau=Math.max(20,Math.min(900,+G.nguSau||90));G.khen=Math.max(0,Math.min(100,+G.khen));
- if(pet){pet.style.setProperty('--tls',size()+'px');renderSkin();S.y=Math.min(S.y,ground())}}
-async function taiG(){try{const a=window.L2Acc;const f=a&&a.fb&&a.fb();if(!f)return;const d=await f.F.getDoc(f.F.doc(f.db,'cauhinh','troly'));if(d.exists()){const v=d.data();delete v.at;delete v.by;LS.set('tlht-tl-glob',v);apG(v)}}catch(e){}}
+function apG(o){const old=G,oldSize=pet?size():0;G=Object.assign({},GDEF,o||{});if(!CATALOG.some(([k])=>k===G.skin))G.skin='so';G.size=Math.max(40,Math.min(120,+G.size||64));G.speed=Math.max(.3,Math.min(3,+G.speed||1));G.nguSau=Math.max(20,Math.min(900,+G.nguSau||90));G.khen=Math.max(0,Math.min(100,+G.khen||0));
+ if(pet){pet.style.setProperty('--tls',size()+'px');S.y=Math.min(S.y+oldSize-size(),ground());if(old.dau!==G.dau){tlSupport=null;tlPlatformAt=-Infinity}if(old.skin!==G.skin){frameK=0;frameT=performance.now();renderSkin()}else renderSkin()}}
+async function taiG(){try{const a=window.L2Acc;const f=a&&a.fb&&a.fb();if(!f){apG(effective());return}const d=await f.F.getDoc(f.F.doc(f.db,'cauhinh','troly'));if(d.exists()){const v=d.data();delete v.at;delete v.by;GShared={...GDEF,...v};LS.set('tlht-tl-glob',GShared)}if(tab!=='nc'||!panel||panel.hidden)apG(effective());else apG(GShared)}catch(e){}}
 async function luuG(o){const a=window.L2Acc;const f=a&&a.fb&&a.fb();if(!f||!isAdmin()){toast('Chỉ admin mới lưu được cấu hình chung','bad');return false}
- try{await f.F.setDoc(f.F.doc(f.db,'cauhinh','troly'),Object.assign({},o,{by:a.user().uid,at:f.F.serverTimestamp()}));LS.set('tlht-tl-glob',o);apG(o);toast('✅ Đã áp dụng cho cả trang','ok');return true}catch(e){toast('Không lưu được: '+(e.code||e.message)+' – kiểm tra firestore.rules (mục cauhinh)','bad');return false}}
+ try{await f.F.setDoc(f.F.doc(f.db,'cauhinh','troly'),Object.assign({},o,{by:a.user().uid,at:f.F.serverTimestamp()}));GShared={...GDEF,...o};LS.set('tlht-tl-glob',GShared);apG(GShared);toast('✅ Đã áp dụng mặc định chung','ok');return true}catch(e){toast('Không lưu được: '+(e.code||e.message)+' – kiểm tra firestore.rules (mục cauhinh)','bad');return false}}
 /* khung hình theo trạng thái (bộ hình ảnh) */
 const FR={idle:['binh'],walk:['di1','di2','di3'],sit:['ngoi'],sleep:['ngu'],drag:['boiroi'],fall:['nhay'],climb:['leo'],happy:['vui','cuoi'],alert:['ngac'],love:['thich'],tired:['met'],sad:['khoc'],click:['nhap'],slide:['truot'],peek:['ngora'],carry:['mang'],lie:['nam'],hide:['nup']};
 let frameK=0,frameT=0;
@@ -156,7 +161,7 @@ const CSS=`<style id="tlcss">
 #tlpet.skin.walk img.tlimg,#tlpet.skin.carry img.tlimg{animation:tlbobi .3s infinite alternate ease-in-out}
 #tlpet.skin.trai.walk img.tlimg,#tlpet.skin.trai.carry img.tlimg{animation-name:tlbobit}
 @keyframes tlbobi{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-3px)}}@keyframes tlbobit{from{transform:translateX(-50%) scaleX(-1) translateY(0)}to{transform:translateX(-50%) scaleX(-1) translateY(-3px)}}
-#tlpet.skin.happy img.tlimg,#tlpet.skin.love img.tlimg{animation:tlhopi .35s 3 ease-out}@keyframes tlhopi{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-14px)}}
+#tlpet.skin.happy img.tlimg,#tlpet.skin.love img.tlimg{animation:tlhopi .35s 3 ease-out}#tlpet.skin.trai.happy img.tlimg,#tlpet.skin.trai.love img.tlimg{animation-name:tlhopit}@keyframes tlhopit{0%,100%{transform:translateX(-50%) scaleX(-1)}50%{transform:translateX(-50%) scaleX(-1) translateY(-14px)}}@keyframes tlhopi{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-14px)}}
 #tlpet.skin svg{display:none}#tlpet.skin.drag{animation:none}
 #tlpet.skin.climb img.tlimg{height:118%}
 #tlpet .mieng2{display:none}#tlpet.happy .mieng,#tlpet.alert .mieng{display:none}#tlpet.happy .mieng2,#tlpet.alert .mieng2{display:inline}
@@ -188,6 +193,14 @@ const CSS=`<style id="tlcss">
 #tlpanel .tlnote{font-size:13px;opacity:.75;margin:6px 0}
 #tlpanel .tlbtn{font:inherit;font-size:14px;padding:7px 12px;border-radius:10px;border:1px solid var(--line,#ddd);background:var(--soft,#f6f6f6);color:inherit;cursor:pointer;min-height:36px}
 #tlpanel .tlbtn.pri{background:var(--acc,#3b6fd8);border-color:transparent;color:#fff}
+#tlpanel .tl-skin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+#tlpanel .tl-skin-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;padding:6px 3px;border:2px solid var(--line,#ddd);border-radius:10px;text-align:center;font-size:12px;cursor:pointer;overflow:hidden}
+#tlpanel .tl-skin-card:has(input:checked){border-color:var(--acc,#3b6fd8);background:var(--soft,#f6f6f6)}
+#tlpanel .tl-skin-card:has(input:focus-visible){outline:2px solid var(--acc,#3b6fd8);outline-offset:2px}
+#tlpanel .tl-skin-card:has(input:disabled){opacity:.55;cursor:wait}
+#tlpanel .tl-skin-card input{position:absolute;opacity:0;inset:0;height:100%;width:100%;margin:0;cursor:inherit}
+#tlpanel .tl-skin-pic{display:grid;place-items:center;width:100%;height:50px}
+#tlpanel .tl-skin-pic img,#tlpanel .tl-skin-pic svg{width:100%;height:50px;object-fit:contain}
 #tlpanel .tlbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
 #tlpanel input:not([type=checkbox]),#tlpanel select{font:inherit;font-size:15px;padding:7px 9px;border-radius:10px;border:1px solid var(--line,#ddd);background:var(--soft,#f6f6f6);color:inherit;min-width:0}
 #tlpanel .tlmsgs{display:flex;flex-direction:column;gap:6px}
@@ -226,70 +239,85 @@ const SVG=`<svg viewBox="0 0 64 64" aria-hidden="true">
 let pet,bub,pomoTag,panel,tab='hom';
 const S={x:0,y:0,vx:0,vy:0,st:'fall',dir:1,until:0,drag:null,idleAt:Date.now(),climbTo:0,lastT:0,hidden:false};
 const size=()=>MOB.matches?Math.round(Math.min(64,G.size*.82)):G.size;
-const ground=()=>innerHeight-size()-(MOB.matches?8:6);
+const ground=()=>Math.max(0,innerHeight-size()-(MOB.matches?8:6));
 const skin=()=>G.skin!=='so'&&window.TL_SKINS&&window.TL_SKINS[G.skin]?window.TL_SKINS[G.skin]:null;
-/* bộ hình nặng (~1,5 MB) chỉ tải khi cần: đang dùng nhân vật ảnh, hoặc admin mở tab Nâng cao */
-let skinP=null;function loadSkins(){if(window.TL_SKINS&&window.TL_SKINS_EXTRA_READY)return Promise.resolve();return skinP||(skinP=(async()=>{const script=src=>new Promise(resolve=>{const e=document.createElement('script');e.src=src;e.onload=()=>resolve(true);e.onerror=()=>{e.remove();resolve(false)};document.head.appendChild(e)});if(!window.TL_SKINS&&!(await script('ui/troly-skins.js?v=20261216f'))){skinP=null;return}if(!window.TL_SKINS_EXTRA_READY&&!(await script('ui/troly-skins-extra.js?v=20261217a')))skinP=null})())}
-function renderSkin(){if(!pet)return;if(G.skin!=='so'&&(!window.TL_SKINS||!window.TL_SKINS_EXTRA_READY)){loadSkins().then(()=>{if(window.TL_SKINS_EXTRA_READY)renderSkin()})}const k=skin();pet.classList.toggle('skin',!!k);
- if(k){if(!pet.querySelector('img.tlimg'))pet.innerHTML='<img class="tlimg" alt="" draggable="false">';showFrame(true)}else if(!pet.querySelector('svg'))pet.innerHTML=SVG;
- const hp=panel&&panel.querySelector('.tlava');if(hp)hp.innerHTML=k?`<img src="${k.f.binh[0]}" alt="" style="width:100%;height:100%;object-fit:contain">`:SVG}
-function showFrame(force){const k=skin();if(!k)return;const an=k.anim&&k.anim[S.st];let list=an?an.f:(FR[S.st]||FR.idle);if(!an&&S.st==='carry'&&typeof k.f.mang==='string')list=(k.anim&&k.anim.walk)?k.anim.walk.f:FR.walk;const cyc=an||S.st==='walk'||S.st==='carry';const name=list[cyc?frameK%list.length:(S.st==='happy'?S.happyF||0:0)%list.length];let f=k.f[name];if(typeof f==='string')f=k.f[f];f=f||k.f.binh;
- const img=pet.querySelector('img.tlimg');if(img&&(force||img.dataset.k!==name)){img.src=f[0];img.dataset.k=name;img.style.height=k.H?(f[2]/k.H*100).toFixed(1)+'%':''}}
-function setSt(st,ms){S.st=st;S.until=performance.now()+(ms||0);if(st==='happy')S.happyF=Math.random()<.5?0:1;pet.className=st+(S.dir<0?' trai':'')+(skin()?' skin':'');showFrame()}
-function pickNext(){const r=Math.random();if(RM.matches){S.x=innerWidth-size()-12;S.y=ground();setSt('sit',1e9);return}
+function resolveFrame(k,name){if(!k||!k.f)return null;const seen=new Set();let f=k.f[name];while(typeof f==='string'&&!seen.has(f)){seen.add(f);f=k.f[f]}return Array.isArray(f)&&typeof f[0]==='string'&&f[0].startsWith('data:image/')&&f[1]>0&&f[2]>0?f:null}
+let skinP=null,skinFailed=false;
+function loadSkins(retry=false){
+ if(window.TL_SKINS&&window.TL_SKINS_EXTRA_READY)return Promise.resolve(true);
+ if(skinP)return skinP;if(skinFailed&&!retry)return Promise.resolve(false);skinFailed=false;
+ const script=src=>new Promise(resolve=>{const e=document.createElement('script');let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);if(!ok)e.remove();resolve(ok)};const timer=setTimeout(()=>finish(false),20000);e.src=src;e.onload=()=>finish(true);e.onerror=()=>finish(false);document.head.appendChild(e)});
+ skinP=(async()=>{if(!window.TL_SKINS&&!(await script('ui/troly-skins.js?v=20261216f'))){skinFailed=true;return false}renderSkin(false);refreshCatalog();
+ if(!window.TL_SKINS_EXTRA_READY&&!(await script('ui/troly-skins-extra.js?v=20261217a'))){skinFailed=true;return false}return true})().finally(()=>{skinP=null;renderSkin(false);refreshCatalog()});return skinP;
+}
+function renderSkin(request=true){if(!pet)return;if(request&&G.skin!=='so'&&!window.TL_SKINS_EXTRA_READY&&!skinFailed)loadSkins();const k=skin(),f=resolveFrame(k,'binh');pet.classList.toggle('skin',!!f);
+ if(f){if(!pet.querySelector('img.tlimg'))pet.innerHTML='<img class="tlimg" alt="" draggable="false">';showFrame(true)}else if(!pet.querySelector('svg'))pet.innerHTML=SVG;
+ const hp=panel&&panel.querySelector('.tlava');if(hp)hp.innerHTML=f?`<img src="${f[0]}" alt="" style="width:100%;height:100%;object-fit:contain">`:SVG}
+function showFrame(force){const k=skin();if(!k)return;let an=k.anim&&k.anim[S.st];if(!an&&S.st==='carry'&&typeof k.f.mang==='string')an=k.anim&&k.anim.walk;let list=an&&Array.isArray(an.f)&&an.f.length?an.f:(FR[S.st]||FR.idle);if(!an&&S.st==='carry'&&typeof k.f.mang==='string')list=FR.walk;
+ const cyc=an||S.st==='walk'||S.st==='carry';const name=list[cyc?frameK%list.length:(S.st==='happy'?S.happyF||0:0)%list.length];const f=resolveFrame(k,name)||resolveFrame(k,'binh');const img=pet.querySelector('img.tlimg');if(f&&img&&(force||img.dataset.k!==name||img.dataset.skin!==G.skin)){img.src=f[0];img.dataset.k=name;img.dataset.skin=G.skin;img.style.height=k.H?(f[2]/k.H*100).toFixed(1)+'%':''}}
+function setSt(st,ms){if(S.st!==st){frameK=0;frameT=performance.now()}S.st=st;S.until=performance.now()+(ms||0);if(st==='happy')S.happyF=Math.random()<.5?0:1;if(['fall','climb','drag'].includes(st))tlSupport=null;pet.className=st+(S.dir<0?' trai':'')+(skin()?' skin':'');showFrame()}
+function pickNext(){const r=Math.random();if(RM.matches){setSt('sit',1e9);return}
  const W=innerWidth-size();if(skin()&&(S.x<=2||S.x>=W-2)&&r<.15){setSt('peek',2500);return}
  if(r<.42){S.dir=Math.random()<.5?-1:1;setSt(skin()&&Math.random()<.15?'carry':'walk',3000+Math.random()*5000)}else if(r<.7)setSt('idle',1500+Math.random()*2500);else if(r<.92)setSt(skin()&&Math.random()<.3?'lie':'sit',4000+Math.random()*6000);else setSt(skin()&&Math.random()<.4?'love':'happy',1100)}
-/* Dynamic DOM platforms: text, timers, SVG geometry and cards. */
-let tlPlatforms=[],tlPlatformAt=0,tlSupport=null;
-function tlScanPlatforms(t){
- if(!G.dau){tlPlatforms=[];return}if(t-tlPlatformAt<450)return;tlPlatformAt=t;
- const selectors='h1,h2,h3,h4,h5,h6,p,li,blockquote,button,.tlbig,#tlpomo,time,svg,canvas,.katex,.math,figure,.card,.box,.timer,[class*="timer"],[class*="clock"],[class*="geometry"]';
- const found=[];let n=0;
- for(const el of document.querySelectorAll(selectors)){
-  if(++n>650)break;
-  if(el.closest('#tlpet,#tlpanel,#tlbub,#tlgoi')||!el.getClientRects().length)continue;
-  const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||cs.opacity==='0')continue;
-  const rects=(el.matches('p,li,blockquote,h1,h2,h3,h4,h5,h6')&&el.firstChild&&el.firstChild.nodeType===3)?(()=>{const rg=document.createRange();rg.selectNodeContents(el);return [...rg.getClientRects()].slice(0,8)})():[el.getBoundingClientRect()];
-  for(const r of rects){if(r.width<20||r.height<6||r.top<0||r.top>innerHeight||r.bottom<0||r.left>=innerWidth||r.right<=0)continue;
-   found.push({el,x:r.left,right:r.right,y:r.top,bottom:r.bottom});}
- }
- tlPlatforms=found;
+/* DOM platforms: real text lines and visible element edges, kept current on scroll and layout changes. */
+let tlPlatforms=[],tlPlatformAt=-Infinity,tlSupport=null;
+const platformSelector='h1,h2,h3,h4,h5,h6,p,li,blockquote,button,time,svg,canvas,.katex,.math,figure,.card,.box,.timer,[class*="timer"],[class*="clock"],[class*="geometry"],[id*="timer"],[id*="clock"],[data-shimeji-platform],#tl-pomo-t';
+const textPlatform='h1,h2,h3,h4,h5,h6,p,li,blockquote';
+function tlRects(el){
+ if(!el.isConnected||el.closest('#tlpet,#tlbub,#tlgoi,#tlpomo,[hidden],[aria-hidden="true"],[data-shimeji-ignore]')||el.closest('#tlpanel')&&!el.matches('#tl-pomo-t')||!el.getClientRects().length)return [];
+ const cs=getComputedStyle(el);if(cs.visibility!=='visible'||cs.display==='none'||cs.opacity==='0')return [];
+ if(!el.matches(textPlatform))return [el.getBoundingClientRect()];
+ const range=document.createRange(),walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),rects=[];let node;
+ while((node=walker.nextNode())&&rects.length<80){if(!node.textContent.trim()||node.parentElement.closest('script,style,[hidden],[aria-hidden="true"]'))continue;range.selectNodeContents(node);for(const r of range.getClientRects()){if(r.width<2||r.height<4)continue;const same=rects.find(x=>Math.abs(x.top-r.top)<3&&Math.abs(x.bottom-r.bottom)<5&&r.left<=x.right+8&&r.right>=x.left-8);if(same){same.left=Math.min(same.left,r.left);same.right=Math.max(same.right,r.right);same.width=same.right-same.left}else rects.push({left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height})}}
+ return rects.length?rects:[el.getBoundingClientRect()];
 }
-function tlFindLanding(oldFeet,newFeet,cx){
- let best=null;
- for(const p of tlPlatforms){if(p.y<oldFeet-2||p.y>newFeet+3||cx<p.x+5||cx>p.right-5)continue;
-  if(!best||p.y<best.y)best=p;}
- return best;
+function tlEdges(el){return tlRects(el).map((r,i)=>({el,i,x:Math.max(0,r.left),right:Math.min(innerWidth,r.right),y:r.top,bottom:r.bottom})).filter(p=>p.right-p.x>=16&&p.y>=size()&&p.y<=ground()+size()&&p.bottom>0);}
+function tlScanPlatforms(t,force=false){
+ if(!G.dau){tlPlatforms=[];tlSupport=null;return}if(!force&&t-tlPlatformAt<200)return;tlPlatformAt=t;
+ const found=[];let n=0;for(const el of document.querySelectorAll(platformSelector)){
+  if(!el.getClientRects().length||el.closest('.view:not(.on)'))continue;
+  const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)continue;
+  if(++n>750)break;found.push(...tlEdges(el));
+ }tlPlatforms=found;
 }
-function tlFindSupport(feet,cx){
- for(const p of tlPlatforms){if(Math.abs(p.y-feet)<=7&&cx>=p.x+5&&cx<=p.right-5)return p;}
- return null;
-}
+const tlOver=(p,cx)=>cx>=p.x+Math.min(5,(p.right-p.x)/4)&&cx<=p.right-Math.min(5,(p.right-p.x)/4);
+function tlFindLanding(oldFeet,newFeet,cx){let best=null;for(const p of tlPlatforms){if(p.y<oldFeet-2||p.y>newFeet+3||!tlOver(p,cx))continue;if(!best||p.y<best.y)best=p}return best}
+function tlFindNear(feet,cx,tol=7){let best=null;for(const p of tlPlatforms){if(!tlOver(p,cx)||Math.abs(p.y-feet)>tol)continue;if(!best||Math.abs(p.y-feet)<Math.abs(best.y-feet))best=p}return best}
+function tlLand(p,ms=1200){S.y=p.y-size();S.vx=S.vy=0;tlSupport=p;setSt('idle',ms)}
+function tlFollow(){if(!tlSupport)return false;const old=tlSupport;const p=tlEdges(old.el).find(x=>x.i===old.i);if(!p){tlSupport=null;return false}const cx=S.x+size()/2+(p.x-old.x);if(!tlOver(p,cx)||cx<size()/2||cx>innerWidth-size()/2){tlSupport=null;return false}S.x=cx-size()/2;S.y=p.y-size();tlSupport=p;return true}
+function tlInvalidate(){tlPlatformAt=-Infinity}
 let raf=0;
-function step(t){raf=requestAnimationFrame(step);if(document.hidden||S.hidden)return;const dt=Math.min(.05,(t-(S.lastT||t))/1000);S.lastT=t;const W=innerWidth-size(),GR=ground();tlScanPlatforms(t);{const k=skin();if(k){const an=k.anim&&(k.anim[S.st]||(S.st==='carry'&&k.anim.walk));if(t-frameT>(an&&an.ms||(S.st==='carry'?260:180))){frameT=t;frameK++;showFrame()}}}
+function step(t){raf=requestAnimationFrame(step);if(document.hidden||S.hidden){S.lastT=t;return}const dt=Math.max(0,Math.min(.05,(t-(S.lastT||t))/1000));S.lastT=t;const W=Math.max(0,innerWidth-size()),GR=ground();
+ if(G.dau&&(S.st==='fall'||S.st==='drag'||t-tlPlatformAt>=200))tlScanPlatforms(t);
+ const k=skin();if(k){const an=k.anim&&(k.anim[S.st]||(S.st==='carry'&&k.anim.walk));if(t-frameT>(an&&an.ms||(S.st==='carry'?260:180))){frameT=t;frameK++;showFrame()}}
  if(S.st==='drag'){}
- else if(S.st==='fall'){const oldFeet=S.y+size();S.vy+=1600*dt;S.x+=S.vx*dt;S.y+=S.vy*dt;S.vx*=.99;const landing=S.vy>=0?tlFindLanding(oldFeet,S.y+size(),S.x+size()/2):null;if(landing){S.y=landing.y-size();S.vy=0;S.vx=0;tlSupport=landing;setSt('idle',700)}if(S.x<0){S.x=0;S.vx=-S.vx*.4}if(S.x>W){S.x=W;S.vx=-S.vx*.4}
-  if(S.y>=GR){S.y=GR;if(S.vy>700){S.vy=-S.vy*.3}else{const fast=Math.abs(S.vx)>250;S.vy=0;if(fast&&skin()){setSt('slide',500)}else{S.vx=0;setSt('idle',700)}}}}
+ else if(S.st==='fall'){const oldFeet=S.y+size();S.vy+=1600*dt;S.x+=S.vx*dt;S.y+=S.vy*dt;S.vx*=.99;S.x=Math.max(0,Math.min(W,S.x));const landing=S.vy>=0?tlFindLanding(oldFeet,S.y+size(),S.x+size()/2):null;
+  if(landing&&G.dau)tlLand(landing);else if(S.y>=GR){S.y=GR;if(!RM.matches&&S.vy>700){S.vy=-S.vy*.25}else{const fast=Math.abs(S.vx)>250;S.vy=0;if(fast&&skin()&&!RM.matches)setSt('slide',500);else{S.vx=0;setSt('idle',700)}}}}
  else if(S.st==='slide'){S.x+=S.vx*dt;S.vx*=.9;if(t>S.until||Math.abs(S.vx)<20){S.vx=0;setSt('idle',600)}}
  else if(S.st==='climb'){S.y-=34*G.speed*dt;if(S.y<=S.climbTo){S.y=S.climbTo;if(t>S.until){S.vx=-S.dir*60;S.vy=-80;setSt('fall')}}}
- else{const support=tlFindSupport(S.y+size(),S.x+size()/2);if(support){tlSupport=support;S.y=support.y-size()}else if(S.y<GR-1){tlSupport=null;S.vy=0;setSt('fall')}
-  if(S.st==='walk'||S.st==='carry'){S.x+=S.dir*(MOB.matches?28:38)*G.speed*(S.st==='carry'?.6:1)*dt;if(S.x<=0||S.x>=W){S.x=Math.max(0,Math.min(W,S.x));if(G.leo&&S.st==='walk'&&Math.random()<.4&&!MOB.matches){S.climbTo=Math.max(80,GR-(120+Math.random()*innerHeight*.45));setSt('climb',2500)}else{S.dir=-S.dir;pet.classList.toggle('trai',S.dir<0)}}}
-  if(Date.now()-S.idleAt>G.nguSau*1000&&S.st!=='sleep'&&S.st!=='alert'){setSt('sleep',1e9)}
-  else if(t>S.until&&S.st!=='sleep')pickNext()}
- S.x=Math.max(0,Math.min(W,S.x));
- pet.style.transform=`translate(${S.x}px,${S.y}px)`;place()}
+ else{
+  const supported=G.dau&&tlFollow();
+  if(!supported&&S.y<GR-1){const near=G.dau&&tlFindNear(S.y+size(),S.x+size()/2);if(near)tlLand(near);else{S.vy=0;setSt('fall')}}
+  else if(!supported)S.y=GR;
+  if(S.st==='walk'||S.st==='carry'){S.x+=S.dir*(MOB.matches?28:38)*G.speed*(S.st==='carry'?.6:1)*dt;
+   if(tlSupport&&!tlOver(tlSupport,S.x+size()/2)){S.vy=0;setSt('fall')}
+   else if(S.x<=0||S.x>=W){S.x=Math.max(0,Math.min(W,S.x));if(!tlSupport&&G.leo&&S.st==='walk'&&Math.random()<.4&&!MOB.matches&&!RM.matches){S.climbTo=Math.max(0,GR-(120+Math.random()*innerHeight*.45));setSt('climb',2500)}else{S.dir=-S.dir;pet.classList.toggle('trai',S.dir<0)}}}
+  if(!['fall','climb','drag'].includes(S.st)){if(!demoT&&Date.now()-S.idleAt>G.nguSau*1000&&S.st!=='sleep'&&S.st!=='alert')setSt('sleep',1e9);else if(!demoT&&t>S.until&&S.st!=='sleep')pickNext()}
+ }
+ S.x=Math.max(0,Math.min(W,S.x));S.y=Math.min(GR,S.y);pet.style.transform=`translate(${S.x}px,${S.y}px)`;place()
+}
 function place(){if(!bub.hidden){const bw=bub.offsetWidth||200,bh=bub.offsetHeight||40;let bx=Math.max(8,Math.min(innerWidth-bw-8,S.x+size()/2-bw/2));bub.style.left=bx+'px';bub.style.top=Math.max(8,S.y-bh-12)+'px';bub.style.setProperty('--tlbx',Math.max(10,Math.min(bw-22,S.x+size()/2-bx-6))+'px')}
  if(!pomoTag.hidden){pomoTag.style.left=(S.x+size()/2-24)+'px';pomoTag.style.top=(S.y-14)+'px'}}
 let bubT=0;
-function say(text,mood,ms){if(!bub)return;bub.textContent=text;bub.hidden=S.hidden;clearTimeout(bubT);bubT=setTimeout(()=>{bub.hidden=true},ms||5000);
- if(S.st==='sleep'||S.st==='sit'||S.st==='idle'||S.st==='walk'){S.idleAt=Date.now();setSt(mood==='alert'?'alert':'happy',mood==='alert'?3000:1100)}
+function say(text,mood,ms,animate=true){if(!bub)return;bub.textContent=text;bub.hidden=S.hidden;clearTimeout(bubT);bubT=setTimeout(()=>{bub.hidden=true},ms||5000);
+ if(animate&&(S.st==='sleep'||S.st==='sit'||S.st==='idle'||S.st==='walk')){S.idleAt=Date.now();setSt(mood==='alert'?'alert':'happy',mood==='alert'?3000:1100)}
  place();if(panel&&!panel.hidden&&tab==='hoi')addMsg(text,'bot')}
-function anPet(an){S.hidden=an;setCfg({an});pet.hidden=an;bub.hidden=true;document.getElementById('tlgoi').hidden=!an;pomoTag.hidden=an||!pomo()}
+function anPet(an){cancelDemo();S.hidden=an;setCfg({an,hideV2:true});pet.hidden=an;bub.hidden=true;document.getElementById('tlgoi').hidden=!an;pomoTag.hidden=an||!pomo()}
 function thuc(){S.idleAt=Date.now();if(S.st==='sleep'){setSt('happy',1000)}}
 
 /* panel */
-function openPanel(t){if(t)tab=t;panel.hidden=false;draw();setTimeout(()=>{const i=panel.querySelector('#tlq');if(i&&tab==='hoi'&&!MOB.matches)i.focus()},50)}
-function closePanel(){panel.hidden=true;pet.focus&&pet.focus()}
+function openPanel(t){if(t)tab=t;if(tab==='nc'&&isStaff())apG(GShared);panel.hidden=false;draw();setTimeout(()=>{const i=panel.querySelector('#tlq');if(i&&tab==='hoi'&&!MOB.matches)i.focus()},50)}
+function closePanel(keepPreview=false){panel.hidden=true;if(tab==='nc'&&!keepPreview)apG(effective());pet.focus&&pet.focus()}
 const msgs=[];
 function addMsg(t,who){msgs.push({t,who});if(msgs.length>60)msgs.shift();const box=panel&&panel.querySelector('.tlmsgs');if(box){box.insertAdjacentHTML('beforeend',`<div class="tlmsg ${who==='toi'?'toi':''}">${esc(t)}</div>`);box.parentElement.scrollTop=1e9}}
 function hoi(raw){if(!raw.trim())return;addMsg(raw,'toi');const r=tra(raw);
@@ -299,6 +327,12 @@ function hoi(raw){if(!raw.trim())return;addMsg(raw,'toi');const r=tra(raw);
 function hoiAI(q){closePanel();const aq=document.getElementById('aiq');const more=document.getElementById('aimore');
  if(more){more.click();setTimeout(()=>{const a=document.getElementById('aiq');if(a&&q){a.value=q;a.dispatchEvent(new Event('input',{bubbles:true}))}},120)}else toast('Chưa có mô-đun AI trên trang này.')}
 function moBotpress(){closePanel();const b=document.getElementById('aibtn');if(b)b.click()}
+function refreshCatalog(){if(!panel||panel.hidden||!['skin','nc'].includes(tab))return;const status=panel.querySelector('#tl-skin-status');if(!status)return;let count=1;
+ for(const [id,name] of CATALOG){if(id==='so')continue;const el=panel.querySelector('[data-skin-card="'+id+'"]');if(!el)continue;const k=(window.TL_SKINS||{})[id],f=resolveFrame(k,'binh');if(f){count++;el.querySelector('input').disabled=false;const pic=el.querySelector('.tl-skin-pic');if(!pic.querySelector('img'))pic.innerHTML='<img alt="" loading="lazy" draggable="false">';if(pic.firstChild.getAttribute('src')!==f[0])pic.firstChild.src=f[0];el.querySelector('.tl-skin-name').textContent=k.ten||name}else el.querySelector('input').disabled=true}
+ status.textContent=count+' / '+CATALOG.length+' nhân vật sẵn sàng'+(skinFailed?' · tải ảnh chưa hoàn tất':count<CATALOG.length?' · đang tải…':'');
+ const retry=panel.querySelector('[data-a="skinretry"]');if(retry)retry.hidden=!skinFailed;
+}
+function catalogMarkup(){return `<div class="tlbar"><span class="tlnote" id="tl-skin-status" role="status">Đang tải nhân vật…</span><button class="tlbtn" type="button" data-a="skinretry" hidden>↻ Tải lại hình</button></div><div class="tl-skin-grid" role="radiogroup" aria-label="Nhân vật">${CATALOG.map(([k,t])=>`<label data-skin-card="${k}" class="tl-skin-card"><input type="radio" name="tl-skin" value="${k}" ${G.skin===k?'checked':''} ${k==='so'?'':'disabled'}><span class="tl-skin-pic">${k==='so'?SVG:'<span aria-hidden="true">…</span>'}</span><span class="tl-skin-name">${esc(t)}</span></label>`).join('')}</div>`}
 function draw(){if(!panel||panel.hidden)return;const s=stats(),k=ngayThi();
  panel.querySelector('.tlsub').textContent=`Hôm nay ${s.today.n} câu · chuỗi ${s.streak} ngày${k!=null&&k>=0?` · còn ${k} ngày thi`:''}`;
  const nc=panel.querySelector('.tltabs [data-t="nc"]');if(nc)nc.hidden=!isStaff();if(tab==='nc'&&!isStaff())tab='hom';
@@ -325,24 +359,26 @@ function draw(){if(!panel||panel.hidden)return;const s=stats(),k=ngayThi();
  else if(tab==='gio'){const p=pomo();
   B.innerHTML=`<div class="tlbig" id="tl-pomo-t">--:--</div><p class="tlnote" style="text-align:center">${p?(p.mode==='hoc'?'Đang tập trung 🍅':'Đang nghỉ ☕'):'Pomodoro: học tập trung rồi nghỉ ngắn 5 phút.'}</p>
   <div class="tlbar" style="justify-content:center">${p?'<button class="tlbtn" type="button" data-a="dung">Dừng</button>':`<button class="tlbtn pri" type="button" data-a="pomo">Bắt đầu</button>`}<label class="tlnote" style="margin:0">Số phút <input type="number" id="tl-pl" min="5" max="120" value="${cfg().pomo||25}" style="width:70px"></label></div>`;kiemTraPomo()}
- else if(tab==='nc'){if(!window.TL_SKINS||!window.TL_SKINS_EXTRA_READY)loadSkins().then(()=>{if(window.TL_SKINS_EXTRA_READY&&panel&&!panel.hidden)draw()});const SK=window.TL_SKINS||{};const opt=[['so','Sổ (mặc định)',null]].concat(Object.entries(SK).map(([k,v])=>[k,v.ten,v.f.binh[0]]));
-  B.innerHTML=`<p class="tlnote">🔒 Admin chính, admin phân nhánh và admin chỉ xem thấy mục này. Bấm “Áp dụng cho cả trang” để mọi người cùng dùng cấu hình (lưu ở Firestore <code>cauhinh/troly</code>). “Xem thử” chỉ đổi trên máy bạn.</p>
-  <div class="tlbar" role="radiogroup" aria-label="Nhân vật">${opt.map(([k,t,src])=>`<label style="display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid ${G.skin===k?'var(--acc,#3b6fd8)':'var(--line,#ddd)'};border-radius:12px;padding:6px 8px;cursor:pointer;font-size:13px"><input type="radio" name="tl-skin" value="${esc(k)}" ${G.skin===k?'checked':''} style="position:absolute;opacity:0">${src?`<img src="${src}" alt="" style="height:52px">`:`<span style="width:52px;height:52px">${SVG}</span>`}${esc(t)}</label>`).join('')}</div>
+ else if(tab==='nc'||tab==='skin'){
+  const global=tab==='nc';
+  B.innerHTML=`<p class="tlnote">${global?'Mặc định chung cho tất cả thành viên. Admin có thể lưu lên Firestore; lựa chọn riêng của từng người vẫn được giữ.':'Chọn Shimeji và cách nhân vật di chuyển. Lựa chọn được lưu riêng trên thiết bị này.'}</p>
+  ${catalogMarkup()}
   <label class="tlnote">Kích thước: <b id="tl-v-size">${G.size}</b> px<br><input type="range" id="tl-size" min="40" max="120" step="2" value="${G.size}" style="width:100%"></label>
   <label class="tlnote">Tốc độ đi: <b id="tl-v-speed">${G.speed}</b>×<br><input type="range" id="tl-speed" min="0.3" max="3" step="0.1" value="${G.speed}" style="width:100%"></label>
-  <label class="tlnote">Ngủ sau (giây không thao tác): <input type="number" id="tl-ngu" min="20" max="900" value="${G.nguSau}" style="width:80px"></label>
-  <label class="tlnote">Tần suất khen khi làm bài: <input type="number" id="tl-khen" min="0" max="100" value="${G.khen}" style="width:70px"> %</label>
-  <div class="tlbar"><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-leo" ${G.leo?'checked':''}> Leo tường</label><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-keo" ${G.keo?'checked':''}> Cho kéo thả</label><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-dau" ${G.dau?'checked':''}> Đậu lên chữ, khung bài (thử nghiệm)</label></div>
-  <label class="tlnote">Lời chào riêng đầu ngày (để trống = tự động):<input id="tl-chao" maxlength="160" value="${esc(G.chao)}" style="width:100%"></label>
-  <div class="tlbar"><button class="tlbtn" type="button" data-a="ncthu">👀 Xem thử</button>${isAdmin()?'<button class="tlbtn pri" type="button" data-a="ncluu">✅ Áp dụng cho cả trang</button>':'<span class="tlnote">👁 Admin chỉ xem: thử trên máy mình được, không lưu cho cả trang.</span>'}<button class="tlbtn" type="button" data-a="ncgoc">↺ Mặc định</button></div>
-  <div class="tlbar"><button class="tlbtn" type="button" data-a="ncdemo">🎬 Diễn thử các động tác</button></div>`}
+  ${global?`<label class="tlnote">Ngủ sau (giây không thao tác): <input type="number" id="tl-ngu" min="20" max="900" value="${G.nguSau}" style="width:80px"></label>
+  <label class="tlnote">Tần suất khen khi làm bài: <input type="number" id="tl-khen" min="0" max="100" value="${G.khen}" style="width:70px"> %</label>`:''}
+  <div class="tlbar"><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-leo" ${G.leo?'checked':''}> Leo tường</label><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-keo" ${G.keo?'checked':''}> Cho kéo thả</label><label class="tlnote" style="margin:0"><input type="checkbox" id="tl-dau" ${G.dau?'checked':''}> Đậu lên chữ, đồng hồ, hình học</label></div>
+  ${global?`<label class="tlnote">Lời chào riêng đầu ngày (để trống = tự động):<input id="tl-chao" maxlength="160" value="${esc(G.chao)}" style="width:100%"></label>
+  <div class="tlbar"><button class="tlbtn" type="button" data-a="ncthu">👀 Xem thử</button>${isAdmin()?'<button class="tlbtn pri" type="button" data-a="ncluu">✅ Áp dụng cho cả trang</button>':'<span class="tlnote">👁 Chỉ được xem và thử; không được lưu mặc định chung.</span>'}<button class="tlbtn" type="button" data-a="ncgoc">↺ Mặc định</button></div>`:`<div class="tlbar"><button class="tlbtn pri" type="button" data-a="personsave">Lưu riêng</button><button class="tlbtn" type="button" data-a="personreset">Dùng mặc định chung</button></div>`}
+  <div class="tlbar"><button class="tlbtn" type="button" data-a="ncdemo">🎬 Diễn thử các động tác</button><button class="tlbtn" type="button" data-a="pethide">Ẩn Shimeji</button></div>`;refreshCatalog();loadSkins();
+ }
  else{B.innerHTML=`<div class="tlmsgs">${msgs.map(m=>`<div class="tlmsg ${m.who==='toi'?'toi':''}">${esc(m.t)}</div>`).join('')||'<div class="tlmsg">Chào bạn! Mình là Sổ 📓 Hỏi mình: “hôm nay học gì”, “nhắc tôi học toán lúc 20h”, “pomodoro 25”, “còn bao nhiêu ngày thi”, “tiến độ”, “tìm phương trình bậc hai”…</div>'}</div>
   <div class="tlchips">${['Hôm nay học gì?','Tiến độ','Pomodoro 25','Còn bao nhiêu ngày thi?','Ôn câu sai','Tóm tắt trang này'].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
   <div class="tlbar"><button class="tlbtn tlhoiai" type="button">🤖 Hỏi AI (Claude/ChatGPT/Gemini)</button><button class="tlbtn" type="button" data-a="bp">💬 Botpress</button></div>`;B.scrollTop=1e9}
  panel.querySelector('.tlin').hidden=tab!=='hoi'}
-function docNc(){const q=x=>panel.querySelector(x);const sk=panel.querySelector('[name="tl-skin"]:checked');return{skin:sk?sk.value:G.skin,size:+(q('#tl-size')||{}).value||G.size,speed:+(q('#tl-speed')||{}).value||G.speed,nguSau:+(q('#tl-ngu')||{}).value||G.nguSau,khen:+((q('#tl-khen')||{}).value??G.khen),leo:!!(q('#tl-leo')||{}).checked,keo:!!(q('#tl-keo')||{}).checked,dau:!!(q('#tl-dau')||{}).checked,chao:((q('#tl-chao')||{}).value||'').slice(0,160)}}
+function docNc(){const q=x=>panel.querySelector(x);const sk=panel.querySelector('[name="tl-skin"]:checked');return{skin:sk?sk.value:G.skin,size:+(q('#tl-size')||{}).value||G.size,speed:+(q('#tl-speed')||{}).value||G.speed,nguSau:+(q('#tl-ngu')||{}).value||G.nguSau,khen:+((q('#tl-khen')||{}).value??G.khen),leo:!!(q('#tl-leo')||{}).checked,keo:!!(q('#tl-keo')||{}).checked,dau:!!(q('#tl-dau')||{}).checked,chao:((q('#tl-chao')||{}).value??G.chao??'').slice(0,160)}}
 function wire(){panel.addEventListener('click',e=>{const t=e.target.closest('button,a,input');if(!t)return;
-  if(t.dataset.t){tab=t.dataset.t;draw();return}
+  if(t.dataset.t){const old=tab;tab=t.dataset.t;if(tab==='nc'&&isStaff())apG(GShared);else if(old==='nc')apG(effective());draw();return}
   if(t.matches('.tlx')){closePanel();return}
   if(t.dataset.c){hoi(t.dataset.c);return}
   if(t.matches('.tlhoiai')){hoiAI(t.dataset.q||'');return}
@@ -351,16 +387,20 @@ function wire(){panel.addEventListener('click',e=>{const t=e.target.closest('but
   if(a==='lai'){lapKeHoach(true);draw()}else if(a==='pomo'){const v=+(panel.querySelector('#tl-pl')||{}).value||cfg().pomo||25;setCfg({pomo:v});batPomo(v)}
   else if(a==='dung'){dungPomo()}else if(a==='tb'){xinThongBao();setTimeout(draw,800)}else if(a==='bp'){moBotpress()}
   else if(a==='goiy'){const y=monYeu();const L=lich();L.push({id:'l'+Date.now(),mon:y?y.mon:'Ôn tổng hợp',hm:'19:30',phut:45,days:[1,3,5]});LS.set('tlht-tl-lich',L);draw();say(`Đã thêm buổi ${y?y.mon:'ôn tập'} 19:30 thứ 2-4-6.`,'happy')}
-  if(a==='ncthu'||a==='ncluu'){const o=docNc();apG(o);if(a==='ncluu')luuG(o).then(()=>draw());else{LS.set('tlht-tl-glob',o);say('Trông mình thế nào? 😎','happy',3000);draw()}}
-  if(a==='ncgoc'){apG(GDEF);LS.set('tlht-tl-glob',GDEF);draw()}
-  if(a==='ncdemo'){closePanel();const seq=['walk','happy','alert','love','sit','lie','peek','carry','sleep','tired','sad','click','idle'];let i=0;const nx=()=>{if(i>=seq.length)return;const st=seq[i++];setSt(st,1e9);say({walk:'Đi dạo~',happy:'Vui quá!',alert:'Ơ!',love:'Thích lắm ❤',sit:'Ngồi nghỉ',lie:'Nằm một chút',peek:'Ú òa',carry:'Khuân đồ nè',sleep:'Zzz…',tired:'Mệt ghê',sad:'Huhu',click:'Bấm mình nè',idle:'Xong!'}[st],'',1300);setTimeout(nx,1500)};nx();setTimeout(()=>setSt('idle',1000),seq.length*1500+200)}
-  if(t.name==='tl-skin'){const o=docNc();apG(o);draw()}
+  if(a==='ncthu'||a==='ncluu'){if(tab!=='nc'||!isStaff())return;const o=docNc();apG(o);if(a==='ncluu')luuG(o).then(()=>draw());else{say('Trông mình thế nào? 😎','happy',3000);draw()}}
+  if(a==='ncgoc'&&tab==='nc'&&isStaff()){apG(GDEF);draw()}
+  if(a==='personsave'&&tab==='skin'){savePersonal(docNc());toast('Đã lưu Shimeji của bạn','ok');draw()}
+  if(a==='personreset'&&tab==='skin'){LS.set(personalKey(),{});apG(effective());draw()}
+  if(a==='skinretry'){loadSkins(true);refreshCatalog()}
+  if(a==='pethide'){closePanel();anPet(true)}
+  if(a==='ncdemo'){if(tab==='skin')savePersonal(docNc());else if(tab==='nc')apG(docNc());closePanel(true);runDemo()}
+  if(t.name==='tl-skin'&&!t.disabled){const o=docNc();if(tab==='skin')savePersonal(o);else apG(o);refreshCatalog()}
   if(t.dataset.xoa){setNhac(nhac().filter(r=>r.id!==t.dataset.xoa))}
   if(t.dataset.xl){LS.set('tlht-tl-lich',lich().filter(s=>s.id!==t.dataset.xl));draw()}
   if(t.type==='checkbox'&&t.dataset.i!=null){const P=lapKeHoach();P.items[+t.dataset.i].ok=t.checked?1:0;LS.set('tlht-tl-plan',P);if(t.checked)say('Tốt lắm! ✔','happy',2500);tickAuto();draw()}
   if(t.id==='tl-am'){setCfg({amthanh:t.checked})}});
  panel.addEventListener('input',e=>{const t=e.target;if(t.id==='tl-size'){panel.querySelector('#tl-v-size').textContent=t.value;apG(Object.assign({},G,{size:+t.value}))}if(t.id==='tl-speed'){panel.querySelector('#tl-v-speed').textContent=t.value;apG(Object.assign({},G,{speed:+t.value}))}});
- panel.addEventListener('change',e=>{const t=e.target;if(t.id==='tl-thi'){LS.set('tlht-thi-ngay',t.value);lapKeHoach(true);draw()}if(t.id==='tl-goal'){LS.set('tlht-goal',Math.max(5,+t.value||20));lapKeHoach(true);draw()}});
+ panel.addEventListener('change',e=>{const t=e.target;if(tab==='skin'&&['tl-size','tl-speed','tl-leo','tl-keo','tl-dau'].includes(t.id))savePersonal(docNc());if(t.id==='tl-thi'){LS.set('tlht-thi-ngay',t.value);lapKeHoach(true);draw()}if(t.id==='tl-goal'){LS.set('tlht-goal',Math.max(5,+t.value||20));lapKeHoach(true);draw()}});
  panel.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   if(f.id==='tl-fnhac'){const v=f.querySelector('#tl-nhac').value;const r=parseNhac(/nhắc|nhac/i.test(v)?v:'nhắc '+v);if(!r){toast('Chưa hiểu giờ nhắc – thử “… lúc 20h” hoặc “… sau 30 phút”','bad');return}setNhac([...nhac(),r]);xinThongBao();say(`Đã đặt: ${r.text} – ${moTa(r)}`,'happy')}
   if(f.id==='tl-flich'){const days=[...f.querySelectorAll('.tldays input:checked')].map(x=>+x.value);const mon=f.querySelector('#tl-mon').value.trim()||'Tự học';const hm2=f.querySelector('#tl-gio').value||'19:30';const phut=Math.max(10,+f.querySelector('#tl-phut').value||45);
@@ -368,36 +408,40 @@ function wire(){panel.addEventListener('click',e=>{const t=e.target.closest('but
  panel.querySelector('.tlin').addEventListener('submit',e=>{e.preventDefault();const i=panel.querySelector('#tlq');const v=i.value;i.value='';hoi(v)});
  panel.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()})}
 
+/* Animation preview uses one cancelable timer; speech must never replace the preview pose. */
+let demoT=0;
+function cancelDemo(){if(demoT){clearTimeout(demoT);demoT=0;if(pet&&!['drag','fall','climb'].includes(S.st))setSt('idle',700)}}
+function runDemo(){cancelDemo();const seq=['walk','happy','alert','love','sit','lie','peek','carry','sleep','tired','sad','click','idle'];let i=0;const labels=['Đi dạo~','Vui quá!','Ơ!','Thích lắm ❤','Ngồi nghỉ','Nằm một chút','Ú òa','Khuân đồ nè','Zzz…','Mệt ghê','Huhu','Bấm mình nè','Xong!'];const next=()=>{if(i>=seq.length){demoT=0;if(tab==='nc')apG(effective());setSt('idle',700);return}setSt(seq[i],1e9);say(labels[i++],'',1300,false);demoT=setTimeout(next,1500)};next()}
 /* kéo thả */
 function dragWire(){let down=null,lpT=0;
  pet.addEventListener('dragstart',e=>e.preventDefault());
- pet.addEventListener('contextmenu',e=>{e.preventDefault();down=null;bub.hidden=true;openPanel('hoi');S.idleAt=Date.now();if(S.st==='sleep')setSt('happy',900)});
- pet.addEventListener('pointerdown',e=>{if(e.button>0)return;if(e.pointerType==='mouse')e.preventDefault();clearTimeout(lpT);if(e.pointerType!=='mouse')lpT=setTimeout(()=>{if(down&&!down.moved){down.lp=true;bub.hidden=true;openPanel('hoi')}},550);down={x:e.clientX,y:e.clientY,ox:e.clientX-S.x,oy:e.clientY-S.y,t:performance.now(),moved:false,px:e.clientX,pt:performance.now()};pet.setPointerCapture(e.pointerId);thuc()});
- pet.addEventListener('pointermove',e=>{if(!down)return;if(!down.moved&&G.keo&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){clearTimeout(lpT);down.moved=true;setSt('drag',1e9);pet.style.cursor='grabbing'}
-  if(down.moved){const now=performance.now();S.vx=(e.clientX-down.px)/Math.max(.016,(now-down.pt)/1000);down.px=e.clientX;down.pt=now;S.x=e.clientX-down.ox;S.y=Math.max(0,Math.min(ground(),e.clientY-down.oy));pet.style.transform=`translate(${S.x}px,${S.y}px)`;place()}});
- const up=e=>{clearTimeout(lpT);if(!down)return;const d=down;down=null;if(d.lp)return;pet.style.cursor='';if(d.moved){S.vx=Math.max(-900,Math.min(900,S.vx));S.vy=0;tlSupport=null;setSt('fall');say(['Á á, chóng mặt quá!','Wiii~','Đặt mình nhẹ thôi nha 😵'][Math.floor(Math.random()*3)],'happy',2000)}else{bub.hidden=true;if(skin())setSt('click',700);panel.hidden?openPanel():closePanel()}};
- pet.addEventListener('pointerup',up);pet.addEventListener('pointercancel',up);
- pet.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();panel.hidden?openPanel():closePanel()}})}
-
+ pet.addEventListener('contextmenu',e=>{e.preventDefault();cancelDemo();clearTimeout(lpT);down=null;bub.hidden=true;openPanel('hoi');S.idleAt=Date.now();if(S.st==='sleep')setSt('happy',900)});
+ pet.addEventListener('pointerdown',e=>{if(e.button>0||down)return;cancelDemo();if(e.pointerType==='mouse')e.preventDefault();clearTimeout(lpT);down={id:e.pointerId,x:e.clientX,y:e.clientY,ox:e.clientX-S.x,oy:e.clientY-S.y,moved:false,px:e.clientX,pt:performance.now()};if(e.pointerType!=='mouse')lpT=setTimeout(()=>{if(down&&!down.moved){down.lp=true;bub.hidden=true;openPanel('hoi')}},550);try{pet.setPointerCapture(e.pointerId)}catch(_){}thuc()});
+ pet.addEventListener('pointermove',e=>{if(!down||down.id!==e.pointerId||down.lp)return;if(!down.moved&&G.keo&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){clearTimeout(lpT);down.moved=true;setSt('drag',1e9);pet.style.cursor='grabbing'}
+  if(down.moved){const now=performance.now();S.vx=(e.clientX-down.px)/Math.max(.016,(now-down.pt)/1000);down.px=e.clientX;down.pt=now;S.x=Math.max(0,Math.min(innerWidth-size(),e.clientX-down.ox));S.y=Math.max(0,Math.min(ground(),e.clientY-down.oy));pet.style.transform=`translate(${S.x}px,${S.y}px)`;place()}});
+ const up=(e,cancel=false)=>{if(!down||down.id!==e.pointerId)return;clearTimeout(lpT);const d=down;down=null;pet.style.cursor='';if(d.lp)return;if(d.moved){S.vx=cancel||performance.now()-d.pt>80?0:Math.max(-600,Math.min(600,S.vx));S.vy=0;tlSupport=null;tlScanPlatforms(performance.now(),true);
+  const ledge=G.dau&&!cancel&&tlFindNear(S.y+size(),S.x+size()/2,24);if(ledge){tlLand(ledge,2600);say('Đứng được rồi!', '',1200,false)}else{setSt('fall');if(!cancel)say('Wiii~','',1200,false)}}else if(!cancel){bub.hidden=true;if(skin())setSt('click',700);panel.hidden?openPanel():closePanel()}};
+ pet.addEventListener('pointerup',e=>up(e));pet.addEventListener('pointercancel',e=>up(e,true));pet.addEventListener('lostpointercapture',e=>up(e,true));
+ pet.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cancelDemo();panel.hidden?openPanel():closePanel()}})}
 /* khởi động */
 function init(){if(document.getElementById('tlpet'))return;document.head.insertAdjacentHTML('beforeend',CSS);
  document.body.insertAdjacentHTML('beforeend',`<div id="tlpet" role="button" tabindex="0" aria-label="Trợ lý học tập Sổ – bấm để mở" title="Bấm: mở trợ lý · Chuột phải (giữ lâu trên điện thoại): hỏi nhanh · Kéo thả được" style="--tls:${size()}px">${SVG}</div><div id="tlbub" hidden role="status" aria-live="polite"></div><div id="tlpomo" hidden></div>
  <button type="button" id="tlgoi" hidden aria-label="Gọi trợ lý Sổ" title="Gọi trợ lý Sổ">📓</button>
  <div id="tlpanel" hidden role="dialog" aria-label="Trợ lý học tập"><div class="tlh"><span class="tlava" style="width:38px;height:38px;flex:none">${SVG}</span><b>Sổ – trợ lý học tập<small class="tlsub"></small></b><button type="button" class="tlx" aria-label="Đóng">×</button></div>
- <div class="tltabs" role="tablist">${[['hom','📋 Hôm nay'],['nhac','⏰ Nhắc nhở'],['lich','🗓️ Lịch tuần'],['gio','🍅 Hẹn giờ'],['hoi','💬 Hỏi'],['nc','⚙️ Nâng cao']].map(([k,v])=>`<button type="button" role="tab" data-t="${k}"${k==='nc'?' hidden':''}>${v}</button>`).join('')}</div>
+ <div class="tltabs" role="tablist">${[['hom','📋 Hôm nay'],['nhac','⏰ Nhắc nhở'],['lich','🗓️ Lịch tuần'],['gio','🍅 Hẹn giờ'],['hoi','💬 Hỏi'],['skin','🐾 Shimeji'],['nc','⚙️ Nâng cao']].map(([k,v])=>`<button type="button" role="tab" data-t="${k}"${k==='nc'?' hidden':''}>${v}</button>`).join('')}</div>
  <div class="tlb"></div><form class="tlin"><input id="tlq" placeholder="Nhắn cho Sổ… (vd: nhắc tôi học toán lúc 20h)" autocomplete="off" aria-label="Nhắn cho trợ lý"><button class="tlbtn pri">Gửi</button></form></div>`);
  pet=document.getElementById('tlpet');bub=document.getElementById('tlbub');pomoTag=document.getElementById('tlpomo');panel=document.getElementById('tlpanel');
  if(!cfg().nutcu)document.body.classList.add('tlon');
  bub.addEventListener('click',()=>{bub.hidden=true;openPanel()});
  document.getElementById('tlgoi').addEventListener('click',()=>{anPet(false);say('Mình đây! 👋','happy',2500)});
- wire();dragWire();renderSkin();taiG();document.addEventListener('l2:account',()=>{taiG();draw()});
+ wire();dragWire();apG(effective());renderSkin();taiG();document.addEventListener('l2:account',()=>{apG(effective());taiG();draw()});
  S.x=innerWidth-size()-24;S.y=-size();S.vy=0;setSt('fall');
- // Recover Shimeji visibility after older saved settings hid the character.
- if(cfg().an)anPet(false);
+ // Respect consciously hidden characters after reload.
+ if(cfg().an&&cfg().hideV2)anPet(true);else if(cfg().an)setCfg({an:false});
  ['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>{S.idleAt=Date.now();if(S.st==='sleep'&&ev!=='scroll')setSt('happy',900)},{passive:true}));
- addEventListener('resize',()=>{pet.style.setProperty('--tls',size()+'px');S.y=Math.min(S.y,ground())});
+ addEventListener('resize',()=>{pet.style.setProperty('--tls',size()+'px');S.y=Math.min(S.y,ground());tlInvalidate()});addEventListener('scroll',tlInvalidate,{capture:true,passive:true});addEventListener('hashchange',tlInvalidate);
  raf=requestAnimationFrame(step);
- document.addEventListener('l2:progress',e=>{const d=e.detail||{};tickAuto();if(!d.ok&&skin()&&Math.random()<G.khen/100)setSt('sad',1500);if(Math.random()<G.khen/100)say(d.ok?['Chuẩn luôn! ✨','Đúng rồi 👍','Giỏi quá!'][Math.floor(Math.random()*3)]:['Không sao, ghi nhớ lại nhé 💪','Sai thì ôn lại – mình đã cho vào “Ôn câu sai”.'][Math.floor(Math.random()*2)],d.ok?'happy':'idle',2500)});
+ document.addEventListener('l2:progress',e=>{const d=e.detail||{};tickAuto();if(!d.ok&&skin()&&!['fall','climb','drag'].includes(S.st)&&Math.random()<G.khen/100)setSt('sad',1500);if(Math.random()<G.khen/100)say(d.ok?['Chuẩn luôn! ✨','Đúng rồi 👍','Giỏi quá!'][Math.floor(Math.random()*3)]:['Không sao, ghi nhớ lại nhé 💪','Sai thì ôn lại – mình đã cho vào “Ôn câu sai”.'][Math.floor(Math.random()*2)],d.ok?'happy':'idle',2500)});
  addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(/^bn-/.test(h)){const s=LS.get('tlht-tl-seen',{});s[h]=Date.now();LS.set('tlht-tl-seen',s)}setTimeout(tickAuto,300)});
  kiemTraNhac(true);setInterval(()=>{kiemTraNhac(false);kiemTraPomo()},1000*(window.__TL_TICK||15));setInterval(kiemTraPomo,1000);
  // chào đầu ngày

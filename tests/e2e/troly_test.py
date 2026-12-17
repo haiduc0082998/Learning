@@ -13,7 +13,7 @@ with sync_playwright() as p:
     for W,H,mob in [(1280,800,False),(390,780,True)]:
         c=b.new_context(viewport={'width':W,'height':H},is_mobile=mob,has_touch=mob);pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.route('https://**',lambda r:r.abort())
         pg.clock.install(time=time.mktime((2026,12,15,10,0,0,0,0,-1)))
-        pg.add_init_script('Math.random=()=>0.5');pg.goto(U+'#tong-quan');pg.wait_for_timeout(300);pg.clock.run_for(4000)
+        pg.add_init_script("Math.random=()=>0.5;localStorage.setItem('tlht-tl-glob',JSON.stringify({dau:false}))");pg.goto(U+'#tong-quan');pg.wait_for_timeout(300);pg.clock.run_for(4000)
         tag=f'[{W}px] '
         ok(pg.locator('#tlpet').is_visible(),tag+'nhân vật xuất hiện')
         y=pg.evaluate('L2TL.S.y');G=pg.evaluate(f'innerHeight-{52 if mob else 64}-{8 if mob else 6}');ok(abs(y-G)<2,tag+f'rơi xuống chạm đáy ({y:.0f}/{G})')
@@ -84,7 +84,7 @@ with sync_playwright() as p:
     uid=pg.evaluate("localStorage.getItem('mockauth')");pg.evaluate(f"(()=>{{const s=JSON.parse(localStorage.getItem('mockfs'));s['users/{uid}'].role='admin';localStorage.setItem('mockfs',JSON.stringify(s))}})()");pg.reload();pg.wait_for_timeout(2500)
     pg.evaluate("L2TL.openPanel('hom')");pg.wait_for_timeout(200)
     ok(pg.locator('#tlpanel .tltabs [data-t="nc"]').is_visible(),'admin: thấy tab Nâng cao');pg.click('#tlpanel .tltabs [data-t="nc"]')
-    pg.wait_for_function("document.querySelectorAll('#tlpanel [name=\"tl-skin\"]').length>1",timeout=8000)
+    pg.wait_for_function("document.querySelectorAll('#tlpanel [name=\"tl-skin\"]:not(:disabled)').length===16",timeout=25000)
     ok(pg.locator('#tlpanel [name="tl-skin"]').count()==16,'16 lựa chọn nhân vật')
     pg.click('#tlpanel label:has([value="bee"])');pg.wait_for_timeout(300)
     ok(pg.locator('#tlpet img.tlimg').count()==1,'chọn Tactical Bee → nhân vật đổi sang ảnh')
