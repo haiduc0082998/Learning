@@ -41,13 +41,13 @@ function start(mode){const L=deck(mode);if(L.length<4){window.L2Toast&&window.L2
 function mult(){return Math.min(5,1+Math.floor(G.streak/3))}
 function timer(){if(!G)return;const left=Math.max(0,G.end-Date.now()),s=Math.ceil(left/1000);const t=box.querySelector('.o5time');if(t){t.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;t.classList.toggle('warn',s<=30)}
  const b=box.querySelector('.o5bar i');if(b)b.style.width=(left/DUR/10)+'%';if(left<=0)finish()}
-function ask(){if(!G)return;if(G.i>=G.L.length){G.L=G.L.concat(deck(G.mode))}const q=G.L[G.i];G.lock=false;
+function ask(){if(!G)return;window.L2TL?.setAvatarPose?.(box.querySelector('.o5top [data-l2-avatar]'),'idle');if(G.i>=G.L.length){G.L=G.L.concat(deck(G.mode))}const q=G.L[G.i];G.lock=false;
  box.querySelector('.o5card').innerHTML=`<div class="o5q">${q.de}</div>${q.say?`<button type="button" class="btn sm ghost" data-say="${esc(q.say)}">🔊 Nghe</button>`:''}
  <div class="o5opts">${q.opts.map((o,i)=>`<button type="button" class="o5opt" data-i="${i}"><kbd>${i+1}</kbd>${o}</button>`).join('')}</div>
  <div class="o5fb"></div><div class="o5act"><button type="button" class="btn sm ghost" data-o5="skip">Bỏ qua (S)</button></div>`;
  hud()}
 function hud(){box.querySelector('.o5score').textContent=G.score+' điểm';const c=box.querySelector('.o5combo');c.textContent='×'+mult();c.classList.toggle('hot',mult()>1)}
-function answer(i){if(!G||G.lock)return;const q=G.L[G.i];G.lock=true;G.n++;const ok=i===q.ans;
+function answer(i){if(!G||G.lock)return;const q=G.L[G.i];G.lock=true;G.n++;const ok=i===q.ans;window.L2TL?.setAvatarPose?.(box.querySelector('.o5top [data-l2-avatar]'),ok?'happy':'sad');
  const opts=box.querySelectorAll('.o5opt');opts.forEach((b,k)=>{b.disabled=true;if(k===q.ans)b.classList.add('right');if(k===i&&!ok)b.classList.add('wrong')});
  if(ok){G.ok++;const add=10*mult();G.streak++;G.maxStreak=Math.max(G.maxStreak,G.streak);G.score+=add;box.querySelector('.o5fb').innerHTML=`<span class="o5good">+${add}</span>`}
  else{G.streak=0;G.wrong.push(q);box.querySelector('.o5fb').innerHTML=`<div class="o5bad">Đáp án: <b>${q.opts[q.ans]}</b>${q.sol?`<div class="note">${esc(q.sol)}</div>`:''}</div>`}
@@ -62,7 +62,7 @@ function finish(){if(!G)return;clearInterval(tick);const g=G;G=null;const B=best
  <div class="o5stat"><span>✅ ${g.ok}/${g.n} câu đúng</span><span>🎯 ${acc}%</span><span>🔥 chuỗi dài nhất ${g.maxStreak}</span></div>
  <div class="o5act"><button type="button" class="btn" data-m="${esc(g.mode)}">Chơi lại</button><button type="button" class="btn ghost" data-o5="menu">Đổi chế độ</button></div>
  ${g.wrong.length?`<h3>Câu làm sai (${g.wrong.length})</h3><ol class="o5wrong">${g.wrong.slice(0,30).map(q=>`<li><div>${q.de}</div><div class="note">Đáp án: <b>${q.opts[q.ans]}</b>${q.href?` · <a href="#${esc(q.href)}">xem lời giải</a>`:''}</div></li>`).join('')}</ol>`:'<p>Không sai câu nào – xuất sắc! 🎉</p>'}</div>`;
- renderAvatar();if(rec&&window.L2Toast)window.L2Toast('🏆 Kỉ lục mới: '+g.score+' điểm','ok');
+ renderAvatar();window.L2TL?.setAvatarPose?.(box.querySelector('.o5-avatar-result'),rec||g.ok>0?'happy':'sit');if(rec&&window.L2Toast)window.L2Toast('🏆 Kỉ lục mới: '+g.score+' điểm','ok');
  if(window.L2TL&&window.L2TL.say)window.L2TL.say(rec?`Kỉ lục mới ${g.score} điểm! Giỏi quá 🎉`:`Được ${g.score} điểm, đúng ${g.ok}/${g.n} câu. Chơi thêm ván nữa không?`,rec?'happy':'',6000)}
 function speak(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function promo(){const html=`<a class="o5promo" href="#on-5p"><span>⚡</span><div><b>Ôn nhanh 5 phút</b><small>Trả lời thật nhanh, nhân điểm theo chuỗi – ai cũng chơi được</small></div><span aria-hidden="true">→</span></a>`;

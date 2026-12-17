@@ -159,6 +159,12 @@ const CSS=`<style id="tlcss">
 .l2-game-avatar{display:inline-grid!important;place-items:center;box-sizing:border-box;width:var(--game-avatar-size,42px);height:var(--game-avatar-size,42px);min-width:var(--game-avatar-size,42px);flex:0 0 auto;padding:3px!important;margin:0;border:1px solid var(--line,#d6dce0)!important;border-radius:12px!important;background:var(--game-avatar-bg,#dce9ec)!important;overflow:hidden;vertical-align:middle;line-height:1!important}
 .l2-game-avatar img,.l2-game-avatar svg{display:block!important;width:100%!important;height:100%!important;object-fit:contain;max-width:100%;max-height:100%;pointer-events:none}
 .l2-game-avatar[data-avatar-loaded="0"]{opacity:.7}
+.l2-game-avatar[data-avatar-pose="happy"] img,.l2-game-avatar[data-avatar-pose="happy"] svg{animation:gaPetHappy .38s ease-in-out 2}
+.l2-game-avatar[data-avatar-pose="sad"] img,.l2-game-avatar[data-avatar-pose="sad"] svg{animation:gaPetSad .5s ease-in-out}
+.l2-game-avatar[data-avatar-pose="walk"] img,.l2-game-avatar[data-avatar-pose="walk"] svg{animation:gaPetWalk .25s alternate infinite ease-in-out}
+@keyframes gaPetHappy{50%{transform:translateY(-5px) scale(1.05)}}@keyframes gaPetSad{25%,75%{transform:translateX(-3px)}50%{transform:translateX(3px)}}@keyframes gaPetWalk{to{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.l2-game-avatar img,.l2-game-avatar svg{animation:none!important}}
+
 @media(prefers-reduced-motion:reduce){#tlpet,#tlpet *{animation:none!important;transition:none!important}}
 #tlpet .tay{transform-box:fill-box;transform-origin:50% 10%;transition:transform .2s}
 #tlpet.happy svg{animation:tlhop .35s 3 ease-out}
@@ -266,8 +272,10 @@ function renderGameAvatars(root=document){
  const own=avatarSkin();let needsAssets=false;
  const getId=el=>validAvatar(el==='self'?own:el);
  const name=id=>(window.TL_SKINS&&window.TL_SKINS[id]?.ten)||CATALOG.find(([k])=>k===id)?.[1]||'Sổ';
- for(const el of root.querySelectorAll('[data-l2-avatar]')){
-  const id=getId(el.dataset.l2Avatar),f=id==='so'?null:resolveFrame(window.TL_SKINS?.[id],'binh');
+ const elements=root.matches?.('[data-l2-avatar]')?[root]:root.querySelectorAll('[data-l2-avatar]');
+ for(const el of elements){
+  const id=getId(el.dataset.l2Avatar),pose=['idle','walk','happy','sad','sit','tired'].includes(el.dataset.avatarPose)?el.dataset.avatarPose:'idle',k=window.TL_SKINS?.[id];
+  const f=id==='so'?null:(resolveFrame(k,FR[pose][0])||resolveFrame(k,'binh'));
   if(id!=='so'&&!window.TL_SKINS_EXTRA_READY)needsAssets=true;
   el.dataset.avatarSkin=id;el.dataset.avatarLoaded=id==='so'||f?'1':'0';
   el.setAttribute('aria-label','Shimeji: '+name(id));
@@ -277,6 +285,7 @@ function renderGameAvatars(root=document){
  for(const el of root.querySelectorAll('[data-l2-avatar-name]'))el.textContent=name(getId(el.dataset.l2AvatarName));
  if(needsAssets&&!skinFailed&&!skinP)loadSkins()
 }
+function setAvatarPose(el,pose='idle'){if(!el)return;el.dataset.avatarPose=['idle','walk','happy','sad','sit','tired'].includes(pose)?pose:'idle';renderGameAvatars(el)}
 function announceAvatar(force=false){const id=avatarSkin();renderGameAvatars();if(force||id!==announcedAvatar){announcedAvatar=id;document.dispatchEvent(new CustomEvent('l2:shimeji-avatar',{detail:{id}}))}}
 function renderSkin(request=true){if(!pet)return;if(request&&G.skin!=='so'&&!window.TL_SKINS_EXTRA_READY&&!skinFailed)loadSkins();const k=skin(),f=resolveFrame(k,'binh');pet.classList.toggle('skin',!!f);
  if(f){if(!pet.querySelector('img.tlimg'))pet.innerHTML='<img class="tlimg" alt="" draggable="false">';showFrame(true)}else if(!pet.querySelector('svg'))pet.innerHTML=SVG;
@@ -508,6 +517,6 @@ function init(){if(document.getElementById('tlpet'))return;document.head.insertA
   say(G.chao?G.chao:`${h<11?'Chào buổi sáng':h<18?'Chào bạn':'Chào buổi tối'}! Hôm nay có ${con} việc trong kế hoạch${k!=null&&k>=0&&k<=30?`, còn ${k} ngày thi`:''}. Bấm vào mình để xem nhé 📋`,'happy',9000)},2500)}
  // nhắc học buổi tối nếu chưa học
  setInterval(()=>{const h=new Date().getHours();const c=cfg();if(h>=19&&h<22&&stats().today.n===0&&c.toi!==today){setCfg({toi:today});say('Tối rồi mà hôm nay chưa làm câu nào. Làm 10 câu giữ chuỗi nhé? 🔥','alert',10000);if(skin())setTimeout(()=>setSt('tired',3000),3200)}},60000);
- window.L2TL={loadSkins,apG,G:()=>G,setSt,say,hoi,tra,parseNhac,lapKeHoach,nhac,openPanel,closePanel,anPet,S,kiemTraNhac,batPomo,jumpToSurface,parkPet,recallPet,avatarSkin,renderAvatars:renderGameAvatars};announceAvatar(true)}
+ window.L2TL={loadSkins,apG,G:()=>G,setSt,say,hoi,tra,parseNhac,lapKeHoach,nhac,openPanel,closePanel,anPet,S,kiemTraNhac,batPomo,jumpToSurface,parkPet,recallPet,avatarSkin,renderAvatars:renderGameAvatars,setAvatarPose};announceAvatar(true)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,50));else setTimeout(init,50);
 })();

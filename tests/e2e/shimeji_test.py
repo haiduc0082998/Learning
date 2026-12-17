@@ -36,6 +36,7 @@ const F={doc:(_, ...p)=>p.join('/'),collection:(_, ...p)=>p.join('/'),serverTime
  setDoc:async(ref,d)=>{game.writes.push({op:'set',ref,d});if(game.legacy&&'avatarSkin' in d)deny();game.docs[ref]={...d};notify()},
  updateDoc:async(ref,d)=>{game.writes.push({op:'update',ref,d});if(game.legacy&&'avatarSkin' in d)deny();game.docs[ref]={...game.docs[ref],...d};notify()},
  onSnapshot:(ref,cb)=>{let x={ref,cb};game.listeners.push(x);queueMicrotask(()=>cb(current(ref)));return ()=>game.listeners=game.listeners.filter(y=>y!==x)}};
+game.play=()=>{let key=Object.keys(game.docs).find(k=>k.startsWith('gameRooms/')&&k.split('/').length===2);game.docs[key]={...game.docs[key],status:'playing'};game.docs[key+'/players/u2'].score=300;notify()};
 game.other=(skin)=>{let key=Object.keys(game.docs).find(k=>k.startsWith('gameRooms/')&&k.split('/').length===2);game.docs[key+'/players/u2']={uid:'u2',name:'Bạn chơi',score:0,answer:-1,avatarSkin:skin};notify()};
 window.L2Acc={user:()=>({uid:'u1',displayName:'Test'}),name:()=> 'Test',fb:()=>({F,db:{}}),isStaff:()=>false,canManage:()=>false};
 </script>
@@ -209,6 +210,14 @@ try:
     p.evaluate("L2TL.closePanel()")
     p.wait_for_function("Array.from(document.querySelectorAll('#ga-root [data-l2-avatar=self]')).every(el=>el.dataset.avatarSkin==='femme'&&el.querySelector('img')?.naturalWidth>0)")
     check(p.locator('#ga-panel h2').inner_text()==prompt,"changing Shimeji updates game portrait without restarting round")
+    check(p.locator('.ga-adventure [data-checkpoint]').count()==16,"V6 map has start and 15 checkpoints")
+    check(p.locator('.ga-map-actor').get_attribute('data-step')=='0',"V6 actor starts at first checkpoint")
+    p.click('[data-solo="0"]')
+    check(p.locator('.ga-map-actor').get_attribute('data-step')=='1',"V6 actor moves on answer")
+    reaction='happy' if 'right' in (p.locator('[data-solo="0"]').get_attribute('class') or '') else 'sad'
+    check(p.locator('.ga-board-avatar').get_attribute('data-avatar-pose')==reaction,"V6 sprite reacts to correct or wrong answer")
+    p.click('[data-a="solo-next"]')
+    check(p.locator('.ga-map-actor').get_attribute('data-step')=='1' and p.locator('.ga-board-avatar').get_attribute('data-avatar-pose') is None,"next question preserves checkpoint and restores neutral sprite")
     for mode in ['deep-sea','neon-city','forest-temple']:
         p.click('[data-play="'+mode+'"]')
         p.wait_for_selector('.ga-board-avatar[data-avatar-skin="femme"] img')
@@ -228,9 +237,14 @@ try:
     p.evaluate("__gameTest.other('https://invalid.example/avatar.jpg')")
     p.wait_for_selector('.ga-roster [data-avatar-skin="so"] svg')
     check(True,"unrecognized remote skin falls back to the default")
+    p.evaluate("__gameTest.other('gojo');__gameTest.play()")
+    p.wait_for_selector('.ga-race-token [data-avatar-skin="gojo"] img')
+    check(p.locator('.ga-race-token').count()==2 and p.locator('.ga-race-token').first.get_attribute('style')=='--race-pct:20%',"V6 multiplayer avatar marks score-based race position")
     p.evaluate("L2O5.start('all')")
     p.wait_for_selector('.o5top [data-avatar-skin="bee"] img')
     check(True,"quick quiz also uses personal Shimeji")
+    p.click('.o5opt[data-i="'+str(p.evaluate("L2O5.state().L[0].ans"))+'"]')
+    check(p.locator('.o5top [data-l2-avatar]').get_attribute('data-avatar-pose')=='happy',"V6 quick quiz celebrates correct answer")
     check(not errors,f"game page errors: {errors}")
     context.close()
     context=browser.new_context(viewport={"width":390,"height":780},is_mobile=True,has_touch=True)
