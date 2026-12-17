@@ -1,723 +1,779 @@
 {
- "from": "ghi-chep-20261217.json",
- "lessons": [
-  {
-   "id": "bn-toan9-tiep-tuyen-20261217",
-   "mon": "Toán",
-   "t": "Toán 9 – Hai tiếp tuyến, hệ thức lượng trong tam giác vuông (17/12)",
-   "lop": "9",
-   "nguon": "Ảnh bảng và vở ngày 17/12/2026 (đã đối chiếu đủ câu a, b, c; hình tự dựng theo dữ kiện).",
-   "tom": "- IA = IB, OA = OB ⇒ IO là đường trung trực của AB; HI·HO = AB²/4.\n- AC là đường kính ⇒ ΔABC vuông tại B; BC² = AC·KC = 4OH².\n- M là trung điểm BK. Nếu OI = R√5 thì OH = R√5/5, BC = 2R√5/5, CK = 2R/5, BK = 4R/5 và **BM = 2R/5**.",
-   "c": "## Đề bài\n\nCho đường tròn (O; R) và dây cung AB. Hai tiếp tuyến tại A, B cắt nhau tại I. Gọi H là giao điểm của IO và AB. Vẽ đường kính AC của (O).\n- a) Chứng minh H là trung điểm AB và HI·HO = AB²/4.\n- b) Gọi K là hình chiếu của B trên AC. Đường thẳng IC cắt BK tại M. Chứng minh CK·CA = 4OH².\n- c) Tính BM theo R, biết OI = R√5.\n\n![Hình vẽ theo dữ kiện OI = R√5: A, B, C thuộc đường tròn; IA và IB là tiếp tuyến; AC là đường kính; H, K là chân đường vuông góc; M = IC giao BK.](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDEwIiB2aWV3Qm94PSIwIDAgNjAwIDQxMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDaXJjbGUgTyB3aXRoIHRhbmdlbnQgbGluZXMgSUEgYW5kIElCLCBkaWFtZXRlciBBQywgSCBhbmQgSyBwZXJwZW5kaWN1bGFyIGZlZXQsIE0gaW50ZXJzZWN0aW9uIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNTk4IiBoZWlnaHQ9IjQwOCIgcng9IjE0IiBmaWxsPSIjZjhmYmZmIiBzdHJva2U9IiNkY2U3ZjEiLz48ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjQxNSIgY3k9IjIwNSIgcj0iMTU1IiBzdHJva2U9IiMxOTdjOGIiIHN0cm9rZS13aWR0aD0iMi43Ii8+PHBhdGggZD0iTSA2OC40MSAyMDUgTCAzODQuMTQgNDcuMTMiIHN0cm9rZT0iIzFiNTA3ZSIgc3Ryb2tlLXdpZHRoPSIyLjYiIC8+PHBhdGggZD0iTSA2OC40MSAyMDUgTCAzODQuMTQgMzYyLjg3IiBzdHJva2U9IiMxYjUwN2UiIHN0cm9rZS13aWR0aD0iMi42IiAvPjxwYXRoIGQ9Ik0gMzQ1LjY4IDY2LjM2IEwgMzQ1LjY4IDM0My42NCIgc3Ryb2tlPSIjMjQzNjRiIiBzdHJva2Utd2lkdGg9IjIuNiIgLz48cGF0aCBkPSJNIDM0NS42OCA2Ni4zNiBMIDQ4NC4zMiAzNDMuNjQiIHN0cm9rZT0iIzI0MzY0YiIgc3Ryb2tlLXdpZHRoPSIyLjYiIC8+PHBhdGggZD0iTSAzNDUuNjggMzQzLjY0IEwgNDg0LjMyIDM0My42NCIgc3Ryb2tlPSIjMjQzNjRiIiBzdHJva2Utd2lkdGg9IjIuNiIgLz48cGF0aCBkPSJNIDQxNSAyMDUgTCAzNDUuNjggMzQzLjY0IiBzdHJva2U9IiM1NTc3OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDY4LjQxIDIwNSBMIDQxNSAyMDUiIHN0cm9rZT0iIzc2NTdhZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIC8+PHBhdGggZD0iTSA2OC40MSAyMDUgTCA0ODQuMzIgMzQzLjY0IiBzdHJva2U9IiNiYTYyMzAiIHN0cm9rZS13aWR0aD0iMi4zIiAvPjxwYXRoIGQ9Ik0gMzQ1LjY4IDM0My42NCBMIDQ1Ni41OSAyODguMTgiIHN0cm9rZT0iI2JhNjIzMCIgc3Ryb2tlLXdpZHRoPSIyLjciIC8+PHBhdGggZD0iTSAzMzQuOTUgNzEuNzMgTCAzNDAuMzIgODIuNDYgTCAzNTEuMDUgNzcuMSIgc3Ryb2tlPSIjY2I3YTE2IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNIDMzNC45NSAzMzguMjcgTCAzNDAuMzIgMzI3LjU0IEwgMzUxLjA1IDMzMi45IiBzdHJva2U9IiNjYjdhMTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0gMzQ1LjY4IDMzMC42NCBMIDM1OC42OCAzMzAuNjQgTCAzNTguNjggMzQzLjY0IiBzdHJva2U9IiNjYjdhMTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0gMzQ1LjY4IDE5NCBMIDM1Ni42OCAxOTQgTCAzNTYuNjggMjA1IiBzdHJva2U9IiNjYjdhMTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0gNDQ2Ljc1IDI5My4xIEwgNDUxLjY3IDMwMi45NCBMIDQ2MS41MSAyOTguMDIiIHN0cm9rZT0iI2NiN2ExNiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTSAyMDQuODEgMTMxLjIxIEwgMjA5LjI4IDE0MC4xNSIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAyMDkuMjggMjY5Ljg1IEwgMjA0LjgxIDI3OC43OSIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAzNTAuNjggMTMyLjY4IEwgMzQwLjY4IDEzMi42OCIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAzNTAuNjggMTM4LjY4IEwgMzQwLjY4IDEzOC42OCIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAzNTAuNjggMjcxLjMyIEwgMzQwLjY4IDI3MS4zMiIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAzNTAuNjggMjc3LjMyIEwgMzQwLjY4IDI3Ny4zMiIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PC9nPjxnIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjY1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlPSIjZjhmYmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjY4LjQxIiBjeT0iMjA1IiByPSIzLjgiIGZpbGw9IiMxNjJhNDIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI1NS40MSIgeT0iMTk0IiBmaWxsPSIjMTYyYTQyIj5JPC90ZXh0PjxjaXJjbGUgY3g9IjM0NS42OCIgY3k9IjY2LjM2IiByPSIzLjgiIGZpbGw9IiMxNjJhNDIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIzNDIuNjgiIHk9IjUyLjM2IiBmaWxsPSIjMTYyYTQyIj5BPC90ZXh0PjxjaXJjbGUgY3g9IjM0NS42OCIgY3k9IjM0My42NCIgcj0iMy44IiBmaWxsPSIjMTYyYTQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iMzMzLjY4IiB5PSIzNjUuNjQiIGZpbGw9IiMxNjJhNDIiPkI8L3RleHQ+PGNpcmNsZSBjeD0iNDg0LjMyIiBjeT0iMzQzLjY0IiByPSIzLjgiIGZpbGw9IiMxNjJhNDIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0OTcuMzIiIHk9IjM2My42NCIgZmlsbD0iIzE2MmE0MiI+QzwvdGV4dD48Y2lyY2xlIGN4PSIzNDUuNjgiIGN5PSIyMDUiIHI9IjMuOCIgZmlsbD0iIzE2MmE0MiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjMzMy42OCIgeT0iMTkzIiBmaWxsPSIjMTYyYTQyIj5IPC90ZXh0PjxjaXJjbGUgY3g9IjQxNSIgY3k9IjIwNSIgcj0iMy44IiBmaWxsPSIjMTYyYTQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDI5IiB5PSIxOTIiIGZpbGw9IiMxNjJhNDIiPk88L3RleHQ+PGNpcmNsZSBjeD0iNDU2LjU5IiBjeT0iMjg4LjE4IiByPSIzLjgiIGZpbGw9IiMxNjJhNDIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0NzMuNTkiIHk9IjI4NS4xOCIgZmlsbD0iIzE2MmE0MiI+SzwvdGV4dD48Y2lyY2xlIGN4PSI0MDEuMTQiIGN5PSIzMTUuOTEiIHI9IjMuOCIgZmlsbD0iI2ExNGMxZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQwMy4xNCIgeT0iMzM3LjkxIiBmaWxsPSIjYTE0YzFmIj5NPC90ZXh0PjwvZz48L3N2Zz4=)\n\nHình tự dựng theo tỉ lệ OI/R = √5 ở câu c. Các dấu vuông chỉ góc 90°; vạch trên IA, IB và AH, HB thể hiện các cặp đoạn bằng nhau.",
-   "sec": [
+  "from": "ghi-chep-20261217.json",
+  "lessons": [
     {
-     "h": "a) Chứng minh H là trung điểm AB và HI·HO = AB²/4",
-     "c": "Ta có IA = IB (hai tiếp tuyến cắt nhau) và OA = OB = R (bán kính).\nSuy ra I, O cùng thuộc đường trung trực của AB. Do đó IO ⟂ AB tại H và HA = HB = AB/2.\nIA là tiếp tuyến tại A nên IA ⟂ OA.\nXét ΔAHI và ΔOHA:\n- ∠AHI = ∠OHA = 90°.\n- ∠AIH = ∠HAO (cùng phụ với ∠IAH).\nVậy ΔAHI ∽ ΔOHA (g.g).\nSuy ra [AH|OH] = [HI|HA], tức AH² = HI·OH.\nVì AH = AB/2, suy ra **HI·HO = AB²/4** (đpcm)."
+      "id": "bn-toan9-tiep-tuyen-20261217",
+      "mon": "Toán",
+      "t": "Toán 9 – Hai tiếp tuyến, hệ thức lượng trong tam giác vuông (17/12)",
+      "lop": "9",
+      "nguon": "Ảnh bảng và vở ngày 17/12/2026 (đã đối chiếu đủ câu a, b, c; hình tự dựng theo dữ kiện).",
+      "tom": "- IA = IB, OA = OB ⇒ IO là đường trung trực của AB; HI·HO = AB²/4.\n- AC là đường kính ⇒ ΔABC vuông tại B; BC² = AC·KC = 4OH².\n- M là trung điểm BK. Nếu OI = R√5 thì OH = R√5/5, BC = 2R√5/5, CK = 2R/5, BK = 4R/5 và **BM = 2R/5**.",
+      "c": "## Đề bài\n\nCho đường tròn (O; R) và dây cung AB. Hai tiếp tuyến tại A, B cắt nhau tại I. Gọi H là giao điểm của IO và AB. Vẽ đường kính AC của (O).\n- a) Chứng minh H là trung điểm AB và HI·HO = AB²/4.\n- b) Gọi K là hình chiếu của B trên AC. Đường thẳng IC cắt BK tại M. Chứng minh CK·CA = 4OH².\n- c) Tính BM theo R, biết OI = R√5.\n\n![Hình vẽ theo dữ kiện OI = R√5: A, B, C thuộc đường tròn; IA và IB là tiếp tuyến; AC là đường kính; H, K là chân đường vuông góc; M = IC giao BK.](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDEwIiB2aWV3Qm94PSIwIDAgNjAwIDQxMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDaXJjbGUgTyB3aXRoIHRhbmdlbnQgbGluZXMgSUEgYW5kIElCLCBkaWFtZXRlciBBQywgSCBhbmQgSyBwZXJwZW5kaWN1bGFyIGZlZXQsIE0gaW50ZXJzZWN0aW9uIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNTk4IiBoZWlnaHQ9IjQwOCIgcng9IjE0IiBmaWxsPSIjZjhmYmZmIiBzdHJva2U9IiNkY2U3ZjEiLz48ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjQxNSIgY3k9IjIwNSIgcj0iMTU1IiBzdHJva2U9IiMxOTdjOGIiIHN0cm9rZS13aWR0aD0iMi43Ii8+PHBhdGggZD0iTSA2OC40MSAyMDUgTCAzODQuMTQgNDcuMTMiIHN0cm9rZT0iIzFiNTA3ZSIgc3Ryb2tlLXdpZHRoPSIyLjYiIC8+PHBhdGggZD0iTSA2OC40MSAyMDUgTCAzODQuMTQgMzYyLjg3IiBzdHJva2U9IiMxYjUwN2UiIHN0cm9rZS13aWR0aD0iMi42IiAvPjxwYXRoIGQ9Ik0gMzQ1LjY4IDY2LjM2IEwgMzQ1LjY4IDM0My42NCIgc3Ryb2tlPSIjMjQzNjRiIiBzdHJva2Utd2lkdGg9IjIuNiIgLz48cGF0aCBkPSJNIDM0NS42OCA2Ni4zNiBMIDQ4NC4zMiAzNDMuNjQiIHN0cm9rZT0iIzI0MzY0YiIgc3Ryb2tlLXdpZHRoPSIyLjYiIC8+PHBhdGggZD0iTSAzNDUuNjggMzQzLjY0IEwgNDg0LjMyIDM0My42NCIgc3Ryb2tlPSIjMjQzNjRiIiBzdHJva2Utd2lkdGg9IjIuNiIgLz48cGF0aCBkPSJNIDQxNSAyMDUgTCAzNDUuNjggMzQzLjY0IiBzdHJva2U9IiM1NTc3OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDY4LjQxIDIwNSBMIDQxNSAyMDUiIHN0cm9rZT0iIzc2NTdhZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIC8+PHBhdGggZD0iTSA2OC40MSAyMDUgTCA0ODQuMzIgMzQzLjY0IiBzdHJva2U9IiNiYTYyMzAiIHN0cm9rZS13aWR0aD0iMi4zIiAvPjxwYXRoIGQ9Ik0gMzQ1LjY4IDM0My42NCBMIDQ1Ni41OSAyODguMTgiIHN0cm9rZT0iI2JhNjIzMCIgc3Ryb2tlLXdpZHRoPSIyLjciIC8+PHBhdGggZD0iTSAzMzQuOTUgNzEuNzMgTCAzNDAuMzIgODIuNDYgTCAzNTEuMDUgNzcuMSIgc3Ryb2tlPSIjY2I3YTE2IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNIDMzNC45NSAzMzguMjcgTCAzNDAuMzIgMzI3LjU0IEwgMzUxLjA1IDMzMi45IiBzdHJva2U9IiNjYjdhMTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0gMzQ1LjY4IDMzMC42NCBMIDM1OC42OCAzMzAuNjQgTCAzNTguNjggMzQzLjY0IiBzdHJva2U9IiNjYjdhMTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0gMzQ1LjY4IDE5NCBMIDM1Ni42OCAxOTQgTCAzNTYuNjggMjA1IiBzdHJva2U9IiNjYjdhMTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0gNDQ2Ljc1IDI5My4xIEwgNDUxLjY3IDMwMi45NCBMIDQ2MS41MSAyOTguMDIiIHN0cm9rZT0iI2NiN2ExNiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTSAyMDQuODEgMTMxLjIxIEwgMjA5LjI4IDE0MC4xNSIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAyMDkuMjggMjY5Ljg1IEwgMjA0LjgxIDI3OC43OSIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAzNTAuNjggMTMyLjY4IEwgMzQwLjY4IDEzMi42OCIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAzNTAuNjggMTM4LjY4IEwgMzQwLjY4IDEzOC42OCIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAzNTAuNjggMjcxLjMyIEwgMzQwLjY4IDI3MS4zMiIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAzNTAuNjggMjc3LjMyIEwgMzQwLjY4IDI3Ny4zMiIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PC9nPjxnIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjY1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlPSIjZjhmYmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjY4LjQxIiBjeT0iMjA1IiByPSIzLjgiIGZpbGw9IiMxNjJhNDIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI1NS40MSIgeT0iMTk0IiBmaWxsPSIjMTYyYTQyIj5JPC90ZXh0PjxjaXJjbGUgY3g9IjM0NS42OCIgY3k9IjY2LjM2IiByPSIzLjgiIGZpbGw9IiMxNjJhNDIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIzNDIuNjgiIHk9IjUyLjM2IiBmaWxsPSIjMTYyYTQyIj5BPC90ZXh0PjxjaXJjbGUgY3g9IjM0NS42OCIgY3k9IjM0My42NCIgcj0iMy44IiBmaWxsPSIjMTYyYTQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iMzMzLjY4IiB5PSIzNjUuNjQiIGZpbGw9IiMxNjJhNDIiPkI8L3RleHQ+PGNpcmNsZSBjeD0iNDg0LjMyIiBjeT0iMzQzLjY0IiByPSIzLjgiIGZpbGw9IiMxNjJhNDIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0OTcuMzIiIHk9IjM2My42NCIgZmlsbD0iIzE2MmE0MiI+QzwvdGV4dD48Y2lyY2xlIGN4PSIzNDUuNjgiIGN5PSIyMDUiIHI9IjMuOCIgZmlsbD0iIzE2MmE0MiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjMzMy42OCIgeT0iMTkzIiBmaWxsPSIjMTYyYTQyIj5IPC90ZXh0PjxjaXJjbGUgY3g9IjQxNSIgY3k9IjIwNSIgcj0iMy44IiBmaWxsPSIjMTYyYTQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDI5IiB5PSIxOTIiIGZpbGw9IiMxNjJhNDIiPk88L3RleHQ+PGNpcmNsZSBjeD0iNDU2LjU5IiBjeT0iMjg4LjE4IiByPSIzLjgiIGZpbGw9IiMxNjJhNDIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0NzMuNTkiIHk9IjI4NS4xOCIgZmlsbD0iIzE2MmE0MiI+SzwvdGV4dD48Y2lyY2xlIGN4PSI0MDEuMTQiIGN5PSIzMTUuOTEiIHI9IjMuOCIgZmlsbD0iI2ExNGMxZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQwMy4xNCIgeT0iMzM3LjkxIiBmaWxsPSIjYTE0YzFmIj5NPC90ZXh0PjwvZz48L3N2Zz4=)\n\nHình tự dựng theo tỉ lệ OI/R = √5 ở câu c. Các dấu vuông chỉ góc 90°; vạch trên IA, IB và AH, HB thể hiện các cặp đoạn bằng nhau.",
+      "sec": [
+        {
+          "h": "a) Chứng minh H là trung điểm AB và HI·HO = AB²/4",
+          "c": "Ta có IA = IB (hai tiếp tuyến cắt nhau) và OA = OB = R (bán kính).\nSuy ra I, O cùng thuộc đường trung trực của AB. Do đó IO ⟂ AB tại H và HA = HB = AB/2.\nIA là tiếp tuyến tại A nên IA ⟂ OA.\nXét ΔAHI và ΔOHA:\n- ∠AHI = ∠OHA = 90°.\n- ∠AIH = ∠HAO (cùng phụ với ∠IAH).\nVậy ΔAHI ∽ ΔOHA (g.g).\nSuy ra [AH|OH] = [HI|HA], tức AH² = HI·OH.\nVì AH = AB/2, suy ra **HI·HO = AB²/4** (đpcm)."
+        },
+        {
+          "h": "b) Chứng minh CK·CA = 4OH²",
+          "c": "Vì AC là đường kính và B thuộc (O) nên ∠ABC = 90° (góc nội tiếp chắn nửa đường tròn). Do đó ΔABC vuông tại B.\nVì BK ⟂ AC tại K, xét ΔABC và ΔBKC:\n- ∠ABC = ∠BKC = 90°.\n- ∠ACB = ∠BCK (góc chung tại C).\nSuy ra ΔABC ∽ ΔBKC (g.g).\n⇒ [AC|BC] = [BC|KC] ⇒ BC² = AC·KC (1).\nTrong ΔABC, H là trung điểm AB và O là trung điểm AC. Vậy OH là đường trung bình của ΔABC.\n⇒ OH ∥ BC và BC = 2OH ⇒ BC² = 4OH² (2).\nTừ (1) và (2): **CK·CA = 4OH²** (đpcm)."
+        },
+        {
+          "h": "c) Tính BM biết OI = R√5",
+          "c": "### Bước 1. Tính OH, BC, CK, BK\n\nΔIAO vuông tại A, AH ⟂ IO. Theo hệ thức lượng trong tam giác vuông, OA² = OH·OI.\n\nOH = [R²|R√5] = [R√5|5].\n\nTừ b), BC = 2OH = [2R√5|5].\nVì AC = 2R và BC² = AC·CK nên CK = [BC²|AC] = [2R|5].\n\nΔBKC vuông tại K; theo định lí Pythagore:\n\nBK = √(BC² − CK²) = √([4R²|5] − [4R²|25]) = √([16R²|25]) = [4R|5].\n\n### Bước 2. Chứng minh M là trung điểm BK\n\nGọi S là giao điểm đường thẳng IA và đường thẳng BC (S nằm trên phần kéo dài của BC qua B).\n\n![Hình phụ: dựng S là giao điểm IA và BC kéo dài, IO song song SC; I là trung điểm AS, M là trung điểm BK.](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MTAiIGhlaWdodD0iMzY1IiB2aWV3Qm94PSIwIDAgNzEwIDM2NSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBdXhpbGlhcnkgZmlndXJlIHdpdGggUywgSSBtaWRwb2ludCBvZiBBUyBhbmQgTSBtaWRwb2ludCBvZiBCSyI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjcwOCIgaGVpZ2h0PSIzNjMiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmJmZiIgc3Ryb2tlPSIjZGNlN2YxIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI1NTAiIGN5PSIyMDAiIHI9IjEyNSIgc3Ryb2tlPSIjMTk3YzhiIiBzdHJva2Utd2lkdGg9IjIuNyIvPjxwYXRoIGQ9Ik0gMjcwLjQ5IDIwMCBMIDUwNy41MSA4MS40OSIgc3Ryb2tlPSIjMWI1MDdlIiBzdHJva2Utd2lkdGg9IjIuNiIgLz48cGF0aCBkPSJNIDI3MC40OSAyMDAgTCA1MDcuNTEgMzE4LjUxIiBzdHJva2U9IiMxYjUwN2UiIHN0cm9rZS13aWR0aD0iMi42IiAvPjxwYXRoIGQ9Ik0gNDk0LjEgODguMiBMIDQ5NC4xIDMxMS44IiBzdHJva2U9IiMyNDM2NGIiIHN0cm9rZS13aWR0aD0iMi42IiAvPjxwYXRoIGQ9Ik0gNDk0LjEgODguMiBMIDYwNS45IDMxMS44IiBzdHJva2U9IiMyNDM2NGIiIHN0cm9rZS13aWR0aD0iMi42IiAvPjxwYXRoIGQ9Ik0gNDk0LjEgMzExLjggTCA2MDUuOSAzMTEuOCIgc3Ryb2tlPSIjMjQzNjRiIiBzdHJva2Utd2lkdGg9IjIuNiIgLz48cGF0aCBkPSJNIDU1MCAyMDAgTCA0OTQuMSAzMTEuOCIgc3Ryb2tlPSIjNTU3NzhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAyNzAuNDkgMjAwIEwgNTUwIDIwMCIgc3Ryb2tlPSIjNzY1N2FmIiBzdHJva2Utd2lkdGg9IjIuNCIgLz48cGF0aCBkPSJNIDI3MC40OSAyMDAgTCA2MDUuOSAzMTEuOCIgc3Ryb2tlPSIjYmE2MjMwIiBzdHJva2Utd2lkdGg9IjIuMyIgLz48cGF0aCBkPSJNIDQ5NC4xIDMxMS44IEwgNTgzLjU0IDI2Ny4wOCIgc3Ryb2tlPSIjYmE2MjMwIiBzdHJva2Utd2lkdGg9IjIuNyIgLz48cGF0aCBkPSJNIDQ2Ljg4IDMxMS44IEwgMjcwLjQ5IDIwMCIgc3Ryb2tlPSIjMWI1MDdlIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1Ii8+PHBhdGggZD0iTSA0Ni44OCAzMTEuOCBMIDQ5NC4xIDMxMS44IiBzdHJva2U9IiM1NTc3OGIiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiLz48cGF0aCBkPSJNIDQ4My4zNyA5My41NiBMIDQ4OC43MyAxMDQuMyBMIDQ5OS40NiA5OC45MyIgc3Ryb2tlPSIjY2I3YTE2IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNIDQ4My4zNyAzMDYuNDQgTCA0ODguNzMgMjk1LjcgTCA0OTkuNDYgMzAxLjA3IiBzdHJva2U9IiNjYjdhMTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0gNDk0LjEgMjk4LjggTCA1MDcuMSAyOTguOCBMIDUwNy4xIDMxMS44IiBzdHJva2U9IiNjYjdhMTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0gNDk0LjEgMTg5IEwgNTA1LjEgMTg5IEwgNTA1LjEgMjAwIiBzdHJva2U9IiNjYjdhMTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0gNTczLjcgMjcyIEwgNTc4LjYyIDI4MS44NCBMIDU4OC40NiAyNzYuOTIiIHN0cm9rZT0iI2NiN2ExNiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTSAzODAuMDYgMTM5LjYzIEwgMzg0LjUzIDE0OC41NyIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAzODQuNTMgMjUxLjQzIEwgMzgwLjA2IDI2MC4zNyIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSA0OTkuMSAxNDEuMSBMIDQ4OS4xIDE0MS4xIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDQ5OS4xIDE0Ny4xIEwgNDg5LjEgMTQ3LjEiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIyIiAvPjxwYXRoIGQ9Ik0gNDk5LjEgMjUyLjkgTCA0ODkuMSAyNTIuOSIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSA0OTkuMSAyNTguOSBMIDQ4OS4xIDI1OC45IiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDE2MC45MiAyNjAuMzcgTCAxNTYuNDUgMjUxLjQzIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDUxMS41NCAyOTcuNDkgTCA1MTYuMDEgMzA2LjQ0IiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDUxNi45MSAyOTQuODEgTCA1MjEuMzggMzAzLjc1IiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDU1Ni4yNiAyNzUuMTMgTCA1NjAuNzMgMjg0LjA4IiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDU2MS42MyAyNzIuNDUgTCA1NjYuMSAyODEuMzkiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIyIiAvPjwvZz48ZyBmb250LWZhbWlseT0ic3lzdGVtLXVpLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI2NTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZT0iI2Y4ZmJmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIyNzAuNDkiIGN5PSIyMDAiIHI9IjMuOCIgZmlsbD0iIzE2MmE0MiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjI1Ny40OSIgeT0iMTg5IiBmaWxsPSIjMTYyYTQyIj5JPC90ZXh0PjxjaXJjbGUgY3g9IjQ5NC4xIiBjeT0iODguMiIgcj0iMy44IiBmaWxsPSIjMTYyYTQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDkxLjEiIHk9Ijc0LjIiIGZpbGw9IiMxNjJhNDIiPkE8L3RleHQ+PGNpcmNsZSBjeD0iNDk0LjEiIGN5PSIzMTEuOCIgcj0iMy44IiBmaWxsPSIjMTYyYTQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDgyLjEiIHk9IjMzMy44IiBmaWxsPSIjMTYyYTQyIj5CPC90ZXh0PjxjaXJjbGUgY3g9IjYwNS45IiBjeT0iMzExLjgiIHI9IjMuOCIgZmlsbD0iIzE2MmE0MiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjYxOC45IiB5PSIzMzEuOCIgZmlsbD0iIzE2MmE0MiI+QzwvdGV4dD48Y2lyY2xlIGN4PSI0OTQuMSIgY3k9IjIwMCIgcj0iMy44IiBmaWxsPSIjMTYyYTQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDgyLjEiIHk9IjE4OCIgZmlsbD0iIzE2MmE0MiI+SDwvdGV4dD48Y2lyY2xlIGN4PSI1NTAiIGN5PSIyMDAiIHI9IjMuOCIgZmlsbD0iIzE2MmE0MiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjU2NCIgeT0iMTg3IiBmaWxsPSIjMTYyYTQyIj5PPC90ZXh0PjxjaXJjbGUgY3g9IjU4My41NCIgY3k9IjI2Ny4wOCIgcj0iMy44IiBmaWxsPSIjMTYyYTQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNjAwLjU0IiB5PSIyNjQuMDgiIGZpbGw9IiMxNjJhNDIiPks8L3RleHQ+PGNpcmNsZSBjeD0iNTM4LjgyIiBjeT0iMjg5LjQ0IiByPSIzLjgiIGZpbGw9IiNhMTRjMWYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI1NDAuODIiIHk9IjMxMS40NCIgZmlsbD0iI2ExNGMxZiI+TTwvdGV4dD48Y2lyY2xlIGN4PSI0Ni44OCIgY3k9IjMxMS44IiByPSIzLjgiIGZpbGw9IiMxNjJhNDIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0My44OCIgeT0iMzMzLjgiIGZpbGw9IiMxNjJhNDIiPlM8L3RleHQ+PC9nPjwvc3ZnPg==)\n\nDo OH ∥ BC (câu b) và I, H, O thẳng hàng nên OI ∥ SC.\nTrong ΔASC, O là trung điểm AC, OI ∥ SC, suy ra I là trung điểm AS. Vậy IA = IS.\n\nVì IA ⟂ AC và BK ⟂ AC nên IA ∥ BK (suy ra MK ∥ IA và MB ∥ IS).\n\n- Xét ΔCAI, MK ∥ AI ⇒ [MK|AI] = [CM|CI].\n- Xét ΔCSI, MB ∥ SI ⇒ [MB|SI] = [CM|CI].\n\nDo đó [MK|AI] = [MB|SI]. Mà AI = SI nên MK = MB.\nM thuộc BK, suy ra M là trung điểm BK.\n\n### Bước 3. Kết quả\n\nBM = BK/2 = (4R/5)/2 = **2R/5**."
+        }
+      ],
+      "q": [
+        {
+          "id": "nh-toan9-tiep-tuyen-20261217-1",
+          "kieu": "tn",
+          "dang": "Tính chất tiếp tuyến",
+          "de": "Vì sao I và O đều thuộc đường trung trực của AB?",
+          "opts": [
+            "IA = IB và OA = OB",
+            "IA = OA",
+            "AB ∥ IO",
+            "A, O, B thẳng hàng"
+          ],
+          "ans": 0,
+          "sol": "IA = IB theo tính chất hai tiếp tuyến từ cùng một điểm; OA = OB là bán kính. Mỗi điểm cách đều A và B đều thuộc đường trung trực của AB.",
+          "so": "Câu a – kiểm tra nhanh"
+        },
+        {
+          "id": "nh-toan9-tiep-tuyen-20261217-2",
+          "kieu": "tn",
+          "dang": "Hệ thức lượng",
+          "de": "Nếu HI = 8 cm và OH = 2 cm thì AB bằng bao nhiêu?",
+          "opts": [
+            "4 cm",
+            "8 cm",
+            "16 cm",
+            "32 cm"
+          ],
+          "ans": 1,
+          "sol": "AB² = 4·8·2 = 64 ⇒ AB = 8 cm.",
+          "so": "Luyện thêm"
+        },
+        {
+          "id": "nh-toan9-tiep-tuyen-20261217-3",
+          "kieu": "tl",
+          "dang": "Chứng minh hình học",
+          "de": "Tự chứng minh 4OH² = AC · KC mà không nhìn lời giải.",
+          "sol": "∠ABC = 90° (AC là đường kính), ∠BKC = 90°, ∠ACB = ∠BCK ⇒ ΔABC ∽ ΔBKC ⇒ BC² = AC·KC. Vì H và O lần lượt là trung điểm AB, AC nên OH = BC/2 ⇒ 4OH² = BC² = AC·KC.",
+          "so": "Câu b"
+        },
+        {
+          "id": "nh-toan9-tiep-tuyen-20261217-c",
+          "kieu": "tl",
+          "dang": "Câu c – tính BM",
+          "de": "Biết OI = R√5. Tính BM theo R và chứng minh M là trung điểm BK.",
+          "sol": "OA² = OH·OI ⇒ OH = R√5/5. BC = 2OH = 2R√5/5. CK = BC²/AC = 2R/5. BK = √(BC² − CK²) = 4R/5. Dựng S = IA ∩ BC: OI ∥ SC và O là trung điểm AC ⇒ I là trung điểm AS, IA = IS. Vì BK ∥ IA nên theo Ta-lét, MK/AI = CM/CI = MB/SI ⇒ MK = MB. Vậy BM = BK/2 = **2R/5**.",
+          "so": "Câu c"
+        }
+      ]
     },
     {
-     "h": "b) Chứng minh CK·CA = 4OH²",
-     "c": "Vì AC là đường kính và B thuộc (O) nên ∠ABC = 90° (góc nội tiếp chắn nửa đường tròn). Do đó ΔABC vuông tại B.\nVì BK ⟂ AC tại K, xét ΔABC và ΔBKC:\n- ∠ABC = ∠BKC = 90°.\n- ∠ACB = ∠BCK (góc chung tại C).\nSuy ra ΔABC ∽ ΔBKC (g.g).\n⇒ [AC|BC] = [BC|KC] ⇒ BC² = AC·KC (1).\nTrong ΔABC, H là trung điểm AB và O là trung điểm AC. Vậy OH là đường trung bình của ΔABC.\n⇒ OH ∥ BC và BC = 2OH ⇒ BC² = 4OH² (2).\nTừ (1) và (2): **CK·CA = 4OH²** (đpcm)."
+      "id": "bn-khtn9-bai21-20261217",
+      "mon": "KHTN",
+      "t": "Hóa học 9 – Bài 21: Sự khác nhau cơ bản giữa phi kim và kim loại",
+      "lop": "9",
+      "nguon": "Ghi chép vở 17/12/2026. Các phần bị mờ/thiếu được bổ sung theo kiến thức KHTN lớp 9.",
+      "tom": "- Carbon: kim cương, than chì, carbon vô định hình; lưu huỳnh dùng sản xuất sulfuric acid; chlorine dùng khử trùng và sản xuất hóa chất.\n- Kim loại thường dẫn điện, dẫn nhiệt tốt, có ánh kim, dẻo. Phi kim thường dẫn điện và dẫn nhiệt kém, giòn khi ở thể rắn; than chì là ngoại lệ dẫn điện.\n- Kim loại có xu hướng nhường electron, phi kim thường nhận hoặc góp chung electron.\n- Oxide kim loại thường là oxide base; oxide phi kim thường là oxide acid (có ngoại lệ).",
+      "c": "Bài 21 – Sự khác nhau cơ bản giữa phi kim và kim loại.\nCác phi kim quen thuộc: C (carbon), H (hydrogen), O (oxygen), N (nitrogen), S (sulfur), P (phosphorus), Cl (chlorine). Silicon (Si) thường được xếp vào nhóm á kim, là vật liệu bán dẫn; không nên coi là kim loại dẫn điện tốt.\nẢnh vở khá mờ ở một số dòng. Đây là bản ghi chép hoàn chỉnh được bổ sung bằng kiến thức cùng chủ đề, không phải bản chép nguyên văn từng chữ.",
+      "sec": [
+        {
+          "h": "I. Ứng dụng của một số phi kim quan trọng",
+          "c": "### 1. Carbon (C)\nCarbon tồn tại dưới nhiều dạng như kim cương, than chì và carbon vô định hình (than gỗ, than hoạt tính, muội than).\n- Kim cương: rất cứng; dùng làm đồ trang sức, mũi khoan, dụng cụ cắt và mài.\n- Than chì: mềm, có khả năng dẫn điện; làm ruột bút chì, điện cực và vật liệu bôi trơn.\n- Than hoạt tính: có cấu trúc nhiều lỗ xốp và khả năng hấp phụ tốt; dùng lọc nước, lọc khí và khử mùi.\n- Than đá và than cốc: dùng làm nhiên liệu; than cốc còn được dùng trong luyện kim.\n### 2. Lưu huỳnh (sulfur, S)\n- Nguyên liệu để sản xuất sulfuric acid (H₂SO₄).\n- Dùng trong lưu hóa cao su và sản xuất một số hóa chất, thuốc bảo vệ thực vật.\n### 3. Chlorine (Cl₂)\n- Khử trùng nước trong hệ thống xử lí nước với liều lượng được kiểm soát.\n- Sản xuất chất tẩy trắng, chất khử trùng, nhựa PVC và nhiều hóa chất.\nLưu ý: khí chlorine độc; không tự điều chế hoặc hít khí này, không trộn chất tẩy rửa chứa chlorine với acid."
+        },
+        {
+          "h": "II. Sự khác nhau giữa phi kim và kim loại",
+          "c": "### 1. Tính chất vật lí\n| Tính chất | Kim loại | Phi kim |\n| --- | --- | --- |\n| Dẫn điện, dẫn nhiệt | Thường tốt | Thường kém; than chì dẫn điện |\n| Ánh kim | Thường có | Thường không có |\n| Tính dẻo | Thường dẻo, dễ dát mỏng, kéo sợi | Nhiều phi kim rắn giòn |\n| Trạng thái ở điều kiện thường | Chủ yếu rắn; mercury (Hg) lỏng | Rắn (C, S), lỏng (Br₂), khí (O₂, N₂, Cl₂…) |\n| Nhiệt độ nóng chảy, sôi | Nhiều kim loại tương đối cao | Nhiều phi kim thấp hơn, nhưng có ngoại lệ |\n| Khối lượng riêng | Thường lớn hơn phi kim | Thường nhỏ hơn kim loại |\nKhông dùng một đặc điểm duy nhất để kết luận: than chì dẫn điện, kim cương dẫn nhiệt rất tốt, mercury là kim loại lỏng, một số kim loại nhẹ có khối lượng riêng nhỏ.\n### 2. Tính chất hóa học\n**a) Phản ứng với oxygen**\n- Nhiều kim loại tác dụng với oxygen tạo oxide kim loại (thường là oxide base). Ví dụ: 2Mg + O₂ → 2MgO.\n- Nhiều phi kim tác dụng với oxygen tạo oxide phi kim (thường là oxide acid). Ví dụ: C + O₂ → CO₂; S + O₂ → SO₂.\n- Có ngoại lệ: Al₂O₃, ZnO là oxide lưỡng tính; CO là oxide trung tính.\n**b) Phản ứng giữa kim loại với phi kim**\n- Nhiều kim loại tác dụng với phi kim tạo muối hoặc hợp chất khác. Ví dụ: 2Na + Cl₂ → 2NaCl; Fe + S → FeS (đun nóng).\n- Kim loại có xu hướng nhường electron tạo ion dương; phi kim có xu hướng nhận electron tạo ion âm, hoặc góp chung electron khi liên kết với phi kim khác.\nVí dụ: Na → Na⁺ + e⁻; Cl + e⁻ → Cl⁻. Trong NaCl có ion Na⁺ và Cl⁻.\n**c) Phản ứng với dung dịch acid (kiến thức liên hệ)**\nKim loại đứng trước hydrogen trong dãy hoạt động hóa học thường phản ứng với acid loãng như HCl, H₂SO₄ loãng tạo muối và H₂. Ví dụ: Zn + 2HCl → ZnCl₂ + H₂. Phi kim thường không đẩy hydrogen khỏi các dung dịch acid loãng này."
+        },
+        {
+          "h": "Ghi nhớ nhanh",
+          "c": "- Kim loại: dẫn điện tốt, dẻo, thường nhường electron.\n- Phi kim: thường không dẫn điện (trừ than chì), giòn ở trạng thái rắn, thường nhận hoặc góp chung electron.\n- Học ứng dụng theo tính chất: kim cương cứng ⇒ cắt/mài; than chì dẫn điện ⇒ điện cực; than hoạt tính hấp phụ ⇒ lọc; chlorine ⇒ khử trùng; sulfur ⇒ sản xuất sulfuric acid."
+        }
+      ],
+      "q": [
+        {
+          "id": "nh-khtn9-bai21-20261217-1",
+          "kieu": "tn",
+          "dang": "Ứng dụng phi kim",
+          "de": "Vì sao than hoạt tính được dùng trong máy lọc nước?",
+          "opts": [
+            "Dẫn điện tốt",
+            "Có khả năng hấp phụ chất bẩn và mùi",
+            "Có ánh kim",
+            "Dễ dát mỏng"
+          ],
+          "ans": 1,
+          "sol": "Than hoạt tính có nhiều lỗ xốp, diện tích bề mặt lớn và khả năng hấp phụ tốt."
+        },
+        {
+          "id": "nh-khtn9-bai21-20261217-2",
+          "kieu": "tn",
+          "dang": "Tính chất vật lí",
+          "de": "Phi kim quen thuộc nào dẫn điện?",
+          "opts": [
+            "Sulfur",
+            "Oxygen",
+            "Than chì",
+            "Chlorine"
+          ],
+          "ans": 2,
+          "sol": "Than chì là một dạng của carbon có khả năng dẫn điện."
+        },
+        {
+          "id": "nh-khtn9-bai21-20261217-3",
+          "kieu": "tn",
+          "dang": "Tính chất hóa học",
+          "de": "Sản phẩm khi đốt magnesium trong oxygen là chất nào?",
+          "opts": [
+            "MgCl₂",
+            "Mg(OH)₂",
+            "CO₂",
+            "MgO"
+          ],
+          "ans": 3,
+          "sol": "2Mg + O₂ → 2MgO."
+        },
+        {
+          "id": "nh-khtn9-bai21-20261217-4",
+          "kieu": "tn",
+          "dang": "Ứng dụng phi kim",
+          "de": "Phi kim nào là nguyên liệu quan trọng để sản xuất sulfuric acid?",
+          "opts": [
+            "Sulfur",
+            "Chlorine",
+            "Nitrogen",
+            "Hydrogen"
+          ],
+          "ans": 0,
+          "sol": "Sulfur (S) là nguyên liệu chính trong nhiều quy trình sản xuất H₂SO₄."
+        },
+        {
+          "id": "nh-khtn9-bai21-20261217-5",
+          "kieu": "tl",
+          "dang": "So sánh kim loại và phi kim",
+          "de": "Nêu ba điểm khác nhau về tính chất vật lí và một điểm khác nhau về tính chất hóa học của kim loại và phi kim.",
+          "sol": "Kim loại thường dẫn điện và nhiệt tốt, có ánh kim, dẻo; phi kim thường dẫn điện và nhiệt kém, ít ánh kim, giòn nếu rắn. Kim loại có xu hướng nhường electron, phi kim có xu hướng nhận hoặc góp chung electron. Lưu ý ngoại lệ như than chì dẫn điện."
+        }
+      ]
     },
     {
-     "h": "c) Tính BM biết OI = R√5",
-     "c": "### Bước 1. Tính OH, BC, CK, BK\n\nΔIAO vuông tại A, AH ⟂ IO. Theo hệ thức lượng trong tam giác vuông, OA² = OH·OI.\n\nOH = [R²|R√5] = [R√5|5].\n\nTừ b), BC = 2OH = [2R√5|5].\nVì AC = 2R và BC² = AC·CK nên CK = [BC²|AC] = [2R|5].\n\nΔBKC vuông tại K; theo định lí Pythagore:\n\nBK = √(BC² − CK²) = √([4R²|5] − [4R²|25]) = √([16R²|25]) = [4R|5].\n\n### Bước 2. Chứng minh M là trung điểm BK\n\nGọi S là giao điểm đường thẳng IA và đường thẳng BC (S nằm trên phần kéo dài của BC qua B).\n\n![Hình phụ: dựng S là giao điểm IA và BC kéo dài, IO song song SC; I là trung điểm AS, M là trung điểm BK.](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MTAiIGhlaWdodD0iMzY1IiB2aWV3Qm94PSIwIDAgNzEwIDM2NSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBdXhpbGlhcnkgZmlndXJlIHdpdGggUywgSSBtaWRwb2ludCBvZiBBUyBhbmQgTSBtaWRwb2ludCBvZiBCSyI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjcwOCIgaGVpZ2h0PSIzNjMiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmJmZiIgc3Ryb2tlPSIjZGNlN2YxIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI1NTAiIGN5PSIyMDAiIHI9IjEyNSIgc3Ryb2tlPSIjMTk3YzhiIiBzdHJva2Utd2lkdGg9IjIuNyIvPjxwYXRoIGQ9Ik0gMjcwLjQ5IDIwMCBMIDUwNy41MSA4MS40OSIgc3Ryb2tlPSIjMWI1MDdlIiBzdHJva2Utd2lkdGg9IjIuNiIgLz48cGF0aCBkPSJNIDI3MC40OSAyMDAgTCA1MDcuNTEgMzE4LjUxIiBzdHJva2U9IiMxYjUwN2UiIHN0cm9rZS13aWR0aD0iMi42IiAvPjxwYXRoIGQ9Ik0gNDk0LjEgODguMiBMIDQ5NC4xIDMxMS44IiBzdHJva2U9IiMyNDM2NGIiIHN0cm9rZS13aWR0aD0iMi42IiAvPjxwYXRoIGQ9Ik0gNDk0LjEgODguMiBMIDYwNS45IDMxMS44IiBzdHJva2U9IiMyNDM2NGIiIHN0cm9rZS13aWR0aD0iMi42IiAvPjxwYXRoIGQ9Ik0gNDk0LjEgMzExLjggTCA2MDUuOSAzMTEuOCIgc3Ryb2tlPSIjMjQzNjRiIiBzdHJva2Utd2lkdGg9IjIuNiIgLz48cGF0aCBkPSJNIDU1MCAyMDAgTCA0OTQuMSAzMTEuOCIgc3Ryb2tlPSIjNTU3NzhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAyNzAuNDkgMjAwIEwgNTUwIDIwMCIgc3Ryb2tlPSIjNzY1N2FmIiBzdHJva2Utd2lkdGg9IjIuNCIgLz48cGF0aCBkPSJNIDI3MC40OSAyMDAgTCA2MDUuOSAzMTEuOCIgc3Ryb2tlPSIjYmE2MjMwIiBzdHJva2Utd2lkdGg9IjIuMyIgLz48cGF0aCBkPSJNIDQ5NC4xIDMxMS44IEwgNTgzLjU0IDI2Ny4wOCIgc3Ryb2tlPSIjYmE2MjMwIiBzdHJva2Utd2lkdGg9IjIuNyIgLz48cGF0aCBkPSJNIDQ2Ljg4IDMxMS44IEwgMjcwLjQ5IDIwMCIgc3Ryb2tlPSIjMWI1MDdlIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1Ii8+PHBhdGggZD0iTSA0Ni44OCAzMTEuOCBMIDQ5NC4xIDMxMS44IiBzdHJva2U9IiM1NTc3OGIiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiLz48cGF0aCBkPSJNIDQ4My4zNyA5My41NiBMIDQ4OC43MyAxMDQuMyBMIDQ5OS40NiA5OC45MyIgc3Ryb2tlPSIjY2I3YTE2IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNIDQ4My4zNyAzMDYuNDQgTCA0ODguNzMgMjk1LjcgTCA0OTkuNDYgMzAxLjA3IiBzdHJva2U9IiNjYjdhMTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0gNDk0LjEgMjk4LjggTCA1MDcuMSAyOTguOCBMIDUwNy4xIDMxMS44IiBzdHJva2U9IiNjYjdhMTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0gNDk0LjEgMTg5IEwgNTA1LjEgMTg5IEwgNTA1LjEgMjAwIiBzdHJva2U9IiNjYjdhMTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0gNTczLjcgMjcyIEwgNTc4LjYyIDI4MS44NCBMIDU4OC40NiAyNzYuOTIiIHN0cm9rZT0iI2NiN2ExNiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTSAzODAuMDYgMTM5LjYzIEwgMzg0LjUzIDE0OC41NyIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSAzODQuNTMgMjUxLjQzIEwgMzgwLjA2IDI2MC4zNyIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSA0OTkuMSAxNDEuMSBMIDQ4OS4xIDE0MS4xIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDQ5OS4xIDE0Ny4xIEwgNDg5LjEgMTQ3LjEiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIyIiAvPjxwYXRoIGQ9Ik0gNDk5LjEgMjUyLjkgTCA0ODkuMSAyNTIuOSIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIC8+PHBhdGggZD0iTSA0OTkuMSAyNTguOSBMIDQ4OS4xIDI1OC45IiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDE2MC45MiAyNjAuMzcgTCAxNTYuNDUgMjUxLjQzIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDUxMS41NCAyOTcuNDkgTCA1MTYuMDEgMzA2LjQ0IiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDUxNi45MSAyOTQuODEgTCA1MjEuMzggMzAzLjc1IiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDU1Ni4yNiAyNzUuMTMgTCA1NjAuNzMgMjg0LjA4IiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgLz48cGF0aCBkPSJNIDU2MS42MyAyNzIuNDUgTCA1NjYuMSAyODEuMzkiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIyIiAvPjwvZz48ZyBmb250LWZhbWlseT0ic3lzdGVtLXVpLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI2NTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZT0iI2Y4ZmJmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIyNzAuNDkiIGN5PSIyMDAiIHI9IjMuOCIgZmlsbD0iIzE2MmE0MiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjI1Ny40OSIgeT0iMTg5IiBmaWxsPSIjMTYyYTQyIj5JPC90ZXh0PjxjaXJjbGUgY3g9IjQ5NC4xIiBjeT0iODguMiIgcj0iMy44IiBmaWxsPSIjMTYyYTQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDkxLjEiIHk9Ijc0LjIiIGZpbGw9IiMxNjJhNDIiPkE8L3RleHQ+PGNpcmNsZSBjeD0iNDk0LjEiIGN5PSIzMTEuOCIgcj0iMy44IiBmaWxsPSIjMTYyYTQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDgyLjEiIHk9IjMzMy44IiBmaWxsPSIjMTYyYTQyIj5CPC90ZXh0PjxjaXJjbGUgY3g9IjYwNS45IiBjeT0iMzExLjgiIHI9IjMuOCIgZmlsbD0iIzE2MmE0MiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjYxOC45IiB5PSIzMzEuOCIgZmlsbD0iIzE2MmE0MiI+QzwvdGV4dD48Y2lyY2xlIGN4PSI0OTQuMSIgY3k9IjIwMCIgcj0iMy44IiBmaWxsPSIjMTYyYTQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDgyLjEiIHk9IjE4OCIgZmlsbD0iIzE2MmE0MiI+SDwvdGV4dD48Y2lyY2xlIGN4PSI1NTAiIGN5PSIyMDAiIHI9IjMuOCIgZmlsbD0iIzE2MmE0MiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjU2NCIgeT0iMTg3IiBmaWxsPSIjMTYyYTQyIj5PPC90ZXh0PjxjaXJjbGUgY3g9IjU4My41NCIgY3k9IjI2Ny4wOCIgcj0iMy44IiBmaWxsPSIjMTYyYTQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNjAwLjU0IiB5PSIyNjQuMDgiIGZpbGw9IiMxNjJhNDIiPks8L3RleHQ+PGNpcmNsZSBjeD0iNTM4LjgyIiBjeT0iMjg5LjQ0IiByPSIzLjgiIGZpbGw9IiNhMTRjMWYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI1NDAuODIiIHk9IjMxMS40NCIgZmlsbD0iI2ExNGMxZiI+TTwvdGV4dD48Y2lyY2xlIGN4PSI0Ni44OCIgY3k9IjMxMS44IiByPSIzLjgiIGZpbGw9IiMxNjJhNDIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0My44OCIgeT0iMzMzLjgiIGZpbGw9IiMxNjJhNDIiPlM8L3RleHQ+PC9nPjwvc3ZnPg==)\n\nDo OH ∥ BC (câu b) và I, H, O thẳng hàng nên OI ∥ SC.\nTrong ΔASC, O là trung điểm AC, OI ∥ SC, suy ra I là trung điểm AS. Vậy IA = IS.\n\nVì IA ⟂ AC và BK ⟂ AC nên IA ∥ BK (suy ra MK ∥ IA và MB ∥ IS).\n\n- Xét ΔCAI, MK ∥ AI ⇒ [MK|AI] = [CM|CI].\n- Xét ΔCSI, MB ∥ SI ⇒ [MB|SI] = [CM|CI].\n\nDo đó [MK|AI] = [MB|SI]. Mà AI = SI nên MK = MB.\nM thuộc BK, suy ra M là trung điểm BK.\n\n### Bước 3. Kết quả\n\nBM = BK/2 = (4R/5)/2 = **2R/5**."
+      "id": "bn-toan9-de4-can-thuc-20261217",
+      "mon": "Toán",
+      "t": "Toán 9 – Đề 4: Rút gọn biểu thức chứa căn thức (17/12)",
+      "lop": "9",
+      "nguon": "Ảnh vở ngày 17/12/2026, Đề 4 – Câu 1a, 1b.",
+      "tom": "- √(ab) = √a·√b với a,b ≥ 0.\n- Trục căn thức ở mẫu bằng biểu thức liên hợp.\n- Đáp án: **a) −5 − 8√5; b) 6 + 10√6.**",
+      "c": "## Đề 4 – Câu 1. Tính\n- a) −4√80 + 15√(4/5) − [√5|√5 + 2]\n- b) [2√3 + 3√2|√3 + √2] − [3√6|√6 − 3] + [18√2|√3]\nHãy rút gọn từng hạng tử, sau đó cộng các căn thức đồng dạng.",
+      "sec": [],
+      "q": [
+        {
+          "id": "nh-toan9-de4-can-thuc-20261217-1",
+          "kieu": "tl",
+          "de": "Tính: −4√80 + 15√(4/5) − [√5|√5 + 2]",
+          "dang": "Câu 1a",
+          "sol": "−4√80 = −4·4√5 = −16√5.\n15√(4/5) = 15·[2√5|5] = 6√5.\n[√5|√5 + 2] = [√5(√5 − 2)|5 − 4] = 5 − 2√5.\nVậy biểu thức = −16√5 + 6√5 − (5 − 2√5) = **−5 − 8√5**."
+        },
+        {
+          "id": "nh-toan9-de4-can-thuc-20261217-2",
+          "kieu": "tl",
+          "de": "Tính: [2√3 + 3√2|√3 + √2] − [3√6|√6 − 3] + [18√2|√3]",
+          "dang": "Câu 1b",
+          "sol": "[2√3 + 3√2|√3 + √2] = [(2√3 + 3√2)(√3 − √2)|3 − 2] = 6 − 2√6 + 3√6 − 6 = √6.\n−[3√6|√6 − 3] = −[3√6(√6 + 3)|6 − 9] = [18 + 9√6|3] = 6 + 3√6.\n[18√2|√3] = [18√6|3] = 6√6.\nCộng lại: √6 + 6 + 3√6 + 6√6 = **6 + 10√6**.\nChú ý: [18√2|√3] = 6√6, không phải 6√2."
+        }
+      ]
+    },
+    {
+      "id": "bn-nv9-ngon-ngu-am-huong-20261217",
+      "mon": "Ngữ văn",
+      "t": "Ngữ văn 9 – Phân tích nghệ thuật thơ: ngôn ngữ và âm hưởng (17/12)",
+      "lop": "9",
+      "nguon": "Ảnh bảng lớp 17/12/2026; diễn giải và ví dụ tự viết để luyện tập.",
+      "tom": "- Ngôn ngữ: từ ngữ chọn lọc, biện pháp tu từ (BPTT).\n- Âm hưởng: thể thơ, gieo vần, ngắt nhịp.\n- Phân tích: nêu đặc điểm → dẫn chứng → tác dụng biểu đạt → liên hệ chủ đề, cảm xúc.",
+      "c": "## Sơ đồ ghi bảng\n- **Ngôn ngữ** → từ ngữ chọn lọc; biện pháp tu từ.\n- **Âm hưởng** → thể thơ; gieo vần; ngắt nhịp.\nKhông chỉ gọi tên yếu tố nghệ thuật: cần giải thích chúng góp phần thể hiện nội dung và cảm xúc như thế nào.",
+      "sec": [
+        {
+          "h": "1. Ngôn ngữ thơ",
+          "c": "- Từ ngữ chọn lọc: từ gợi hình, gợi cảm, hàm súc; chú ý từ láy, động từ, tính từ và hình ảnh đặc sắc.\n- Biện pháp tu từ: so sánh, nhân hóa, ẩn dụ, điệp ngữ, liệt kê… chỉ xác định khi có dấu hiệu trong văn bản.\nVí dụ tự viết: “Hàng tre nghiêng mình đón gió”. Từ “nghiêng mình” nhân hóa hàng tre, làm cảnh vật trở nên sinh động, gần gũi, gợi cảm giác thanh bình."
+        },
+        {
+          "h": "2. Âm hưởng thơ",
+          "c": "- Thể thơ: nhận biết dựa vào số tiếng mỗi dòng và quy luật tổ chức khổ thơ; ví dụ lục bát gồm dòng 6 và 8 tiếng.\n- Gieo vần: xác định vần chân/vần lưng, các tiếng hiệp vần và tác dụng liên kết, tạo nhạc tính.\n- Ngắt nhịp: dựa vào ý nghĩa, dấu câu và cách đọc; nhịp đều có thể tạo cảm giác êm dịu, nhịp ngắn có thể thể hiện sự dồn dập (phải gắn với văn cảnh).\nVí dụ tự viết:\n> Chiều quê gió thổi qua đồng\n> Hương lúa theo gió ấm lòng người xa\nDòng 6 và 8 tiếng; “đồng” hiệp vần với “lòng” ở tiếng thứ sáu của dòng bát. Có thể đọc 2/2/2 và 4/4. Vần và nhịp tạo âm hưởng nhẹ nhàng, gợi tình yêu quê hương."
+        },
+        {
+          "h": "3. Khung viết đoạn phân tích",
+          "c": "Tác giả sử dụng [từ ngữ/hình ảnh/BPTT] qua chi tiết “…” để gợi lên… Bên cạnh đó, thể thơ…, cách gieo vần… cùng nhịp thơ… tạo âm hưởng… Qua những đặc sắc nghệ thuật ấy, người đọc cảm nhận được…"
+        }
+      ],
+      "q": [
+        {
+          "id": "nh-nv9-ngon-ngu-am-huong-20261217-1",
+          "kieu": "tl",
+          "de": "Nêu hai phương diện nghệ thuật thơ và các yếu tố cần phân tích ở mỗi phương diện.",
+          "sol": "Ngôn ngữ: từ ngữ chọn lọc, biện pháp tu từ. Âm hưởng: thể thơ, gieo vần, ngắt nhịp. Cần dẫn chứng và phân tích tác dụng cụ thể đối với chủ đề, cảm xúc."
+        },
+        {
+          "id": "nh-nv9-ngon-ngu-am-huong-20261217-2",
+          "kieu": "tl",
+          "de": "Phân tích âm hưởng của hai dòng thơ tự viết trong mục 2.",
+          "sol": "Hai dòng 6–8 tiếng theo lục bát; “đồng” hiệp vần với “lòng”; nhịp 2/2/2, 4/4 có thể tạo âm hưởng êm đềm. Nhạc tính cùng hình ảnh gió, cánh đồng, hương lúa gợi nỗi nhớ, tình yêu quê hương."
+        }
+      ]
+    },
+    {
+      "id": "bn-anh9-gs-sample-test-6-20261217",
+      "mon": "Tiếng Anh",
+      "t": "Tiếng Anh 9 Global Success – Sample Test 6 (CKI 2026–2027): đề, đáp án và giải thích",
+      "lop": "9",
+      "nguon": "4 trang Sample Test 6 trong ảnh ngày 17/12/2026. Không sử dụng thông tin cá nhân ghi trên đề.",
+      "tom": "40 câu, 60 phút, thang điểm 10. Câu 1–4 (Listening, 1 điểm) chưa có file nghe/transcript nên chưa thể kết luận True/False. Câu 5–40 (9 điểm) có đáp án và giải thích tiếng Việt. Các câu trắc nghiệm được chấm ngay; phần viết tự đối chiếu lời giải.",
+      "c": "## I. Listening (1.0 pt) — Câu 1–4\n\nListen to Minh talking about his interview with his grandmother for a school project and decide whether the statements are True or False. You will listen twice.\n\n- 1. Minh had already given presentations at school.\n- 2. Grandma said she usually played ô ăn quan during lessons.\n- 3. Minh and Grandma tried the game together after she drew the board.\n- 4. The recording was of Minh explaining the game in his own words.\n\nĐáp án câu 1–4 lấy từ PDF Sample Test 6.\n\n## Hướng dẫn làm đề\n\n- II: Câu 5–14 (2.5 pts), câu 15–16 (0.5 pt).\n- III: Câu 17–22 (1.5 pts).\n- IV: Câu 23–28 (1.5 pts).\n- V: Câu 29–34 (1.5 pts).\n- VI: Câu 35–36 (0.5 pt).\n- VII: Câu 37–40 (1.0 pt).\n\nCác câu bên dưới giữ số thứ tự của đề gốc. Nhấn “Đáp án và giải thích” hoặc “Lời giải” để xem bài giải.",
+      "sec": [],
+      "q": [
+        {
+          "id": "nh-anh9-gs-test6-20261217-1",
+          "so": "Câu 1",
+          "de": "## Listening – True or False\nMinh had already given presentations at school.",
+          "opts": [
+            "True",
+            "False"
+          ],
+          "ans": 0,
+          "sol": "True (theo đáp án trong PDF).",
+          "kieu": "tn",
+          "dang": "Nghe",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-2",
+          "so": "Câu 2",
+          "de": "Grandma said she usually played ô ăn quan during lessons.",
+          "opts": [
+            "True",
+            "False"
+          ],
+          "ans": 1,
+          "sol": "False (theo đáp án trong PDF).",
+          "kieu": "tn",
+          "dang": "Nghe",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-3",
+          "so": "Câu 3",
+          "de": "Minh and Grandma tried the game together after she drew the board.",
+          "opts": [
+            "True",
+            "False"
+          ],
+          "ans": 0,
+          "sol": "True (theo đáp án trong PDF).",
+          "kieu": "tn",
+          "dang": "Nghe",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-4",
+          "so": "Câu 4",
+          "de": "The recording was of Minh explaining the game in his own words.",
+          "opts": [
+            "True",
+            "False"
+          ],
+          "ans": 1,
+          "sol": "False (theo đáp án trong PDF).",
+          "kieu": "tn",
+          "dang": "Nghe",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-5",
+          "so": "Câu 5",
+          "de": "## II. Choose the best answer\nWhich word has the underlined part pronounced differently from that of the others? (Chữ a được gạch dưới.)",
+          "opts": [
+            "[a]ncient",
+            "c[a]mpus",
+            "b[a]sic",
+            "fr[a]grance"
+          ],
+          "ans": 1,
+          "sol": "campus: /æ/. ancient, basic, fragrance: phần chữ a được gạch dưới đều đọc /eɪ/.",
+          "kieu": "tn",
+          "dang": "Phát âm",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-6",
+          "so": "Câu 6",
+          "de": "Which word has the underlined part pronounced differently from that of the others? (Đuôi -s.)",
+          "opts": [
+            "suburb[s]",
+            "deadline[s]",
+            "structure[s]",
+            "workshop[s]"
+          ],
+          "ans": 3,
+          "sol": "workshops /s/ sau /p/ (âm vô thanh). suburbs, deadlines, structures có đuôi /z/ sau âm hữu thanh.",
+          "kieu": "tn",
+          "dang": "Phát âm",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-7",
+          "so": "Câu 7",
+          "de": "Which word has a different stress pattern from that of the others?",
+          "opts": [
+            "handicraft",
+            "communal",
+            "recognise",
+            "pottery"
+          ],
+          "ans": 1,
+          "sol": "communal nhấn âm tiết 2 (com-MU-nal); HANDicraft, REcognise, POTtery nhấn âm tiết 1.",
+          "kieu": "tn",
+          "dang": "Trọng âm",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-8",
+          "so": "Câu 8",
+          "de": "Which word has a different stress pattern from that of the others?",
+          "opts": [
+            "facilities",
+            "original",
+            "optimistic",
+            "anxiety"
+          ],
+          "ans": 2,
+          "sol": "optimistic nhấn âm tiết 3 (op-ti-MIS-tic); facilities, original, anxiety nhấn âm tiết 2.",
+          "kieu": "tn",
+          "dang": "Trọng âm",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-9",
+          "so": "Câu 9",
+          "de": "An: Why didn’t Phong see you at the old market yesterday?\nEmma: At that time, I ______ at the entrance on the other side.",
+          "opts": [
+            "wait",
+            "have waited",
+            "will wait",
+            "was waiting"
+          ],
+          "ans": 3,
+          "sol": "At that time + yesterday chỉ hành động đang diễn ra tại một thời điểm quá khứ → past continuous: was waiting.",
+          "kieu": "tn",
+          "dang": "Ngữ pháp",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-10",
+          "so": "Câu 10",
+          "de": "Ben: Why was the view from the zip line so memorable?\nLan: The ride felt ______. I wanted to do it again at once.",
+          "opts": [
+            "touching",
+            "exhilarating",
+            "helpless",
+            "embarrassing"
+          ],
+          "ans": 1,
+          "sol": "exhilarating = rất thú vị, phấn khích; phù hợp với việc muốn trải nghiệm lại ngay.",
+          "kieu": "tn",
+          "dang": "Từ vựng",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-11",
+          "so": "Câu 11",
+          "de": "Loan: When do families usually light these lanterns?\nMinh: They light them ______ the night of the full moon.",
+          "opts": [
+            "on",
+            "at",
+            "in",
+            "by"
+          ],
+          "ans": 0,
+          "sol": "**on the night of the full moon**: on dùng với một ngày/đêm cụ thể; at night dùng khi nói chung. Đáp án đúng là A, không phải B như bài làm ghi.",
+          "kieu": "tn",
+          "dang": "Giới từ",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-12",
+          "so": "Câu 12",
+          "de": "Sophie: Why has the craft group stopped making paper masks?\nQuan: They’ve ______ coloured paper and can’t buy more today.",
+          "opts": [
+            "looked around",
+            "carried out",
+            "run out of",
+            "got on with"
+          ],
+          "ans": 2,
+          "sol": "run out of = hết, cạn kiệt. They’ve run out of coloured paper = họ đã hết giấy màu.",
+          "kieu": "tn",
+          "dang": "Cụm động từ",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-13",
+          "so": "Câu 13",
+          "de": "Alex: Did the group finish the outdoor tour?\nLinh: Yes. We completed the entire tour ______ it was raining heavily.",
+          "opts": [
+            "although",
+            "because",
+            "unless",
+            "so that"
+          ],
+          "ans": 0,
+          "sol": "although = mặc dù. Hai vế tương phản: hoàn thành chuyến đi mặc dù trời mưa to.",
+          "kieu": "tn",
+          "dang": "Liên từ",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-14",
+          "so": "Câu 14",
+          "de": "My: I didn’t catch the last instruction. ______?\nDaniel: Of course. I said to breathe slowly and count to four.",
+          "opts": [
+            "May I join you",
+            "Shall I start now",
+            "Could you repeat that",
+            "May I sit here"
+          ],
+          "ans": 2,
+          "sol": "Could you repeat that? = Bạn có thể nhắc lại không? Phù hợp với việc chưa nghe rõ chỉ dẫn.",
+          "kieu": "tn",
+          "dang": "Giao tiếp",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-15",
+          "so": "Câu 15",
+          "de": "What does the sign mean?\n> HISTORIC COSTUMES\n> PHOTOGRAPHY ALLOWED\n> NO FLASH",
+          "opts": [
+            "Open the case to take a photo.",
+            "You can take photos if you turn off the flash.",
+            "Only staff can take photos in this room.",
+            "You must use the flash to take photos."
+          ],
+          "ans": 1,
+          "sol": "Photography allowed = được phép chụp ảnh; no flash = không dùng đèn flash.",
+          "kieu": "tn",
+          "dang": "Biển báo",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-16",
+          "so": "Câu 16",
+          "de": "What does the notice mean?\n> INTRODUCTORY CAVE TOUR\n> COLLECT YOUR HELMET\n> AT THE VISITOR CENTRE",
+          "opts": [
+            "Meet directly at the cave entrance.",
+            "Bring your own helmet to the cave.",
+            "Buy a helmet at the visitor centre.",
+            "Collect a helmet at the visitor centre first."
+          ],
+          "ans": 3,
+          "sol": "Collect your helmet at the visitor centre = đến trung tâm khách tham quan nhận mũ bảo hộ trước.",
+          "kieu": "tn",
+          "dang": "Biển báo",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-17",
+          "so": "Câu 17",
+          "de": "## III. Choose the word(s) that best fits each space in the following passage.\n\nBefore electric fans were common, families in one town kept their houses cool by hanging bamboo blinds outside the windows. The blinds (17) ______ direct sunlight while still letting some air in. Local makers sold them in different sizes.\n\nA maker began by cutting bamboo into thin strips. The strips had to dry completely (18) ______ they were tied together. If the bamboo was still damp, the finished blind could lose its shape. Customers could raise or lower a blind (19) ______ pulling a cord.\n\nA broken strip did not mean the whole blind had to be thrown away. Most makers could (20) ______ the damaged part at a low cost. That made a good blind a (21) ______ choice for families who wanted something they could use for years.\n\nFew people make these blinds today. One retired maker has kept a small one (22) ______ for school visits, so that pupils can see how people used to cool their homes.\nChoose the answer for blank (17).",
+          "opts": [
+            "removed",
+            "blocked",
+            "collected",
+            "carried"
+          ],
+          "ans": 1,
+          "sol": "blocked direct sunlight = chắn ánh nắng trực tiếp. Rèm vẫn cho không khí lọt qua.",
+          "kieu": "tn",
+          "dang": "Đọc điền từ",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-18",
+          "so": "Câu 18",
+          "de": "The strips had to dry completely (18) ______ they were tied together.",
+          "opts": [
+            "unless",
+            "while",
+            "because",
+            "before"
+          ],
+          "ans": 3,
+          "sol": "before = trước khi. Nan tre phải khô hoàn toàn trước khi buộc lại với nhau.",
+          "kieu": "tn",
+          "dang": "Đọc điền từ",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-19",
+          "so": "Câu 19",
+          "de": "Customers could raise or lower a blind (19) ______ pulling a cord.",
+          "opts": [
+            "for",
+            "with",
+            "by",
+            "from"
+          ],
+          "ans": 2,
+          "sol": "by + V-ing diễn tả cách thức: bằng cách kéo dây.",
+          "kieu": "tn",
+          "dang": "Đọc điền từ",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-20",
+          "so": "Câu 20",
+          "de": "Most makers could (20) ______ the damaged part at a low cost.",
+          "opts": [
+            "repair",
+            "display",
+            "measure",
+            "store"
+          ],
+          "ans": 0,
+          "sol": "repair = sửa chữa phần bị hỏng, không cần bỏ toàn bộ rèm.",
+          "kieu": "tn",
+          "dang": "Đọc điền từ",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-21",
+          "so": "Câu 21",
+          "de": "That made a good blind a (21) ______ choice for families who wanted something they could use for years.",
+          "opts": [
+            "temporary",
+            "practical",
+            "private",
+            "costly"
+          ],
+          "ans": 1,
+          "sol": "practical choice = lựa chọn thiết thực. Có thể dùng nhiều năm và sửa chữa với chi phí thấp. Temporary (tạm thời) trái với ngữ cảnh; đáp án A ghi trên bài làm không đúng.",
+          "kieu": "tn",
+          "dang": "Đọc điền từ",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-22",
+          "so": "Câu 22",
+          "de": "One retired maker has kept a small one (22) ______ for school visits, so that pupils can see how people used to cool their homes.",
+          "opts": [
+            "ever",
+            "yet",
+            "just",
+            "again"
+          ],
+          "ans": 2,
+          "sol": "just for school visits = chỉ dành cho các chuyến tham quan của học sinh.",
+          "kieu": "tn",
+          "dang": "Đọc điền từ",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-23",
+          "so": "Câu 23",
+          "de": "## IV. Read the following passage.\n\nLucy signed up for a Saturday shift at a wildlife rescue centre. She hoped to help feed the animals, but the keeper first asked her to prepare nesting boxes for young birds. Lucy lined the first box with soft cloth. The keeper showed her how loose threads could catch a bird’s feet and asked her to use clean paper instead.\n\nLater, a visitor brought in a bird he had found beside a road. It looked quiet, and Lucy assumed it was ready to be released. The keeper explained that an animal may stay still when it is frightened. She asked Lucy to step back while she checked the bird and wrote down where it had been found.\n\nAt the end of the shift, the keeper told Lucy the bird would remain at the centre overnight. Lucy had expected volunteering to involve a lot of contact with animals. She went home proud that she had helped by preparing a safe space and giving the keeper room to work.\nLucy expected to help with feeding when she signed up.",
+          "opts": [
+            "True",
+            "False"
+          ],
+          "ans": 0,
+          "sol": "**True.** Câu “She hoped to help feed the animals” cho biết Lucy mong được giúp cho động vật ăn.",
+          "kieu": "tn",
+          "dang": "Đọc hiểu True/False",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-24",
+          "so": "Câu 24",
+          "de": "The keeper approved of the material Lucy chose at first.",
+          "opts": [
+            "True",
+            "False"
+          ],
+          "ans": 1,
+          "sol": "**False.** Lucy dùng vải mềm nhưng người chăm sóc yêu cầu dùng giấy sạch vì sợi vải có thể vướng vào chân chim.",
+          "kieu": "tn",
+          "dang": "Đọc hiểu True/False",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-25",
+          "so": "Câu 25",
+          "de": "Lucy initially misread the bird’s quiet behaviour.",
+          "opts": [
+            "True",
+            "False"
+          ],
+          "ans": 0,
+          "sol": "**True.** Lucy tưởng chim yên lặng nghĩa là có thể thả, nhưng người chăm sóc giải thích con vật có thể đứng yên vì sợ hãi.",
+          "kieu": "tn",
+          "dang": "Đọc hiểu True/False",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-26",
+          "so": "Câu 26",
+          "de": "The bird was released before Lucy’s shift ended.",
+          "opts": [
+            "True",
+            "False"
+          ],
+          "ans": 1,
+          "sol": "**False.** Cuối ca, chim vẫn ở trung tâm qua đêm (remain at the centre overnight).",
+          "kieu": "tn",
+          "dang": "Đọc hiểu True/False",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-27",
+          "so": "Câu 27",
+          "de": "What is the main idea of the passage?",
+          "opts": [
+            "What Lucy learnt from her first shift at a rescue centre.",
+            "How Lucy trained to treat injured birds by herself.",
+            "Why the keeper decided to stop taking in young birds.",
+            "How visitors prepared for a tour of the rescue centre."
+          ],
+          "ans": 0,
+          "sol": "Toàn bài kể những điều Lucy học được trong ca tình nguyện ở trung tâm cứu hộ: tạo không gian an toàn và hỗ trợ đúng cách thay vì tiếp xúc nhiều với động vật.",
+          "kieu": "tn",
+          "dang": "Đọc hiểu ý chính",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-28",
+          "so": "Câu 28",
+          "de": "Which of the following is NOT mentioned in the text?",
+          "opts": [
+            "Why the keeper preferred paper in the boxes.",
+            "Where the visitor found the bird.",
+            "What Lucy did at the start of her shift.",
+            "How many volunteers worked that Saturday."
+          ],
+          "ans": 3,
+          "sol": "Đoạn văn có lý do dùng giấy, vị trí tìm thấy chim (beside a road), công việc Lucy làm đầu ca; không nói số tình nguyện viên.",
+          "kieu": "tn",
+          "dang": "Đọc hiểu chi tiết",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-29",
+          "so": "Câu 29",
+          "de": "## V. Use the correct form of the word given.\nThe council took full ______ for repairing the communal house. (responsible)",
+          "sol": "**responsibility**. take full responsibility for = chịu hoàn toàn trách nhiệm về việc gì. Sau full cần danh từ.",
+          "kieu": "tl",
+          "dang": "Word form",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-30",
+          "so": "Câu 30",
+          "de": "Several cave ______ described how they mapped underground passages. (explore)",
+          "sol": "**explorers**. several + danh từ đếm được số nhiều; cave explorers = những người thám hiểm hang động.",
+          "kieu": "tl",
+          "dang": "Word form",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-31",
+          "so": "Câu 31",
+          "de": "A team of ______ volunteers spent months sorting old photographs. (dedicate)",
+          "sol": "**dedicated**. Tính từ đứng trước danh từ volunteers: những tình nguyện viên tận tâm.",
+          "kieu": "tl",
+          "dang": "Word form",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-32",
+          "so": "Câu 32",
+          "de": "The museum made a short ______ video to attract visitors. (promote)",
+          "sol": "**promotional**. Tính từ promotional bổ nghĩa cho video: video quảng bá.",
+          "kieu": "tl",
+          "dang": "Word form",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-33",
+          "so": "Câu 33",
+          "de": "The children enjoyed ______ the local cooks at work during the festival. (observation)",
+          "sol": "**observing**. enjoy + V-ing; observe = quan sát.",
+          "kieu": "tl",
+          "dang": "Word form",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-34",
+          "so": "Câu 34",
+          "de": "For the anniversary, the villagers decorated the ancestral hall ______. (magnificence)",
+          "sol": "**magnificently**. Trạng từ bổ nghĩa cho decorated, nghĩa là lộng lẫy.",
+          "kieu": "tl",
+          "dang": "Word form",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-35",
+          "so": "Câu 35",
+          "de": "## VI. Dictionary entry: famous (adjective)\nMeaning: known about by many people. Cụm từ gợi ý từ mục từ: famous artist/actor; famous faces; the famous dress; made famous.\nComplete the sentence with two or three words:\nTwo ______ played the lead roles, alongside drama students.",
+          "sol": "**famous actors**. Two + danh từ số nhiều; famous actor → famous actors (hai diễn viên nổi tiếng).",
+          "kieu": "tl",
+          "dang": "Dictionary",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-36",
+          "so": "Câu 36",
+          "de": "I finally saw ______ Grandma always talked about. It was made of silk.",
+          "sol": "**the famous dress**. Đây là chiếc váy xác định mà bà thường nói đến; bằng lụa, khớp cụm the famous dress trong mục từ.",
+          "kieu": "tl",
+          "dang": "Dictionary",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-37",
+          "so": "Câu 37",
+          "de": "## VII. Rewrite the sentence with the same meaning.\nI have to leave the lantern festival before the closing parade.\n→ I wish ______.",
+          "sol": "**I wish I didn’t have to leave the lantern festival before the closing parade.**\nWish diễn đạt điều trái với hiện tại: wish + chủ ngữ + quá khứ đơn. have to → didn’t have to.",
+          "kieu": "tl",
+          "dang": "Viết lại câu",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-38",
+          "so": "Câu 38",
+          "de": "During our visit to the old courthouse, we found a trapdoor.\n→ When we found a trapdoor, ______.",
+          "sol": "**When we found a trapdoor, we were visiting the old courthouse.**\nQuá khứ tiếp diễn diễn tả hành động đang xảy ra khi hành động quá khứ đơn xen vào.",
+          "kieu": "tl",
+          "dang": "Viết lại câu",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-39",
+          "so": "Câu 39",
+          "de": "Mai started attending drama club meetings in September and still goes every week.\n→ Mai has ______.",
+          "sol": "**Mai has attended drama club meetings since September.** Đây là câu theo đáp án PDF. Cũng có thể dùng “Mai has been attending drama club meetings since September.”",
+          "kieu": "tl",
+          "dang": "Viết lại câu",
+          "diem": 0.25
+        },
+        {
+          "id": "nh-anh9-gs-test6-20261217-40",
+          "so": "Câu 40",
+          "de": "The villagers take pride in looking after the stone bridge their grandparents built.\n→ The villagers are ______.",
+          "sol": "**The villagers are proud of looking after the stone bridge their grandparents built.**\ntake pride in + V-ing = be proud of + V-ing.",
+          "kieu": "tl",
+          "dang": "Viết lại câu",
+          "diem": 0.25
+        }
+      ]
     }
-   ],
-   "q": [
-    {
-     "id": "nh-toan9-tiep-tuyen-20261217-1",
-     "kieu": "tn",
-     "dang": "Tính chất tiếp tuyến",
-     "de": "Vì sao I và O đều thuộc đường trung trực của AB?",
-     "opts": [
-      "IA = IB và OA = OB",
-      "IA = OA",
-      "AB ∥ IO",
-      "A, O, B thẳng hàng"
-     ],
-     "ans": 0,
-     "sol": "IA = IB theo tính chất hai tiếp tuyến từ cùng một điểm; OA = OB là bán kính. Mỗi điểm cách đều A và B đều thuộc đường trung trực của AB.",
-     "so": "Câu a – kiểm tra nhanh"
-    },
-    {
-     "id": "nh-toan9-tiep-tuyen-20261217-2",
-     "kieu": "tn",
-     "dang": "Hệ thức lượng",
-     "de": "Nếu HI = 8 cm và OH = 2 cm thì AB bằng bao nhiêu?",
-     "opts": [
-      "4 cm",
-      "8 cm",
-      "16 cm",
-      "32 cm"
-     ],
-     "ans": 1,
-     "sol": "AB² = 4·8·2 = 64 ⇒ AB = 8 cm.",
-     "so": "Luyện thêm"
-    },
-    {
-     "id": "nh-toan9-tiep-tuyen-20261217-3",
-     "kieu": "tl",
-     "dang": "Chứng minh hình học",
-     "de": "Tự chứng minh 4OH² = AC · KC mà không nhìn lời giải.",
-     "sol": "∠ABC = 90° (AC là đường kính), ∠BKC = 90°, ∠ACB = ∠BCK ⇒ ΔABC ∽ ΔBKC ⇒ BC² = AC·KC. Vì H và O lần lượt là trung điểm AB, AC nên OH = BC/2 ⇒ 4OH² = BC² = AC·KC.",
-     "so": "Câu b"
-    },
-    {
-     "id": "nh-toan9-tiep-tuyen-20261217-c",
-     "kieu": "tl",
-     "dang": "Câu c – tính BM",
-     "de": "Biết OI = R√5. Tính BM theo R và chứng minh M là trung điểm BK.",
-     "sol": "OA² = OH·OI ⇒ OH = R√5/5. BC = 2OH = 2R√5/5. CK = BC²/AC = 2R/5. BK = √(BC² − CK²) = 4R/5. Dựng S = IA ∩ BC: OI ∥ SC và O là trung điểm AC ⇒ I là trung điểm AS, IA = IS. Vì BK ∥ IA nên theo Ta-lét, MK/AI = CM/CI = MB/SI ⇒ MK = MB. Vậy BM = BK/2 = **2R/5**.",
-     "so": "Câu c"
-    }
-   ]
-  },
-  {
-   "id": "bn-khtn9-bai21-20261217",
-   "mon": "KHTN",
-   "t": "Hóa học 9 – Bài 21: Sự khác nhau cơ bản giữa phi kim và kim loại",
-   "lop": "9",
-   "nguon": "Ghi chép vở 17/12/2026. Các phần bị mờ/thiếu được bổ sung theo kiến thức KHTN lớp 9.",
-   "tom": "- Carbon: kim cương, than chì, carbon vô định hình; lưu huỳnh dùng sản xuất sulfuric acid; chlorine dùng khử trùng và sản xuất hóa chất.\n- Kim loại thường dẫn điện, dẫn nhiệt tốt, có ánh kim, dẻo. Phi kim thường dẫn điện và dẫn nhiệt kém, giòn khi ở thể rắn; than chì là ngoại lệ dẫn điện.\n- Kim loại có xu hướng nhường electron, phi kim thường nhận hoặc góp chung electron.\n- Oxide kim loại thường là oxide base; oxide phi kim thường là oxide acid (có ngoại lệ).",
-   "c": "Bài 21 – Sự khác nhau cơ bản giữa phi kim và kim loại.\nCác phi kim quen thuộc: C (carbon), H (hydrogen), O (oxygen), N (nitrogen), S (sulfur), P (phosphorus), Cl (chlorine). Silicon (Si) thường được xếp vào nhóm á kim, là vật liệu bán dẫn; không nên coi là kim loại dẫn điện tốt.\nẢnh vở khá mờ ở một số dòng. Đây là bản ghi chép hoàn chỉnh được bổ sung bằng kiến thức cùng chủ đề, không phải bản chép nguyên văn từng chữ.",
-   "sec": [
-    {
-     "h": "I. Ứng dụng của một số phi kim quan trọng",
-     "c": "### 1. Carbon (C)\nCarbon tồn tại dưới nhiều dạng như kim cương, than chì và carbon vô định hình (than gỗ, than hoạt tính, muội than).\n- Kim cương: rất cứng; dùng làm đồ trang sức, mũi khoan, dụng cụ cắt và mài.\n- Than chì: mềm, có khả năng dẫn điện; làm ruột bút chì, điện cực và vật liệu bôi trơn.\n- Than hoạt tính: có cấu trúc nhiều lỗ xốp và khả năng hấp phụ tốt; dùng lọc nước, lọc khí và khử mùi.\n- Than đá và than cốc: dùng làm nhiên liệu; than cốc còn được dùng trong luyện kim.\n### 2. Lưu huỳnh (sulfur, S)\n- Nguyên liệu để sản xuất sulfuric acid (H₂SO₄).\n- Dùng trong lưu hóa cao su và sản xuất một số hóa chất, thuốc bảo vệ thực vật.\n### 3. Chlorine (Cl₂)\n- Khử trùng nước trong hệ thống xử lí nước với liều lượng được kiểm soát.\n- Sản xuất chất tẩy trắng, chất khử trùng, nhựa PVC và nhiều hóa chất.\nLưu ý: khí chlorine độc; không tự điều chế hoặc hít khí này, không trộn chất tẩy rửa chứa chlorine với acid."
-    },
-    {
-     "h": "II. Sự khác nhau giữa phi kim và kim loại",
-     "c": "### 1. Tính chất vật lí\n| Tính chất | Kim loại | Phi kim |\n| --- | --- | --- |\n| Dẫn điện, dẫn nhiệt | Thường tốt | Thường kém; than chì dẫn điện |\n| Ánh kim | Thường có | Thường không có |\n| Tính dẻo | Thường dẻo, dễ dát mỏng, kéo sợi | Nhiều phi kim rắn giòn |\n| Trạng thái ở điều kiện thường | Chủ yếu rắn; mercury (Hg) lỏng | Rắn (C, S), lỏng (Br₂), khí (O₂, N₂, Cl₂…) |\n| Nhiệt độ nóng chảy, sôi | Nhiều kim loại tương đối cao | Nhiều phi kim thấp hơn, nhưng có ngoại lệ |\n| Khối lượng riêng | Thường lớn hơn phi kim | Thường nhỏ hơn kim loại |\nKhông dùng một đặc điểm duy nhất để kết luận: than chì dẫn điện, kim cương dẫn nhiệt rất tốt, mercury là kim loại lỏng, một số kim loại nhẹ có khối lượng riêng nhỏ.\n### 2. Tính chất hóa học\n**a) Phản ứng với oxygen**\n- Nhiều kim loại tác dụng với oxygen tạo oxide kim loại (thường là oxide base). Ví dụ: 2Mg + O₂ → 2MgO.\n- Nhiều phi kim tác dụng với oxygen tạo oxide phi kim (thường là oxide acid). Ví dụ: C + O₂ → CO₂; S + O₂ → SO₂.\n- Có ngoại lệ: Al₂O₃, ZnO là oxide lưỡng tính; CO là oxide trung tính.\n**b) Phản ứng giữa kim loại với phi kim**\n- Nhiều kim loại tác dụng với phi kim tạo muối hoặc hợp chất khác. Ví dụ: 2Na + Cl₂ → 2NaCl; Fe + S → FeS (đun nóng).\n- Kim loại có xu hướng nhường electron tạo ion dương; phi kim có xu hướng nhận electron tạo ion âm, hoặc góp chung electron khi liên kết với phi kim khác.\nVí dụ: Na → Na⁺ + e⁻; Cl + e⁻ → Cl⁻. Trong NaCl có ion Na⁺ và Cl⁻.\n**c) Phản ứng với dung dịch acid (kiến thức liên hệ)**\nKim loại đứng trước hydrogen trong dãy hoạt động hóa học thường phản ứng với acid loãng như HCl, H₂SO₄ loãng tạo muối và H₂. Ví dụ: Zn + 2HCl → ZnCl₂ + H₂. Phi kim thường không đẩy hydrogen khỏi các dung dịch acid loãng này."
-    },
-    {
-     "h": "Ghi nhớ nhanh",
-     "c": "- Kim loại: dẫn điện tốt, dẻo, thường nhường electron.\n- Phi kim: thường không dẫn điện (trừ than chì), giòn ở trạng thái rắn, thường nhận hoặc góp chung electron.\n- Học ứng dụng theo tính chất: kim cương cứng ⇒ cắt/mài; than chì dẫn điện ⇒ điện cực; than hoạt tính hấp phụ ⇒ lọc; chlorine ⇒ khử trùng; sulfur ⇒ sản xuất sulfuric acid."
-    }
-   ],
-   "q": [
-    {
-     "id": "nh-khtn9-bai21-20261217-1",
-     "kieu": "tn",
-     "dang": "Ứng dụng phi kim",
-     "de": "Vì sao than hoạt tính được dùng trong máy lọc nước?",
-     "opts": [
-      "Dẫn điện tốt",
-      "Có khả năng hấp phụ chất bẩn và mùi",
-      "Có ánh kim",
-      "Dễ dát mỏng"
-     ],
-     "ans": 1,
-     "sol": "Than hoạt tính có nhiều lỗ xốp, diện tích bề mặt lớn và khả năng hấp phụ tốt."
-    },
-    {
-     "id": "nh-khtn9-bai21-20261217-2",
-     "kieu": "tn",
-     "dang": "Tính chất vật lí",
-     "de": "Phi kim quen thuộc nào dẫn điện?",
-     "opts": [
-      "Sulfur",
-      "Oxygen",
-      "Than chì",
-      "Chlorine"
-     ],
-     "ans": 2,
-     "sol": "Than chì là một dạng của carbon có khả năng dẫn điện."
-    },
-    {
-     "id": "nh-khtn9-bai21-20261217-3",
-     "kieu": "tn",
-     "dang": "Tính chất hóa học",
-     "de": "Sản phẩm khi đốt magnesium trong oxygen là chất nào?",
-     "opts": [
-      "MgCl₂",
-      "Mg(OH)₂",
-      "CO₂",
-      "MgO"
-     ],
-     "ans": 3,
-     "sol": "2Mg + O₂ → 2MgO."
-    },
-    {
-     "id": "nh-khtn9-bai21-20261217-4",
-     "kieu": "tn",
-     "dang": "Ứng dụng phi kim",
-     "de": "Phi kim nào là nguyên liệu quan trọng để sản xuất sulfuric acid?",
-     "opts": [
-      "Sulfur",
-      "Chlorine",
-      "Nitrogen",
-      "Hydrogen"
-     ],
-     "ans": 0,
-     "sol": "Sulfur (S) là nguyên liệu chính trong nhiều quy trình sản xuất H₂SO₄."
-    },
-    {
-     "id": "nh-khtn9-bai21-20261217-5",
-     "kieu": "tl",
-     "dang": "So sánh kim loại và phi kim",
-     "de": "Nêu ba điểm khác nhau về tính chất vật lí và một điểm khác nhau về tính chất hóa học của kim loại và phi kim.",
-     "sol": "Kim loại thường dẫn điện và nhiệt tốt, có ánh kim, dẻo; phi kim thường dẫn điện và nhiệt kém, ít ánh kim, giòn nếu rắn. Kim loại có xu hướng nhường electron, phi kim có xu hướng nhận hoặc góp chung electron. Lưu ý ngoại lệ như than chì dẫn điện."
-    }
-   ]
-  },
-  {
-   "id": "bn-toan9-de4-can-thuc-20261217",
-   "mon": "Toán",
-   "t": "Toán 9 – Đề 4: Rút gọn biểu thức chứa căn thức (17/12)",
-   "lop": "9",
-   "nguon": "Ảnh vở ngày 17/12/2026, Đề 4 – Câu 1a, 1b.",
-   "tom": "- √(ab) = √a·√b với a,b ≥ 0.\n- Trục căn thức ở mẫu bằng biểu thức liên hợp.\n- Đáp án: **a) −5 − 8√5; b) 6 + 10√6.**",
-   "c": "## Đề 4 – Câu 1. Tính\n- a) −4√80 + 15√(4/5) − [√5|√5 + 2]\n- b) [2√3 + 3√2|√3 + √2] − [3√6|√6 − 3] + [18√2|√3]\nHãy rút gọn từng hạng tử, sau đó cộng các căn thức đồng dạng.",
-   "sec": [],
-   "q": [
-    {
-     "id": "nh-toan9-de4-can-thuc-20261217-1",
-     "kieu": "tl",
-     "de": "Tính: −4√80 + 15√(4/5) − [√5|√5 + 2]",
-     "dang": "Câu 1a",
-     "sol": "−4√80 = −4·4√5 = −16√5.\n15√(4/5) = 15·[2√5|5] = 6√5.\n[√5|√5 + 2] = [√5(√5 − 2)|5 − 4] = 5 − 2√5.\nVậy biểu thức = −16√5 + 6√5 − (5 − 2√5) = **−5 − 8√5**."
-    },
-    {
-     "id": "nh-toan9-de4-can-thuc-20261217-2",
-     "kieu": "tl",
-     "de": "Tính: [2√3 + 3√2|√3 + √2] − [3√6|√6 − 3] + [18√2|√3]",
-     "dang": "Câu 1b",
-     "sol": "[2√3 + 3√2|√3 + √2] = [(2√3 + 3√2)(√3 − √2)|3 − 2] = 6 − 2√6 + 3√6 − 6 = √6.\n−[3√6|√6 − 3] = −[3√6(√6 + 3)|6 − 9] = [18 + 9√6|3] = 6 + 3√6.\n[18√2|√3] = [18√6|3] = 6√6.\nCộng lại: √6 + 6 + 3√6 + 6√6 = **6 + 10√6**.\nChú ý: [18√2|√3] = 6√6, không phải 6√2."
-    }
-   ]
-  },
-  {
-   "id": "bn-nv9-ngon-ngu-am-huong-20261217",
-   "mon": "Ngữ văn",
-   "t": "Ngữ văn 9 – Phân tích nghệ thuật thơ: ngôn ngữ và âm hưởng (17/12)",
-   "lop": "9",
-   "nguon": "Ảnh bảng lớp 17/12/2026; diễn giải và ví dụ tự viết để luyện tập.",
-   "tom": "- Ngôn ngữ: từ ngữ chọn lọc, biện pháp tu từ (BPTT).\n- Âm hưởng: thể thơ, gieo vần, ngắt nhịp.\n- Phân tích: nêu đặc điểm → dẫn chứng → tác dụng biểu đạt → liên hệ chủ đề, cảm xúc.",
-   "c": "## Sơ đồ ghi bảng\n- **Ngôn ngữ** → từ ngữ chọn lọc; biện pháp tu từ.\n- **Âm hưởng** → thể thơ; gieo vần; ngắt nhịp.\nKhông chỉ gọi tên yếu tố nghệ thuật: cần giải thích chúng góp phần thể hiện nội dung và cảm xúc như thế nào.",
-   "sec": [
-    {
-     "h": "1. Ngôn ngữ thơ",
-     "c": "- Từ ngữ chọn lọc: từ gợi hình, gợi cảm, hàm súc; chú ý từ láy, động từ, tính từ và hình ảnh đặc sắc.\n- Biện pháp tu từ: so sánh, nhân hóa, ẩn dụ, điệp ngữ, liệt kê… chỉ xác định khi có dấu hiệu trong văn bản.\nVí dụ tự viết: “Hàng tre nghiêng mình đón gió”. Từ “nghiêng mình” nhân hóa hàng tre, làm cảnh vật trở nên sinh động, gần gũi, gợi cảm giác thanh bình."
-    },
-    {
-     "h": "2. Âm hưởng thơ",
-     "c": "- Thể thơ: nhận biết dựa vào số tiếng mỗi dòng và quy luật tổ chức khổ thơ; ví dụ lục bát gồm dòng 6 và 8 tiếng.\n- Gieo vần: xác định vần chân/vần lưng, các tiếng hiệp vần và tác dụng liên kết, tạo nhạc tính.\n- Ngắt nhịp: dựa vào ý nghĩa, dấu câu và cách đọc; nhịp đều có thể tạo cảm giác êm dịu, nhịp ngắn có thể thể hiện sự dồn dập (phải gắn với văn cảnh).\nVí dụ tự viết:\n> Chiều quê gió thổi qua đồng\n> Hương lúa theo gió ấm lòng người xa\nDòng 6 và 8 tiếng; “đồng” hiệp vần với “lòng” ở tiếng thứ sáu của dòng bát. Có thể đọc 2/2/2 và 4/4. Vần và nhịp tạo âm hưởng nhẹ nhàng, gợi tình yêu quê hương."
-    },
-    {
-     "h": "3. Khung viết đoạn phân tích",
-     "c": "Tác giả sử dụng [từ ngữ/hình ảnh/BPTT] qua chi tiết “…” để gợi lên… Bên cạnh đó, thể thơ…, cách gieo vần… cùng nhịp thơ… tạo âm hưởng… Qua những đặc sắc nghệ thuật ấy, người đọc cảm nhận được…"
-    }
-   ],
-   "q": [
-    {
-     "id": "nh-nv9-ngon-ngu-am-huong-20261217-1",
-     "kieu": "tl",
-     "de": "Nêu hai phương diện nghệ thuật thơ và các yếu tố cần phân tích ở mỗi phương diện.",
-     "sol": "Ngôn ngữ: từ ngữ chọn lọc, biện pháp tu từ. Âm hưởng: thể thơ, gieo vần, ngắt nhịp. Cần dẫn chứng và phân tích tác dụng cụ thể đối với chủ đề, cảm xúc."
-    },
-    {
-     "id": "nh-nv9-ngon-ngu-am-huong-20261217-2",
-     "kieu": "tl",
-     "de": "Phân tích âm hưởng của hai dòng thơ tự viết trong mục 2.",
-     "sol": "Hai dòng 6–8 tiếng theo lục bát; “đồng” hiệp vần với “lòng”; nhịp 2/2/2, 4/4 có thể tạo âm hưởng êm đềm. Nhạc tính cùng hình ảnh gió, cánh đồng, hương lúa gợi nỗi nhớ, tình yêu quê hương."
-    }
-   ]
-  },
-  {
-   "id": "bn-anh9-gs-sample-test-6-20261217",
-   "mon": "Tiếng Anh",
-   "t": "Tiếng Anh 9 Global Success – Sample Test 6 (CKI 2026–2027): đề, đáp án và giải thích",
-   "lop": "9",
-   "nguon": "4 trang Sample Test 6 trong ảnh ngày 17/12/2026. Không sử dụng thông tin cá nhân ghi trên đề.",
-   "tom": "40 câu, 60 phút, thang điểm 10. Câu 1–4 (Listening, 1 điểm) chưa có file nghe/transcript nên chưa thể kết luận True/False. Câu 5–40 (9 điểm) có đáp án và giải thích tiếng Việt. Các câu trắc nghiệm được chấm ngay; phần viết tự đối chiếu lời giải.",
-   "c": "## I. Listening (1.0 pt) — Câu 1–4\n\nListen to Minh talking about his interview with his grandmother for a school project and decide whether the statements are True or False. You will listen twice.\n\n- 1. Minh had already given presentations at school.\n- 2. Grandma said she usually played ô ăn quan during lessons.\n- 3. Minh and Grandma tried the game together after she drew the board.\n- 4. The recording was of Minh explaining the game in his own words.\n\n**Chưa có audio hoặc transcript:** chưa chấm câu nào trong phần này. Không suy luận đúng/sai từ nội dung câu hỏi.\n\n## Hướng dẫn làm đề\n\n- II: Câu 5–14 (2.5 pts), câu 15–16 (0.5 pt).\n- III: Câu 17–22 (1.5 pts).\n- IV: Câu 23–28 (1.5 pts).\n- V: Câu 29–34 (1.5 pts).\n- VI: Câu 35–36 (0.5 pt).\n- VII: Câu 37–40 (1.0 pt).\n\nCác câu bên dưới giữ số thứ tự của đề gốc. Nhấn “Đáp án và giải thích” hoặc “Lời giải” để xem bài giải.",
-   "sec": [],
-   "q": [
-    {
-     "id": "nh-anh9-gs-test6-20261217-5",
-     "so": "Câu 5",
-     "de": "## II. Choose the best answer\nWhich word has the underlined part pronounced differently from that of the others? (Chữ a được gạch dưới.)",
-     "opts": [
-      "[a]ncient",
-      "c[a]mpus",
-      "b[a]sic",
-      "fr[a]grance"
-     ],
-     "ans": 1,
-     "sol": "campus: /æ/. ancient, basic, fragrance: phần chữ a được gạch dưới đều đọc /eɪ/.",
-     "kieu": "tn",
-     "dang": "Phát âm",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-6",
-     "so": "Câu 6",
-     "de": "Which word has the underlined part pronounced differently from that of the others? (Đuôi -s.)",
-     "opts": [
-      "suburb[s]",
-      "deadline[s]",
-      "structure[s]",
-      "workshop[s]"
-     ],
-     "ans": 3,
-     "sol": "workshops /s/ sau /p/ (âm vô thanh). suburbs, deadlines, structures có đuôi /z/ sau âm hữu thanh.",
-     "kieu": "tn",
-     "dang": "Phát âm",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-7",
-     "so": "Câu 7",
-     "de": "Which word has a different stress pattern from that of the others?",
-     "opts": [
-      "handicraft",
-      "communal",
-      "recognise",
-      "pottery"
-     ],
-     "ans": 1,
-     "sol": "communal nhấn âm tiết 2 (com-MU-nal); HANDicraft, REcognise, POTtery nhấn âm tiết 1.",
-     "kieu": "tn",
-     "dang": "Trọng âm",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-8",
-     "so": "Câu 8",
-     "de": "Which word has a different stress pattern from that of the others?",
-     "opts": [
-      "facilities",
-      "original",
-      "optimistic",
-      "anxiety"
-     ],
-     "ans": 2,
-     "sol": "optimistic nhấn âm tiết 3 (op-ti-MIS-tic); facilities, original, anxiety nhấn âm tiết 2.",
-     "kieu": "tn",
-     "dang": "Trọng âm",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-9",
-     "so": "Câu 9",
-     "de": "An: Why didn’t Phong see you at the old market yesterday?\nEmma: At that time, I ______ at the entrance on the other side.",
-     "opts": [
-      "wait",
-      "have waited",
-      "will wait",
-      "was waiting"
-     ],
-     "ans": 3,
-     "sol": "At that time + yesterday chỉ hành động đang diễn ra tại một thời điểm quá khứ → past continuous: was waiting.",
-     "kieu": "tn",
-     "dang": "Ngữ pháp",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-10",
-     "so": "Câu 10",
-     "de": "Ben: Why was the view from the zip line so memorable?\nLan: The ride felt ______. I wanted to do it again at once.",
-     "opts": [
-      "touching",
-      "exhilarating",
-      "helpless",
-      "embarrassing"
-     ],
-     "ans": 1,
-     "sol": "exhilarating = rất thú vị, phấn khích; phù hợp với việc muốn trải nghiệm lại ngay.",
-     "kieu": "tn",
-     "dang": "Từ vựng",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-11",
-     "so": "Câu 11",
-     "de": "Loan: When do families usually light these lanterns?\nMinh: They light them ______ the night of the full moon.",
-     "opts": [
-      "on",
-      "at",
-      "in",
-      "by"
-     ],
-     "ans": 0,
-     "sol": "**on the night of the full moon**: on dùng với một ngày/đêm cụ thể; at night dùng khi nói chung. Đáp án đúng là A, không phải B như bài làm ghi.",
-     "kieu": "tn",
-     "dang": "Giới từ",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-12",
-     "so": "Câu 12",
-     "de": "Sophie: Why has the craft group stopped making paper masks?\nQuan: They’ve ______ coloured paper and can’t buy more today.",
-     "opts": [
-      "looked around",
-      "carried out",
-      "run out of",
-      "got on with"
-     ],
-     "ans": 2,
-     "sol": "run out of = hết, cạn kiệt. They’ve run out of coloured paper = họ đã hết giấy màu.",
-     "kieu": "tn",
-     "dang": "Cụm động từ",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-13",
-     "so": "Câu 13",
-     "de": "Alex: Did the group finish the outdoor tour?\nLinh: Yes. We completed the entire tour ______ it was raining heavily.",
-     "opts": [
-      "although",
-      "because",
-      "unless",
-      "so that"
-     ],
-     "ans": 0,
-     "sol": "although = mặc dù. Hai vế tương phản: hoàn thành chuyến đi mặc dù trời mưa to.",
-     "kieu": "tn",
-     "dang": "Liên từ",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-14",
-     "so": "Câu 14",
-     "de": "My: I didn’t catch the last instruction. ______?\nDaniel: Of course. I said to breathe slowly and count to four.",
-     "opts": [
-      "May I join you",
-      "Shall I start now",
-      "Could you repeat that",
-      "May I sit here"
-     ],
-     "ans": 2,
-     "sol": "Could you repeat that? = Bạn có thể nhắc lại không? Phù hợp với việc chưa nghe rõ chỉ dẫn.",
-     "kieu": "tn",
-     "dang": "Giao tiếp",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-15",
-     "so": "Câu 15",
-     "de": "What does the sign mean?\n> HISTORIC COSTUMES\n> PHOTOGRAPHY ALLOWED\n> NO FLASH",
-     "opts": [
-      "Open the case to take a photo.",
-      "You can take photos if you turn off the flash.",
-      "Only staff can take photos in this room.",
-      "You must use the flash to take photos."
-     ],
-     "ans": 1,
-     "sol": "Photography allowed = được phép chụp ảnh; no flash = không dùng đèn flash.",
-     "kieu": "tn",
-     "dang": "Biển báo",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-16",
-     "so": "Câu 16",
-     "de": "What does the notice mean?\n> INTRODUCTORY CAVE TOUR\n> COLLECT YOUR HELMET\n> AT THE VISITOR CENTRE",
-     "opts": [
-      "Meet directly at the cave entrance.",
-      "Bring your own helmet to the cave.",
-      "Buy a helmet at the visitor centre.",
-      "Collect a helmet at the visitor centre first."
-     ],
-     "ans": 3,
-     "sol": "Collect your helmet at the visitor centre = đến trung tâm khách tham quan nhận mũ bảo hộ trước.",
-     "kieu": "tn",
-     "dang": "Biển báo",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-17",
-     "so": "Câu 17",
-     "de": "## III. Choose the word(s) that best fits each space in the following passage.\n\nBefore electric fans were common, families in one town kept their houses cool by hanging bamboo blinds outside the windows. The blinds (17) ______ direct sunlight while still letting some air in. Local makers sold them in different sizes.\n\nA maker began by cutting bamboo into thin strips. The strips had to dry completely (18) ______ they were tied together. If the bamboo was still damp, the finished blind could lose its shape. Customers could raise or lower a blind (19) ______ pulling a cord.\n\nA broken strip did not mean the whole blind had to be thrown away. Most makers could (20) ______ the damaged part at a low cost. That made a good blind a (21) ______ choice for families who wanted something they could use for years.\n\nFew people make these blinds today. One retired maker has kept a small one (22) ______ for school visits, so that pupils can see how people used to cool their homes.\nChoose the answer for blank (17).",
-     "opts": [
-      "removed",
-      "blocked",
-      "collected",
-      "carried"
-     ],
-     "ans": 1,
-     "sol": "blocked direct sunlight = chắn ánh nắng trực tiếp. Rèm vẫn cho không khí lọt qua.",
-     "kieu": "tn",
-     "dang": "Đọc điền từ",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-18",
-     "so": "Câu 18",
-     "de": "The strips had to dry completely (18) ______ they were tied together.",
-     "opts": [
-      "unless",
-      "while",
-      "because",
-      "before"
-     ],
-     "ans": 3,
-     "sol": "before = trước khi. Nan tre phải khô hoàn toàn trước khi buộc lại với nhau.",
-     "kieu": "tn",
-     "dang": "Đọc điền từ",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-19",
-     "so": "Câu 19",
-     "de": "Customers could raise or lower a blind (19) ______ pulling a cord.",
-     "opts": [
-      "for",
-      "with",
-      "by",
-      "from"
-     ],
-     "ans": 2,
-     "sol": "by + V-ing diễn tả cách thức: bằng cách kéo dây.",
-     "kieu": "tn",
-     "dang": "Đọc điền từ",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-20",
-     "so": "Câu 20",
-     "de": "Most makers could (20) ______ the damaged part at a low cost.",
-     "opts": [
-      "repair",
-      "display",
-      "measure",
-      "store"
-     ],
-     "ans": 0,
-     "sol": "repair = sửa chữa phần bị hỏng, không cần bỏ toàn bộ rèm.",
-     "kieu": "tn",
-     "dang": "Đọc điền từ",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-21",
-     "so": "Câu 21",
-     "de": "That made a good blind a (21) ______ choice for families who wanted something they could use for years.",
-     "opts": [
-      "temporary",
-      "practical",
-      "private",
-      "costly"
-     ],
-     "ans": 1,
-     "sol": "practical choice = lựa chọn thiết thực. Có thể dùng nhiều năm và sửa chữa với chi phí thấp. Temporary (tạm thời) trái với ngữ cảnh; đáp án A ghi trên bài làm không đúng.",
-     "kieu": "tn",
-     "dang": "Đọc điền từ",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-22",
-     "so": "Câu 22",
-     "de": "One retired maker has kept a small one (22) ______ for school visits, so that pupils can see how people used to cool their homes.",
-     "opts": [
-      "ever",
-      "yet",
-      "just",
-      "again"
-     ],
-     "ans": 2,
-     "sol": "just for school visits = chỉ dành cho các chuyến tham quan của học sinh.",
-     "kieu": "tn",
-     "dang": "Đọc điền từ",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-23",
-     "so": "Câu 23",
-     "de": "## IV. Read the following passage.\n\nLucy signed up for a Saturday shift at a wildlife rescue centre. She hoped to help feed the animals, but the keeper first asked her to prepare nesting boxes for young birds. Lucy lined the first box with soft cloth. The keeper showed her how loose threads could catch a bird’s feet and asked her to use clean paper instead.\n\nLater, a visitor brought in a bird he had found beside a road. It looked quiet, and Lucy assumed it was ready to be released. The keeper explained that an animal may stay still when it is frightened. She asked Lucy to step back while she checked the bird and wrote down where it had been found.\n\nAt the end of the shift, the keeper told Lucy the bird would remain at the centre overnight. Lucy had expected volunteering to involve a lot of contact with animals. She went home proud that she had helped by preparing a safe space and giving the keeper room to work.\nLucy expected to help with feeding when she signed up.",
-     "opts": [
-      "True",
-      "False"
-     ],
-     "ans": 0,
-     "sol": "**True.** Câu “She hoped to help feed the animals” cho biết Lucy mong được giúp cho động vật ăn.",
-     "kieu": "tn",
-     "dang": "Đọc hiểu True/False",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-24",
-     "so": "Câu 24",
-     "de": "The keeper approved of the material Lucy chose at first.",
-     "opts": [
-      "True",
-      "False"
-     ],
-     "ans": 1,
-     "sol": "**False.** Lucy dùng vải mềm nhưng người chăm sóc yêu cầu dùng giấy sạch vì sợi vải có thể vướng vào chân chim.",
-     "kieu": "tn",
-     "dang": "Đọc hiểu True/False",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-25",
-     "so": "Câu 25",
-     "de": "Lucy initially misread the bird’s quiet behaviour.",
-     "opts": [
-      "True",
-      "False"
-     ],
-     "ans": 0,
-     "sol": "**True.** Lucy tưởng chim yên lặng nghĩa là có thể thả, nhưng người chăm sóc giải thích con vật có thể đứng yên vì sợ hãi.",
-     "kieu": "tn",
-     "dang": "Đọc hiểu True/False",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-26",
-     "so": "Câu 26",
-     "de": "The bird was released before Lucy’s shift ended.",
-     "opts": [
-      "True",
-      "False"
-     ],
-     "ans": 1,
-     "sol": "**False.** Cuối ca, chim vẫn ở trung tâm qua đêm (remain at the centre overnight).",
-     "kieu": "tn",
-     "dang": "Đọc hiểu True/False",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-27",
-     "so": "Câu 27",
-     "de": "What is the main idea of the passage?",
-     "opts": [
-      "What Lucy learnt from her first shift at a rescue centre.",
-      "How Lucy trained to treat injured birds by herself.",
-      "Why the keeper decided to stop taking in young birds.",
-      "How visitors prepared for a tour of the rescue centre."
-     ],
-     "ans": 0,
-     "sol": "Toàn bài kể những điều Lucy học được trong ca tình nguyện ở trung tâm cứu hộ: tạo không gian an toàn và hỗ trợ đúng cách thay vì tiếp xúc nhiều với động vật.",
-     "kieu": "tn",
-     "dang": "Đọc hiểu ý chính",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-28",
-     "so": "Câu 28",
-     "de": "Which of the following is NOT mentioned in the text?",
-     "opts": [
-      "Why the keeper preferred paper in the boxes.",
-      "Where the visitor found the bird.",
-      "What Lucy did at the start of her shift.",
-      "How many volunteers worked that Saturday."
-     ],
-     "ans": 3,
-     "sol": "Đoạn văn có lý do dùng giấy, vị trí tìm thấy chim (beside a road), công việc Lucy làm đầu ca; không nói số tình nguyện viên.",
-     "kieu": "tn",
-     "dang": "Đọc hiểu chi tiết",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-29",
-     "so": "Câu 29",
-     "de": "## V. Use the correct form of the word given.\nThe council took full ______ for repairing the communal house. (responsible)",
-     "sol": "**responsibility**. take full responsibility for = chịu hoàn toàn trách nhiệm về việc gì. Sau full cần danh từ.",
-     "kieu": "tl",
-     "dang": "Word form",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-30",
-     "so": "Câu 30",
-     "de": "Several cave ______ described how they mapped underground passages. (explore)",
-     "sol": "**explorers**. several + danh từ đếm được số nhiều; cave explorers = những người thám hiểm hang động.",
-     "kieu": "tl",
-     "dang": "Word form",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-31",
-     "so": "Câu 31",
-     "de": "A team of ______ volunteers spent months sorting old photographs. (dedicate)",
-     "sol": "**dedicated**. Tính từ đứng trước danh từ volunteers: những tình nguyện viên tận tâm.",
-     "kieu": "tl",
-     "dang": "Word form",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-32",
-     "so": "Câu 32",
-     "de": "The museum made a short ______ video to attract visitors. (promote)",
-     "sol": "**promotional**. Tính từ promotional bổ nghĩa cho video: video quảng bá.",
-     "kieu": "tl",
-     "dang": "Word form",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-33",
-     "so": "Câu 33",
-     "de": "The children enjoyed ______ the local cooks at work during the festival. (observation)",
-     "sol": "**observing**. enjoy + V-ing; observe = quan sát.",
-     "kieu": "tl",
-     "dang": "Word form",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-34",
-     "so": "Câu 34",
-     "de": "For the anniversary, the villagers decorated the ancestral hall ______. (magnificence)",
-     "sol": "**magnificently**. Trạng từ bổ nghĩa cho decorated, nghĩa là lộng lẫy.",
-     "kieu": "tl",
-     "dang": "Word form",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-35",
-     "so": "Câu 35",
-     "de": "## VI. Dictionary entry: famous (adjective)\nMeaning: known about by many people. Cụm từ gợi ý từ mục từ: famous artist/actor; famous faces; the famous dress; made famous.\nComplete the sentence with two or three words:\nTwo ______ played the lead roles, alongside drama students.",
-     "sol": "**famous actors**. Two + danh từ số nhiều; famous actor → famous actors (hai diễn viên nổi tiếng).",
-     "kieu": "tl",
-     "dang": "Dictionary",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-36",
-     "so": "Câu 36",
-     "de": "I finally saw ______ Grandma always talked about. It was made of silk.",
-     "sol": "**the famous dress**. Đây là chiếc váy xác định mà bà thường nói đến; bằng lụa, khớp cụm the famous dress trong mục từ.",
-     "kieu": "tl",
-     "dang": "Dictionary",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-37",
-     "so": "Câu 37",
-     "de": "## VII. Rewrite the sentence with the same meaning.\nI have to leave the lantern festival before the closing parade.\n→ I wish ______.",
-     "sol": "**I wish I didn’t have to leave the lantern festival before the closing parade.**\nWish diễn đạt điều trái với hiện tại: wish + chủ ngữ + quá khứ đơn. have to → didn’t have to.",
-     "kieu": "tl",
-     "dang": "Viết lại câu",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-38",
-     "so": "Câu 38",
-     "de": "During our visit to the old courthouse, we found a trapdoor.\n→ When we found a trapdoor, ______.",
-     "sol": "**When we found a trapdoor, we were visiting the old courthouse.**\nQuá khứ tiếp diễn diễn tả hành động đang xảy ra khi hành động quá khứ đơn xen vào.",
-     "kieu": "tl",
-     "dang": "Viết lại câu",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-39",
-     "so": "Câu 39",
-     "de": "Mai started attending drama club meetings in September and still goes every week.\n→ Mai has ______.",
-     "sol": "**Mai has been attending drama club meetings since September.**\nCó thể chấp nhận: Mai has attended drama club meetings since September. Since + mốc thời gian; hành động bắt đầu trong quá khứ và tiếp tục đến nay.",
-     "kieu": "tl",
-     "dang": "Viết lại câu",
-     "diem": 0.25
-    },
-    {
-     "id": "nh-anh9-gs-test6-20261217-40",
-     "so": "Câu 40",
-     "de": "The villagers take pride in looking after the stone bridge their grandparents built.\n→ The villagers are ______.",
-     "sol": "**The villagers are proud of looking after the stone bridge their grandparents built.**\ntake pride in + V-ing = be proud of + V-ing.",
-     "kieu": "tl",
-     "dang": "Viết lại câu",
-     "diem": 0.25
-    }
-   ]
-  }
- ]
+  ]
 }
