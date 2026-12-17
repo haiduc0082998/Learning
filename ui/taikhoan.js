@@ -1,8 +1,8 @@
-/* Tài khoản (Firebase Auth + Firestore) – 3 vai trò:
+/* Tài khoản (Firebase Auth + Firestore) – các vai trò:
    • Khách (chưa đăng nhập): xem tài liệu, KHÔNG xem chi tiết (lời giải, đáp án, hướng dẫn chấm, tóm tắt lời giải), không làm trắc nghiệm/thi thử, không nhận xét.
    • Tài khoản thường: dùng đầy đủ, nhận xét, gửi yêu cầu thêm/sửa nội dung cho admin duyệt, tiến độ tự đồng bộ giữa các máy.
-   • Admin: mọi thứ + duyệt/từ chối yêu cầu, xóa nhận xét, đổi vai trò người dùng.
-   Vai trò đọc từ users/{uid}.role ('user' | 'admin'); người dùng KHÔNG tự đổi được (firestore.rules). Admin đầu tiên đặt tay trong Firebase Console.
+   • Admin chính: toàn quyền quản trị. Admin chỉ xem: đọc quản trị. Admin phân nhánh: chỉ kiểm duyệt yêu cầu nội dung.
+   Vai trò đọc từ users/{uid}.role ('user' | 'admin' | 'adminxem' | 'adminnhanh'); người dùng KHÔNG tự đổi được (firestore.rules). Admin đầu tiên đặt tay trong Firebase Console.
    Giới hạn khách chỉ ở giao diện: mã nguồn trang là công khai trên GitHub.
    Nếu không tải được Firebase (trang trong claude.ai, tệp offline, mất mạng) thì KHÔNG khóa gì – trang chạy như trước.
    SDK: www.gstatic.com/firebasejs/<sdk>/… (ES module, tải khi trang mở). Cấu hình: fb-config.js. */
@@ -38,12 +38,15 @@ async function handleSessionState(s,u){const previous=s.user&&s.user.uid;s.user=
   sync(true)
  }
 }
-function updateAccountChip(){const chip=document.querySelector('.accchip');if(!chip)return;const r=role();if(user){chip.className='accchip'+(r==='admin'||r==='adminxem'?' admin':'');chip.textContent=name().slice(0,1).toUpperCase();chip.title='Tài khoản: '+name()+(r==='admin'?' (admin)':r==='adminxem'?' (admin chỉ xem)':'')}else{chip.className='accchip off';chip.textContent='👤';chip.title='Đăng nhập'}}
+function updateAccountChip(){const chip=document.querySelector('.accchip');if(!chip)return;const r=role();if(user){chip.className='accchip'+(r==='admin'||r==='adminxem'||r==='adminnhanh'?' admin':'');chip.textContent=name().slice(0,1).toUpperCase();chip.title='Tài khoản: '+name()+(r==='admin'?' (admin chính)':r==='adminxem'?' (admin chỉ xem)':r==='adminnhanh'?' (admin phân nhánh)':'')}else{chip.className='accchip off';chip.textContent='👤';chip.title='Đăng nhập'}}
 async function switchSession(target){if(syncing){if(window.L2Toast)window.L2Toast('Đợi đồng bộ hoàn tất rồi hãy chuyển tài khoản.','bad');return}if(!target||!target.user)return;const oldUid=user&&user.uid;if(oldUid){stashProgress(oldUid);clearProgressCache()}activeAppName=target.appName;try{localStorage.setItem(ACTIVE_KEY,activeAppName)}catch(_){}app=target.app;auth=target.auth;db=target.db;user=target.user;prof=null;ready=false;state='Đang chuyển tài khoản…';draw();restoreProgress(user.uid,!!oldUid);try{await loadProfile();await loadMine();err=''}catch(e){err=viMsg(e)}ready=true;gate();updateAccountChip();draw();emit();sync(true)}
 function addAccountSession(){if(syncing){if(window.L2Toast)window.L2Toast('Đợi đồng bộ hoàn tất rồi hãy thêm tài khoản.','bad');return}pendingPreviousAppName=activeAppName;const oldUid=user&&user.uid;if(oldUid){stashProgress(oldUid);clearProgressCache()}const id='learning-account-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);const s=makeSession(id);activeAppName=id;app=s.app;auth=s.auth;db=s.db;user=null;prof=null;ready=true;err='';state='';const v=document.getElementById('tai-khoan');if(v){v.dataset.mode='in';v.dataset.adding='1'}draw();}
-/* Vai trò: 'admin' (toàn quyền) · 'adminxem' (Admin chỉ xem: hưởng mọi quyền lợi của admin – mở hết nội dung, xem bảng quản trị, bài nộp, cấu hình – nhưng KHÔNG thay đổi/thêm/xóa gì; firestore.rules chặn ghi) · 'user'. */
-const role=()=>!ready||failed?'local':user?(prof&&prof.role==='admin'?'admin':prof&&prof.role==='adminxem'?'adminxem':'user'):'guest';
+/* Vai trò: admin chính (toàn quyền), adminxem (chỉ xem), adminnhanh (chỉ kiểm duyệt nội dung), user (thành viên). Firestore Rules là lớp kiểm soát quyền thực sự. */
+const role=()=>!ready||failed?'local':user?(['admin','adminxem','adminnhanh'].includes(prof&&prof.role)?prof.role:'user'):'guest';
 const staff=()=>{const r=role();return r==='admin'||r==='adminxem'};
+const branchAdmin=()=>role()==='adminnhanh';
+const canModerateContent=()=>role()==='admin'||branchAdmin();
+const member=()=>role()==='user'||branchAdmin();
 const name=()=>user?(prof&&prof.name)||user.displayName||String(user.email||'').split('@')[0]:'';
 const emit=()=>document.dispatchEvent(new CustomEvent('l2:account',{detail:{role:role()}}));
 /* Gói miễn phí & quyền mở rộng (admin cấp qua yêu cầu “Xin quyền” hoặc trực tiếp trong Quản trị). Đổi giới hạn ở window.L2_GOI (fb-config.js). */
@@ -53,7 +56,7 @@ const QUYEN={de:{ten:'Đề thi không giới hạn',mo:`Mở tất cả đề t
  sau:{ten:'Xem sâu',mo:'Lời giải tự luận đầy đủ, hướng dẫn chấm, dàn ý, cách trình bày (miễn phí: xem tóm tắt + đáp án trắc nghiệm)'},
  chuyensau:{ten:'Tài liệu chuyên sâu',mo:'Mở các tài liệu được đánh dấu Chuyên sâu; tài liệu thông thường luôn mở miễn phí'}};
 const can=q=>{const r=role();if(r==='admin'||r==='adminxem'||r==='local')return true;if(r==='guest')return false;if(q==='sau'&&!GOI.khoaLoiGiai)return true;return Array.isArray(prof&&prof.quyen)&&prof.quyen.includes(q)};
-window.L2Acc={role,name,user:()=>user,fb:()=>F&&db?{F,db,auth}:null,sync:()=>sync(true),isAdmin:()=>role()==='admin',isStaff:staff,readOnly:()=>role()==='adminxem',canFull:()=>role()!=='guest',can,QUYEN,GOI,xin:q=>xinQuyen(q),refresh:()=>loadProfile().then(()=>{gate();draw()})};
+window.L2Acc={role,name,user:()=>user,fb:()=>F&&db?{F,db,auth}:null,sync:()=>sync(true),isAdmin:()=>role()==='admin',isStaff:staff,isBranchAdmin:branchAdmin,canModerateContent,readOnly:()=>role()==='adminxem',canFull:()=>role()!=='guest',can,QUYEN,GOI,xin:q=>xinQuyen(q),refresh:()=>loadProfile().then(()=>{gate();draw()})};
 async function load(){if(F)return F;const [a,b,c]=await Promise.all([import(BASE+'firebase-app.js'),import(BASE+'firebase-auth.js'),import(BASE+'firebase-firestore.js')]);F=Object.assign({},a,b,c);return F}
 /* ---------- hồ sơ & vai trò ---------- */
 async function loadProfile(){if(!user){prof=null;return}const r=F.doc(db,'users',user.uid);let s=await F.getDoc(r);
@@ -95,7 +98,7 @@ function advancedCheck(){const v=document.querySelector('.view.on');
  p.innerHTML=`<div class="l2lockbox"><div style="font-size:34px">🔐</div><h2>Tài liệu chuyên sâu</h2><p>Tài liệu này cần quyền truy cập riêng. Các tài liệu thông thường vẫn mở miễn phí.</p><p>${g?'<a class="btn" href="#tai-khoan">Đăng nhập / tạo tài khoản</a>':'<button type="button" class="btn" data-xin="chuyensau">Yêu cầu quyền xem tài liệu chuyên sâu</button>'} <a class="btn ghost" href="javascript:history.back()">← Quay lại</a></p></div>`;
  v.insertBefore(p,v.firstChild);
 }
-let mo=null,mt=0;function gate(){const r=role(),g=r==='guest',free=r==='user'&&!can('sau');document.body.classList.toggle('l2guest',g);document.body.classList.toggle('l2free',free);
+let mo=null,mt=0;function gate(){const r=role(),g=r==='guest',free=member()&&!can('sau');document.body.classList.toggle('l2guest',g);document.body.classList.toggle('l2free',free);
  if(g||free){markLocks();if(!mo){mo=new MutationObserver(()=>{clearTimeout(mt);mt=setTimeout(()=>markLocks(document.querySelector('.view.on')),150)});mo.observe(document.body,{childList:true,subtree:true})}}
  else{if(mo){mo.disconnect();mo=null}document.querySelectorAll('details.l2lock,details.l2lock2').forEach(d=>d.classList.remove('l2lock','l2lock2'))}
  if(!g)document.querySelectorAll('details.l2lock').forEach(d=>d.classList.remove('l2lock'));if(!free)document.querySelectorAll('details.l2lock2').forEach(d=>d.classList.remove('l2lock2'));deCheck();advancedCheck()}
@@ -108,7 +111,7 @@ async function xinQuyen(q,lydo){if(role()==='guest'){needLogin('🔒 Đăng nh�
  catch(e){window.L2Toast&&window.L2Toast('Không gửi được: '+viMsg(e),'bad')}}
 function quyenHTML(){const r=role();if(r==='admin')return`<h2>Quyền của tôi</h2><p class="note">Admin có mọi quyền.</p>`;if(r==='adminxem')return`<h2>Quyền của tôi</h2><p class="note">Admin (chỉ xem): có mọi quyền lợi của admin – mở toàn bộ nội dung, xem bảng quản trị, bài nộp và cấu hình – nhưng không thay đổi, thêm hoặc xóa được gì.</p>`;const st=q=>can(q)?'<span class="qok">✓ Đã có</span>':mine&&mine.some(x=>x.quyen===q&&x.status==='cho')?'<span class="qwait">⏳ Chờ duyệt</span>':`<button type="button" class="btn sm" data-xin="${q}">Xin quyền</button>`;
  const last=(mine||[]).filter(x=>x.status==='tu-choi').slice(-3);
- return`<h2>Quyền của tôi <small class="note">gói miễn phí</small></h2><div class="qlist">${Object.entries(QUYEN).map(([q,x])=>`<div class="qrow"><div><b>${esc(x.ten)}</b><br><small>${esc(x.mo)}</small></div>${st(q)}</div>`).join('')}</div>${last.map(x=>`<p class="note">❌ Yêu cầu “${esc((QUYEN[x.quyen]||{}).ten||x.quyen)}” bị từ chối${x.note?': '+esc(x.note):''}.</p>`).join('')}`}
+ return`<h2>Quyền của tôi <small class="note">${r==='adminnhanh'?'Admin phân nhánh':'gói miễn phí'}</small></h2>${r==='adminnhanh'?'<p class="note">Duyệt hoặc từ chối yêu cầu nội dung trên toàn web (trừ yêu cầu của chính mình). Không quản lý tài khoản, cấp quyền, xóa nội dung hay thay đổi cấu hình. Quyền học tập cá nhân vẫn theo quyền được cấp.</p>':''}<div class="qlist">${Object.entries(QUYEN).map(([q,x])=>`<div class="qrow"><div><b>${esc(x.ten)}</b><br><small>${esc(x.mo)}</small></div>${st(q)}</div>`).join('')}</div>${last.map(x=>`<p class="note">❌ Yêu cầu “${esc((QUYEN[x.quyen]||{}).ten||x.quyen)}” bị từ chối${x.note?': '+esc(x.note):''}.</p>`).join('')}`}
 const needLogin=msg=>{if(window.L2Toast)window.L2Toast(msg||'🔒 Đăng nhập để xem chi tiết','bad');const v=document.getElementById('tai-khoan');if(v)v.dataset.hint='1'};
 /* ---------- giao diện trang Tài khoản ---------- */
 const VV=()=>document.getElementById('tai-khoan');
@@ -117,12 +120,12 @@ function draw(){const v=VV();if(!v)return;
  if(!ON||failed){v.innerHTML=`<div class="vh"><h1>Tài khoản</h1><p>${failed?'Không tải được hệ thống tài khoản ở đây (trang trong claude.ai, tệp offline hoặc mất mạng). Mở trang trên GitHub để đăng nhập: <a href="https://haiduc0082998.github.io/Learning/#tai-khoan" target="_blank" rel="noopener">haiduc0082998.github.io/Learning</a>.':'Tính năng tài khoản đang tắt.'} Trong lúc đó bạn vẫn học đầy đủ và chuyển tiến độ bằng <a href="#dong-bo">Đồng bộ</a>.</p></div>`;return}
  if(!ready){v.innerHTML='<div class="vh"><h1>Tài khoản</h1><p>Đang tải…</p></div>';return}
  if(user){const r=role();const signed=sessions.filter(s=>s.user);const switcher=signed.length>1?`<section class="accswitch"><h2>Tài khoản trên thiết bị này</h2><div class="accswitch-list">${signed.map(s=>`<button type="button" class="accswitch-item" data-acc="switch" data-session="${esc(s.appName)}" ${s.appName===activeAppName?'aria-current="true"':''}><span class="accswitch-avatar">${esc((s.user.displayName||s.user.email||'?').slice(0,1).toUpperCase())}</span><span><b>${esc(s.user.displayName||String(s.user.email||'').split('@')[0])}</b><small>${esc(s.user.email||'')}</small></span>${s.appName===activeAppName?'<em>Đang dùng</em>':''}</button>`).join('')}</div></section>`:'';v.innerHTML=`<div class="vh"><h1>Tài khoản</h1><p>Tiến độ (bài làm, đáp án, lịch sử, câu cần ôn, thi thử…) tự đồng bộ giữa mọi máy bạn đăng nhập.</p></div>
-  <div class="accbox"><div class="accav" aria-hidden="true">${esc(name().slice(0,1).toUpperCase())}</div><div><b>${esc(name())}</b> <span class="accrole ${r==='adminxem'?'admin':r}">${r==='admin'?'Admin':r==='adminxem'?'Admin (chỉ xem)':(prof&&prof.quyen&&prof.quyen.length?'Thành viên · mở rộng':'Thành viên miễn phí')}</span><br><small>${esc(user.email||'')}</small></div></div>
+  <div class="accbox"><div class="accav" aria-hidden="true">${esc(name().slice(0,1).toUpperCase())}</div><div><b>${esc(name())}</b> <span class="accrole ${['admin','adminxem','adminnhanh'].includes(r)?'admin':r}">${r==='admin'?'Admin chính':r==='adminxem'?'Admin (chỉ xem)':r==='adminnhanh'?'Admin phân nhánh':(prof&&prof.quyen&&prof.quyen.length?'Thành viên · mở rộng':'Thành viên miễn phí')}</span><br><small>${esc(user.email||'')}</small></div></div>
   ${switcher}<p><button type="button" class="btn ghost" data-acc="add">＋ Thêm tài khoản</button></p>
   <p id="acst" class="note" aria-live="polite">${esc(state)}</p>${err?`<div class="olmsg bad">${esc(err)}</div>`:''}
   <p><button type="button" class="btn" data-acc="sync"${syncing?' disabled':''}>☁️ Đồng bộ ngay</button> <button type="button" class="btn ghost" data-acc="out">Đăng xuất tài khoản này</button></p>
   <details class="qz"><summary>Đổi tên hiển thị</summary><div class="dc"><input class="accin" id="acname" maxlength="40" value="${esc(name())}"> <button type="button" class="btn sm" data-acc="rename">Lưu</button></div></details>
-  <section id="acc-quyen">${quyenHTML()}</section><section id="acc-req"></section>${r==='admin'||r==='adminxem'?'<section id="acc-admin"></section>':''}
+  <section id="acc-quyen">${quyenHTML()}</section><section id="acc-req"></section>${staff()||branchAdmin()?'<section id="acc-admin"></section>':''}
   <p class="note">Đăng xuất không xóa dữ liệu trên máy này. Tài liệu trong Thư viện (ảnh, PDF) không đồng bộ qua tài khoản – dùng Thư viện › Sao lưu.</p>`;
   document.dispatchEvent(new CustomEvent('l2:acc-drawn'));return}
  const mode=v.dataset.mode||'in';
@@ -152,11 +155,11 @@ document.addEventListener('DOMContentLoaded',()=>{
  </style>`);
  const brand=document.querySelector('.brand');const chip=document.createElement('a');chip.className='accchip off';chip.href='#tai-khoan';chip.title='Đăng nhập';chip.setAttribute('aria-label','Tài khoản');chip.textContent='👤';
  const r1=brand&&brand.parentNode;if(r1){r1.appendChild(chip);r1.classList.add('l2r1')}
- const upChip=()=>{const r=role();if(user){chip.className='accchip'+(r==='admin'||r==='adminxem'?' admin':'');chip.textContent=name().slice(0,1).toUpperCase();chip.title='Tài khoản: '+name()+(r==='admin'?' (admin)':r==='adminxem'?' (admin chỉ xem)':'')}else{chip.className='accchip off';chip.textContent='👤';chip.title='Đăng nhập'}};updateAccountChip();
+ const upChip=()=>{const r=role();if(user){chip.className='accchip'+(r==='admin'||r==='adminxem'||r==='adminnhanh'?' admin':'');chip.textContent=name().slice(0,1).toUpperCase();chip.title='Tài khoản: '+name()+(r==='admin'?' (admin chính)':r==='adminxem'?' (admin chỉ xem)':r==='adminnhanh'?' (admin phân nhánh)':'')}else{chip.className='accchip off';chip.textContent='👤';chip.title='Đăng nhập'}};updateAccountChip();
  draw();
  // khách: chặn mở lời giải / làm trắc nghiệm / thi thử / ôn câu sai
  document.addEventListener('click',e=>{const xb=e.target.closest('[data-xin]');if(xb){e.preventDefault();xinQuyen(xb.dataset.xin);return}
-  if(role()==='user'){const t=e.target;const sm2=t.closest('details.l2lock2>summary');if(sm2){e.preventDefault();if(window.L2Toast)window.L2Toast('🔒 Lời giải đầy đủ cần quyền “Xem sâu”','bad');if(confirm('Lời giải đầy đủ thuộc quyền “Xem sâu”. Gửi yêu cầu cho admin duyệt?'))xinQuyen('sau');return}
+  if(member()){const t=e.target;const sm2=t.closest('details.l2lock2>summary');if(sm2){e.preventDefault();if(window.L2Toast)window.L2Toast('🔒 Lời giải đầy đủ cần quyền “Xem sâu”','bad');if(confirm('Lời giải đầy đủ thuộc quyền “Xem sâu”. Gửi yêu cầu cho admin duyệt?'))xinQuyen('sau');return}
    const th=t.closest('[data-thi]');if(th&&!can('thithu')){const d=new Date().toISOString().slice(0,10);let c={};try{c=JSON.parse(localStorage.getItem('tlht-thi-dem')||'{}')}catch(_){}const n=c.d===d?c.n:0;
     if(n>=GOI.thiThuMoiNgay){e.preventDefault();e.stopPropagation();if(window.L2Toast)window.L2Toast(`Gói miễn phí: ${GOI.thiThuMoiNgay} lần thi thử/ngày`,'bad');if(confirm('Bạn đã dùng hết lượt thi thử hôm nay. Xin quyền “Thi thử không giới hạn”?'))xinQuyen('thithu');return}
     try{localStorage.setItem('tlht-thi-dem',JSON.stringify({d,n:n+1}))}catch(_){}}
@@ -167,7 +170,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(!ON){ready=true;failed=true;draw();return}
  load().then(F=>{const defaultApp=F.initializeApp(accountConfig());const def=makeSession('[DEFAULT]',defaultApp);const metas=readSessions();for(const m of metas){if(!m||!m.appName||m.appName==='[DEFAULT]')continue;try{makeSession(m.appName,F.initializeApp(accountConfig(),m.appName))}catch(_){}}let wanted='[DEFAULT]';try{wanted=localStorage.getItem(ACTIVE_KEY)||'[DEFAULT]'}catch(_){}const active=sessions.find(s=>s.appName===wanted)||def;activeAppName=active.appName;app=active.app;auth=active.auth;db=active.db})
  .catch(e=>{failed=true;ready=true;err=viMsg(e);gate();draw();emit()});
- addEventListener('hashchange',()=>{setTimeout(()=>{deCheck();if(role()==='guest'||(role()==='user'&&!can('sau')))markLocks(document.querySelector('.view.on'));advancedCheck()},200)});
+ addEventListener('hashchange',()=>{setTimeout(()=>{deCheck();if(role()==='guest'||(member()&&!can('sau')))markLocks(document.querySelector('.view.on'));advancedCheck()},200)});
  const v=VV();
  v.addEventListener('click',async e=>{const m=e.target.closest('button[data-mode]');if(m){v.dataset.mode=m.dataset.mode;err='';draw();return}
   const b=e.target.closest('[data-acc]');if(!b||!F||!auth)return;const a=b.dataset.acc;

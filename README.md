@@ -124,3 +124,12 @@ python3 tools/nhap_bai.py --xoa bn-<id>    # bỏ một bài
 - Câu hỏi: `de|question|cau`, phương án `options|lua_chon` (mảng) hoặc khóa `A`,`B`,`C`,`D`; đáp án `answer|dap_an` = số (mặc định 0 = A; `--dap-an-tu-1` nếu 1 = A), chữ cái (`"B"`) hoặc nguyên văn phương án; lời giải `sol|loi_giai|giai_thich`; `diem`, `dang`. Không có phương án = tự luận.
 - Kiểm tra trước khi ghi; có lỗi thì không ghi gì. Id trùng với nguồn khác bị từ chối (trừ `--ghi-de`). Nội dung được escape – không chạy HTML/JS; ảnh/link chỉ nhận `https://` (ảnh thêm `data:image/…`).
 - Mẫu: `tools/nhap_bai_mau.json`. Kết quả hiện ở Khóa học › **Bài học mới** (`#bai-nhap`, mỗi bài `#bn-…`); câu hỏi vào ngân hàng tra cứu, làm bài ghi tiến độ/Ôn câu sai.
+
+## Vai trò Admin phân nhánh
+
+- `admin`: admin chính, duyệt nội dung và quản lý tài khoản/quyền, cấu hình, giao bài.
+- `adminnhanh`: kiểm duyệt yêu cầu thêm/sửa nội dung trên toàn web. Chỉ chuyển yêu cầu đang chờ của người khác sang đã duyệt hoặc từ chối, kèm ghi chú và UID người duyệt; không được sửa nội dung gốc, xóa yêu cầu hoặc tự duyệt yêu cầu của chính mình. Không được đọc danh sách tài khoản, yêu cầu xin quyền của người khác hoặc code bài nộp của người khác. Quyền học cá nhân như thành viên, do admin chính cấp riêng.
+- `adminxem`: giữ nguyên admin chỉ xem; không được duyệt hoặc ghi quản trị.
+- `user`: thành viên thường.
+
+Admin chính vào **Tài khoản → Quản trị → Thành viên → Vai trò → Admin phân nhánh**; thu hồi bằng cách đổi lại Thành viên. Không cần thay đổi tài khoản hiện tại. **Quan trọng:** sau khi cập nhật web, phải Publish tệp `firestore.rules` trong Firebase Console → Firestore Database → Rules trước khi gán vai trò mới. GitHub Pages không tự triển khai Firestore Rules.

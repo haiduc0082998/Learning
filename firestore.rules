@@ -1,7 +1,8 @@
 rules_version = '2';
 // Sổ ôn tập – Firestore Security Rules (dán vào Firebase Console › Firestore Database › Rules › Publish).
 // Vai trò: khách (chưa đăng nhập) không đọc/ghi gì; thành viên miễn phí (role 'user', quyền mở rộng trong users/{uid}.quyen); admin (role 'admin', đặt tay lần đầu trong Console);
-// admin chỉ xem (role 'adminxem', admin gán): đọc như admin, không ghi.
+// admin chỉ xem (role 'adminxem', admin gán): đọc như admin, không ghi quản trị.
+// admin phân nhánh (role 'adminnhanh', admin gán): chỉ duyệt/từ chối yêu cầu nội dung trên toàn web; quyền khác như thành viên.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -9,6 +10,8 @@ service cloud.firestore {
     function isAdmin() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'; }
     // Admin chỉ xem ('adminxem'): ĐỌC được mọi thứ admin đọc, KHÔNG ghi/xóa gì (mọi quyền ghi vẫn dùng isAdmin()).
     function isStaff() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'adminxem']; }
+    // Không đưa adminnhanh vào isStaff: không đọc danh sách tài khoản, yêu cầu cấp quyền hay code người khác.
+    function isBranchAdmin() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'adminnhanh'; }
     function str(v, max) { return v is string && v.size() <= max; }
 
     // Hồ sơ: tự tạo với role 'user'; tự đổi tên (không đổi được role/email); admin đọc tất cả và đổi role.
@@ -22,7 +25,7 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
           && str(request.resource.data.name, 40))
         || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'quyen'])
-          && request.resource.data.role in ['user', 'admin', 'adminxem']
+          && request.resource.data.role in ['user', 'admin', 'adminxem', 'adminnhanh']
           && (!('quyen' in request.resource.data) || (request.resource.data.quyen is list && request.resource.data.quyen.size() <= 10)));
       allow delete: if false;
     }
@@ -47,9 +50,9 @@ service cloud.firestore {
       allow update: if false;
     }
 
-    // Yêu cầu thêm/sửa nội dung: thành viên tạo (status 'cho'); đọc: của mình, đã duyệt, hoặc admin; chỉ admin duyệt/từ chối.
+    // Yêu cầu thêm/sửa nội dung: thành viên tạo (status 'cho'); admin phân nhánh đọc và xử lý yêu cầu, không được tự duyệt yêu cầu của mình, sửa nội dung hay xóa.
     match /requests/{id} {
-      allow read: if signedIn() && (resource.data.uid == request.auth.uid || resource.data.status == 'duyet' || isStaff());
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || resource.data.status == 'duyet' || isStaff() || isBranchAdmin());
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'cho'
@@ -59,7 +62,11 @@ service cloud.firestore {
         && str(request.resource.data.title, 120) && request.resource.data.title.size() > 0
         && str(request.resource.data.body, 4000) && str(request.resource.data.link, 500)
         && str(request.resource.data.name, 40) && request.resource.data.at == request.time;
-      allow update: if isAdmin()
+      allow update: if (isAdmin() || (isBranchAdmin()
+          && resource.data.status == 'cho'
+          && resource.data.uid != request.auth.uid
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.decidedAt == request.time))
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'note', 'by', 'decidedAt'])
         && request.resource.data.status in ['duyet', 'tu-choi'] && str(request.resource.data.note, 500);
       allow delete: if isAdmin();
