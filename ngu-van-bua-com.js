@@ -1,5 +1,5 @@
-/* Ngữ văn 9 – Bài phân tích: Bữa cơm thường ở trong bản nhỏ.
-   Nội dung chuyển từ tài liệu người dùng cung cấp; giữ nguyên luận điểm và trích dẫn. */
+/* Ngữ văn 9 – Bài phân tích “Bữa cơm thường ở trong bản nhỏ”.
+   Nội dung cập nhật theo PDF người học cung cấp (5 trang). */
 (function(){
 'use strict';
 const init=()=>{
@@ -7,7 +7,7 @@ const init=()=>{
  if(!host||!main||document.getElementById('nv-bua-com'))return;
  const card=document.createElement('a');
  card.className='kttxcall';card.href='#nv-bua-com';
- card.innerHTML='<b>Bài phân tích</b><span>“Bữa cơm thường ở trong bản nhỏ” – Chế Lan Viên · Nội dung và nghệ thuật</span>';
+ card.innerHTML='<b>Bài phân tích</b><span>“Bữa cơm thường ở trong bản nhỏ” – Chế Lan Viên · Bản đầy đủ theo tài liệu PDF</span>';
  const before=host.querySelector('a[href="#nv-ck1"]');
  if(before)before.insertAdjacentElement('afterend',card);else host.insertAdjacentElement('afterbegin',card);
  const view=document.createElement('div');
@@ -16,23 +16,37 @@ const init=()=>{
  <a class="back" href="#ngu-van">← Ngữ văn</a>
  <div class="dh"><div class="eyebrow">Ngữ văn 9 · Phân tích thơ · Chế Lan Viên</div>
  <h1>“Bữa cơm thường ở trong bản nhỏ”</h1>
- <p class="note">Bài phân tích nội dung chủ đề và đặc sắc nghệ thuật · Tài liệu học tập</p></div>
- <nav class="nvnav"><a href="#nv-bua-com-nd"><b>I</b>Nội dung</a><a href="#nv-bua-com-nt"><b>II</b>Nghệ thuật</a><a href="#nv-bua-com-ket"><b>III</b>Kết luận</a></nav>
- <section class="cppsec" id="nv-bua-com-mo"><p>Trong kho tàng thơ ca cách mạng Việt Nam, hình ảnh Bác Hồ và sự đổi đời của nhân dân luôn là nguồn cảm hứng sâu sắc. Bài thơ “Bữa cơm thường ở trong bản nhỏ” của nhà thơ Chế Lan Viên là một tác phẩm tiêu biểu cho mạch nguồn ấy. Bằng thể thơ song thất lục bát mộc mạc cùng lời thơ giàu cảm xúc, tác phẩm đã làm nổi bật lòng biết ơn Bác Hồ và tình cảm quân dân gắn bó keo sơn.</p></section>
- <section class="cppsec" id="nv-bua-com-nd"><h2>I. Nội dung chủ đề</h2>
- <p>Trước hết, bài thơ gây ấn tượng mạnh mẽ qua nội dung chủ đề giàu tính nhân văn. Tác phẩm là lời kể của nhân vật “em” – một người dân ở bản nhỏ vùng cao – về cuộc sống trước kia nghèo khổ, heo hút và sự đổi đời tươi sáng từ khi có Bác Hồ, từ đó bày tỏ niềm vui khi nấu bữa cơm đãi các anh bộ đội, cán bộ lên giúp dân. Ngay từ nhan đề “Bữa cơm thường ở trong bản nhỏ”, tác giả đã gợi ra một sự gần gũi, cô đọng nhưng chứa đựng nhiều ý nghĩa sâu sắc. Đó chỉ là một bữa cơm bình dị của người dân miền núi, nhưng lại chứa đựng niềm vui no ấm và tấm lòng biết ơn vô hạn đối với cách mạng.</p>
- <p>Qua lời tâm tình ấy, nhân vật trữ tình “em” hiện lên là một người dân vùng cao chân chất, giàu tình cảm và rất biết ơn. Khi nhớ về quá khứ trước cách mạng, cuộc đời “em” và bà con đầy cực nhọc, lầm than. Nỗi khổ ấy được bộc lộ chân thực qua câu thơ:</p>
- <blockquote>“Đời em như cỏ héo tứ mùa /<br>Con vua thì họ làm vua /<br>Mình con nhà khó làm mưa ngoài ngàn”.</blockquote>
- <p>Thế nhưng, từ khi có cách mạng soi đường, “em” và cả bản làng luôn khắc ghi công lao trời biển ấy: “Công đức Bác Hồ, bản nhớ nghìn năm”. Trong bài thơ, có những chi tiết rất đỗi giản dị nhưng khiến người đọc nhớ mãi. Chi tiết “Bát cơm no tháng tám ngày ba / Cơm thơm ăn với cá kho” đã cho thấy niềm hạnh phúc bình thường mà thiết thực của người dân khi thoát khỏi cảnh đói nghèo.</p>
- <p>Đặc biệt, hình ảnh so sánh “Bản em có Bác như nhà có trăng” thật đẹp và giàu sức gợi: ánh trăng sáng trong sưởi ấm mái nhà cũng giống như ánh sáng của Bác đã xua tan bóng tối cơ cực, mang lại tri thức qua “lớp bình dân cuối thôn” và mở ra tương lai tươi sáng. Khép lại bài thơ là cảnh người dân hân hoan “hái nhành vải đỏ”, “gặt bó lúa hương” để “nấu bữa cơm thường / Thết anh cán bộ lên mường giúp dân”, qua đó khắc họa thật đẹp tình quân dân gắn bó, ấm áp như người một nhà.</p></section>
- <section class="cppsec" id="nv-bua-com-nt"><h2>II. Đặc sắc nghệ thuật</h2>
- <p>Không chỉ thành công về nội dung, bài thơ còn chinh phục người đọc nhờ những đặc sắc nghệ thuật gần gũi. Tác giả sử dụng ngôi kể thứ nhất (xưng “em”) giúp lời thơ trở nên chân thật, mộc mạc, dễ dàng bộc lộ trực tiếp tâm tư, tình cảm của người dân vùng cao.</p>
- <p>Giọng thơ cũng thay đổi rất linh hoạt theo mạch cảm xúc: lúc kể về quá khứ thì trầm buồn, xót xa; lúc nói về hiện tại khi có Bác và đón bộ đội thì rộn ràng, tươi vui và ấm áp. Hơn nữa, tâm lí của nhân vật “em” được xây dựng rõ nét qua từng hành động, cử chỉ cụ thể: từ việc chăm chỉ đi học lớp bình dân, thương anh bộ đội (“bản mường đợi anh”) cho đến hành động tự tay ra vườn hái vải, xuống ruộng gặt lúa để nấu cơm thết đãi cán bộ.</p>
- <p>Kết hợp với thể thơ song thất lục bát nhịp nhàng và các biện pháp so sánh dễ nhớ (“như cỏ héo tứ mùa”, “như nhà có trăng”), tất cả đã làm nổi bật phẩm chất thủy chung, ân nghĩa và giàu lòng biết ơn của người dân bản nhỏ.</p></section>
- <section class="cppsec" id="nv-bua-com-ket"><h2>III. Kết luận</h2>
- <p>Tóm lại, “Bữa cơm thường ở trong bản nhỏ” của Chế Lan Viên đã thành công cả về nội dung nhân văn lẫn nghệ thuật giản dị, gần gũi khi ngợi ca công ơn Bác Hồ và tình cảm quân dân. Qua bài thơ, chúng ta rút ra được bài học quý giá về lòng biết ơn: mỗi người cần biết trân trọng cuộc sống ấm no, hòa bình hôm nay và luôn ghi nhớ công lao to lớn của Bác Hồ cùng những thế hệ đi trước.</p></section>
- <p class="note">Nguồn: tài liệu DOCX do người học cung cấp. Nội dung được đưa lên Learning dưới dạng bài đọc; các trích dẫn thơ được giữ đúng như trong tài liệu.</p>
- <div class="pn"><a href="#ngu-van">← Quay lại Ngữ văn</a></div>`;
+ <p class="note">Phân tích nội dung, chủ đề và nghệ thuật · Bản cập nhật theo tài liệu PDF 5 trang</p></div>
+ <section class="cppsec"><h2>Văn bản thơ</h2>
+ <div class="poem"><p>Chim rí mách lúa vàng chín rộ<br>Tu hú kêu vải đỏ trùm cây<br>Tháng năm mười chín rồi đây<br>Ngày sinh nhật Bác nắng đầy tiếng chim...</p>
+ <p>Quê em nhỏ bên khe suối<br>Người vắng qua, chim tới chim lui<br>Khi vui ngắm núi làm vui<br>Khi buồn nhặt trái sim rơi đỡ buồn</p>
+ <p>Trái mơ non quả tròn quả méo<br>Đời em như cỏ héo từ mùa<br>Con vua thì họ làm vua<br>Mình con nhà khó làm mưa nguôi ngàn</p>
+ <p>Từ có Bác cuộc đời chợt sáng<br>Bát cơm no tháng tám ngày ba<br>Cơm thơm ăn với cá kho<br>Công đức Bác Hồ, bản nhớ nghìn năm</p>
+ <p>Lớp bình dân cuối thôn em học<br>Người thêm khôn, đất mọc thêm hoa<br>Chim khôn chim múa chim ca<br>Bản em có Bác như nhà có trăng</p>
+ <p>Muối lên rừng tay bưng tay đặt<br>Bộ đội Bác lên rừng công tác em thương<br>Khi xưa lên núi không đường<br>Giờ anh lên núi bản mường đợi anh</p>
+ <p>Ra vườn xanh hái nhành vải đỏ<br>Xuống ruộng vàng gặt bó lúa hương<br>Ngày vui nấu bữa cơm thường<br>Thiết anh cán bộ lên mường giúp dân.</p></div>
+ <p class="note">Chế Lan Viên – *Chế Lan Viên Thơ và đời*, NXB Văn học, 2012.</p></section>
+ <nav class="nvnav"><a href="#nv-bua-com-mo"><b>I</b>Mở bài</a><a href="#nv-bua-com-nd"><b>II</b>Thân bài</a><a href="#nv-bua-com-nt"><b>III</b>Nghệ thuật</a><a href="#nv-bua-com-ket"><b>IV</b>Kết bài</a></nav>
+ <section class="cppsec" id="nv-bua-com-mo"><h2>I. Mở bài</h2>
+ <p>Trong dòng chảy của thơ ca hiện đại Việt Nam, Chế Lan Viên được biết đến là một nhà thơ lớn với phong cách giàu chất triết lý, suy tưởng sâu sắc. Tuy nhiên, bước vào cuộc kháng chiến chống thực dân Pháp, ngòi bút của ông đã có sự chuyển mình mạnh mẽ, hướng về nhân dân, đất nước với giọng điệu đằm thắm, thiết tha và gần gũi. Bài thơ “Bữa cơm thường ở trong bản nhỏ” là một minh chứng tiêu biểu cho vẻ đẹp ấy. Qua lời tâm tình mộc mạc của người con bản Mường, tác phẩm không chỉ khắc họa hành trình đổi đời kỳ diệu của đồng bào vùng cao dưới ánh sáng cách mạng, mà còn ngân vang khúc ca ấm áp về lòng biết ơn Bác Hồ và tình quân dân keo sơn, gắn bó.</p></section>
+ <section class="cppsec" id="nv-bua-com-nd"><h2>II. Thân bài – Phân tích nội dung, chủ đề</h2>
+ <p>Mở đầu bài thơ, Chế Lan Viên đã mở ra một không gian thiên nhiên miền núi rực rỡ sắc màu và rộn rã thanh âm:</p>
+ <blockquote>“Chim rí mách lúa vàng chín rộ<br>Tu hú kêu vải đỏ trùm cây<br>Tháng năm mười chín rồi đây<br>Ngày sinh nhật Bác nắng đầy tiếng chim...”</blockquote>
+ <p>Bằng nghệ thuật nhân hóa tinh tế qua hai động từ “mách” và “kêu”, muông thú nơi núi rừng như cũng có linh hồn, đang ríu rít báo tin vui về một mùa màng bội thu. Sắc “vàng” của lúa chín hòa quyện cùng sắc “đỏ” của chùm vải trĩu cành tạo nên bức tranh trù phú, tràn đầy sức sống. Tất cả thiên nhiên, đất trời ấy đều đang náo nức hướng về ngày 19 tháng 5 – ngày sinh nhật Bác Hồ kính yêu. Ánh nắng tháng Năm không chỉ là nắng của đất trời mà còn là ánh nắng của niềm vui, của hạnh phúc đang lan tỏa khắp bản mường.</p>
+ <p>Thế nhưng, để làm nổi bật niềm vui hiện tại, mạch thơ lùi về quá khứ, tái hiện cuộc sống quạnh quẽ, đói nghèo của đồng bào vùng cao trước Cách mạng. Nơi bản nhỏ heo hút “bên khe suối”, “người vắng qua, chim tới chim lui”, con người chỉ biết làm bạn với núi đồi cô tịch và những “trái sim rơi” nơi rừng vắng. Cuộc sống vật chất thiếu thốn, bế tắc được gói trọn trong hình ảnh so sánh đầy xót xa: “Đời em như cỏ héo từ mùa”. Thân phận người dân lao động dưới chế độ cũ hiện lên thật nhỏ bé, hẩm hiu, quanh năm suốt tháng chịu cảnh cơ cực, lầm than. Câu thơ mượn ý ca dao dân gian: “Con vua thì họ làm vua / Mình con nhà khó làm mưa nguôi ngàn” như một tiếng thở dài cam chịu trước bất công của xã hội phong kiến, thực dân, nơi người nghèo vùng cao bị đẩy ra ngoài lề của cuộc sống.</p>
+ <p>Từ trong đêm tối của đói nghèo và tủi cực ấy, ánh sáng cách mạng đã bừng lên như một phép màu làm thay đổi hoàn toàn số phận con người:</p>
+ <blockquote>“Từ có Bác cuộc đời chợt sáng<br>Bát cơm no tháng tám ngày ba<br>Cơm thơm ăn với cá kho<br>Công đức Bác Hồ, bản nhớ nghìn năm”</blockquote>
+ <p>Điệp từ “từ có Bác” vang lên đầy tự hào, đánh dấu bước ngoặt vĩ đại của cả dân tộc và từng bản làng xa xôi. Cuộc đời không còn “cỏ héo” mà “chợt sáng” lên niềm tin và hy vọng. Sự đổi thay ấy trước hết hiện hữu ở những điều bình dị, thiết thực nhất: “bát cơm no”, “cơm thơm ăn với cá kho” – những ước mơ tưởng chừng xa xỉ trong những ngày giáp hạt “tháng tám ngày ba” nay đã trở thành hiện thực. Không chỉ được ấm no về vật chất, người dân bản nhỏ còn được khai sáng về tâm hồn và trí tuệ qua “lớp bình dân cuối thôn”. Con người biết chữ nên “thêm khôn”, thiên nhiên vì thế cũng như vui lây mà “đất mọc thêm hoa”, “chim múa chim ca”. Hình ảnh so sánh giàu sức gợi: “Bản em có Bác như nhà có trăng” đã kết tinh trọn vẹn tình cảm thiêng liêng của đồng bào miền núi dành cho vị lãnh tụ kính yêu. Bác Hồ hiện lên vừa gần gũi, thân thương như vầng trăng dịu hiền tỏa sáng trong mỗi nếp nhà, vừa vĩ đại như nguồn sáng dẫn đường đưa bản mường thoát khỏi tối tăm, nô lệ.</p>
+ <p>Từ lòng biết ơn Bác Hồ sâu nặng, tình cảm của người dân bản nhỏ tự nhiên lan tỏa thành tình yêu thương, gắn bó máu thịt với những người chiến sĩ, cán bộ Cụ Hồ:</p>
+ <blockquote>“Muối lên rừng tay bưng tay đặt<br>Bộ đội Bác lên rừng công tác em thương<br>Khi xưa lên núi không đường<br>Giờ anh lên núi bản mường đợi anh”</blockquote>
+ <p>Giữa núi rừng gian khó, hạt muối lên ngàn được nâng niu “tay bưng tay đặt” cũng giống như tấm lòng trân trọng, chở che mà nhân dân dành cho anh bộ đội. Nếu “khi xưa” đường lên núi heo hút, cách trở thì “giờ” đây, con đường ấy đã trở thành nhịp cầu nối liền nghĩa tình quân dân, nơi cả “bản mường đợi anh”. Khép lại bài thơ là khung cảnh lao động thanh bình, no ấm: người dân “ra vườn xanh hái nhành vải đỏ”, “xuống ruộng vàng gặt bó lúa hương” để chuẩn bị “bữa cơm thường” đón tiếp anh cán bộ về giúp dân. Nhan đề “Bữa cơm thường ở trong bản nhỏ” tìm thấy điểm tựa trọn vẹn ở khổ thơ cuối này. Bữa cơm ấy tuy đạm bạc, dân dã với những sản vật của vườn nhà, đồng ruộng nhưng lại chứa đựng cả tấm lòng thơm thảo, thủy chung của hậu phương dành cho tiền tuyến. Đó chính là cội nguồn sức mạnh làm nên chiến thắng của dân tộc ta.</p></section>
+ <section class="cppsec" id="nv-bua-com-nt"><h2>III. Đặc sắc nghệ thuật</h2>
+ <p>Về phương diện nghệ thuật, thành công của bài thơ trước hết đến từ việc Chế Lan Viên đã vận dụng nhuần nhuyễn thể thơ song thất lục bát truyền thống. Sự đan xen nhịp nhàng giữa cặp câu bảy chữ và cặp câu lục bát tạo nên một âm hưởng vừa trang trọng, thành kính khi nhắc đến Bác Hồ, vừa uyển chuyển, ngọt ngào như lời kể chuyện tâm tình của người con miền núi. Bên cạnh đó, ngôn ngữ thơ giản dị, mộc mạc, đậm đà màu sắc dân gian và hơi thở vùng cao giúp tác phẩm dễ dàng chạm đến trái tim người đọc. Việc sử dụng linh hoạt các cặp từ đối lập như “vui – buồn”, “tròn – méo”, “lên – xuống”, “khi xưa – giờ” cùng các biện pháp tu từ so sánh, nhân hóa đã làm nổi bật sự hồi sinh kỳ diệu của bản làng và chiều sâu tình cảm của con người nơi đây.</p></section>
+ <section class="cppsec" id="nv-bua-com-ket"><h2>IV. Kết bài</h2>
+ <p>Khép lại những vần thơ ấm áp của Chế Lan Viên, hình ảnh “bữa cơm thường” nơi bản nhỏ vẫn còn đọng mãi trong tâm trí người đọc như một biểu tượng đẹp đẽ của tình nghĩa cách mạng. Bài thơ không chỉ giúp ta thêm thấu hiểu, trân trọng cuộc sống ấm no, độc lập hôm nay, mà còn bồi đắp trong mỗi người lòng biết ơn vô hạn đối với Bác Hồ kính yêu và niềm tự hào về tình đoàn kết quân dân bền chặt của dân tộc Việt Nam.</p></section>
+ <p class="note">Nguồn: tài liệu PDF do người học cung cấp, gồm bài thơ và bài văn nghị luận 5 trang.</p>
+ <div class="pn"><a href="#ngu-van">← Quay lại Ngữ văn</a></div>
+ <style>.poem{padding:14px 18px;border-left:3px solid var(--accent);background:var(--soft);border-radius:8px}.poem p{margin:0 0 12px}.poem p:last-child{margin-bottom:0}</style>`;
  main.appendChild(view);
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
