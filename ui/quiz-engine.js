@@ -1,8 +1,8 @@
 /* Learning Quiz Engine v3.0 — verified questions and ordered solution steps */
 (function(){
 'use strict';
-const VERSION='3.0.0',banks=new Map();
-const history=[['3.0.0','Kéo thả, thanh tiến độ, lịch sử phiên bản, thêm Sử và Địa'],['2.0.0','Ngân hàng nhiều môn và nút chơi theo chủ đề'],['1.0.0','ABCD, đúng sai, thông hiểu, sắp xếp']];
+const VERSION='3.0.1',banks=new Map();
+const history=[['3.0.1','Hiển thị phiên bản cập nhật ở góc dưới bên phải'],['3.0.0','Kéo thả, thanh tiến độ, lịch sử phiên bản, thêm Sử và Địa'],['2.0.0','Ngân hàng nhiều môn và nút chơi theo chủ đề'],['1.0.0','ABCD, đúng sai, thông hiểu, sắp xếp']];
 function versionInfo(p){const d=el('details','',p);el('summary','Quiz Engine v'+VERSION,d);history.forEach(([v,t])=>el('p','v'+v+' — '+t,d))}
 
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
