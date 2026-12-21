@@ -1,0 +1,78 @@
+{
+ "from": "t21.json",
+ "lessons": [
+  {
+   "id": "bn-toan9-hai-tiep-tuyen-21-12",
+   "mon": "Toán",
+   "t": "Toán 9 – Hai tiếp tuyến cắt nhau, 4 điểm cùng thuộc đường tròn, chứng minh tiếp tuyến (21/12)",
+   "lop": "9",
+   "nguon": "Ảnh bảng lớp ngày 21/12 (bạn gửi). Đề được dựng lại từ hình vẽ và lời giải trên bảng vì ảnh không chụp phần đề; Sổ ôn tậ",
+   "tom": "- Chứng minh 4 điểm cùng thuộc một đường tròn: tìm 1 điểm cách đều 4 điểm (trung điểm cạnh huyền chung)\n- Đường trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền\n- Đường kính vuông góc với dây thì đi qua trung điểm dây → là trung trực của dây\n- Chứng minh tiếp tuyến: chỉ ra góc 90° với bán kính (qua hai tam giác bằng nhau c-c-c)",
+   "c": "Tự vẽ hình theo đề rồi làm từng câu trước khi mở đáp án. Sơ đồ phân tích (mũi tên đi ngược từ điều cần chứng minh) là cách thầy cô trình bày trên bảng.",
+   "sec": [
+    {
+     "h": "1. Đề bài (dựng lại từ bảng)",
+     "c": "Từ điểm M nằm ngoài đường tròn (O), kẻ hai tiếp tuyến MA, MC với (O) (A, C là các tiếp điểm). OM cắt AC tại I. Kẻ đường kính AB của (O); dây CD vuông góc với AB tại H.\n\na) Chứng minh 4 điểm M, C, O, A cùng thuộc một đường tròn.\n\nb) Gọi F là giao điểm của đường thẳng MC và đường thẳng AB. Chứng minh FD là tiếp tuyến của (O).\n\n*Ghi chú:* Ảnh không chụp phần đề nên đề trên được suy ra từ hình vẽ (K là trung điểm OM, H trên AB với OH ⊥ CD) và các dòng chứng minh trên bảng. Nếu đề trong vở khác, bạn sửa theo vở. Ảnh thứ hai còn một phần c) bị mờ, chưa đọc được nên chưa chép."
+    },
+    {
+     "h": "2. Câu a – Lời giải",
+     "c": "Gọi K là trung điểm của OM.\n\n• MA là tiếp tuyến của (O) tại A nên MA ⊥ OA, tức ΔMAO vuông tại A (∠MAO = 90°). AK là đường trung tuyến ứng với cạnh huyền MO, nên KA = KO = KM = [MO|2]. (1)\n\n• Tương tự MC là tiếp tuyến tại C nên ΔMCO vuông tại C; CK là đường trung tuyến ứng với cạnh huyền, nên KC = KO = KM = [MO|2]. (2)\n\nTừ (1) và (2) suy ra KO = KM = KA = KC = [MO|2].\n\nVậy 4 điểm M, C, O, A cùng thuộc đường tròn tâm K, bán kính [MO|2]."
+    },
+    {
+     "h": "3. Câu b – Sơ đồ phân tích (như trên bảng)",
+     "c": "FD là tiếp tuyến của (O)\n⇑ (∠FDO = 90° và D ∈ (O))\n∠FDO = 90°\n⇑ (∠FDO = ∠FCO và ∠FCO = 90° vì FC là tiếp tuyến của (O))\nΔOCF = ΔODF (c-c-c)\n⇑ (OC = OD; FC = FD; OF cạnh chung)\nFC = FD\n⇑ (AB là đường trung trực của CD)\nΔOCD cân tại O (OC = OD = bán kính) và OH là đường cao (OH ⊥ CD tại H) nên OH cũng là đường trung trực."
+    },
+    {
+     "h": "4. Câu b – Lời giải trình bày",
+     "c": "• ΔOCD có OC = OD (bán kính) nên cân tại O. Vì CD ⊥ AB tại H nên OH là đường cao, đồng thời là đường trung trực của CD. Do đó đường thẳng AB là trung trực của đoạn CD.\n\n• F nằm trên đường thẳng AB nên F cách đều C và D: FC = FD.\n\n• Xét ΔOCF và ΔODF có: OC = OD (bán kính); FC = FD (cmt); OF là cạnh chung. Suy ra ΔOCF = ΔODF (c-c-c), nên ∠FDO = ∠FCO.\n\n• F thuộc đường thẳng MC, mà MC là tiếp tuyến của (O) tại C, nên FC ⊥ OC, tức ∠FCO = 90°. Suy ra ∠FDO = 90°, hay FD ⊥ OD tại D.\n\n• D thuộc (O) và FD ⊥ OD tại D nên FD là tiếp tuyến của (O)."
+    }
+   ],
+   "q": [
+    {
+     "de": "Vì sao trong câu a, K (trung điểm OM) cách đều A và C?",
+     "sol": "Trong tam giác vuông, trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền ⇒ KA = KC = KO = KM = MO/2.",
+     "kieu": "tl",
+     "id": "nh-toan9-hai-tiep-tuyen-21-12-1"
+    },
+    {
+     "de": "Đường tròn đi qua 4 điểm M, C, O, A có tâm và bán kính bằng bao nhiêu?",
+     "sol": "KA = KC = KO = KM = MO/2 (câu a).",
+     "kieu": "tn",
+     "opts": [
+      "Tâm O, bán kính OA",
+      "Tâm K (trung điểm OM), bán kính MO/2",
+      "Tâm I, bán kính IA",
+      "Tâm M, bán kính MA"
+     ],
+     "ans": 1,
+     "id": "nh-toan9-hai-tiep-tuyen-21-12-2"
+    },
+    {
+     "de": "Vì sao đường thẳng AB là đường trung trực của dây CD?",
+     "sol": "Đây cũng là tính chất: đường kính vuông góc với một dây thì đi qua trung điểm của dây đó.",
+     "kieu": "tl",
+     "id": "nh-toan9-hai-tiep-tuyen-21-12-3"
+    },
+    {
+     "de": "Hai tam giác nào bằng nhau giúp suy ra ∠FDO = ∠FCO? Theo trường hợp nào?",
+     "sol": "OC = OD (bán kính), FC = FD (F nằm trên trung trực CD), OF chung.",
+     "kieu": "tn",
+     "opts": [
+      "ΔOCF = ΔODF (c-c-c)",
+      "ΔOCF = ΔODF (c-g-c)",
+      "ΔMCO = ΔMAO (c-c-c)",
+      "ΔFCH = ΔFDH (g-c-g)"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-hai-tiep-tuyen-21-12-4"
+    },
+    {
+     "de": "Viết lại đầy đủ lời giải câu b: chứng minh FD là tiếp tuyến của (O).",
+     "sol": "Xem mục 4 – Lời giải trình bày.",
+     "kieu": "tl",
+     "id": "nh-toan9-hai-tiep-tuyen-21-12-5"
+    }
+   ]
+  }
+ ]
+}
