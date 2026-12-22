@@ -1222,6 +1222,6 @@ app.route();
   b.innerHTML = `⚠️ ${msg} <button onclick="app.deviceCheck()">Kiểm tra</button><button onclick="this.parentElement.remove()" aria-label="Đóng">×</button>`;
   ILOW_HOST().insertBefore(b, ILOW_HOST().firstChild);
 })();
-window.addEventListener("hashchange", () => { if (!window.ILOW_EMBED || /^#ilow(\/|$)/.test(location.hash)) app.route(); });
+window.addEventListener("hashchange", () => { if (!window.ILOW_EMBED) app.route(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") app.closeQuiz(); });
 (function(){ const b = document.getElementById("rate-btn"); if (b) b.textContent = RATE > 0.7 ? "🔊 Bình thường" : "🐢 Chậm"; })();

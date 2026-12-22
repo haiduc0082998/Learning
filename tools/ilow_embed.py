@@ -113,7 +113,11 @@ def main():
             f'{P}{{display:block;position:relative;isolation:isolate;background:var(--bg-body);color:var(--text);font-family:"Be Vietnam Pro","Noto Sans",system-ui,sans-serif;border-radius:16px;overflow:hidden;min-height:70vh}}\n'
             )
     tail = (f'\n/* Trong Sổ ôn tập: thanh trên của ILOW không dính đầu màn hình (tránh chồng lên thanh menu Learning) */\n'
-            f'{P} > header{{position:relative!important;top:auto!important;z-index:2}}\n')
+            f'{P} > header{{position:relative!important;top:auto!important;z-index:2}}\n'
+            '/* ILOW tách thành các trang riêng của Learning: bỏ logo, menu và thanh dưới của ILOW (đã có menu Khóa học), chỉ giữ hàng nút công cụ */\n'
+            f'{P}.il-split > header{{justify-content:flex-end;padding:8px 12px;min-height:0;background:transparent;border:0;box-shadow:none}}\n'
+            f'{P}.il-split > header .logo,{P}.il-split > header .nav,{P}.il-split .tabbar,{P}.il-split #portal-section{{display:none!important}}\n'
+            f'{P}.il-split{{border-radius:16px;min-height:50vh}}\n')
     open(OUT, 'w', encoding='utf-8').write(head + css + tail)
     print('đã ghi', os.path.relpath(OUT, ROOT), len(css), 'ký tự,', len(kf), 'keyframes')
 

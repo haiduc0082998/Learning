@@ -926,3 +926,7 @@
 #ilow-root .clock,#ilow-root .th-shape{ display:inline-block; margin:6px auto }
 /* Trong Sổ ôn tập: thanh trên của ILOW không dính đầu màn hình (tránh chồng lên thanh menu Learning) */
 #ilow-root > header{position:relative!important;top:auto!important;z-index:2}
+/* ILOW tách thành các trang riêng của Learning: bỏ logo, menu và thanh dưới của ILOW (đã có menu Khóa học), chỉ giữ hàng nút công cụ */
+#ilow-root.il-split > header{justify-content:flex-end;padding:8px 12px;min-height:0;background:transparent;border:0;box-shadow:none}
+#ilow-root.il-split > header .logo,#ilow-root.il-split > header .nav,#ilow-root.il-split .tabbar,#ilow-root.il-split #portal-section{display:none!important}
+#ilow-root.il-split{border-radius:16px;min-height:50vh}

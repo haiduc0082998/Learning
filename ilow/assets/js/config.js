@@ -8,9 +8,10 @@ window.ILOW_SUPABASE = {
   anonKey: "sb_publishable_OFz9F7Tl8YWzKIQyB9KSfw_lITcD-lv"
 };
 
-// Chạy trong Sổ ôn tập (Learning): ILOW gắn vào <div id="ilow-root"> của trang Learning, địa chỉ dạng #ilow/<mục>.
+// Chạy trong Sổ ôn tập (Learning): ILOW được tách thành nhiều trang của Learning (#il-ipa, #il-grammar, #il-sub-ja…).
+// Mỗi trang có data-ilow="<mục ILOW>"; khung <div id="ilow-root"> được chuyển vào trang đang mở.
 window.ILOW_EMBED = !!document.getElementById("ilow-root");
 window.ILOW_ROOT = () => document.getElementById("ilow-root") || document.documentElement;
 window.ILOW_HOST = () => document.getElementById("ilow-root") || document.body;
-window.ILOW_HASH = () => { const h = (location.hash || "").slice(1); if (!window.ILOW_EMBED) return h; return h.indexOf("ilow/") === 0 ? h.slice(5) : ""; };
-window.ILOW_SETHASH = h => { try { const want = window.ILOW_EMBED ? "ilow" + (h ? "/" + h : "") : h; if (location.hash.slice(1) !== want) history.replaceState(null, "", want ? "#" + want : location.pathname + location.search); } catch(e) {} };
+window.ILOW_HASH = () => { if (!window.ILOW_EMBED) return (location.hash || "").slice(1); const v = document.querySelector(".view.on[data-ilow]"); return v ? v.dataset.ilow : ""; };
+window.ILOW_SETHASH = h => { if (window.ILOW_EMBED) return; try { if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch(e) {} };

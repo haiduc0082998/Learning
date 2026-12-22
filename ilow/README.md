@@ -1,4 +1,4 @@
-> **Gộp vào Sổ ôn tập (22/12/2026):** ILOW nay là một phần của Learning, mở ở Khóa học › ILOW (`#ilow`, `#ilow/<mục>`) ngay trong trang, không còn dùng Netlify. Mã nằm ở thư mục `ilow/`; CSS khoanh vùng sinh bằng `python3 tools/ilow_embed.py`; trình tải: `ui/ilow-embed.js`. Mở riêng vẫn được: `ilow/index.html`.
+> **Tách nhỏ vào Sổ ôn tập (22/12/2026):** mỗi phần ILOW là một trang của Learning trong đúng môn (Tiếng Anh: `#il-ipa`, `#il-grammar`…; Toán `#il-sub-math`; KHTN `#il-sub-phys/chem/bio`; Ngữ văn `#il-sub-van`; khóa Nhật/Hàn/Trung/Soroban/Piano). Không dùng Netlify. Trình tải `ui/ilow-embed.js`, CSS `python3 tools/ilow_embed.py`. Mở riêng vẫn được: `ilow/index.html`.
 
 # ILOW – Learn English Online (bản IPA)
 
