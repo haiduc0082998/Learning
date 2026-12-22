@@ -1,0 +1,601 @@
+{
+  "name": "Câu giao tiếp xã giao",
+  "levels": {
+    "tt": "Thân mật",
+    "tn": "Trung tính",
+    "ls": "Lịch sự"
+  },
+  "topics": [
+    {
+      "id": "greet",
+      "title": "Chào hỏi",
+      "phrases": [
+        {
+          "en": "Hey, what's up?",
+          "ipa": "/heɪ wɒts ˈʌp/",
+          "vi": "Ê, có gì mới không? / Dạo này sao rồi?",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "Not much, you?",
+              "vi": "Cũng không có gì, còn bạn?"
+            },
+            {
+              "en": "Nothing much.",
+              "vi": "Chẳng có gì đặc biệt."
+            },
+            {
+              "en": "Not a lot, just chilling.",
+              "vi": "Không có gì, đang thư giãn thôi."
+            }
+          ],
+          "note": "“What's up?” chỉ là câu chào, không cần kể chuyện dài. Đáp “Not much, you?” là tự nhiên nhất."
+        },
+        {
+          "en": "Hi, how are you?",
+          "ipa": "/haɪ ˈhaʊ ə ˈjuː/",
+          "vi": "Chào, bạn khỏe không?",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "I'm good, thanks. And you?",
+              "vi": "Mình khỏe, cảm ơn. Còn bạn?"
+            },
+            {
+              "en": "Fine, thanks!",
+              "vi": "Khỏe, cảm ơn!"
+            },
+            {
+              "en": "Not bad, thanks.",
+              "vi": "Cũng ổn, cảm ơn."
+            }
+          ],
+          "note": "Người bản xứ ít khi nói “I'm fine, thank you, and you?” đầy đủ như sách. “Good, thanks!” nghe tự nhiên hơn."
+        },
+        {
+          "en": "How's it going?",
+          "ipa": "/ˈhaʊz ɪt ˈɡəʊɪŋ/",
+          "vi": "Dạo này thế nào?",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "Pretty good, thanks!",
+              "vi": "Khá ổn, cảm ơn!"
+            },
+            {
+              "en": "Not too bad.",
+              "vi": "Cũng không tệ."
+            },
+            {
+              "en": "Good, you?",
+              "vi": "Ổn, còn bạn?"
+            }
+          ],
+          "note": "Nối âm: how's‿it đọc liền thành /haʊzɪt/."
+        },
+        {
+          "en": "How are you doing?",
+          "ipa": "/ˈhaʊ ə jə ˈduːɪŋ/",
+          "vi": "Bạn dạo này sao rồi?",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "I'm doing well, thanks.",
+              "vi": "Mình ổn, cảm ơn."
+            },
+            {
+              "en": "Great, thanks for asking!",
+              "vi": "Tuyệt, cảm ơn đã hỏi!"
+            }
+          ],
+          "note": "“are you” đọc lướt thành /ə jə/, nhấn vào how và doing."
+        },
+        {
+          "en": "Good morning!",
+          "ipa": "/ɡʊd ˈmɔːnɪŋ/",
+          "vi": "Chào buổi sáng!",
+          "level": "Lịch sự",
+          "replies": [
+            {
+              "en": "Morning!",
+              "vi": "Chào buổi sáng!"
+            },
+            {
+              "en": "Good morning! How are you?",
+              "vi": "Chào buổi sáng! Bạn khỏe không?"
+            }
+          ],
+          "note": "Bạn bè hay nói gọn “Morning!”."
+        },
+        {
+          "en": "Nice to meet you.",
+          "ipa": "/ˈnaɪs tə ˈmiːt juː/",
+          "vi": "Rất vui được gặp bạn.",
+          "level": "Lịch sự",
+          "replies": [
+            {
+              "en": "Nice to meet you too.",
+              "vi": "Mình cũng rất vui được gặp bạn."
+            },
+            {
+              "en": "Likewise.",
+              "vi": "Mình cũng vậy."
+            }
+          ],
+          "note": "Dùng khi gặp lần đầu. Gặp lại người quen thì nói “Nice to see you”."
+        },
+        {
+          "en": "Long time no see!",
+          "ipa": "/ˈlɒŋ taɪm nəʊ ˈsiː/",
+          "vi": "Lâu quá không gặp!",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "I know, it's been ages!",
+              "vi": "Đúng vậy, lâu lắm rồi!"
+            },
+            {
+              "en": "Yeah! How have you been?",
+              "vi": "Ừ! Dạo này bạn thế nào?"
+            }
+          ],
+          "note": "Câu này không đúng ngữ pháp nhưng rất phổ biến."
+        },
+        {
+          "en": "How have you been?",
+          "ipa": "/ˈhaʊ əv jə ˈbiːn/",
+          "vi": "Dạo này bạn thế nào? (lâu rồi chưa gặp)",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "I've been great, thanks!",
+              "vi": "Mình vẫn rất ổn, cảm ơn!"
+            },
+            {
+              "en": "Busy, but good.",
+              "vi": "Bận, nhưng ổn."
+            }
+          ],
+          "note": "Dùng khi đã lâu không gặp, hỏi về cả khoảng thời gian vừa qua."
+        },
+        {
+          "en": "What's new?",
+          "ipa": "/wɒts ˈnjuː/",
+          "vi": "Có gì mới không?",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "Not much. What about you?",
+              "vi": "Không có gì nhiều. Còn bạn?"
+            },
+            {
+              "en": "I just started a new job!",
+              "vi": "Mình vừa bắt đầu công việc mới!"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "en": "Alright?",
+          "ipa": "/ɔːlˈraɪt/",
+          "vi": "Khỏe không? (kiểu Anh)",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "Yeah, alright. You?",
+              "vi": "Ừ, ổn. Còn bạn?"
+            },
+            {
+              "en": "Not bad, mate.",
+              "vi": "Không tệ, bạn ạ."
+            }
+          ],
+          "note": "Rất phổ biến ở Anh, nghĩa như “How are you?”. Người Mỹ ít dùng."
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "title": "Bắt chuyện",
+      "phrases": [
+        {
+          "en": "What are you up to?",
+          "ipa": "/ˈwɒt ə jə ˈʌp tuː/",
+          "vi": "Bạn đang làm gì đấy?",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "Not much, just relaxing.",
+              "vi": "Không có gì, đang thư giãn thôi."
+            },
+            {
+              "en": "Just finishing some work.",
+              "vi": "Đang làm nốt chút việc."
+            }
+          ],
+          "note": "Có thể hỏi về bây giờ hoặc về kế hoạch sắp tới."
+        },
+        {
+          "en": "How was your weekend?",
+          "ipa": "/ˈhaʊ wəz jə ˌwiːkˈend/",
+          "vi": "Cuối tuần của bạn thế nào?",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "It was great, thanks!",
+              "vi": "Tuyệt lắm, cảm ơn!"
+            },
+            {
+              "en": "Pretty relaxing. How about yours?",
+              "vi": "Khá thư giãn. Còn của bạn?"
+            }
+          ],
+          "note": "Câu bắt chuyện quen thuộc vào sáng thứ Hai ở chỗ làm."
+        },
+        {
+          "en": "Any plans for the weekend?",
+          "ipa": "/ˈeni ˈplænz fə ðə ˌwiːkˈend/",
+          "vi": "Cuối tuần có kế hoạch gì không?",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "Not yet. You?",
+              "vi": "Chưa có. Còn bạn?"
+            },
+            {
+              "en": "I'm going to visit my family.",
+              "vi": "Mình sẽ về thăm gia đình."
+            }
+          ],
+          "note": ""
+        },
+        {
+          "en": "What do you do?",
+          "ipa": "/ˈwɒt də jə ˈduː/",
+          "vi": "Bạn làm nghề gì?",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "I'm a student.",
+              "vi": "Mình là sinh viên."
+            },
+            {
+              "en": "I work in marketing.",
+              "vi": "Mình làm marketing."
+            }
+          ],
+          "note": "Hỏi về nghề nghiệp, không phải “bạn đang làm gì”."
+        },
+        {
+          "en": "Where are you from?",
+          "ipa": "/ˈweər ə jə ˈfrɒm/",
+          "vi": "Bạn đến từ đâu?",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "I'm from Vietnam.",
+              "vi": "Mình đến từ Việt Nam."
+            },
+            {
+              "en": "I'm from Ho Chi Minh City.",
+              "vi": "Mình đến từ TP. Hồ Chí Minh."
+            }
+          ],
+          "note": ""
+        },
+        {
+          "en": "Lovely weather today, isn't it?",
+          "ipa": "/ˈlʌvli ˈweðə təˈdeɪ ˈɪznt ɪt/",
+          "vi": "Hôm nay trời đẹp quá nhỉ?",
+          "level": "Lịch sự",
+          "replies": [
+            {
+              "en": "Yes, it's beautiful!",
+              "vi": "Vâng, đẹp thật!"
+            },
+            {
+              "en": "It is! Finally some sun.",
+              "vi": "Đúng vậy! Cuối cùng cũng có nắng."
+            }
+          ],
+          "note": "Người Anh rất hay mở đầu câu chuyện bằng thời tiết."
+        },
+        {
+          "en": "Are you busy?",
+          "ipa": "/ə jə ˈbɪzi/",
+          "vi": "Bạn có bận không?",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "Not really, what's up?",
+              "vi": "Không bận lắm, có chuyện gì thế?"
+            },
+            {
+              "en": "A bit. Can we talk later?",
+              "vi": "Hơi bận. Lát nữa nói chuyện được không?"
+            }
+          ],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "title": "Đáp lại & phản ứng",
+      "phrases": [
+        {
+          "en": "Not much, you?",
+          "ipa": "/ˈnɒt ˈmʌtʃ juː/",
+          "vi": "Không có gì, còn bạn?",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "Same old, same old.",
+              "vi": "Vẫn như cũ thôi."
+            }
+          ],
+          "note": "Câu đáp chuẩn cho “What's up?”."
+        },
+        {
+          "en": "Sounds good!",
+          "ipa": "/saʊndz ˈɡʊd/",
+          "vi": "Nghe hay đấy! / Được đó!",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "Great, see you then!",
+              "vi": "Tuyệt, hẹn gặp lúc đó!"
+            }
+          ],
+          "note": "Dùng để đồng ý một kế hoạch."
+        },
+        {
+          "en": "No worries.",
+          "ipa": "/nəʊ ˈwʌriz/",
+          "vi": "Không sao đâu.",
+          "level": "Thân mật",
+          "replies": [],
+          "note": "Đáp lại lời cảm ơn hoặc xin lỗi."
+        },
+        {
+          "en": "Fair enough.",
+          "ipa": "/ˈfeər ɪˈnʌf/",
+          "vi": "Cũng hợp lý.",
+          "level": "Thân mật",
+          "replies": [],
+          "note": "Chấp nhận lý do của người khác. Nối âm: fair‿enough đọc liền thành /feərɪˈnʌf/."
+        },
+        {
+          "en": "Really? No way!",
+          "ipa": "/ˈrɪəli nəʊ ˈweɪ/",
+          "vi": "Thật á? Không thể nào!",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "Yes, really!",
+              "vi": "Thật mà!"
+            }
+          ],
+          "note": "Thể hiện ngạc nhiên. Lên giọng ở “Really?”."
+        },
+        {
+          "en": "That's awesome!",
+          "ipa": "/ðæts ˈɔːsəm/",
+          "vi": "Tuyệt quá!",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "Thanks! I'm really happy.",
+              "vi": "Cảm ơn! Mình vui lắm."
+            }
+          ],
+          "note": ""
+        },
+        {
+          "en": "Same here.",
+          "ipa": "/ˈseɪm ˈhɪə/",
+          "vi": "Mình cũng vậy.",
+          "level": "Thân mật",
+          "replies": [],
+          "note": "Giống “Me too”."
+        },
+        {
+          "en": "I see.",
+          "ipa": "/aɪ ˈsiː/",
+          "vi": "À, ra vậy. / Mình hiểu rồi.",
+          "level": "Trung tính",
+          "replies": [],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "thanks",
+      "title": "Cảm ơn & xin lỗi",
+      "phrases": [
+        {
+          "en": "Thanks a lot!",
+          "ipa": "/ˈθæŋks ə ˈlɒt/",
+          "vi": "Cảm ơn nhiều!",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "You're welcome.",
+              "vi": "Không có gì."
+            },
+            {
+              "en": "No problem!",
+              "vi": "Không thành vấn đề!"
+            }
+          ],
+          "note": "Đọc rõ /θ/ ở thanks: đầu lưỡi giữa hai hàm răng."
+        },
+        {
+          "en": "Cheers!",
+          "ipa": "/tʃɪəz/",
+          "vi": "Cảm ơn! / Cạn ly!",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "Cheers!",
+              "vi": "Cảm ơn! / Dô!"
+            }
+          ],
+          "note": "Ở Anh, “Cheers” thường dùng thay “Thanks”."
+        },
+        {
+          "en": "I really appreciate it.",
+          "ipa": "/aɪ ˈrɪəli əˈpriːʃieɪt ɪt/",
+          "vi": "Mình thực sự cảm kích.",
+          "level": "Lịch sự",
+          "replies": [
+            {
+              "en": "Happy to help.",
+              "vi": "Rất vui được giúp."
+            },
+            {
+              "en": "Anytime!",
+              "vi": "Lúc nào cũng được!"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "en": "Sorry, I'm late.",
+          "ipa": "/ˈsɒri aɪm ˈleɪt/",
+          "vi": "Xin lỗi, mình đến muộn.",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "No worries.",
+              "vi": "Không sao đâu."
+            },
+            {
+              "en": "That's okay.",
+              "vi": "Không sao."
+            }
+          ],
+          "note": ""
+        },
+        {
+          "en": "Excuse me.",
+          "ipa": "/ɪkˈskjuːz miː/",
+          "vi": "Xin lỗi / Cho tôi hỏi / Cho tôi qua.",
+          "level": "Lịch sự",
+          "replies": [
+            {
+              "en": "Yes?",
+              "vi": "Vâng?"
+            },
+            {
+              "en": "Sure, go ahead.",
+              "vi": "Được, bạn cứ qua đi."
+            }
+          ],
+          "note": "Dùng trước khi làm phiền ai đó, khác với “Sorry” (xin lỗi sau khi đã làm sai)."
+        },
+        {
+          "en": "My bad.",
+          "ipa": "/maɪ ˈbæd/",
+          "vi": "Lỗi của mình.",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "It's okay.",
+              "vi": "Không sao."
+            }
+          ],
+          "note": "Rất thân mật, chỉ dùng với bạn bè."
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "title": "Tạm biệt",
+      "phrases": [
+        {
+          "en": "See you later!",
+          "ipa": "/ˈsiː jə ˈleɪtə/",
+          "vi": "Hẹn gặp lại!",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "See you!",
+              "vi": "Gặp lại nhé!"
+            },
+            {
+              "en": "Bye!",
+              "vi": "Tạm biệt!"
+            }
+          ],
+          "note": "Dùng cả khi không chắc lúc nào gặp lại."
+        },
+        {
+          "en": "Catch you later!",
+          "ipa": "/ˈkætʃ jə ˈleɪtə/",
+          "vi": "Gặp lại sau nhé!",
+          "level": "Thân mật",
+          "replies": [
+            {
+              "en": "Later!",
+              "vi": "Gặp sau!"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "en": "Take care!",
+          "ipa": "/teɪk ˈkeə/",
+          "vi": "Giữ gìn sức khỏe nhé!",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "You too!",
+              "vi": "Bạn cũng vậy!"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "en": "Have a nice day!",
+          "ipa": "/hæv ə ˈnaɪs ˈdeɪ/",
+          "vi": "Chúc một ngày tốt lành!",
+          "level": "Lịch sự",
+          "replies": [
+            {
+              "en": "Thanks, you too!",
+              "vi": "Cảm ơn, bạn cũng vậy!"
+            }
+          ],
+          "note": "Hay nghe ở cửa hàng, quán cà phê."
+        },
+        {
+          "en": "I've got to go.",
+          "ipa": "/aɪv ˈɡɒt tə ˈɡəʊ/",
+          "vi": "Mình phải đi rồi.",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "Okay, see you soon!",
+              "vi": "Ừ, sớm gặp lại nhé!"
+            }
+          ],
+          "note": "Nói nhanh thường thành “I gotta go” /aɪ ˈɡɒtə ɡəʊ/."
+        },
+        {
+          "en": "Talk to you soon.",
+          "ipa": "/ˈtɔːk tə jə ˈsuːn/",
+          "vi": "Sớm nói chuyện tiếp nhé.",
+          "level": "Trung tính",
+          "replies": [
+            {
+              "en": "Sure, talk soon!",
+              "vi": "Ừ, nói chuyện sau!"
+            }
+          ],
+          "note": "Dùng khi kết thúc cuộc gọi hoặc tin nhắn."
+        }
+      ]
+    }
+  ]
+}

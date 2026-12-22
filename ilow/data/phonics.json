@@ -1,0 +1,2200 @@
+{
+  "name": "Ghép vần (Phonics)",
+  "steps": [
+    {
+      "step": 1,
+      "id": "letters",
+      "title": "Âm của 26 chữ cái",
+      "intro": "Trong phonics, mỗi chữ cái có một ÂM (khác với TÊN chữ cái). Ví dụ chữ c tên là /siː/ nhưng âm là /k/ như trong cat. Học âm trước rồi mới ghép được từ.",
+      "patterns": [
+        {
+          "spelling": "a",
+          "sound": "/æ/",
+          "tip_vi": "Như 'a' há miệng rộng, kéo môi sang hai bên",
+          "words": [
+            {
+              "word": "apple",
+              "parts": [
+                "a",
+                "pple"
+              ],
+              "ipa": "/ˈæpl/",
+              "vi": "quả táo"
+            }
+          ]
+        },
+        {
+          "spelling": "b",
+          "sound": "/b/",
+          "tip_vi": "Như 'b', rung cổ",
+          "words": [
+            {
+              "word": "ball",
+              "parts": [
+                "b",
+                "all"
+              ],
+              "ipa": "/bɔːl/",
+              "vi": "quả bóng"
+            }
+          ]
+        },
+        {
+          "spelling": "c",
+          "sound": "/k/",
+          "tip_vi": "Như 'k' (c cứng)",
+          "words": [
+            {
+              "word": "cat",
+              "parts": [
+                "c",
+                "a",
+                "t"
+              ],
+              "ipa": "/kæt/",
+              "vi": "con mèo"
+            }
+          ]
+        },
+        {
+          "spelling": "d",
+          "sound": "/d/",
+          "tip_vi": "Như 'đ'",
+          "words": [
+            {
+              "word": "dog",
+              "parts": [
+                "d",
+                "o",
+                "g"
+              ],
+              "ipa": "/dɒɡ/",
+              "vi": "con chó"
+            }
+          ]
+        },
+        {
+          "spelling": "e",
+          "sound": "/e/",
+          "tip_vi": "Như 'e' ngắn",
+          "words": [
+            {
+              "word": "egg",
+              "parts": [
+                "e",
+                "gg"
+              ],
+              "ipa": "/eɡ/",
+              "vi": "quả trứng"
+            }
+          ]
+        },
+        {
+          "spelling": "f",
+          "sound": "/f/",
+          "tip_vi": "Như 'ph'",
+          "words": [
+            {
+              "word": "fish",
+              "parts": [
+                "f",
+                "i",
+                "sh"
+              ],
+              "ipa": "/fɪʃ/",
+              "vi": "con cá"
+            }
+          ]
+        },
+        {
+          "spelling": "g",
+          "sound": "/ɡ/",
+          "tip_vi": "Như 'g'",
+          "words": [
+            {
+              "word": "goat",
+              "parts": [
+                "g",
+                "oa",
+                "t"
+              ],
+              "ipa": "/ɡəʊt/",
+              "vi": "con dê"
+            }
+          ]
+        },
+        {
+          "spelling": "h",
+          "sound": "/h/",
+          "tip_vi": "Hơi thở nhẹ",
+          "words": [
+            {
+              "word": "hat",
+              "parts": [
+                "h",
+                "a",
+                "t"
+              ],
+              "ipa": "/hæt/",
+              "vi": "cái mũ"
+            }
+          ]
+        },
+        {
+          "spelling": "i",
+          "sound": "/ɪ/",
+          "tip_vi": "'i' ngắn",
+          "words": [
+            {
+              "word": "insect",
+              "parts": [
+                "i",
+                "n",
+                "s",
+                "e",
+                "c",
+                "t"
+              ],
+              "ipa": "/ˈɪnsekt/",
+              "vi": "côn trùng"
+            }
+          ]
+        },
+        {
+          "spelling": "j",
+          "sound": "/dʒ/",
+          "tip_vi": "Như 'gi' bật mạnh",
+          "words": [
+            {
+              "word": "jam",
+              "parts": [
+                "j",
+                "a",
+                "m"
+              ],
+              "ipa": "/dʒæm/",
+              "vi": "mứt"
+            }
+          ]
+        },
+        {
+          "spelling": "k",
+          "sound": "/k/",
+          "tip_vi": "Như 'k'",
+          "words": [
+            {
+              "word": "kite",
+              "parts": [
+                "k",
+                "i",
+                "t",
+                "e"
+              ],
+              "ipa": "/kaɪt/",
+              "vi": "con diều"
+            }
+          ]
+        },
+        {
+          "spelling": "l",
+          "sound": "/l/",
+          "tip_vi": "Như 'l'",
+          "words": [
+            {
+              "word": "leg",
+              "parts": [
+                "l",
+                "e",
+                "g"
+              ],
+              "ipa": "/leɡ/",
+              "vi": "cái chân"
+            }
+          ]
+        },
+        {
+          "spelling": "m",
+          "sound": "/m/",
+          "tip_vi": "Như 'm'",
+          "words": [
+            {
+              "word": "map",
+              "parts": [
+                "m",
+                "a",
+                "p"
+              ],
+              "ipa": "/mæp/",
+              "vi": "bản đồ"
+            }
+          ]
+        },
+        {
+          "spelling": "n",
+          "sound": "/n/",
+          "tip_vi": "Như 'n'",
+          "words": [
+            {
+              "word": "net",
+              "parts": [
+                "n",
+                "e",
+                "t"
+              ],
+              "ipa": "/net/",
+              "vi": "cái lưới"
+            }
+          ]
+        },
+        {
+          "spelling": "o",
+          "sound": "/ɒ/",
+          "tip_vi": "'o' ngắn, môi tròn",
+          "words": [
+            {
+              "word": "orange",
+              "parts": [
+                "o",
+                "r",
+                "a",
+                "n",
+                "ge"
+              ],
+              "ipa": "/ˈɒrɪndʒ/",
+              "vi": "quả cam"
+            }
+          ]
+        },
+        {
+          "spelling": "p",
+          "sound": "/p/",
+          "tip_vi": "Như 'p', bật hơi",
+          "words": [
+            {
+              "word": "pen",
+              "parts": [
+                "p",
+                "e",
+                "n"
+              ],
+              "ipa": "/pen/",
+              "vi": "cái bút"
+            }
+          ]
+        },
+        {
+          "spelling": "q",
+          "sound": "/kw/",
+          "tip_vi": "Luôn đi với u: /kw/",
+          "words": [
+            {
+              "word": "queen",
+              "parts": [
+                "qu",
+                "ee",
+                "n"
+              ],
+              "ipa": "/kwiːn/",
+              "vi": "nữ hoàng"
+            }
+          ]
+        },
+        {
+          "spelling": "r",
+          "sound": "/r/",
+          "tip_vi": "Lưỡi cong, không rung",
+          "words": [
+            {
+              "word": "red",
+              "parts": [
+                "r",
+                "e",
+                "d"
+              ],
+              "ipa": "/red/",
+              "vi": "màu đỏ"
+            }
+          ]
+        },
+        {
+          "spelling": "s",
+          "sound": "/s/",
+          "tip_vi": "Như 'x'",
+          "words": [
+            {
+              "word": "sun",
+              "parts": [
+                "s",
+                "u",
+                "n"
+              ],
+              "ipa": "/sʌn/",
+              "vi": "mặt trời"
+            }
+          ]
+        },
+        {
+          "spelling": "t",
+          "sound": "/t/",
+          "tip_vi": "Như 'th' tiếng Việt",
+          "words": [
+            {
+              "word": "top",
+              "parts": [
+                "t",
+                "o",
+                "p"
+              ],
+              "ipa": "/tɒp/",
+              "vi": "đỉnh"
+            }
+          ]
+        },
+        {
+          "spelling": "u",
+          "sound": "/ʌ/",
+          "tip_vi": "Như 'ă'",
+          "words": [
+            {
+              "word": "umbrella",
+              "parts": [
+                "u",
+                "m",
+                "b",
+                "r",
+                "e",
+                "ll",
+                "a"
+              ],
+              "ipa": "/ʌmˈbrelə/",
+              "vi": "cái ô"
+            }
+          ]
+        },
+        {
+          "spelling": "v",
+          "sound": "/v/",
+          "tip_vi": "Như 'v'",
+          "words": [
+            {
+              "word": "van",
+              "parts": [
+                "v",
+                "a",
+                "n"
+              ],
+              "ipa": "/væn/",
+              "vi": "xe tải nhỏ"
+            }
+          ]
+        },
+        {
+          "spelling": "w",
+          "sound": "/w/",
+          "tip_vi": "Tròn môi như 'qu'",
+          "words": [
+            {
+              "word": "web",
+              "parts": [
+                "w",
+                "e",
+                "b"
+              ],
+              "ipa": "/web/",
+              "vi": "mạng nhện"
+            }
+          ]
+        },
+        {
+          "spelling": "x",
+          "sound": "/ks/",
+          "tip_vi": "/k/ + /s/",
+          "words": [
+            {
+              "word": "box",
+              "parts": [
+                "b",
+                "o",
+                "x"
+              ],
+              "ipa": "/bɒks/",
+              "vi": "cái hộp"
+            }
+          ]
+        },
+        {
+          "spelling": "y",
+          "sound": "/j/",
+          "tip_vi": "Như 'd' giọng Nam",
+          "words": [
+            {
+              "word": "yes",
+              "parts": [
+                "y",
+                "e",
+                "s"
+              ],
+              "ipa": "/jes/",
+              "vi": "vâng"
+            }
+          ]
+        },
+        {
+          "spelling": "z",
+          "sound": "/z/",
+          "tip_vi": "Như /s/ nhưng rung cổ",
+          "words": [
+            {
+              "word": "zip",
+              "parts": [
+                "z",
+                "i",
+                "p"
+              ],
+              "ipa": "/zɪp/",
+              "vi": "khóa kéo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "id": "cvc",
+      "title": "Ghép từ 3 chữ (CVC)",
+      "intro": "CVC = Phụ âm + Nguyên âm + Phụ âm. Đọc từng âm rồi ghép nhanh lại: c… a… t → cat. Nguyên âm ở giữa đọc NGẮN.",
+      "patterns": [
+        {
+          "spelling": "a",
+          "sound": "/æ/",
+          "tip_vi": "a ngắn",
+          "words": [
+            {
+              "word": "cat",
+              "parts": [
+                "c",
+                "a",
+                "t"
+              ],
+              "ipa": "/kæt/",
+              "vi": "con mèo"
+            },
+            {
+              "word": "map",
+              "parts": [
+                "m",
+                "a",
+                "p"
+              ],
+              "ipa": "/mæp/",
+              "vi": "bản đồ"
+            },
+            {
+              "word": "bag",
+              "parts": [
+                "b",
+                "a",
+                "g"
+              ],
+              "ipa": "/bæɡ/",
+              "vi": "cái túi"
+            },
+            {
+              "word": "hat",
+              "parts": [
+                "h",
+                "a",
+                "t"
+              ],
+              "ipa": "/hæt/",
+              "vi": "cái mũ"
+            },
+            {
+              "word": "van",
+              "parts": [
+                "v",
+                "a",
+                "n"
+              ],
+              "ipa": "/væn/",
+              "vi": "xe tải nhỏ"
+            }
+          ]
+        },
+        {
+          "spelling": "e",
+          "sound": "/e/",
+          "tip_vi": "e ngắn",
+          "words": [
+            {
+              "word": "bed",
+              "parts": [
+                "b",
+                "e",
+                "d"
+              ],
+              "ipa": "/bed/",
+              "vi": "cái giường"
+            },
+            {
+              "word": "pen",
+              "parts": [
+                "p",
+                "e",
+                "n"
+              ],
+              "ipa": "/pen/",
+              "vi": "cái bút"
+            },
+            {
+              "word": "red",
+              "parts": [
+                "r",
+                "e",
+                "d"
+              ],
+              "ipa": "/red/",
+              "vi": "màu đỏ"
+            },
+            {
+              "word": "net",
+              "parts": [
+                "n",
+                "e",
+                "t"
+              ],
+              "ipa": "/net/",
+              "vi": "cái lưới"
+            },
+            {
+              "word": "leg",
+              "parts": [
+                "l",
+                "e",
+                "g"
+              ],
+              "ipa": "/leɡ/",
+              "vi": "cái chân"
+            }
+          ]
+        },
+        {
+          "spelling": "i",
+          "sound": "/ɪ/",
+          "tip_vi": "i ngắn",
+          "words": [
+            {
+              "word": "pig",
+              "parts": [
+                "p",
+                "i",
+                "g"
+              ],
+              "ipa": "/pɪɡ/",
+              "vi": "con lợn"
+            },
+            {
+              "word": "sit",
+              "parts": [
+                "s",
+                "i",
+                "t"
+              ],
+              "ipa": "/sɪt/",
+              "vi": "ngồi"
+            },
+            {
+              "word": "big",
+              "parts": [
+                "b",
+                "i",
+                "g"
+              ],
+              "ipa": "/bɪɡ/",
+              "vi": "to"
+            },
+            {
+              "word": "zip",
+              "parts": [
+                "z",
+                "i",
+                "p"
+              ],
+              "ipa": "/zɪp/",
+              "vi": "khóa kéo"
+            },
+            {
+              "word": "lip",
+              "parts": [
+                "l",
+                "i",
+                "p"
+              ],
+              "ipa": "/lɪp/",
+              "vi": "môi"
+            }
+          ]
+        },
+        {
+          "spelling": "o",
+          "sound": "/ɒ/",
+          "tip_vi": "o ngắn",
+          "words": [
+            {
+              "word": "dog",
+              "parts": [
+                "d",
+                "o",
+                "g"
+              ],
+              "ipa": "/dɒɡ/",
+              "vi": "con chó"
+            },
+            {
+              "word": "hot",
+              "parts": [
+                "h",
+                "o",
+                "t"
+              ],
+              "ipa": "/hɒt/",
+              "vi": "nóng"
+            },
+            {
+              "word": "box",
+              "parts": [
+                "b",
+                "o",
+                "x"
+              ],
+              "ipa": "/bɒks/",
+              "vi": "cái hộp"
+            },
+            {
+              "word": "pot",
+              "parts": [
+                "p",
+                "o",
+                "t"
+              ],
+              "ipa": "/pɒt/",
+              "vi": "cái nồi"
+            },
+            {
+              "word": "top",
+              "parts": [
+                "t",
+                "o",
+                "p"
+              ],
+              "ipa": "/tɒp/",
+              "vi": "đỉnh"
+            }
+          ]
+        },
+        {
+          "spelling": "u",
+          "sound": "/ʌ/",
+          "tip_vi": "u ngắn đọc như 'ă'",
+          "words": [
+            {
+              "word": "sun",
+              "parts": [
+                "s",
+                "u",
+                "n"
+              ],
+              "ipa": "/sʌn/",
+              "vi": "mặt trời"
+            },
+            {
+              "word": "cup",
+              "parts": [
+                "c",
+                "u",
+                "p"
+              ],
+              "ipa": "/kʌp/",
+              "vi": "cái cốc"
+            },
+            {
+              "word": "bus",
+              "parts": [
+                "b",
+                "u",
+                "s"
+              ],
+              "ipa": "/bʌs/",
+              "vi": "xe buýt"
+            },
+            {
+              "word": "mud",
+              "parts": [
+                "m",
+                "u",
+                "d"
+              ],
+              "ipa": "/mʌd/",
+              "vi": "bùn"
+            },
+            {
+              "word": "run",
+              "parts": [
+                "r",
+                "u",
+                "n"
+              ],
+              "ipa": "/rʌn/",
+              "vi": "chạy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "id": "digraph",
+      "title": "Chữ ghép (2 chữ = 1 âm)",
+      "intro": "Hai chữ cái đứng cạnh nhau tạo thành MỘT âm mới, không đọc riêng từng chữ: s + h = /ʃ/ (không phải s-h).",
+      "patterns": [
+        {
+          "spelling": "sh",
+          "sound": "/ʃ/",
+          "tip_vi": "Chu môi, xì 'suỵt'",
+          "words": [
+            {
+              "word": "ship",
+              "parts": [
+                "sh",
+                "i",
+                "p"
+              ],
+              "ipa": "/ʃɪp/",
+              "vi": "con tàu"
+            },
+            {
+              "word": "shop",
+              "parts": [
+                "sh",
+                "o",
+                "p"
+              ],
+              "ipa": "/ʃɒp/",
+              "vi": "cửa hàng"
+            },
+            {
+              "word": "fish",
+              "parts": [
+                "f",
+                "i",
+                "sh"
+              ],
+              "ipa": "/fɪʃ/",
+              "vi": "con cá"
+            },
+            {
+              "word": "wish",
+              "parts": [
+                "w",
+                "i",
+                "sh"
+              ],
+              "ipa": "/wɪʃ/",
+              "vi": "điều ước"
+            }
+          ]
+        },
+        {
+          "spelling": "ch",
+          "sound": "/tʃ/",
+          "tip_vi": "Như 'ch' bật mạnh",
+          "words": [
+            {
+              "word": "chip",
+              "parts": [
+                "ch",
+                "i",
+                "p"
+              ],
+              "ipa": "/tʃɪp/",
+              "vi": "khoai chiên"
+            },
+            {
+              "word": "chin",
+              "parts": [
+                "ch",
+                "i",
+                "n"
+              ],
+              "ipa": "/tʃɪn/",
+              "vi": "cằm"
+            },
+            {
+              "word": "much",
+              "parts": [
+                "m",
+                "u",
+                "ch"
+              ],
+              "ipa": "/mʌtʃ/",
+              "vi": "nhiều"
+            },
+            {
+              "word": "lunch",
+              "parts": [
+                "l",
+                "u",
+                "n",
+                "ch"
+              ],
+              "ipa": "/lʌntʃ/",
+              "vi": "bữa trưa"
+            }
+          ]
+        },
+        {
+          "spelling": "th",
+          "sound": "/θ/",
+          "tip_vi": "Lưỡi giữa hai răng, thổi hơi",
+          "words": [
+            {
+              "word": "thin",
+              "parts": [
+                "th",
+                "i",
+                "n"
+              ],
+              "ipa": "/θɪn/",
+              "vi": "gầy, mỏng"
+            },
+            {
+              "word": "bath",
+              "parts": [
+                "b",
+                "a",
+                "th"
+              ],
+              "ipa": "/bɑːθ/",
+              "vi": "bồn tắm"
+            },
+            {
+              "word": "think",
+              "parts": [
+                "th",
+                "i",
+                "n",
+                "k"
+              ],
+              "ipa": "/θɪŋk/",
+              "vi": "nghĩ"
+            },
+            {
+              "word": "three",
+              "parts": [
+                "th",
+                "r",
+                "ee"
+              ],
+              "ipa": "/θriː/",
+              "vi": "số ba"
+            }
+          ]
+        },
+        {
+          "spelling": "th",
+          "sound": "/ð/",
+          "tip_vi": "Lưỡi giữa hai răng, rung cổ",
+          "words": [
+            {
+              "word": "this",
+              "parts": [
+                "th",
+                "i",
+                "s"
+              ],
+              "ipa": "/ðɪs/",
+              "vi": "cái này"
+            },
+            {
+              "word": "that",
+              "parts": [
+                "th",
+                "a",
+                "t"
+              ],
+              "ipa": "/ðæt/",
+              "vi": "cái kia"
+            },
+            {
+              "word": "them",
+              "parts": [
+                "th",
+                "e",
+                "m"
+              ],
+              "ipa": "/ðem/",
+              "vi": "họ"
+            },
+            {
+              "word": "mother",
+              "parts": [
+                "m",
+                "o",
+                "th",
+                "er"
+              ],
+              "ipa": "/ˈmʌðə/",
+              "vi": "mẹ"
+            }
+          ]
+        },
+        {
+          "spelling": "ph",
+          "sound": "/f/",
+          "tip_vi": "Đọc như /f/",
+          "words": [
+            {
+              "word": "phone",
+              "parts": [
+                "ph",
+                "o",
+                "n",
+                "e"
+              ],
+              "ipa": "/fəʊn/",
+              "vi": "điện thoại"
+            },
+            {
+              "word": "photo",
+              "parts": [
+                "ph",
+                "o",
+                "t",
+                "o"
+              ],
+              "ipa": "/ˈfəʊtəʊ/",
+              "vi": "bức ảnh"
+            },
+            {
+              "word": "dolphin",
+              "parts": [
+                "d",
+                "o",
+                "l",
+                "ph",
+                "i",
+                "n"
+              ],
+              "ipa": "/ˈdɒlfɪn/",
+              "vi": "cá heo"
+            },
+            {
+              "word": "graph",
+              "parts": [
+                "g",
+                "r",
+                "a",
+                "ph"
+              ],
+              "ipa": "/ɡrɑːf/",
+              "vi": "biểu đồ"
+            }
+          ]
+        },
+        {
+          "spelling": "wh",
+          "sound": "/w/",
+          "tip_vi": "Đọc như /w/",
+          "words": [
+            {
+              "word": "when",
+              "parts": [
+                "wh",
+                "e",
+                "n"
+              ],
+              "ipa": "/wen/",
+              "vi": "khi nào"
+            },
+            {
+              "word": "what",
+              "parts": [
+                "wh",
+                "a",
+                "t"
+              ],
+              "ipa": "/wɒt/",
+              "vi": "cái gì"
+            },
+            {
+              "word": "whale",
+              "parts": [
+                "wh",
+                "a",
+                "l",
+                "e"
+              ],
+              "ipa": "/weɪl/",
+              "vi": "cá voi"
+            },
+            {
+              "word": "white",
+              "parts": [
+                "wh",
+                "i",
+                "t",
+                "e"
+              ],
+              "ipa": "/waɪt/",
+              "vi": "màu trắng"
+            }
+          ]
+        },
+        {
+          "spelling": "ck",
+          "sound": "/k/",
+          "tip_vi": "Đứng sau nguyên âm ngắn, đọc /k/",
+          "words": [
+            {
+              "word": "duck",
+              "parts": [
+                "d",
+                "u",
+                "ck"
+              ],
+              "ipa": "/dʌk/",
+              "vi": "con vịt"
+            },
+            {
+              "word": "sock",
+              "parts": [
+                "s",
+                "o",
+                "ck"
+              ],
+              "ipa": "/sɒk/",
+              "vi": "chiếc tất"
+            },
+            {
+              "word": "back",
+              "parts": [
+                "b",
+                "a",
+                "ck"
+              ],
+              "ipa": "/bæk/",
+              "vi": "phía sau"
+            },
+            {
+              "word": "clock",
+              "parts": [
+                "c",
+                "l",
+                "o",
+                "ck"
+              ],
+              "ipa": "/klɒk/",
+              "vi": "đồng hồ"
+            }
+          ]
+        },
+        {
+          "spelling": "ng",
+          "sound": "/ŋ/",
+          "tip_vi": "Như 'ng'",
+          "words": [
+            {
+              "word": "ring",
+              "parts": [
+                "r",
+                "i",
+                "ng"
+              ],
+              "ipa": "/rɪŋ/",
+              "vi": "chiếc nhẫn"
+            },
+            {
+              "word": "sing",
+              "parts": [
+                "s",
+                "i",
+                "ng"
+              ],
+              "ipa": "/sɪŋ/",
+              "vi": "hát"
+            },
+            {
+              "word": "long",
+              "parts": [
+                "l",
+                "o",
+                "ng"
+              ],
+              "ipa": "/lɒŋ/",
+              "vi": "dài"
+            },
+            {
+              "word": "king",
+              "parts": [
+                "k",
+                "i",
+                "ng"
+              ],
+              "ipa": "/kɪŋ/",
+              "vi": "nhà vua"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "id": "magic-e",
+      "title": "Chữ e câm (Magic e)",
+      "intro": "Chữ e ở cuối từ KHÔNG đọc, nhưng nó làm nguyên âm phía trước đọc theo TÊN chữ cái (âm dài): cap → cape, kit → kite, hop → hope, cub → cube.",
+      "patterns": [
+        {
+          "spelling": "a_e",
+          "sound": "/eɪ/",
+          "tip_vi": "a đọc thành 'ây'",
+          "words": [
+            {
+              "word": "cake",
+              "parts": [
+                "c",
+                "a",
+                "k",
+                "e"
+              ],
+              "ipa": "/keɪk/",
+              "vi": "bánh ngọt"
+            },
+            {
+              "word": "name",
+              "parts": [
+                "n",
+                "a",
+                "m",
+                "e"
+              ],
+              "ipa": "/neɪm/",
+              "vi": "tên"
+            },
+            {
+              "word": "cape",
+              "parts": [
+                "c",
+                "a",
+                "p",
+                "e"
+              ],
+              "ipa": "/keɪp/",
+              "vi": "áo choàng"
+            },
+            {
+              "word": "game",
+              "parts": [
+                "g",
+                "a",
+                "m",
+                "e"
+              ],
+              "ipa": "/ɡeɪm/",
+              "vi": "trò chơi"
+            }
+          ]
+        },
+        {
+          "spelling": "i_e",
+          "sound": "/aɪ/",
+          "tip_vi": "i đọc thành 'ai'",
+          "words": [
+            {
+              "word": "bike",
+              "parts": [
+                "b",
+                "i",
+                "k",
+                "e"
+              ],
+              "ipa": "/baɪk/",
+              "vi": "xe đạp"
+            },
+            {
+              "word": "time",
+              "parts": [
+                "t",
+                "i",
+                "m",
+                "e"
+              ],
+              "ipa": "/taɪm/",
+              "vi": "thời gian"
+            },
+            {
+              "word": "kite",
+              "parts": [
+                "k",
+                "i",
+                "t",
+                "e"
+              ],
+              "ipa": "/kaɪt/",
+              "vi": "con diều"
+            },
+            {
+              "word": "five",
+              "parts": [
+                "f",
+                "i",
+                "v",
+                "e"
+              ],
+              "ipa": "/faɪv/",
+              "vi": "số năm"
+            }
+          ]
+        },
+        {
+          "spelling": "o_e",
+          "sound": "/əʊ/",
+          "tip_vi": "o đọc thành 'âu'",
+          "words": [
+            {
+              "word": "home",
+              "parts": [
+                "h",
+                "o",
+                "m",
+                "e"
+              ],
+              "ipa": "/həʊm/",
+              "vi": "nhà"
+            },
+            {
+              "word": "rope",
+              "parts": [
+                "r",
+                "o",
+                "p",
+                "e"
+              ],
+              "ipa": "/rəʊp/",
+              "vi": "sợi dây"
+            },
+            {
+              "word": "hope",
+              "parts": [
+                "h",
+                "o",
+                "p",
+                "e"
+              ],
+              "ipa": "/həʊp/",
+              "vi": "hy vọng"
+            },
+            {
+              "word": "nose",
+              "parts": [
+                "n",
+                "o",
+                "s",
+                "e"
+              ],
+              "ipa": "/nəʊz/",
+              "vi": "cái mũi"
+            }
+          ]
+        },
+        {
+          "spelling": "u_e",
+          "sound": "/juː/",
+          "tip_vi": "u đọc thành 'iu'",
+          "words": [
+            {
+              "word": "cute",
+              "parts": [
+                "c",
+                "u",
+                "t",
+                "e"
+              ],
+              "ipa": "/kjuːt/",
+              "vi": "dễ thương"
+            },
+            {
+              "word": "tube",
+              "parts": [
+                "t",
+                "u",
+                "b",
+                "e"
+              ],
+              "ipa": "/tjuːb/",
+              "vi": "cái ống"
+            },
+            {
+              "word": "cube",
+              "parts": [
+                "c",
+                "u",
+                "b",
+                "e"
+              ],
+              "ipa": "/kjuːb/",
+              "vi": "khối lập phương"
+            },
+            {
+              "word": "huge",
+              "parts": [
+                "h",
+                "u",
+                "g",
+                "e"
+              ],
+              "ipa": "/hjuːdʒ/",
+              "vi": "khổng lồ"
+            }
+          ]
+        }
+      ],
+      "magic_e_pairs": [
+        [
+          "cap",
+          "cape"
+        ],
+        [
+          "kit",
+          "kite"
+        ],
+        [
+          "hop",
+          "hope"
+        ],
+        [
+          "cub",
+          "cube"
+        ],
+        [
+          "pin",
+          "pine"
+        ],
+        [
+          "not",
+          "note"
+        ],
+        [
+          "tap",
+          "tape"
+        ],
+        [
+          "hug",
+          "huge"
+        ]
+      ]
+    },
+    {
+      "step": 5,
+      "id": "teams",
+      "title": "Nguyên âm ghép & vần có r",
+      "intro": "Hai nguyên âm đi cùng nhau thường đọc thành một âm dài. Mẹo trẻ em Anh hay học: “when two vowels go walking, the first one does the talking” (ai → đọc như a dài).",
+      "patterns": [
+        {
+          "spelling": "ee",
+          "sound": "/iː/",
+          "tip_vi": "i dài",
+          "words": [
+            {
+              "word": "tree",
+              "parts": [
+                "t",
+                "r",
+                "ee"
+              ],
+              "ipa": "/triː/",
+              "vi": "cái cây"
+            },
+            {
+              "word": "see",
+              "parts": [
+                "s",
+                "ee"
+              ],
+              "ipa": "/siː/",
+              "vi": "nhìn thấy"
+            },
+            {
+              "word": "feet",
+              "parts": [
+                "f",
+                "ee",
+                "t"
+              ],
+              "ipa": "/fiːt/",
+              "vi": "bàn chân"
+            },
+            {
+              "word": "green",
+              "parts": [
+                "g",
+                "r",
+                "ee",
+                "n"
+              ],
+              "ipa": "/ɡriːn/",
+              "vi": "màu xanh lá"
+            }
+          ]
+        },
+        {
+          "spelling": "ea",
+          "sound": "/iː/",
+          "tip_vi": "i dài",
+          "words": [
+            {
+              "word": "sea",
+              "parts": [
+                "s",
+                "ea"
+              ],
+              "ipa": "/siː/",
+              "vi": "biển"
+            },
+            {
+              "word": "eat",
+              "parts": [
+                "ea",
+                "t"
+              ],
+              "ipa": "/iːt/",
+              "vi": "ăn"
+            },
+            {
+              "word": "read",
+              "parts": [
+                "r",
+                "ea",
+                "d"
+              ],
+              "ipa": "/riːd/",
+              "vi": "đọc"
+            },
+            {
+              "word": "team",
+              "parts": [
+                "t",
+                "ea",
+                "m"
+              ],
+              "ipa": "/tiːm/",
+              "vi": "đội"
+            }
+          ]
+        },
+        {
+          "spelling": "ai",
+          "sound": "/eɪ/",
+          "tip_vi": "'ây'",
+          "words": [
+            {
+              "word": "rain",
+              "parts": [
+                "r",
+                "ai",
+                "n"
+              ],
+              "ipa": "/reɪn/",
+              "vi": "mưa"
+            },
+            {
+              "word": "wait",
+              "parts": [
+                "w",
+                "ai",
+                "t"
+              ],
+              "ipa": "/weɪt/",
+              "vi": "chờ"
+            },
+            {
+              "word": "train",
+              "parts": [
+                "t",
+                "r",
+                "ai",
+                "n"
+              ],
+              "ipa": "/treɪn/",
+              "vi": "tàu hỏa"
+            },
+            {
+              "word": "paint",
+              "parts": [
+                "p",
+                "ai",
+                "n",
+                "t"
+              ],
+              "ipa": "/peɪnt/",
+              "vi": "sơn"
+            }
+          ]
+        },
+        {
+          "spelling": "ay",
+          "sound": "/eɪ/",
+          "tip_vi": "'ây' (ở cuối từ)",
+          "words": [
+            {
+              "word": "day",
+              "parts": [
+                "d",
+                "ay"
+              ],
+              "ipa": "/deɪ/",
+              "vi": "ngày"
+            },
+            {
+              "word": "play",
+              "parts": [
+                "p",
+                "l",
+                "ay"
+              ],
+              "ipa": "/pleɪ/",
+              "vi": "chơi"
+            },
+            {
+              "word": "say",
+              "parts": [
+                "s",
+                "ay"
+              ],
+              "ipa": "/seɪ/",
+              "vi": "nói"
+            },
+            {
+              "word": "stay",
+              "parts": [
+                "s",
+                "t",
+                "ay"
+              ],
+              "ipa": "/steɪ/",
+              "vi": "ở lại"
+            }
+          ]
+        },
+        {
+          "spelling": "oa",
+          "sound": "/əʊ/",
+          "tip_vi": "'âu'",
+          "words": [
+            {
+              "word": "boat",
+              "parts": [
+                "b",
+                "oa",
+                "t"
+              ],
+              "ipa": "/bəʊt/",
+              "vi": "con thuyền"
+            },
+            {
+              "word": "road",
+              "parts": [
+                "r",
+                "oa",
+                "d"
+              ],
+              "ipa": "/rəʊd/",
+              "vi": "con đường"
+            },
+            {
+              "word": "coat",
+              "parts": [
+                "c",
+                "oa",
+                "t"
+              ],
+              "ipa": "/kəʊt/",
+              "vi": "áo khoác"
+            },
+            {
+              "word": "soap",
+              "parts": [
+                "s",
+                "oa",
+                "p"
+              ],
+              "ipa": "/səʊp/",
+              "vi": "xà phòng"
+            }
+          ]
+        },
+        {
+          "spelling": "igh",
+          "sound": "/aɪ/",
+          "tip_vi": "'ai' (gh câm)",
+          "words": [
+            {
+              "word": "night",
+              "parts": [
+                "n",
+                "igh",
+                "t"
+              ],
+              "ipa": "/naɪt/",
+              "vi": "ban đêm"
+            },
+            {
+              "word": "light",
+              "parts": [
+                "l",
+                "igh",
+                "t"
+              ],
+              "ipa": "/laɪt/",
+              "vi": "ánh sáng"
+            },
+            {
+              "word": "high",
+              "parts": [
+                "h",
+                "igh"
+              ],
+              "ipa": "/haɪ/",
+              "vi": "cao"
+            },
+            {
+              "word": "right",
+              "parts": [
+                "r",
+                "igh",
+                "t"
+              ],
+              "ipa": "/raɪt/",
+              "vi": "đúng, bên phải"
+            }
+          ]
+        },
+        {
+          "spelling": "oo",
+          "sound": "/uː/",
+          "tip_vi": "u dài",
+          "words": [
+            {
+              "word": "moon",
+              "parts": [
+                "m",
+                "oo",
+                "n"
+              ],
+              "ipa": "/muːn/",
+              "vi": "mặt trăng"
+            },
+            {
+              "word": "food",
+              "parts": [
+                "f",
+                "oo",
+                "d"
+              ],
+              "ipa": "/fuːd/",
+              "vi": "thức ăn"
+            },
+            {
+              "word": "pool",
+              "parts": [
+                "p",
+                "oo",
+                "l"
+              ],
+              "ipa": "/puːl/",
+              "vi": "hồ bơi"
+            },
+            {
+              "word": "zoo",
+              "parts": [
+                "z",
+                "oo"
+              ],
+              "ipa": "/zuː/",
+              "vi": "sở thú"
+            }
+          ]
+        },
+        {
+          "spelling": "oo",
+          "sound": "/ʊ/",
+          "tip_vi": "u ngắn",
+          "words": [
+            {
+              "word": "book",
+              "parts": [
+                "b",
+                "oo",
+                "k"
+              ],
+              "ipa": "/bʊk/",
+              "vi": "cuốn sách"
+            },
+            {
+              "word": "look",
+              "parts": [
+                "l",
+                "oo",
+                "k"
+              ],
+              "ipa": "/lʊk/",
+              "vi": "nhìn"
+            },
+            {
+              "word": "good",
+              "parts": [
+                "g",
+                "oo",
+                "d"
+              ],
+              "ipa": "/ɡʊd/",
+              "vi": "tốt"
+            },
+            {
+              "word": "foot",
+              "parts": [
+                "f",
+                "oo",
+                "t"
+              ],
+              "ipa": "/fʊt/",
+              "vi": "bàn chân"
+            }
+          ]
+        },
+        {
+          "spelling": "ow",
+          "sound": "/aʊ/",
+          "tip_vi": "'ao'",
+          "words": [
+            {
+              "word": "cow",
+              "parts": [
+                "c",
+                "ow"
+              ],
+              "ipa": "/kaʊ/",
+              "vi": "con bò"
+            },
+            {
+              "word": "now",
+              "parts": [
+                "n",
+                "ow"
+              ],
+              "ipa": "/naʊ/",
+              "vi": "bây giờ"
+            },
+            {
+              "word": "town",
+              "parts": [
+                "t",
+                "ow",
+                "n"
+              ],
+              "ipa": "/taʊn/",
+              "vi": "thị trấn"
+            },
+            {
+              "word": "down",
+              "parts": [
+                "d",
+                "ow",
+                "n"
+              ],
+              "ipa": "/daʊn/",
+              "vi": "xuống"
+            }
+          ]
+        },
+        {
+          "spelling": "ow",
+          "sound": "/əʊ/",
+          "tip_vi": "'âu'",
+          "words": [
+            {
+              "word": "snow",
+              "parts": [
+                "s",
+                "n",
+                "ow"
+              ],
+              "ipa": "/snəʊ/",
+              "vi": "tuyết"
+            },
+            {
+              "word": "slow",
+              "parts": [
+                "s",
+                "l",
+                "ow"
+              ],
+              "ipa": "/sləʊ/",
+              "vi": "chậm"
+            },
+            {
+              "word": "window",
+              "parts": [
+                "w",
+                "i",
+                "n",
+                "d",
+                "ow"
+              ],
+              "ipa": "/ˈwɪndəʊ/",
+              "vi": "cửa sổ"
+            },
+            {
+              "word": "yellow",
+              "parts": [
+                "y",
+                "e",
+                "ll",
+                "ow"
+              ],
+              "ipa": "/ˈjeləʊ/",
+              "vi": "màu vàng"
+            }
+          ]
+        },
+        {
+          "spelling": "ou",
+          "sound": "/aʊ/",
+          "tip_vi": "'ao'",
+          "words": [
+            {
+              "word": "house",
+              "parts": [
+                "h",
+                "ou",
+                "s",
+                "e"
+              ],
+              "ipa": "/haʊs/",
+              "vi": "ngôi nhà"
+            },
+            {
+              "word": "out",
+              "parts": [
+                "ou",
+                "t"
+              ],
+              "ipa": "/aʊt/",
+              "vi": "ra ngoài"
+            },
+            {
+              "word": "loud",
+              "parts": [
+                "l",
+                "ou",
+                "d"
+              ],
+              "ipa": "/laʊd/",
+              "vi": "ồn ào"
+            },
+            {
+              "word": "mouth",
+              "parts": [
+                "m",
+                "ou",
+                "th"
+              ],
+              "ipa": "/maʊθ/",
+              "vi": "cái miệng"
+            }
+          ]
+        },
+        {
+          "spelling": "oi / oy",
+          "sound": "/ɔɪ/",
+          "tip_vi": "'oi' (oy ở cuối từ)",
+          "words": [
+            {
+              "word": "coin",
+              "parts": [
+                "c",
+                "oi",
+                "n"
+              ],
+              "ipa": "/kɔɪn/",
+              "vi": "đồng xu"
+            },
+            {
+              "word": "oil",
+              "parts": [
+                "oi",
+                "l"
+              ],
+              "ipa": "/ɔɪl/",
+              "vi": "dầu"
+            },
+            {
+              "word": "boy",
+              "parts": [
+                "b",
+                "oy"
+              ],
+              "ipa": "/bɔɪ/",
+              "vi": "cậu bé"
+            },
+            {
+              "word": "toy",
+              "parts": [
+                "t",
+                "oy"
+              ],
+              "ipa": "/tɔɪ/",
+              "vi": "đồ chơi"
+            }
+          ]
+        },
+        {
+          "spelling": "ar",
+          "sound": "/ɑː/",
+          "tip_vi": "'a' dài, không đọc r (giọng Anh)",
+          "words": [
+            {
+              "word": "car",
+              "parts": [
+                "c",
+                "ar"
+              ],
+              "ipa": "/kɑː/",
+              "vi": "ô tô"
+            },
+            {
+              "word": "star",
+              "parts": [
+                "s",
+                "t",
+                "ar"
+              ],
+              "ipa": "/stɑː/",
+              "vi": "ngôi sao"
+            },
+            {
+              "word": "park",
+              "parts": [
+                "p",
+                "ar",
+                "k"
+              ],
+              "ipa": "/pɑːk/",
+              "vi": "công viên"
+            },
+            {
+              "word": "farm",
+              "parts": [
+                "f",
+                "ar",
+                "m"
+              ],
+              "ipa": "/fɑːm/",
+              "vi": "nông trại"
+            }
+          ]
+        },
+        {
+          "spelling": "or",
+          "sound": "/ɔː/",
+          "tip_vi": "'o' dài",
+          "words": [
+            {
+              "word": "fork",
+              "parts": [
+                "f",
+                "or",
+                "k"
+              ],
+              "ipa": "/fɔːk/",
+              "vi": "cái nĩa"
+            },
+            {
+              "word": "horse",
+              "parts": [
+                "h",
+                "or",
+                "s",
+                "e"
+              ],
+              "ipa": "/hɔːs/",
+              "vi": "con ngựa"
+            },
+            {
+              "word": "short",
+              "parts": [
+                "sh",
+                "or",
+                "t"
+              ],
+              "ipa": "/ʃɔːt/",
+              "vi": "ngắn"
+            },
+            {
+              "word": "sport",
+              "parts": [
+                "s",
+                "p",
+                "or",
+                "t"
+              ],
+              "ipa": "/spɔːt/",
+              "vi": "thể thao"
+            }
+          ]
+        },
+        {
+          "spelling": "er / ir / ur",
+          "sound": "/ɜː/",
+          "tip_vi": "'ơ' dài – 3 cách viết, 1 âm",
+          "words": [
+            {
+              "word": "her",
+              "parts": [
+                "h",
+                "er"
+              ],
+              "ipa": "/hɜː/",
+              "vi": "cô ấy"
+            },
+            {
+              "word": "bird",
+              "parts": [
+                "b",
+                "ir",
+                "d"
+              ],
+              "ipa": "/bɜːd/",
+              "vi": "con chim"
+            },
+            {
+              "word": "girl",
+              "parts": [
+                "g",
+                "ir",
+                "l"
+              ],
+              "ipa": "/ɡɜːl/",
+              "vi": "cô gái"
+            },
+            {
+              "word": "turn",
+              "parts": [
+                "t",
+                "ur",
+                "n"
+              ],
+              "ipa": "/tɜːn/",
+              "vi": "rẽ, lượt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "id": "families",
+      "title": "Họ vần – tự ghép từ",
+      "intro": "Nhiều từ có chung phần vần (rime): c-at, h-at, b-at. Thuộc một vần là đọc được cả họ từ. Chọn âm đầu + vần để tự ghép, trang cho biết từ có thật không.",
+      "patterns": []
+    }
+  ],
+  "word_families": {
+    "at": {
+      "b": "con dơi",
+      "c": "con mèo",
+      "f": "béo",
+      "h": "cái mũ",
+      "m": "tấm thảm",
+      "p": "vỗ nhẹ",
+      "r": "con chuột",
+      "s": "đã ngồi"
+    },
+    "an": {
+      "c": "có thể; cái lon",
+      "f": "cái quạt",
+      "m": "người đàn ông",
+      "p": "cái chảo",
+      "r": "đã chạy",
+      "t": "rám nắng",
+      "v": "xe tải nhỏ"
+    },
+    "ig": {
+      "b": "to",
+      "d": "đào",
+      "f": "quả sung",
+      "p": "con lợn",
+      "w": "tóc giả"
+    },
+    "op": {
+      "h": "nhảy lò cò",
+      "m": "cây lau nhà",
+      "p": "nổ bốp; nhạc pop",
+      "t": "đỉnh",
+      "sh": "cửa hàng",
+      "st": "dừng lại"
+    },
+    "ug": {
+      "b": "con bọ",
+      "h": "ôm",
+      "j": "cái bình",
+      "m": "cốc có quai",
+      "r": "tấm thảm nhỏ"
+    },
+    "et": {
+      "b": "đặt cược",
+      "g": "lấy, nhận",
+      "j": "máy bay phản lực",
+      "l": "để cho",
+      "m": "đã gặp",
+      "n": "cái lưới",
+      "p": "thú cưng",
+      "s": "bộ; đặt",
+      "w": "ướt"
+    },
+    "ell": {
+      "b": "cái chuông",
+      "f": "đã ngã",
+      "s": "bán",
+      "t": "kể",
+      "w": "tốt; cái giếng",
+      "sh": "vỏ sò"
+    },
+    "ake": {
+      "b": "nướng bánh",
+      "c": "bánh ngọt",
+      "l": "hồ",
+      "m": "làm",
+      "t": "lấy",
+      "w": "thức dậy",
+      "sn": "con rắn"
+    },
+    "ight": {
+      "f": "đánh nhau",
+      "l": "ánh sáng",
+      "m": "có thể",
+      "n": "ban đêm",
+      "r": "đúng",
+      "s": "tầm nhìn",
+      "t": "chật",
+      "br": "sáng chói"
+    },
+    "ing": {
+      "k": "nhà vua",
+      "r": "chiếc nhẫn",
+      "s": "hát",
+      "w": "cánh",
+      "th": "vật, điều",
+      "br": "mang đến"
+    }
+  }
+}

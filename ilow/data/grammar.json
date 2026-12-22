@@ -1,0 +1,2824 @@
+[
+ {
+  "id": "be",
+  "title": "Động từ to be",
+  "en": "am / is / are",
+  "level": "A1",
+  "summary": "“To be” nghĩa là “là, thì, ở”. Đây là động từ quan trọng nhất, chia theo chủ ngữ.",
+  "formula": [
+   "I + am",
+   "He / She / It + is",
+   "You / We / They + are",
+   "Phủ định: am not / isn't / aren't",
+   "Câu hỏi: Am I…? / Is she…? / Are they…?"
+  ],
+  "rules": [
+   "Dùng trước danh từ, tính từ, nơi chốn: I am a student. She is tired. They are at home.",
+   "Viết tắt khi nói: I'm, you're, he's, it's, we're, they're.",
+   "Không dùng “be” trước động từ thường: ❌ I am go → ✅ I go."
+  ],
+  "examples": [
+   [
+    "I'm a teacher.",
+    "Tôi là giáo viên."
+   ],
+   [
+    "She isn't hungry.",
+    "Cô ấy không đói."
+   ],
+   [
+    "Are you from Vietnam?",
+    "Bạn đến từ Việt Nam à?"
+   ],
+   [
+    "We're at the cinema.",
+    "Chúng tôi đang ở rạp phim."
+   ]
+  ],
+  "mistakes": [
+   [
+    "I am agree.",
+    "I agree.",
+    "“agree” là động từ thường, không cần “am”."
+   ],
+   [
+    "She are my sister.",
+    "She is my sister.",
+    "Chủ ngữ số ít (she) đi với “is”."
+   ],
+   [
+    "He not happy.",
+    "He isn't happy.",
+    "Phủ định cần “is not / isn't”."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "My parents ___ teachers.",
+    "o": [
+     "am",
+     "is",
+     "are"
+    ],
+    "a": 2,
+    "why": "“parents” số nhiều → are."
+   },
+   {
+    "t": "mc",
+    "q": "___ your brother at home?",
+    "o": [
+     "Am",
+     "Is",
+     "Are"
+    ],
+    "a": 1,
+    "why": "“your brother” số ít → Is."
+   },
+   {
+    "t": "fill",
+    "q": "I ___ (not / be) tired today.",
+    "a": [
+     "am not",
+     "'m not"
+    ],
+    "why": "I → am; phủ định: am not."
+   },
+   {
+    "t": "fill",
+    "q": "It ___ (be) a beautiful day.",
+    "a": [
+     "is",
+     "'s"
+    ],
+    "why": "It → is."
+   },
+   {
+    "t": "fix",
+    "q": "They is my friends.",
+    "a": [
+     "They are my friends.",
+     "They're my friends."
+    ],
+    "why": "They → are."
+   },
+   {
+    "t": "order",
+    "w": [
+     "is",
+     "from",
+     "she",
+     "Japan"
+    ],
+    "a": [
+     "She is from Japan"
+    ]
+   }
+  ],
+  "write": "Viết 2 câu giới thiệu bản thân (tên, nghề nghiệp hoặc quê quán) dùng am / is / are."
+ },
+ {
+  "id": "present-simple",
+  "title": "Hiện tại đơn",
+  "en": "Present Simple",
+  "level": "A1",
+  "summary": "Diễn tả thói quen, sự thật hiển nhiên và lịch trình cố định.",
+  "formula": [
+   "I / You / We / They + V (nguyên mẫu)",
+   "He / She / It + V-s / V-es",
+   "Phủ định: don't / doesn't + V",
+   "Câu hỏi: Do / Does + S + V?"
+  ],
+  "rules": [
+   "Thêm -es khi động từ tận cùng -o, -s, -sh, -ch, -x: goes, watches, fixes.",
+   "Phụ âm + y → -ies: study → studies (nhưng play → plays).",
+   "Sau does / doesn't dùng động từ nguyên mẫu: She doesn't like… (❌ likes).",
+   "Dấu hiệu: always, usually, often, sometimes, never, every day."
+  ],
+  "examples": [
+   [
+    "I drink coffee every morning.",
+    "Sáng nào tôi cũng uống cà phê."
+   ],
+   [
+    "She works in a bank.",
+    "Cô ấy làm ở ngân hàng."
+   ],
+   [
+    "Water boils at 100 degrees.",
+    "Nước sôi ở 100 độ."
+   ],
+   [
+    "Does he play football?",
+    "Anh ấy có chơi bóng đá không?"
+   ]
+  ],
+  "mistakes": [
+   [
+    "She go to school by bus.",
+    "She goes to school by bus.",
+    "Ngôi thứ ba số ít (she) phải thêm -es."
+   ],
+   [
+    "He doesn't likes fish.",
+    "He doesn't like fish.",
+    "Sau doesn't dùng động từ nguyên mẫu."
+   ],
+   [
+    "Do she speak English?",
+    "Does she speak English?",
+    "Câu hỏi với he / she / it dùng Does."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "My father ___ the news every evening.",
+    "o": [
+     "watch",
+     "watches",
+     "watching"
+    ],
+    "a": 1,
+    "why": "My father = he → watches."
+   },
+   {
+    "t": "mc",
+    "q": "___ they live near here?",
+    "o": [
+     "Do",
+     "Does",
+     "Are"
+    ],
+    "a": 0,
+    "why": "they → Do."
+   },
+   {
+    "t": "fill",
+    "q": "She ___ (study) English on Mondays.",
+    "a": [
+     "studies"
+    ],
+    "why": "study → studies (phụ âm + y → ies)."
+   },
+   {
+    "t": "fill",
+    "q": "We ___ (not / eat) meat.",
+    "a": [
+     "don't eat",
+     "do not eat"
+    ],
+    "why": "we → don't + V."
+   },
+   {
+    "t": "fix",
+    "q": "He don't know the answer.",
+    "a": [
+     "He doesn't know the answer.",
+     "He does not know the answer."
+    ],
+    "why": "he → doesn't."
+   },
+   {
+    "t": "order",
+    "w": [
+     "get",
+     "usually",
+     "I",
+     "at",
+     "up",
+     "seven"
+    ],
+    "a": [
+     "I usually get up at seven"
+    ]
+   }
+  ],
+  "write": "Viết 2–3 câu về thói quen hằng ngày của bạn hoặc của một người trong gia đình (dùng hiện tại đơn)."
+ },
+ {
+  "id": "present-continuous",
+  "title": "Hiện tại tiếp diễn",
+  "en": "Present Continuous",
+  "level": "A1",
+  "summary": "Hành động đang xảy ra lúc nói hoặc quanh thời điểm hiện tại; cũng dùng cho kế hoạch đã hẹn trong tương lai gần.",
+  "formula": [
+   "S + am / is / are + V-ing",
+   "Phủ định: am not / isn't / aren't + V-ing",
+   "Câu hỏi: Am / Is / Are + S + V-ing?"
+  ],
+  "rules": [
+   "Bỏ -e: make → making. Nhân đôi phụ âm cuối: run → running, sit → sitting.",
+   "Dấu hiệu: now, right now, at the moment, Look!, Listen!",
+   "Không dùng -ing với động từ chỉ trạng thái: know, like, want, need, believe (❌ I am knowing)."
+  ],
+  "examples": [
+   [
+    "I'm reading a book now.",
+    "Bây giờ tôi đang đọc sách."
+   ],
+   [
+    "Look! It's raining.",
+    "Nhìn kìa! Trời đang mưa."
+   ],
+   [
+    "They aren't watching TV.",
+    "Họ không xem tivi."
+   ],
+   [
+    "We're meeting Tom tomorrow.",
+    "Ngày mai chúng tôi gặp Tom (đã hẹn)."
+   ]
+  ],
+  "mistakes": [
+   [
+    "She is cook dinner now.",
+    "She is cooking dinner now.",
+    "Sau is cần V-ing."
+   ],
+   [
+    "I am wanting a coffee.",
+    "I want a coffee.",
+    "“want” là động từ trạng thái, không dùng -ing."
+   ],
+   [
+    "He swiming now.",
+    "He is swimming now.",
+    "Thiếu “is” và phải nhân đôi m: swimming."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Listen! The baby ___.",
+    "o": [
+     "cries",
+     "is crying",
+     "cry"
+    ],
+    "a": 1,
+    "why": "“Listen!” → đang xảy ra → is crying."
+   },
+   {
+    "t": "mc",
+    "q": "What ___ you doing?",
+    "o": [
+     "is",
+     "are",
+     "do"
+    ],
+    "a": 1,
+    "why": "you → are."
+   },
+   {
+    "t": "fill",
+    "q": "They ___ (play) football at the moment.",
+    "a": [
+     "are playing",
+     "'re playing"
+    ],
+    "why": "they → are + V-ing."
+   },
+   {
+    "t": "fill",
+    "q": "I ___ (not / work) today.",
+    "a": [
+     "am not working",
+     "'m not working"
+    ],
+    "why": "I → am not + V-ing."
+   },
+   {
+    "t": "fix",
+    "q": "She is sit next to me.",
+    "a": [
+     "She is sitting next to me.",
+     "She's sitting next to me."
+    ],
+    "why": "sit → sitting (nhân đôi t)."
+   },
+   {
+    "t": "order",
+    "w": [
+     "you",
+     "what",
+     "doing",
+     "are"
+    ],
+    "a": [
+     "What are you doing"
+    ]
+   }
+  ],
+  "write": "Nhìn quanh bạn và viết 2–3 câu về những gì đang xảy ra lúc này (dùng hiện tại tiếp diễn)."
+ },
+ {
+  "id": "past-simple",
+  "title": "Quá khứ đơn",
+  "en": "Past Simple",
+  "level": "A2",
+  "summary": "Hành động đã xảy ra và kết thúc trong quá khứ.",
+  "formula": [
+   "S + V-ed / V2 (động từ bất quy tắc)",
+   "Phủ định: didn't + V (nguyên mẫu)",
+   "Câu hỏi: Did + S + V?",
+   "To be: was (I / he / she / it) – were (you / we / they)"
+  ],
+  "rules": [
+   "Bất quy tắc hay gặp: go → went, see → saw, eat → ate, buy → bought, have → had, make → made.",
+   "Sau did / didn't dùng nguyên mẫu: Did you go? (❌ Did you went?)",
+   "Dấu hiệu: yesterday, last week, … ago, in 2020."
+  ],
+  "examples": [
+   [
+    "I visited Hanoi last year.",
+    "Năm ngoái tôi đã đến Hà Nội."
+   ],
+   [
+    "She bought a new phone.",
+    "Cô ấy đã mua điện thoại mới."
+   ],
+   [
+    "We didn't go out yesterday.",
+    "Hôm qua chúng tôi không ra ngoài."
+   ],
+   [
+    "Were you at home last night?",
+    "Tối qua bạn có ở nhà không?"
+   ]
+  ],
+  "mistakes": [
+   [
+    "I goed to the park.",
+    "I went to the park.",
+    "go là động từ bất quy tắc → went."
+   ],
+   [
+    "Did you saw that film?",
+    "Did you see that film?",
+    "Sau Did dùng nguyên mẫu."
+   ],
+   [
+    "She was go to work.",
+    "She went to work.",
+    "Không dùng was với động từ thường."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "We ___ a great time at the party.",
+    "o": [
+     "have",
+     "had",
+     "haved"
+    ],
+    "a": 1,
+    "why": "have → had."
+   },
+   {
+    "t": "mc",
+    "q": "___ you call him yesterday?",
+    "o": [
+     "Did",
+     "Do",
+     "Were"
+    ],
+    "a": 0,
+    "why": "yesterday → Did + V."
+   },
+   {
+    "t": "fill",
+    "q": "I ___ (see) Anna two days ago.",
+    "a": [
+     "saw"
+    ],
+    "why": "see → saw."
+   },
+   {
+    "t": "fill",
+    "q": "They ___ (not / like) the food.",
+    "a": [
+     "didn't like",
+     "did not like"
+    ],
+    "why": "didn't + V nguyên mẫu."
+   },
+   {
+    "t": "fix",
+    "q": "He didn't went to school.",
+    "a": [
+     "He didn't go to school.",
+     "He did not go to school."
+    ],
+    "why": "Sau didn't dùng go."
+   },
+   {
+    "t": "order",
+    "w": [
+     "go",
+     "did",
+     "where",
+     "you"
+    ],
+    "a": [
+     "Where did you go"
+    ]
+   }
+  ],
+  "write": "Viết 2–3 câu kể bạn đã làm gì cuối tuần trước (dùng quá khứ đơn)."
+ },
+ {
+  "id": "present-perfect",
+  "title": "Hiện tại hoàn thành",
+  "en": "Present Perfect",
+  "level": "B1",
+  "summary": "Nối quá khứ với hiện tại: kinh nghiệm, việc vừa xong, việc kéo dài đến bây giờ.",
+  "formula": [
+   "S + have / has + V3 (quá khứ phân từ)",
+   "Phủ định: haven't / hasn't + V3",
+   "Câu hỏi: Have / Has + S + V3?"
+  ],
+  "rules": [
+   "for + khoảng thời gian (for two years) – since + mốc thời gian (since 2020).",
+   "Hay đi với: ever, never, already, yet, just.",
+   "Có mốc thời gian cụ thể đã qua (yesterday, last year) thì dùng quá khứ đơn."
+  ],
+  "examples": [
+   [
+    "I've lived here for five years.",
+    "Tôi sống ở đây được 5 năm (giờ vẫn sống)."
+   ],
+   [
+    "Have you ever been to London?",
+    "Bạn đã từng đến London chưa?"
+   ],
+   [
+    "She has just finished her homework.",
+    "Cô ấy vừa làm xong bài tập."
+   ],
+   [
+    "We haven't eaten yet.",
+    "Chúng tôi chưa ăn."
+   ]
+  ],
+  "mistakes": [
+   [
+    "I have seen him yesterday.",
+    "I saw him yesterday.",
+    "Có “yesterday” → quá khứ đơn."
+   ],
+   [
+    "She has went home.",
+    "She has gone home.",
+    "V3 của go là gone."
+   ],
+   [
+    "I live here since 2019.",
+    "I have lived here since 2019.",
+    "Kéo dài đến nay (since / for) → hiện tại hoàn thành."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "I ___ this film three times.",
+    "o": [
+     "have seen",
+     "has seen",
+     "seen"
+    ],
+    "a": 0,
+    "why": "I → have + V3."
+   },
+   {
+    "t": "mc",
+    "q": "They have lived here ___ 2015.",
+    "o": [
+     "for",
+     "since",
+     "ago"
+    ],
+    "a": 1,
+    "why": "2015 là mốc → since."
+   },
+   {
+    "t": "fill",
+    "q": "She ___ (never / be) to Japan.",
+    "a": [
+     "has never been",
+     "'s never been"
+    ],
+    "why": "she → has + never + been."
+   },
+   {
+    "t": "fill",
+    "q": "Have you finished your work ___? (chưa / … rồi chưa)",
+    "a": [
+     "yet"
+    ],
+    "why": "Câu hỏi “… chưa?” → yet ở cuối câu."
+   },
+   {
+    "t": "fix",
+    "q": "He has wrote three books.",
+    "a": [
+     "He has written three books.",
+     "He's written three books."
+    ],
+    "why": "V3 của write là written."
+   },
+   {
+    "t": "order",
+    "w": [
+     "ever",
+     "you",
+     "sushi",
+     "have",
+     "eaten"
+    ],
+    "a": [
+     "Have you ever eaten sushi"
+    ]
+   }
+  ],
+  "write": "Viết 2 câu về những nơi bạn đã từng (hoặc chưa từng) đến, dùng have / has been."
+ },
+ {
+  "id": "future",
+  "title": "Tương lai: will & be going to",
+  "en": "Future forms",
+  "level": "A2",
+  "summary": "will: quyết định ngay lúc nói, dự đoán, lời hứa. be going to: kế hoạch đã định trước, dự đoán có dấu hiệu rõ.",
+  "formula": [
+   "S + will + V (nguyên mẫu) – won't = will not",
+   "S + am / is / are + going to + V"
+  ],
+  "rules": [
+   "Quyết định ngay lúc nói: “The phone is ringing.” – “I'll get it.”",
+   "Kế hoạch đã có từ trước: I'm going to visit my aunt next week.",
+   "Có dấu hiệu trước mắt: Look at those clouds. It's going to rain."
+  ],
+  "examples": [
+   [
+    "I'll help you with that.",
+    "Tôi sẽ giúp bạn việc đó."
+   ],
+   [
+    "We're going to buy a house.",
+    "Chúng tôi định mua nhà."
+   ],
+   [
+    "I think she will win.",
+    "Tôi nghĩ cô ấy sẽ thắng."
+   ],
+   [
+    "It won't take long.",
+    "Sẽ không mất nhiều thời gian đâu."
+   ]
+  ],
+  "mistakes": [
+   [
+    "I will to call you.",
+    "I will call you.",
+    "Sau will không có “to”."
+   ],
+   [
+    "She going to travel.",
+    "She is going to travel.",
+    "Thiếu “is”."
+   ],
+   [
+    "I will going to study.",
+    "I am going to study.",
+    "Không ghép will với going to."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "“I'm cold.” – “I ___ close the window.”",
+    "o": [
+     "'ll",
+     "am going to",
+     "going"
+    ],
+    "a": 0,
+    "why": "Quyết định ngay lúc nói → will ('ll)."
+   },
+   {
+    "t": "mc",
+    "q": "Look at the sky! It ___ rain.",
+    "o": [
+     "will",
+     "is going to",
+     "going to"
+    ],
+    "a": 1,
+    "why": "Có dấu hiệu trước mắt → is going to."
+   },
+   {
+    "t": "fill",
+    "q": "We ___ (go) to Da Nang next month. We've booked the tickets.",
+    "a": [
+     "are going to go",
+     "'re going to go"
+    ],
+    "why": "Kế hoạch đã định → be going to."
+   },
+   {
+    "t": "fill",
+    "q": "Don't worry, I ___ (not / tell) anyone.",
+    "a": [
+     "won't tell",
+     "will not tell"
+    ],
+    "why": "Lời hứa → won't."
+   },
+   {
+    "t": "fix",
+    "q": "He will goes to the party.",
+    "a": [
+     "He will go to the party.",
+     "He'll go to the party."
+    ],
+    "why": "Sau will dùng nguyên mẫu."
+   },
+   {
+    "t": "order",
+    "w": [
+     "learn",
+     "to",
+     "I'm",
+     "Spanish",
+     "going"
+    ],
+    "a": [
+     "I'm going to learn Spanish"
+    ]
+   }
+  ],
+  "write": "Viết 2 câu về kế hoạch của bạn cho tháng tới (be going to) và 1 câu dự đoán (will)."
+ },
+ {
+  "id": "articles",
+  "title": "Mạo từ a / an / the",
+  "en": "Articles",
+  "level": "A1",
+  "summary": "a / an: “một”, khi nhắc lần đầu, chưa xác định. the: thứ đã xác định, cả hai bên đều biết là cái nào.",
+  "formula": [
+   "a + âm phụ âm: a book, a university /juː/",
+   "an + âm nguyên âm: an apple, an hour /aʊə/",
+   "the + danh từ xác định: the sun, the book on the table"
+  ],
+  "rules": [
+   "Chọn a / an theo ÂM đầu, không theo chữ cái: an hour, a uniform, an MBA.",
+   "Nhắc lần thứ hai dùng the: I saw a dog. The dog was black.",
+   "Nói chung chung với danh từ số nhiều / không đếm được thì không dùng mạo từ: I like music. Cats are cute."
+  ],
+  "examples": [
+   [
+    "I have a cat and a dog.",
+    "Tôi có một con mèo và một con chó."
+   ],
+   [
+    "She is an engineer.",
+    "Cô ấy là kỹ sư."
+   ],
+   [
+    "The moon is bright tonight.",
+    "Tối nay trăng sáng."
+   ],
+   [
+    "Can you close the door, please?",
+    "Bạn đóng cửa giúp nhé?"
+   ]
+  ],
+  "mistakes": [
+   [
+    "He is a honest man.",
+    "He is an honest man.",
+    "“honest” đọc /ˈɒnɪst/, bắt đầu bằng âm nguyên âm."
+   ],
+   [
+    "I am student.",
+    "I am a student.",
+    "Danh từ số ít đếm được cần a / an."
+   ],
+   [
+    "The life is beautiful.",
+    "Life is beautiful.",
+    "Nói chung chung không dùng the."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "She wants to be ___ doctor.",
+    "o": [
+     "a",
+     "an",
+     "the"
+    ],
+    "a": 0,
+    "why": "doctor bắt đầu bằng phụ âm /d/ → a."
+   },
+   {
+    "t": "mc",
+    "q": "It takes ___ hour to get there.",
+    "o": [
+     "a",
+     "an",
+     "the"
+    ],
+    "a": 1,
+    "why": "hour đọc /aʊə/ (h câm) → an."
+   },
+   {
+    "t": "mc",
+    "q": "I bought a shirt. ___ shirt is blue.",
+    "o": [
+     "A",
+     "An",
+     "The"
+    ],
+    "a": 2,
+    "why": "Nhắc lần hai → The."
+   },
+   {
+    "t": "fill",
+    "q": "There is ___ (a / an) umbrella in the car.",
+    "a": [
+     "an"
+    ],
+    "why": "umbrella bắt đầu bằng âm nguyên âm /ʌ/."
+   },
+   {
+    "t": "fix",
+    "q": "My brother is a engineer.",
+    "a": [
+     "My brother is an engineer."
+    ],
+    "why": "engineer bắt đầu bằng âm nguyên âm → an."
+   },
+   {
+    "t": "order",
+    "w": [
+     "hot",
+     "sun",
+     "the",
+     "is"
+    ],
+    "a": [
+     "The sun is hot"
+    ]
+   }
+  ],
+  "write": "Viết 2–3 câu mô tả căn phòng của bạn, dùng đúng a / an / the."
+ },
+ {
+  "id": "countable",
+  "title": "Danh từ đếm được & không đếm được",
+  "en": "some / any / much / many",
+  "level": "A2",
+  "summary": "Danh từ đếm được có số nhiều (apples). Danh từ không đếm được thì không (water, money, information).",
+  "formula": [
+   "many + danh từ đếm được số nhiều: many books",
+   "much + danh từ không đếm được: much time (thường trong câu phủ định / câu hỏi)",
+   "a lot of + cả hai loại: a lot of friends / a lot of money",
+   "some: câu khẳng định, lời mời – any: câu phủ định, câu hỏi"
+  ],
+  "rules": [
+   "Không đếm được: water, rice, money, advice, information, news, furniture, homework.",
+   "Hỏi số lượng: How many apples? / How much money?",
+   "Muốn đếm: a glass of water, a piece of advice."
+  ],
+  "examples": [
+   [
+    "How many students are there?",
+    "Có bao nhiêu học sinh?"
+   ],
+   [
+    "I don't have much time.",
+    "Tôi không có nhiều thời gian."
+   ],
+   [
+    "Would you like some tea?",
+    "Bạn uống chút trà nhé?"
+   ],
+   [
+    "There aren't any eggs.",
+    "Không còn quả trứng nào."
+   ]
+  ],
+  "mistakes": [
+   [
+    "I need some informations.",
+    "I need some information.",
+    "information không đếm được, không thêm -s."
+   ],
+   [
+    "How much people came?",
+    "How many people came?",
+    "people đếm được → many."
+   ],
+   [
+    "She gave me an advice.",
+    "She gave me some advice.",
+    "advice không đếm được (muốn đếm: a piece of advice)."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "How ___ water do you drink a day?",
+    "o": [
+     "much",
+     "many",
+     "a"
+    ],
+    "a": 0,
+    "why": "water không đếm được → much."
+   },
+   {
+    "t": "mc",
+    "q": "There aren't ___ chairs in the room.",
+    "o": [
+     "some",
+     "any",
+     "much"
+    ],
+    "a": 1,
+    "why": "Câu phủ định → any."
+   },
+   {
+    "t": "fill",
+    "q": "I have ___ (many / much) friends in Hanoi.",
+    "a": [
+     "many"
+    ],
+    "why": "friends đếm được → many."
+   },
+   {
+    "t": "mc",
+    "q": "Can I have ___ sugar, please?",
+    "o": [
+     "some",
+     "any",
+     "many"
+    ],
+    "a": 0,
+    "why": "Lời xin / mời → some."
+   },
+   {
+    "t": "fix",
+    "q": "We don't have many money.",
+    "a": [
+     "We don't have much money.",
+     "We do not have much money."
+    ],
+    "why": "money không đếm được → much."
+   },
+   {
+    "t": "order",
+    "w": [
+     "you",
+     "many",
+     "do",
+     "brothers",
+     "have",
+     "how"
+    ],
+    "a": [
+     "How many brothers do you have"
+    ]
+   }
+  ],
+  "write": "Viết 2–3 câu về những thứ có / không có trong tủ lạnh nhà bạn (dùng some / any / much / many)."
+ },
+ {
+  "id": "time-prep",
+  "title": "Giới từ thời gian in / on / at",
+  "en": "Prepositions of time",
+  "level": "A1",
+  "summary": "at: giờ, thời điểm – on: ngày, thứ – in: tháng, năm, mùa, buổi.",
+  "formula": [
+   "at + giờ / thời điểm: at 7 o'clock, at noon, at night, at the weekend (Anh)",
+   "on + ngày / thứ: on Monday, on 2nd May, on my birthday",
+   "in + tháng / năm / mùa / buổi: in July, in 2025, in summer, in the morning"
+  ],
+  "rules": [
+   "Không dùng giới từ trước this, next, last, every, tomorrow, yesterday: ❌ on next Monday.",
+   "Ngày cụ thể + buổi → on: on Monday morning.",
+   "Cụm cố định: at Christmas, at the moment."
+  ],
+  "examples": [
+   [
+    "The class starts at 8 a.m.",
+    "Lớp học bắt đầu lúc 8 giờ sáng."
+   ],
+   [
+    "I was born in 2001.",
+    "Tôi sinh năm 2001."
+   ],
+   [
+    "See you on Friday!",
+    "Hẹn gặp bạn thứ Sáu!"
+   ],
+   [
+    "We go swimming in summer.",
+    "Chúng tôi đi bơi vào mùa hè."
+   ]
+  ],
+  "mistakes": [
+   [
+    "I'll see you in Monday.",
+    "I'll see you on Monday.",
+    "Thứ trong tuần dùng on."
+   ],
+   [
+    "She was born on 1998.",
+    "She was born in 1998.",
+    "Năm dùng in."
+   ],
+   [
+    "I'll call you on next Tuesday.",
+    "I'll call you next Tuesday.",
+    "Không dùng giới từ trước next."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "My birthday is ___ June.",
+    "o": [
+     "at",
+     "on",
+     "in"
+    ],
+    "a": 2,
+    "why": "Tháng → in."
+   },
+   {
+    "t": "mc",
+    "q": "The meeting is ___ 3 p.m.",
+    "o": [
+     "at",
+     "on",
+     "in"
+    ],
+    "a": 0,
+    "why": "Giờ → at."
+   },
+   {
+    "t": "mc",
+    "q": "We have English ___ Wednesdays.",
+    "o": [
+     "at",
+     "on",
+     "in"
+    ],
+    "a": 1,
+    "why": "Thứ → on."
+   },
+   {
+    "t": "fill",
+    "q": "I usually read ___ night.",
+    "a": [
+     "at"
+    ],
+    "why": "at night (cụm cố định)."
+   },
+   {
+    "t": "fix",
+    "q": "She gets up early in Sunday morning.",
+    "a": [
+     "She gets up early on Sunday morning.",
+     "She gets up early on Sunday mornings."
+    ],
+    "why": "Ngày cụ thể + buổi → on."
+   },
+   {
+    "t": "order",
+    "w": [
+     "eight",
+     "starts",
+     "at",
+     "film",
+     "the"
+    ],
+    "a": [
+     "The film starts at eight"
+    ]
+   }
+  ],
+  "write": "Viết 2–3 câu về lịch của bạn trong tuần (giờ, thứ, tháng) dùng in / on / at."
+ },
+ {
+  "id": "compare",
+  "title": "So sánh hơn & so sánh nhất",
+  "en": "Comparatives & Superlatives",
+  "level": "A2",
+  "summary": "So sánh hơn dùng cho 2 đối tượng; so sánh nhất cho 3 đối tượng trở lên.",
+  "formula": [
+   "Tính từ ngắn: tall → taller than → the tallest",
+   "Tính từ dài: beautiful → more beautiful than → the most beautiful",
+   "Bất quy tắc: good → better → the best; bad → worse → the worst; far → further → the furthest"
+  ],
+  "rules": [
+   "Tận cùng -y → -ier / -iest: happy → happier → the happiest.",
+   "Nhân đôi phụ âm: big → bigger, hot → the hottest.",
+   "So sánh bằng: as + tính từ + as: She is as tall as me."
+  ],
+  "examples": [
+   [
+    "My brother is taller than me.",
+    "Anh tôi cao hơn tôi."
+   ],
+   [
+    "This is the best pho in town.",
+    "Đây là quán phở ngon nhất phố."
+   ],
+   [
+    "English is easier than Chinese.",
+    "Tiếng Anh dễ hơn tiếng Trung."
+   ],
+   [
+    "It's the most expensive hotel here.",
+    "Đây là khách sạn đắt nhất ở đây."
+   ]
+  ],
+  "mistakes": [
+   [
+    "She is more tall than me.",
+    "She is taller than me.",
+    "Tính từ ngắn thêm -er, không dùng more."
+   ],
+   [
+    "This is the most cheap phone.",
+    "This is the cheapest phone.",
+    "Tính từ ngắn: the + -est."
+   ],
+   [
+    "He is gooder than me.",
+    "He is better than me.",
+    "good → better (bất quy tắc)."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Hanoi is ___ than Hue.",
+    "o": [
+     "big",
+     "bigger",
+     "biggest"
+    ],
+    "a": 1,
+    "why": "Có than → so sánh hơn: bigger."
+   },
+   {
+    "t": "mc",
+    "q": "She is the ___ student in the class.",
+    "o": [
+     "more intelligent",
+     "most intelligent",
+     "intelligenter"
+    ],
+    "a": 1,
+    "why": "Tính từ dài, so sánh nhất → the most intelligent."
+   },
+   {
+    "t": "fill",
+    "q": "Today is ___ (hot) than yesterday.",
+    "a": [
+     "hotter"
+    ],
+    "why": "hot → hotter (nhân đôi t)."
+   },
+   {
+    "t": "fill",
+    "q": "This is the ___ (bad) day of my life!",
+    "a": [
+     "worst"
+    ],
+    "why": "bad → worse → the worst."
+   },
+   {
+    "t": "fix",
+    "q": "My phone is more new than yours.",
+    "a": [
+     "My phone is newer than yours."
+    ],
+    "why": "new là tính từ ngắn → newer."
+   },
+   {
+    "t": "order",
+    "w": [
+     "highest",
+     "Everest",
+     "the",
+     "mountain",
+     "is"
+    ],
+    "a": [
+     "Everest is the highest mountain"
+    ]
+   }
+  ],
+  "write": "Viết 2–3 câu so sánh hai thành phố hoặc hai món ăn bạn biết."
+ },
+ {
+  "id": "modals",
+  "title": "Động từ khuyết thiếu",
+  "en": "can / must / should / have to",
+  "level": "A2",
+  "summary": "Động từ khuyết thiếu + động từ nguyên mẫu, không chia theo ngôi.",
+  "formula": [
+   "can / can't + V: khả năng, xin phép",
+   "must / mustn't + V: bắt buộc / cấm",
+   "should / shouldn't + V: lời khuyên",
+   "have to / don't have to + V: phải (do hoàn cảnh) / không cần"
+  ],
+  "rules": [
+   "Không thêm -s, không thêm to: She can swim (❌ cans, ❌ can to swim).",
+   "mustn't = bị cấm; don't have to = không bắt buộc. Hai câu này nghĩa khác nhau!",
+   "Câu hỏi: đưa modal lên đầu: Can you help me? Should I call her?"
+  ],
+  "examples": [
+   [
+    "I can speak a little English.",
+    "Tôi nói được chút tiếng Anh."
+   ],
+   [
+    "You must wear a helmet.",
+    "Bạn phải đội mũ bảo hiểm."
+   ],
+   [
+    "You should drink more water.",
+    "Bạn nên uống nhiều nước hơn."
+   ],
+   [
+    "You don't have to come.",
+    "Bạn không cần phải đến."
+   ]
+  ],
+  "mistakes": [
+   [
+    "She cans play the piano.",
+    "She can play the piano.",
+    "Modal không thêm -s."
+   ],
+   [
+    "You should to rest.",
+    "You should rest.",
+    "Sau should không có to."
+   ],
+   [
+    "Can you to help me?",
+    "Can you help me?",
+    "Sau can không có to."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "You look tired. You ___ go to bed.",
+    "o": [
+     "should",
+     "can't",
+     "mustn't"
+    ],
+    "a": 0,
+    "why": "Lời khuyên → should."
+   },
+   {
+    "t": "mc",
+    "q": "You ___ smoke here. It's forbidden.",
+    "o": [
+     "don't have to",
+     "mustn't",
+     "should"
+    ],
+    "a": 1,
+    "why": "Bị cấm → mustn't."
+   },
+   {
+    "t": "mc",
+    "q": "It's Sunday, so I ___ get up early.",
+    "o": [
+     "mustn't",
+     "don't have to",
+     "can't"
+    ],
+    "a": 1,
+    "why": "Không bắt buộc → don't have to."
+   },
+   {
+    "t": "fill",
+    "q": "___ (can) you swim? – Yes, I can.",
+    "a": [
+     "can"
+    ],
+    "why": "Câu hỏi: Can + S + V."
+   },
+   {
+    "t": "fix",
+    "q": "He must to finish the report.",
+    "a": [
+     "He must finish the report."
+    ],
+    "why": "Sau must không có to."
+   },
+   {
+    "t": "order",
+    "w": [
+     "open",
+     "I",
+     "window",
+     "can",
+     "the"
+    ],
+    "a": [
+     "Can I open the window"
+    ]
+   }
+  ],
+  "write": "Viết 2–3 lời khuyên cho một người bạn mới học tiếng Anh (dùng should / shouldn't / must)."
+ },
+ {
+  "id": "wh-questions",
+  "title": "Câu hỏi Wh-",
+  "en": "Wh- questions",
+  "level": "A1",
+  "summary": "Câu hỏi với What, Where, When, Who, Why, How, cần có trợ động từ đứng trước chủ ngữ.",
+  "formula": [
+   "Wh- + do / does / did + S + V? → Where do you live?",
+   "Wh- + be + S…? → Where is the bank?",
+   "Wh- + modal + S + V? → What can I do?"
+  ],
+  "rules": [
+   "What: cái gì · Where: ở đâu · When: khi nào · Who: ai · Why: tại sao · How: thế nào · How much / many: bao nhiêu · How old: mấy tuổi",
+   "Hỏi chủ ngữ bằng Who thì không dùng do / does: Who lives here? (❌ Who does live here?)",
+   "Đừng quên trợ động từ: ❌ Where you live? → ✅ Where do you live?"
+  ],
+  "examples": [
+   [
+    "What do you do?",
+    "Bạn làm nghề gì?"
+   ],
+   [
+    "Where did you go last night?",
+    "Tối qua bạn đi đâu?"
+   ],
+   [
+    "Why are you late?",
+    "Sao bạn đến muộn?"
+   ],
+   [
+    "How often do you exercise?",
+    "Bạn tập thể dục bao lâu một lần?"
+   ]
+  ],
+  "mistakes": [
+   [
+    "Where you live?",
+    "Where do you live?",
+    "Thiếu trợ động từ do."
+   ],
+   [
+    "What time it is?",
+    "What time is it?",
+    "Đảo is lên trước it."
+   ],
+   [
+    "Why she is crying?",
+    "Why is she crying?",
+    "Đảo is lên trước chủ ngữ."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "___ is your birthday? – In May.",
+    "o": [
+     "Where",
+     "When",
+     "Who"
+    ],
+    "a": 1,
+    "why": "Hỏi thời gian → When."
+   },
+   {
+    "t": "mc",
+    "q": "___ do you go to work? – By bus.",
+    "o": [
+     "How",
+     "What",
+     "Why"
+    ],
+    "a": 0,
+    "why": "Hỏi phương tiện, cách thức → How."
+   },
+   {
+    "t": "mc",
+    "q": "___ old are you?",
+    "o": [
+     "What",
+     "How",
+     "Who"
+    ],
+    "a": 1,
+    "why": "Hỏi tuổi → How old."
+   },
+   {
+    "t": "fill",
+    "q": "Where ___ (do / does) your sister work?",
+    "a": [
+     "does"
+    ],
+    "why": "your sister = she → does."
+   },
+   {
+    "t": "fix",
+    "q": "What you are doing?",
+    "a": [
+     "What are you doing?"
+    ],
+    "why": "Đảo are lên trước you."
+   },
+   {
+    "t": "order",
+    "w": [
+     "buy",
+     "you",
+     "what",
+     "did"
+    ],
+    "a": [
+     "What did you buy"
+    ]
+   }
+  ],
+  "write": "Viết 3 câu hỏi Wh- để làm quen với một người bạn mới."
+ },
+ {
+  "id": "there-is",
+  "title": "There is / There are",
+  "en": "There is / are",
+  "level": "A1",
+  "summary": "Dùng để nói “có cái gì (ở đâu)”.",
+  "formula": [
+   "There is + danh từ số ít / không đếm được",
+   "There are + danh từ số nhiều",
+   "Phủ định: There isn't / There aren't – Câu hỏi: Is there…? / Are there…?"
+  ],
+  "rules": [
+   "Chia theo danh từ đứng ngay sau: There is a pen and two books.",
+   "Quá khứ: There was / There were.",
+   "Đừng dịch “có” thành has khi nói về nơi chốn: ❌ In my room has a bed → ✅ There is a bed in my room."
+  ],
+  "examples": [
+   [
+    "There is a park near my house.",
+    "Có một công viên gần nhà tôi."
+   ],
+   [
+    "There are 30 students in my class.",
+    "Lớp tôi có 30 học sinh."
+   ],
+   [
+    "Is there a bank around here?",
+    "Quanh đây có ngân hàng không?"
+   ],
+   [
+    "There wasn't any milk.",
+    "Lúc đó không còn chút sữa nào."
+   ]
+  ],
+  "mistakes": [
+   [
+    "In my city has many parks.",
+    "There are many parks in my city.",
+    "Không dùng has để nói “có” ở một nơi."
+   ],
+   [
+    "There is two cats.",
+    "There are two cats.",
+    "Danh từ số nhiều → are."
+   ],
+   [
+    "Have there a hospital?",
+    "Is there a hospital?",
+    "Câu hỏi: Is there…?"
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "There ___ a lot of people at the party.",
+    "o": [
+     "is",
+     "are",
+     "have"
+    ],
+    "a": 1,
+    "why": "people số nhiều → are."
+   },
+   {
+    "t": "mc",
+    "q": "___ there any milk in the fridge?",
+    "o": [
+     "Is",
+     "Are",
+     "Has"
+    ],
+    "a": 0,
+    "why": "milk không đếm được → Is."
+   },
+   {
+    "t": "fill",
+    "q": "There ___ (be) a cat on the roof.",
+    "a": [
+     "is",
+     "'s"
+    ],
+    "why": "a cat số ít → is."
+   },
+   {
+    "t": "fill",
+    "q": "There ___ (be) many trees here ten years ago.",
+    "a": [
+     "were"
+    ],
+    "why": "Quá khứ + số nhiều → were."
+   },
+   {
+    "t": "fix",
+    "q": "In my house has three bedrooms.",
+    "a": [
+     "There are three bedrooms in my house.",
+     "My house has three bedrooms."
+    ],
+    "why": "Dùng There are… hoặc My house has…"
+   },
+   {
+    "t": "order",
+    "w": [
+     "bank",
+     "is",
+     "a",
+     "near",
+     "there",
+     "here"
+    ],
+    "a": [
+     "There is a bank near here",
+     "Is there a bank near here"
+    ]
+   }
+  ],
+  "write": "Viết 2–3 câu mô tả khu phố của bạn, dùng there is / there are."
+ },
+ {
+  "id": "conditionals",
+  "title": "Câu điều kiện loại 1 & 2",
+  "en": "Conditionals",
+  "level": "B1",
+  "summary": "Loại 1: điều có thể xảy ra ở tương lai. Loại 2: điều không có thật hoặc khó xảy ra ở hiện tại.",
+  "formula": [
+   "Loại 1: If + hiện tại đơn, S + will + V",
+   "Loại 2: If + quá khứ đơn, S + would + V",
+   "Loại 2 với be: If I were… (dùng were cho mọi ngôi)"
+  ],
+  "rules": [
+   "Không dùng will trong mệnh đề If: ❌ If it will rain → ✅ If it rains.",
+   "Đổi chỗ hai vế được: I'll stay home if it rains (khi đó không cần dấu phẩy).",
+   "If I were you, I would…: cách đưa lời khuyên rất phổ biến."
+  ],
+  "examples": [
+   [
+    "If it rains, I'll stay at home.",
+    "Nếu trời mưa, tôi sẽ ở nhà."
+   ],
+   [
+    "If you study hard, you will pass.",
+    "Nếu học chăm, bạn sẽ đậu."
+   ],
+   [
+    "If I had money, I would travel.",
+    "Nếu có tiền, tôi sẽ đi du lịch."
+   ],
+   [
+    "If I were you, I would call her.",
+    "Nếu là bạn, tôi sẽ gọi cho cô ấy."
+   ]
+  ],
+  "mistakes": [
+   [
+    "If it will rain, we will cancel.",
+    "If it rains, we will cancel.",
+    "Mệnh đề If (loại 1) dùng hiện tại đơn."
+   ],
+   [
+    "If I have a car, I would drive.",
+    "If I had a car, I would drive.",
+    "would đi với quá khứ đơn (loại 2)."
+   ],
+   [
+    "If I was you, I'd go.",
+    "If I were you, I'd go.",
+    "Trong văn chuẩn dùng were."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "If she ___ early, she will catch the bus.",
+    "o": [
+     "leaves",
+     "will leave",
+     "left"
+    ],
+    "a": 0,
+    "why": "Loại 1: If + hiện tại đơn."
+   },
+   {
+    "t": "mc",
+    "q": "If I ___ rich, I would buy a big house.",
+    "o": [
+     "am",
+     "were",
+     "will be"
+    ],
+    "a": 1,
+    "why": "Loại 2: If I were."
+   },
+   {
+    "t": "fill",
+    "q": "If you ___ (not / hurry), you'll be late.",
+    "a": [
+     "don't hurry",
+     "do not hurry"
+    ],
+    "why": "Loại 1: If + hiện tại đơn (phủ định)."
+   },
+   {
+    "t": "fill",
+    "q": "If I knew the answer, I ___ (tell) you.",
+    "a": [
+     "would tell",
+     "'d tell"
+    ],
+    "why": "Loại 2: would + V."
+   },
+   {
+    "t": "fix",
+    "q": "If it will be sunny, we'll go to the beach.",
+    "a": [
+     "If it is sunny, we'll go to the beach.",
+     "If it's sunny, we'll go to the beach.",
+     "If it is sunny, we will go to the beach.",
+     "If it's sunny, we will go to the beach."
+    ],
+    "why": "Mệnh đề If không dùng will."
+   },
+   {
+    "t": "order",
+    "w": [
+     "you",
+     "I",
+     "if",
+     "were"
+    ],
+    "a": [
+     "If I were you"
+    ]
+   }
+  ],
+  "write": "Viết 1 câu điều kiện loại 1 về ngày mai và 1 câu loại 2 về điều bạn mơ ước."
+ },
+ {
+  "id": "passive",
+  "title": "Câu bị động",
+  "en": "Passive voice",
+  "level": "B1",
+  "summary": "Nhấn mạnh sự việc hoặc đối tượng chịu tác động, thay vì người làm.",
+  "formula": [
+   "S + be + V3 (+ by + người làm)",
+   "Hiện tại: is / are + V3 – Quá khứ: was / were + V3",
+   "Tương lai: will be + V3"
+  ],
+  "rules": [
+   "Chỉ động từ có tân ngữ mới chuyển sang bị động được.",
+   "Thường bỏ “by…” khi không quan trọng hoặc không biết ai làm.",
+   "Chia be theo chủ ngữ mới: The cars are made… / The car is made…"
+  ],
+  "examples": [
+   [
+    "English is spoken all over the world.",
+    "Tiếng Anh được nói khắp thế giới."
+   ],
+   [
+    "This house was built in 1990.",
+    "Ngôi nhà này được xây năm 1990."
+   ],
+   [
+    "The letters were sent yesterday.",
+    "Những lá thư đã được gửi hôm qua."
+   ],
+   [
+    "The results will be announced tomorrow.",
+    "Kết quả sẽ được công bố ngày mai."
+   ]
+  ],
+  "mistakes": [
+   [
+    "The window was broke.",
+    "The window was broken.",
+    "Cần V3: broken."
+   ],
+   [
+    "This bridge built in 2010.",
+    "This bridge was built in 2010.",
+    "Thiếu was."
+   ],
+   [
+    "Coffee is grow in Vietnam.",
+    "Coffee is grown in Vietnam.",
+    "V3 của grow là grown."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Rice ___ by farmers in the Mekong Delta.",
+    "o": [
+     "grows",
+     "is grown",
+     "is grow"
+    ],
+    "a": 1,
+    "why": "Có “by farmers” → bị động: is grown."
+   },
+   {
+    "t": "mc",
+    "q": "The thief ___ by the police last night.",
+    "o": [
+     "caught",
+     "was caught",
+     "is catch"
+    ],
+    "a": 1,
+    "why": "Quá khứ bị động: was + V3."
+   },
+   {
+    "t": "fill",
+    "q": "The emails ___ (send) yesterday.",
+    "a": [
+     "were sent"
+    ],
+    "why": "emails số nhiều, quá khứ → were sent."
+   },
+   {
+    "t": "fill",
+    "q": "This song ___ (write) by a famous singer in 2010.",
+    "a": [
+     "was written"
+    ],
+    "why": "Quá khứ, số ít → was written."
+   },
+   {
+    "t": "fix",
+    "q": "The cake was eat by the children.",
+    "a": [
+     "The cake was eaten by the children."
+    ],
+    "why": "V3 của eat là eaten."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Vietnam",
+     "made",
+     "shirt",
+     "in",
+     "is",
+     "this"
+    ],
+    "a": [
+     "This shirt is made in Vietnam"
+    ]
+   }
+  ],
+  "write": "Viết 2 câu bị động về sản phẩm hoặc món ăn nổi tiếng của Việt Nam."
+ },
+ {
+  "id": "cond3",
+  "title": "Câu điều kiện loại 3 & hỗn hợp",
+  "en": "Third & mixed conditionals",
+  "level": "B2",
+  "summary": "Loại 3: giả định trái với quá khứ, thường để tiếc nuối. Hỗn hợp: điều kiện trong quá khứ dẫn tới kết quả ở hiện tại.",
+  "formula": [
+   "Loại 3: If + had + V3, S + would have + V3",
+   "Hỗn hợp: If + had + V3, S + would + V (kết quả bây giờ)",
+   "Phủ định: hadn't + V3 / wouldn't have + V3"
+  ],
+  "rules": [
+   "Dùng để tiếc nuối, trách móc chuyện đã xảy ra: If I had known, I would have helped.",
+   "Có thể thay would bằng could / might: We might have won.",
+   "Đảo ngữ trang trọng: Had I known, I would have come."
+  ],
+  "examples": [
+   [
+    "If I had left earlier, I wouldn't have missed the bus.",
+    "Nếu tôi đi sớm hơn thì đã không lỡ xe buýt."
+   ],
+   [
+    "She would have passed if she had studied harder.",
+    "Cô ấy đã đậu nếu học chăm hơn."
+   ],
+   [
+    "If I had taken that job, I would be living in London now.",
+    "Nếu đã nhận việc đó, giờ tôi đang sống ở London."
+   ],
+   [
+    "Had we known, we would have called you.",
+    "Nếu biết, chúng tôi đã gọi cho bạn."
+   ]
+  ],
+  "mistakes": [
+   [
+    "If I would have known, I would have come.",
+    "If I had known, I would have come.",
+    "Không dùng would trong mệnh đề If."
+   ],
+   [
+    "If she had studied, she would pass.",
+    "If she had studied, she would have passed.",
+    "Kết quả trong quá khứ → would have + V3."
+   ],
+   [
+    "If I had took the job…",
+    "If I had taken the job…",
+    "V3 của take là taken."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "If we ___ earlier, we wouldn't have missed the train.",
+    "o": [
+     "left",
+     "had left",
+     "would leave"
+    ],
+    "a": 1,
+    "why": "Loại 3: If + had + V3."
+   },
+   {
+    "t": "mc",
+    "q": "If I had saved money last year, I ___ rich now.",
+    "o": [
+     "would be",
+     "would have been",
+     "am"
+    ],
+    "a": 0,
+    "why": "Hỗn hợp: quá khứ → kết quả hiện tại (now): would + V."
+   },
+   {
+    "t": "fill",
+    "q": "If you ___ (tell) me, I would have helped.",
+    "a": [
+     "had told",
+     "'d told"
+    ],
+    "why": "Mệnh đề If loại 3: had + V3."
+   },
+   {
+    "t": "fill",
+    "q": "She ___ (not / fail) if she had studied.",
+    "a": [
+     "wouldn't have failed",
+     "would not have failed"
+    ],
+    "why": "would not have + V3."
+   },
+   {
+    "t": "fix",
+    "q": "If he would have called, I would have answered.",
+    "a": [
+     "If he had called, I would have answered.",
+     "If he had called, I'd have answered.",
+     "If he'd called, I would have answered.",
+     "If he'd called, I'd have answered."
+    ],
+    "why": "Không dùng would trong mệnh đề If."
+   },
+   {
+    "t": "order",
+    "w": [
+     "known",
+     "I",
+     "if",
+     "had"
+    ],
+    "a": [
+     "If I had known"
+    ]
+   }
+  ],
+  "write": "Viết 2 câu về một điều bạn tiếc trong quá khứ (điều kiện loại 3) và 1 câu điều kiện hỗn hợp."
+ },
+ {
+  "id": "reported",
+  "title": "Câu tường thuật",
+  "en": "Reported speech",
+  "level": "B2",
+  "summary": "Thuật lại lời người khác: thường lùi thì và đổi đại từ, trạng từ chỉ thời gian, nơi chốn.",
+  "formula": [
+   "S + said (that) + mệnh đề lùi thì",
+   "S + asked + if / whether + S + V (câu hỏi Yes/No)",
+   "S + asked + Wh- + S + V (không đảo)",
+   "S + told + người + to V (mệnh lệnh, yêu cầu)"
+  ],
+  "rules": [
+   "Lùi thì: am → was, will → would, have done → had done, can → could.",
+   "Đổi trạng từ: now → then, today → that day, tomorrow → the next day, here → there.",
+   "Câu hỏi tường thuật KHÔNG đảo trợ động từ: She asked where I lived (❌ where did I live)."
+  ],
+  "examples": [
+   [
+    "He said (that) he was tired.",
+    "Anh ấy nói rằng anh ấy mệt."
+   ],
+   [
+    "She asked if I liked coffee.",
+    "Cô ấy hỏi tôi có thích cà phê không."
+   ],
+   [
+    "They told me to wait outside.",
+    "Họ bảo tôi đợi bên ngoài."
+   ],
+   [
+    "He said he would call the next day.",
+    "Anh ấy nói hôm sau sẽ gọi."
+   ]
+  ],
+  "mistakes": [
+   [
+    "She asked me where did I live.",
+    "She asked me where I lived.",
+    "Không đảo trong câu hỏi tường thuật."
+   ],
+   [
+    "He said me that he was busy.",
+    "He told me that he was busy.",
+    "say không đi thẳng với người; dùng tell + người."
+   ],
+   [
+    "She told to me to sit down.",
+    "She told me to sit down.",
+    "tell + người (không có to)."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "“I am hungry,” she said. → She said she ___ hungry.",
+    "o": [
+     "is",
+     "was",
+     "will be"
+    ],
+    "a": 1,
+    "why": "Lùi thì: am → was."
+   },
+   {
+    "t": "mc",
+    "q": "He asked me ___ I could swim.",
+    "o": [
+     "that",
+     "if",
+     "what"
+    ],
+    "a": 1,
+    "why": "Câu hỏi Yes/No → if / whether."
+   },
+   {
+    "t": "fill",
+    "q": "“I will help you.” → He said he ___ (help) me.",
+    "a": [
+     "would help",
+     "'d help"
+    ],
+    "why": "will → would."
+   },
+   {
+    "t": "mc",
+    "q": "She ___ me to close the door.",
+    "o": [
+     "said",
+     "told",
+     "asked that"
+    ],
+    "a": 1,
+    "why": "tell + người + to V."
+   },
+   {
+    "t": "fix",
+    "q": "They asked where was the station.",
+    "a": [
+     "They asked where the station was."
+    ],
+    "why": "Không đảo: where + S + V."
+   },
+   {
+    "t": "order",
+    "w": [
+     "to",
+     "me",
+     "wait",
+     "told",
+     "he"
+    ],
+    "a": [
+     "He told me to wait"
+    ]
+   }
+  ],
+  "write": "Thuật lại 2 câu mà bạn bè hoặc thầy cô đã nói với bạn gần đây (dùng câu tường thuật)."
+ },
+ {
+  "id": "relative",
+  "title": "Mệnh đề quan hệ",
+  "en": "Relative clauses",
+  "level": "B2",
+  "summary": "Dùng who, which, that, whose, where, when để nối thêm thông tin về một danh từ.",
+  "formula": [
+   "who: người – which: vật – that: người hoặc vật (mệnh đề xác định)",
+   "whose + danh từ: sở hữu – where: nơi chốn – when: thời gian",
+   "Mệnh đề không xác định (có dấu phẩy): không dùng that"
+  ],
+  "rules": [
+   "Mệnh đề xác định (không dấu phẩy) cho biết ta đang nói về ai/cái gì: The man who lives next door is a pilot.",
+   "Mệnh đề không xác định (có dấu phẩy) chỉ thêm thông tin: My mother, who is 60, loves yoga.",
+   "Có thể bỏ who / which / that khi nó làm tân ngữ: The book (that) I bought is great."
+  ],
+  "examples": [
+   [
+    "The woman who lives next door is a nurse.",
+    "Người phụ nữ sống cạnh nhà là y tá."
+   ],
+   [
+    "This is the café where we first met.",
+    "Đây là quán cà phê nơi chúng tôi gặp nhau lần đầu."
+   ],
+   [
+    "I have a friend whose father is a pilot.",
+    "Tôi có một người bạn có bố là phi công."
+   ],
+   [
+    "Hanoi, which is the capital, is very busy.",
+    "Hà Nội, thủ đô, rất nhộn nhịp."
+   ]
+  ],
+  "mistakes": [
+   [
+    "The woman which works here is kind.",
+    "The woman who works here is kind.",
+    "Người → who."
+   ],
+   [
+    "My father, that is a doctor, works hard.",
+    "My father, who is a doctor, works hard.",
+    "Có dấu phẩy thì không dùng that."
+   ],
+   [
+    "This is the house where I was born in.",
+    "This is the house where I was born.",
+    "where đã bao hàm “in”."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "The girl ___ bag was stolen went to the police.",
+    "o": [
+     "who",
+     "whose",
+     "which"
+    ],
+    "a": 1,
+    "why": "Sở hữu (cái túi của cô gái) → whose."
+   },
+   {
+    "t": "mc",
+    "q": "This is the town ___ I grew up.",
+    "o": [
+     "which",
+     "where",
+     "who"
+    ],
+    "a": 1,
+    "why": "Nơi chốn → where."
+   },
+   {
+    "t": "mc",
+    "q": "Hanoi, ___ is the capital, is very busy.",
+    "o": [
+     "that",
+     "which",
+     "where"
+    ],
+    "a": 1,
+    "why": "Có dấu phẩy, chỉ vật → which."
+   },
+   {
+    "t": "fill",
+    "q": "The film ___ (that / who) we saw was amazing.",
+    "a": [
+     "that",
+     "which"
+    ],
+    "why": "Vật → that / which."
+   },
+   {
+    "t": "fix",
+    "q": "The man which helped me was very kind.",
+    "a": [
+     "The man who helped me was very kind.",
+     "The man that helped me was very kind."
+    ],
+    "why": "Người → who / that."
+   },
+   {
+    "t": "order",
+    "w": [
+     "here",
+     "who",
+     "the",
+     "lives",
+     "teacher"
+    ],
+    "a": [
+     "The teacher who lives here"
+    ]
+   }
+  ],
+  "write": "Viết 3 câu giới thiệu người hoặc nơi bạn yêu thích, dùng who, which, where hoặc whose."
+ },
+ {
+  "id": "inversion",
+  "title": "Đảo ngữ",
+  "en": "Inversion",
+  "level": "C1",
+  "summary": "Đưa trạng từ phủ định hoặc hạn chế lên đầu câu rồi đảo trợ động từ để nhấn mạnh, mang sắc thái trang trọng.",
+  "formula": [
+   "Never / Rarely / Seldom + trợ động từ + S + V",
+   "Not only + trợ động từ + S + V, but … also …",
+   "No sooner + had + S + V3 + than … / Hardly + had + S + V3 + when …",
+   "Only after / Only when + mệnh đề, + trợ động từ + S + V"
+  ],
+  "rules": [
+   "Chỉ dùng khi muốn nhấn mạnh, nhất là trong văn viết và bài phát biểu.",
+   "Trợ động từ theo thì: Never have I seen… / Never did I expect…",
+   "Sau Only when / Only after, đảo ở MỆNH ĐỀ CHÍNH: Only when I left did I realise…"
+  ],
+  "examples": [
+   [
+    "Never have I seen such a beautiful view.",
+    "Chưa bao giờ tôi thấy cảnh đẹp như vậy."
+   ],
+   [
+    "Not only is she smart, but she is also kind.",
+    "Cô ấy không chỉ thông minh mà còn tốt bụng."
+   ],
+   [
+    "No sooner had we arrived than it started to rain.",
+    "Chúng tôi vừa đến thì trời đổ mưa."
+   ],
+   [
+    "Only when I moved abroad did I appreciate my family.",
+    "Chỉ khi ra nước ngoài tôi mới trân trọng gia đình."
+   ]
+  ],
+  "mistakes": [
+   [
+    "Never I have seen this.",
+    "Never have I seen this.",
+    "Phải đảo: have I."
+   ],
+   [
+    "Only when he left I realised…",
+    "Only when he left did I realise…",
+    "Đảo ở mệnh đề chính."
+   ],
+   [
+    "No sooner had I sat down when the phone rang.",
+    "No sooner had I sat down than the phone rang.",
+    "No sooner … than (còn Hardly … when)."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Rarely ___ such dedication.",
+    "o": [
+     "I have seen",
+     "have I seen",
+     "I saw"
+    ],
+    "a": 1,
+    "why": "Rarely + trợ động từ + S."
+   },
+   {
+    "t": "mc",
+    "q": "No sooner had she left ___ he arrived.",
+    "o": [
+     "when",
+     "than",
+     "then"
+    ],
+    "a": 1,
+    "why": "No sooner … than."
+   },
+   {
+    "t": "mc",
+    "q": "Not only ___ late, but he also forgot the tickets.",
+    "o": [
+     "he was",
+     "was he",
+     "he is"
+    ],
+    "a": 1,
+    "why": "Not only + was + he."
+   },
+   {
+    "t": "fill",
+    "q": "Never ___ (I / be) so surprised in my life.",
+    "a": [
+     "have I been",
+     "had I been"
+    ],
+    "why": "Never + have + I + V3."
+   },
+   {
+    "t": "fix",
+    "q": "Only after the meeting I understood the problem.",
+    "a": [
+     "Only after the meeting did I understand the problem."
+    ],
+    "why": "Only after … + did + S + V."
+   },
+   {
+    "t": "order",
+    "w": [
+     "I",
+     "never",
+     "seen",
+     "have",
+     "it"
+    ],
+    "a": [
+     "Never have I seen it"
+    ]
+   }
+  ],
+  "write": "Viết 2 câu nhấn mạnh về một trải nghiệm đáng nhớ, dùng Never / Not only / Only when."
+ },
+ {
+  "id": "cleft",
+  "title": "Câu chẻ",
+  "en": "Cleft sentences",
+  "level": "C1",
+  "summary": "Tách câu làm hai để nhấn mạnh một thành phần: It is/was … that … ; What … is/was …",
+  "formula": [
+   "It + be + phần nhấn mạnh + that / who + phần còn lại",
+   "What + S + V + be + phần nhấn mạnh",
+   "All (that) + S + V + be + … (tất cả những gì / chỉ)"
+  ],
+  "rules": [
+   "It was Tom who broke the window (chứ không phải ai khác).",
+   "What I need is a holiday. (Thứ tôi cần là…)",
+   "Hay dùng khi sửa hiểu lầm hoặc nhấn mạnh ý chính, cả khi nói lẫn viết."
+  ],
+  "examples": [
+   [
+    "It was in Hue that I met my wife.",
+    "Chính ở Huế tôi đã gặp vợ mình."
+   ],
+   [
+    "What I love about Hanoi is the food.",
+    "Điều tôi thích ở Hà Nội là đồ ăn."
+   ],
+   [
+    "It's not the money that matters, it's the experience.",
+    "Không phải tiền mới quan trọng, mà là trải nghiệm."
+   ],
+   [
+    "All I want is some sleep.",
+    "Tất cả những gì tôi muốn là được ngủ."
+   ]
+  ],
+  "mistakes": [
+   [
+    "It was Lan which called you.",
+    "It was Lan who called you.",
+    "Người → who / that."
+   ],
+   [
+    "What I need it is time.",
+    "What I need is time.",
+    "Không thêm it."
+   ],
+   [
+    "It is the noise what annoys me.",
+    "It is the noise that annoys me.",
+    "Dùng that, không dùng what."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "___ was my sister who told me the news.",
+    "o": [
+     "What",
+     "It",
+     "This"
+    ],
+    "a": 1,
+    "why": "It was + người + who…"
+   },
+   {
+    "t": "mc",
+    "q": "What I need ___ a good night's sleep.",
+    "o": [
+     "is",
+     "it is",
+     "are"
+    ],
+    "a": 0,
+    "why": "What … + is."
+   },
+   {
+    "t": "mc",
+    "q": "It was in 2010 ___ we moved to Saigon.",
+    "o": [
+     "that",
+     "what",
+     "which"
+    ],
+    "a": 0,
+    "why": "It was … that…"
+   },
+   {
+    "t": "fill",
+    "q": "___ (What / It) surprised me was his calm reaction.",
+    "a": [
+     "What"
+    ],
+    "why": "What + V + be + phần nhấn mạnh."
+   },
+   {
+    "t": "fix",
+    "q": "It was the teacher which helped me most.",
+    "a": [
+     "It was the teacher who helped me most.",
+     "It was the teacher that helped me most."
+    ],
+    "why": "Người → who / that."
+   },
+   {
+    "t": "order",
+    "w": [
+     "is",
+     "need",
+     "I",
+     "time",
+     "what"
+    ],
+    "a": [
+     "What I need is time"
+    ]
+   }
+  ],
+  "write": "Viết 2 câu chẻ nói về điều bạn thích nhất ở quê hương mình (It is … that / What I … is …)."
+ },
+ {
+  "id": "participle",
+  "title": "Mệnh đề phân từ",
+  "en": "Participle clauses",
+  "level": "C1",
+  "summary": "Rút gọn mệnh đề bằng V-ing, V3 hoặc Having + V3 khi hai vế cùng chủ ngữ, giúp câu văn gọn và trang trọng.",
+  "formula": [
+   "V-ing: chủ động, xảy ra cùng lúc hoặc nêu lý do: Feeling tired, I went to bed.",
+   "V3: nghĩa bị động: Built in 1900, the house is very old.",
+   "Having + V3: hành động xảy ra trước: Having finished work, she went home."
+  ],
+  "rules": [
+   "Hai vế phải CÙNG chủ ngữ, nếu không sẽ thành lỗi “dangling participle”.",
+   "❌ Walking home, the rain started (mưa không đi bộ!) → ✅ Walking home, I got caught in the rain.",
+   "Có thể giữ liên từ cho rõ nghĩa: After finishing… / While waiting… / When asked…"
+  ],
+  "examples": [
+   [
+    "Looking out of the window, she saw the sea.",
+    "Nhìn ra cửa sổ, cô ấy thấy biển."
+   ],
+   [
+    "Written in 1960, the book is still popular.",
+    "Được viết năm 1960, cuốn sách vẫn được yêu thích."
+   ],
+   [
+    "Having lost his keys, he couldn't get in.",
+    "Vì đã làm mất chìa khóa, anh ấy không vào nhà được."
+   ],
+   [
+    "Not knowing what to say, I smiled.",
+    "Không biết nói gì, tôi mỉm cười."
+   ]
+  ],
+  "mistakes": [
+   [
+    "Walking to school, the rain started.",
+    "Walking to school, I got caught in the rain.",
+    "Hai vế phải cùng chủ ngữ."
+   ],
+   [
+    "Writing in 1960, the book is famous.",
+    "Written in 1960, the book is famous.",
+    "Sách “được viết” → V3."
+   ],
+   [
+    "Having finish my work, I left.",
+    "Having finished my work, I left.",
+    "Having + V3."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "___ by the noise, the baby started crying.",
+    "o": [
+     "Waking",
+     "Woken",
+     "Having woke"
+    ],
+    "a": 1,
+    "why": "Em bé “bị đánh thức” → V3."
+   },
+   {
+    "t": "mc",
+    "q": "___ dinner, we went for a walk.",
+    "o": [
+     "Having eaten",
+     "Eaten",
+     "Have eaten"
+    ],
+    "a": 0,
+    "why": "Ăn xong rồi mới đi → Having + V3."
+   },
+   {
+    "t": "mc",
+    "q": "___ the answer, he raised his hand.",
+    "o": [
+     "Knew",
+     "Known",
+     "Knowing"
+    ],
+    "a": 2,
+    "why": "Chủ động, cùng lúc → V-ing."
+   },
+   {
+    "t": "fill",
+    "q": "___ (not / have) a car, she takes the bus to work.",
+    "a": [
+     "Not having"
+    ],
+    "why": "Phủ định: Not + V-ing."
+   },
+   {
+    "t": "fix",
+    "q": "Made the decision, he felt relieved.",
+    "a": [
+     "Having made the decision, he felt relieved."
+    ],
+    "why": "Hành động xảy ra trước → Having + V3."
+   },
+   {
+    "t": "order",
+    "w": [
+     "news",
+     "she",
+     "hearing",
+     "cried",
+     "the"
+    ],
+    "a": [
+     "Hearing the news she cried",
+     "Hearing the news, she cried"
+    ]
+   }
+  ],
+  "write": "Viết 2 câu dùng mệnh đề phân từ (V-ing / V3 / Having V3) để kể về một ngày bận rộn."
+ },
+ {
+  "id": "subjunctive",
+  "title": "Thức giả định",
+  "en": "The subjunctive",
+  "level": "C2",
+  "summary": "Dùng động từ nguyên mẫu hoặc “were” để nói yêu cầu, đề nghị, điều không có thật. Văn phong rất trang trọng.",
+  "formula": [
+   "S + suggest / insist / recommend / demand + that + S + V (nguyên mẫu)",
+   "It is essential / vital / important + that + S + V (nguyên mẫu)",
+   "If I were… / I wish it were… / as if he were…",
+   "It's (high) time + S + V2 (quá khứ)"
+  ],
+  "rules": [
+   "Không chia theo ngôi: I suggest that he take a break (không phải takes).",
+   "Phủ định: that he not be late (không dùng don't / doesn't).",
+   "Tiếng Anh–Anh hay chen should: I suggest that he should take…"
+  ],
+  "examples": [
+   [
+    "The doctor recommended that she rest for a week.",
+    "Bác sĩ khuyên cô ấy nghỉ ngơi một tuần."
+   ],
+   [
+    "It is vital that every student be on time.",
+    "Điều cốt yếu là mọi học sinh phải đúng giờ."
+   ],
+   [
+    "I wish I were taller.",
+    "Ước gì tôi cao hơn."
+   ],
+   [
+    "It's high time we went home.",
+    "Đã đến lúc chúng ta phải về nhà rồi."
+   ]
+  ],
+  "mistakes": [
+   [
+    "I insist that he pays the bill.",
+    "I insist that he pay the bill.",
+    "Thức giả định: động từ nguyên mẫu."
+   ],
+   [
+    "It's time we go.",
+    "It's time we went.",
+    "It's time + quá khứ."
+   ],
+   [
+    "She suggested that I don't call him.",
+    "She suggested that I not call him.",
+    "Phủ định: not + V."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "The manager insisted that everyone ___ the meeting.",
+    "o": [
+     "attends",
+     "attend",
+     "attended"
+    ],
+    "a": 1,
+    "why": "insist that + S + V nguyên mẫu."
+   },
+   {
+    "t": "mc",
+    "q": "It's high time you ___ a job.",
+    "o": [
+     "find",
+     "found",
+     "will find"
+    ],
+    "a": 1,
+    "why": "It's high time + quá khứ."
+   },
+   {
+    "t": "mc",
+    "q": "If I ___ you, I'd accept the offer.",
+    "o": [
+     "was",
+     "were",
+     "am"
+    ],
+    "a": 1,
+    "why": "If I were you…"
+   },
+   {
+    "t": "fill",
+    "q": "It is essential that she ___ (be) informed.",
+    "a": [
+     "be",
+     "should be"
+    ],
+    "why": "essential that + S + be."
+   },
+   {
+    "t": "fix",
+    "q": "They demanded that the company pays compensation.",
+    "a": [
+     "They demanded that the company pay compensation.",
+     "They demanded that the company should pay compensation."
+    ],
+    "why": "demand that + S + V nguyên mẫu."
+   },
+   {
+    "t": "order",
+    "w": [
+     "rich",
+     "I",
+     "wish",
+     "were",
+     "I"
+    ],
+    "a": [
+     "I wish I were rich"
+    ]
+   }
+  ],
+  "write": "Viết 2 câu trang trọng đưa ra đề xuất cho trường học hoặc công ty của bạn (dùng recommend / essential that…)."
+ },
+ {
+  "id": "ellipsis",
+  "title": "Lược bỏ & thay thế",
+  "en": "Ellipsis & substitution",
+  "level": "C2",
+  "summary": "Người bản xứ tránh lặp từ bằng cách lược bớt hoặc thay bằng so, not, one, do so, neither…",
+  "formula": [
+   "So + trợ động từ + S (tôi cũng vậy): I love tea. – So do I.",
+   "Neither / Nor + trợ động từ + S (tôi cũng không): I can't swim. – Neither can I.",
+   "I think so / I hope not / I'm afraid so",
+   "one / ones thay danh từ; do so thay cụm động từ"
+  ],
+  "rules": [
+   "Trợ động từ theo thì của câu trước: She went. – So did I.",
+   "Lược động từ sau trợ động từ: I'd help if I could.",
+   "Trả lời ngắn: “Will it rain?” – “I hope not.” (không nói I hope no)."
+  ],
+  "examples": [
+   [
+    "“I'm tired.” – “So am I.”",
+    "“Tôi mệt.” – “Tôi cũng vậy.”"
+   ],
+   [
+    "“I didn't like it.” – “Neither did I.”",
+    "“Tôi không thích.” – “Tôi cũng không.”"
+   ],
+   [
+    "“Is she coming?” – “I think so.”",
+    "“Cô ấy có đến không?” – “Tôi nghĩ là có.”"
+   ],
+   [
+    "I wanted the red shirt, but they only had blue ones.",
+    "Tôi muốn áo đỏ nhưng họ chỉ có áo xanh."
+   ]
+  ],
+  "mistakes": [
+   [
+    "“I like jazz.” – “So I do.”",
+    "“I like jazz.” – “So do I.”",
+    "Đảo: So + trợ động từ + S."
+   ],
+   [
+    "“I can't drive.” – “Me neither can I.”",
+    "“I can't drive.” – “Neither can I.” (hoặc “Me neither.”)",
+    "Không ghép hai cách."
+   ],
+   [
+    "“Will it rain?” – “I hope no.”",
+    "“Will it rain?” – “I hope not.”",
+    "hope not, không phải hope no."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "“I've never been to Paris.” – “___.”",
+    "o": [
+     "So have I",
+     "Neither have I",
+     "Neither I have"
+    ],
+    "a": 1,
+    "why": "Câu phủ định → Neither + have + I."
+   },
+   {
+    "t": "mc",
+    "q": "“She lives in Hue.” – “So ___ my cousin.”",
+    "o": [
+     "is",
+     "does",
+     "lives"
+    ],
+    "a": 1,
+    "why": "lives (hiện tại đơn) → does."
+   },
+   {
+    "t": "mc",
+    "q": "“Is the shop open?” – “I'm afraid ___.”",
+    "o": [
+     "not",
+     "no",
+     "don't"
+    ],
+    "a": 0,
+    "why": "I'm afraid not."
+   },
+   {
+    "t": "fill",
+    "q": "“I was late.” – “So ___ I.”",
+    "a": [
+     "was"
+    ],
+    "why": "Câu trước dùng was."
+   },
+   {
+    "t": "fix",
+    "q": "“I don't eat meat.” – “Neither I do.”",
+    "a": [
+     "Neither do I."
+    ],
+    "why": "Neither + trợ động từ + S."
+   },
+   {
+    "t": "order",
+    "w": [
+     "so",
+     "think",
+     "I"
+    ],
+    "a": [
+     "I think so"
+    ]
+   }
+  ],
+  "write": "Viết một đoạn hội thoại ngắn 4 câu dùng So do I / Neither can I / I think so / I hope not."
+ },
+ {
+  "id": "collocations",
+  "title": "Kết hợp từ & thành ngữ",
+  "en": "Collocations & idioms",
+  "level": "C2",
+  "summary": "Người bản xứ dùng các cụm từ “đi cùng nhau” cố định. Dùng đúng giúp bạn nói tự nhiên như người bản xứ.",
+  "formula": [
+   "make: a decision, a mistake, progress, an effort",
+   "do: homework, research, business, someone a favour",
+   "take: a break, a photo, responsibility, part in",
+   "Thành ngữ: hit the nail on the head, a blessing in disguise, cut corners"
+  ],
+  "rules": [
+   "Không dịch từng chữ: “làm quyết định” là make a decision, không phải do a decision.",
+   "Tính từ + danh từ cố định: heavy rain, strong coffee, high price (không nói big rain).",
+   "Thành ngữ dùng nguyên khối, không đổi từ: ❌ hit the nail on its head."
+  ],
+  "examples": [
+   [
+    "You've hit the nail on the head.",
+    "Bạn nói trúng vấn đề rồi."
+   ],
+   [
+    "Losing that job was a blessing in disguise.",
+    "Mất việc hóa ra lại là trong cái rủi có cái may."
+   ],
+   [
+    "Don't cut corners on safety.",
+    "Đừng làm ẩu khi liên quan đến an toàn."
+   ],
+   [
+    "We need to make a decision today.",
+    "Chúng ta cần ra quyết định hôm nay."
+   ]
+  ],
+  "mistakes": [
+   [
+    "I did a mistake.",
+    "I made a mistake.",
+    "make a mistake."
+   ],
+   [
+    "There was big rain yesterday.",
+    "There was heavy rain yesterday.",
+    "heavy rain."
+   ],
+   [
+    "Can you make me a favour?",
+    "Can you do me a favour?",
+    "do someone a favour."
+   ]
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "We need to ___ a decision soon.",
+    "o": [
+     "do",
+     "make",
+     "take"
+    ],
+    "a": 1,
+    "why": "make a decision."
+   },
+   {
+    "t": "mc",
+    "q": "The coffee here is very ___.",
+    "o": [
+     "strong",
+     "powerful",
+     "heavy"
+    ],
+    "a": 0,
+    "why": "strong coffee."
+   },
+   {
+    "t": "mc",
+    "q": "Missing the bus was a blessing in ___: I met my best friend at the stop.",
+    "o": [
+     "disguise",
+     "mask",
+     "secret"
+    ],
+    "a": 0,
+    "why": "a blessing in disguise = trong cái rủi có cái may."
+   },
+   {
+    "t": "fill",
+    "q": "Could you ___ (do / make) me a favour?",
+    "a": [
+     "do"
+    ],
+    "why": "do someone a favour."
+   },
+   {
+    "t": "fix",
+    "q": "Let's do a break.",
+    "a": [
+     "Let's take a break.",
+     "Let us take a break."
+    ],
+    "why": "take a break."
+   },
+   {
+    "t": "order",
+    "w": [
+     "the",
+     "head",
+     "hit",
+     "nail",
+     "the",
+     "you",
+     "on"
+    ],
+    "a": [
+     "You hit the nail on the head"
+    ]
+   }
+  ],
+  "write": "Viết 3 câu về công việc hoặc học tập, dùng ít nhất 3 kết hợp từ với make / do / take."
+ }
+]

@@ -1,0 +1,2293 @@
+[
+ {
+  "id": "a1-1",
+  "level": "A1",
+  "title": "Gia đình của Anna",
+  "kind": "Giới thiệu",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "Hi, I'm Anna. I'm eight years old.",
+    "vi": "Chào, mình là Anna. Mình tám tuổi."
+   },
+   {
+    "speaker": null,
+    "en": "I live in a small house with my family.",
+    "vi": "Mình sống trong một ngôi nhà nhỏ cùng gia đình."
+   },
+   {
+    "speaker": null,
+    "en": "My dad is a doctor and my mum is a teacher.",
+    "vi": "Bố mình là bác sĩ còn mẹ là giáo viên."
+   },
+   {
+    "speaker": null,
+    "en": "I have one brother. His name is Tom.",
+    "vi": "Mình có một anh trai. Anh ấy tên là Tom."
+   },
+   {
+    "speaker": null,
+    "en": "We have a cat. She is black and white.",
+    "vi": "Nhà mình có một con mèo. Nó màu đen trắng."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is Anna's dad's job?",
+    "options": [
+     "a teacher",
+     "a doctor",
+     "a driver"
+    ],
+    "answer": 1,
+    "explain": "“My dad is a doctor.”"
+   },
+   {
+    "q": "How many brothers does Anna have?",
+    "options": [
+     "one",
+     "two",
+     "none"
+    ],
+    "answer": 0,
+    "explain": "“I have one brother.”"
+   },
+   {
+    "q": "What colour is the cat?",
+    "options": [
+     "black and white",
+     "brown",
+     "orange"
+    ],
+    "answer": 0,
+    "explain": "“She is black and white.”"
+   }
+  ],
+  "words": [
+   {
+    "w": "house",
+    "ipa": "/haʊs/",
+    "pos": "n",
+    "vi": "ngôi nhà",
+    "ex": "I live in a small house.",
+    "exVi": "Tôi sống trong một ngôi nhà nhỏ.",
+    "topic": "listen-a1-1"
+   },
+   {
+    "w": "family",
+    "ipa": "/ˈfæməli/",
+    "pos": "n",
+    "vi": "gia đình",
+    "ex": "I love my family.",
+    "exVi": "Tôi yêu gia đình mình.",
+    "topic": "listen-a1-1"
+   },
+   {
+    "w": "doctor",
+    "ipa": "/ˈdɒktə/",
+    "pos": "n",
+    "vi": "bác sĩ",
+    "ex": "My dad is a doctor.",
+    "exVi": "Bố tôi là bác sĩ.",
+    "topic": "listen-a1-1"
+   },
+   {
+    "w": "teacher",
+    "ipa": "/ˈtiːtʃə/",
+    "pos": "n",
+    "vi": "giáo viên",
+    "ex": "My mum is a teacher.",
+    "exVi": "Mẹ tôi là giáo viên.",
+    "topic": "listen-a1-1"
+   },
+   {
+    "w": "name",
+    "ipa": "/neɪm/",
+    "pos": "n",
+    "vi": "tên",
+    "ex": "What's your name?",
+    "exVi": "Bạn tên là gì?",
+    "topic": "listen-a1-1"
+   },
+   {
+    "w": "small",
+    "ipa": "/smɔːl/",
+    "pos": "adj",
+    "vi": "nhỏ",
+    "ex": "It's a small cat.",
+    "exVi": "Đó là một con mèo nhỏ.",
+    "topic": "listen-a1-1"
+   }
+  ]
+ },
+ {
+  "id": "a1-2",
+  "level": "A1",
+  "title": "Ở quán cà phê",
+  "kind": "Hội thoại",
+  "speakers": [
+   "Staff",
+   "Customer"
+  ],
+  "lines": [
+   {
+    "speaker": 0,
+    "en": "Hello! What would you like?",
+    "vi": "Xin chào! Bạn muốn dùng gì?"
+   },
+   {
+    "speaker": 1,
+    "en": "A cup of tea, please.",
+    "vi": "Cho tôi một tách trà."
+   },
+   {
+    "speaker": 0,
+    "en": "Milk and sugar?",
+    "vi": "Có sữa và đường không?"
+   },
+   {
+    "speaker": 1,
+    "en": "Just milk, please.",
+    "vi": "Chỉ sữa thôi."
+   },
+   {
+    "speaker": 0,
+    "en": "Anything to eat?",
+    "vi": "Bạn có ăn gì không?"
+   },
+   {
+    "speaker": 1,
+    "en": "Yes, a chocolate cake, please.",
+    "vi": "Có, cho tôi một bánh sô-cô-la."
+   },
+   {
+    "speaker": 0,
+    "en": "That's four pounds fifty.",
+    "vi": "Của bạn bốn bảng năm mươi."
+   },
+   {
+    "speaker": 1,
+    "en": "Here you are. Thank you!",
+    "vi": "Đây ạ. Cảm ơn!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What drink does the customer order?",
+    "options": [
+     "coffee",
+     "tea",
+     "juice"
+    ],
+    "answer": 1,
+    "explain": "“A cup of tea, please.”"
+   },
+   {
+    "q": "Does the customer want sugar?",
+    "options": [
+     "Yes",
+     "No",
+     "Two spoons"
+    ],
+    "answer": 1,
+    "explain": "“Just milk, please.” – chỉ sữa, không đường."
+   },
+   {
+    "q": "How much is it?",
+    "options": [
+     "£4.50",
+     "£5.40",
+     "£4.15"
+    ],
+    "answer": 0,
+    "explain": "“four pounds fifty” = £4.50"
+   }
+  ],
+  "words": [
+   {
+    "w": "tea",
+    "ipa": "/tiː/",
+    "pos": "n",
+    "vi": "trà",
+    "ex": "A cup of tea, please.",
+    "exVi": "Cho tôi một tách trà.",
+    "topic": "listen-a1-2"
+   },
+   {
+    "w": "milk",
+    "ipa": "/mɪlk/",
+    "pos": "n",
+    "vi": "sữa",
+    "ex": "Just milk, please.",
+    "exVi": "Chỉ sữa thôi.",
+    "topic": "listen-a1-2"
+   },
+   {
+    "w": "sugar",
+    "ipa": "/ˈʃʊɡə/",
+    "pos": "n",
+    "vi": "đường",
+    "ex": "No sugar, thanks.",
+    "exVi": "Không đường, cảm ơn.",
+    "topic": "listen-a1-2"
+   },
+   {
+    "w": "cake",
+    "ipa": "/keɪk/",
+    "pos": "n",
+    "vi": "bánh ngọt",
+    "ex": "This cake is delicious.",
+    "exVi": "Bánh này ngon quá.",
+    "topic": "listen-a1-2"
+   },
+   {
+    "w": "pound",
+    "ipa": "/paʊnd/",
+    "pos": "n",
+    "vi": "bảng Anh",
+    "ex": "It's five pounds.",
+    "exVi": "Nó giá năm bảng.",
+    "topic": "listen-a1-2"
+   },
+   {
+    "w": "anything",
+    "ipa": "/ˈeniθɪŋ/",
+    "pos": "pron",
+    "vi": "bất cứ thứ gì",
+    "ex": "Anything else?",
+    "exVi": "Còn gì nữa không?",
+    "topic": "listen-a1-2"
+   }
+  ]
+ },
+ {
+  "id": "a1-3",
+  "level": "A1",
+  "title": "Một ngày của Minh",
+  "kind": "Kể chuyện",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "Minh gets up at six o'clock every morning.",
+    "vi": "Minh dậy lúc sáu giờ mỗi sáng."
+   },
+   {
+    "speaker": null,
+    "en": "He has rice and eggs for breakfast.",
+    "vi": "Cậu ấy ăn sáng bằng cơm và trứng."
+   },
+   {
+    "speaker": null,
+    "en": "He goes to school by bike.",
+    "vi": "Cậu ấy đi học bằng xe đạp."
+   },
+   {
+    "speaker": null,
+    "en": "His favourite subject is English.",
+    "vi": "Môn học yêu thích của cậu ấy là tiếng Anh."
+   },
+   {
+    "speaker": null,
+    "en": "After school, he plays football with his friends.",
+    "vi": "Sau giờ học, cậu ấy đá bóng với bạn bè."
+   },
+   {
+    "speaker": null,
+    "en": "In the evening, he does his homework and watches TV.",
+    "vi": "Buổi tối, cậu ấy làm bài tập và xem tivi."
+   },
+   {
+    "speaker": null,
+    "en": "He goes to bed at ten.",
+    "vi": "Cậu ấy đi ngủ lúc mười giờ."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How does Minh go to school?",
+    "options": [
+     "by bus",
+     "by bike",
+     "on foot"
+    ],
+    "answer": 1,
+    "explain": "“He goes to school by bike.”"
+   },
+   {
+    "q": "What is his favourite subject?",
+    "options": [
+     "Maths",
+     "English",
+     "Music"
+    ],
+    "answer": 1,
+    "explain": "“His favourite subject is English.”"
+   },
+   {
+    "q": "What time does he go to bed?",
+    "options": [
+     "at nine",
+     "at ten",
+     "at eleven"
+    ],
+    "answer": 1,
+    "explain": "“He goes to bed at ten.”"
+   }
+  ],
+  "words": [
+   {
+    "w": "get up",
+    "ipa": "/ɡet ˈʌp/",
+    "pos": "phr v",
+    "vi": "thức dậy",
+    "ex": "I get up at six.",
+    "exVi": "Tôi dậy lúc sáu giờ.",
+    "topic": "listen-a1-3"
+   },
+   {
+    "w": "breakfast",
+    "ipa": "/ˈbrekfəst/",
+    "pos": "n",
+    "vi": "bữa sáng",
+    "ex": "What's for breakfast?",
+    "exVi": "Bữa sáng có gì?",
+    "topic": "listen-a1-3"
+   },
+   {
+    "w": "subject",
+    "ipa": "/ˈsʌbdʒɪkt/",
+    "pos": "n",
+    "vi": "môn học",
+    "ex": "Maths is my favourite subject.",
+    "exVi": "Toán là môn tôi thích nhất.",
+    "topic": "listen-a1-3"
+   },
+   {
+    "w": "favourite",
+    "ipa": "/ˈfeɪvərɪt/",
+    "pos": "adj",
+    "vi": "yêu thích",
+    "ex": "Blue is my favourite colour.",
+    "exVi": "Xanh là màu tôi thích nhất.",
+    "topic": "listen-a1-3"
+   },
+   {
+    "w": "homework",
+    "ipa": "/ˈhəʊmwɜːk/",
+    "pos": "n",
+    "vi": "bài tập về nhà",
+    "ex": "I do my homework after dinner.",
+    "exVi": "Tôi làm bài tập sau bữa tối.",
+    "topic": "listen-a1-3"
+   },
+   {
+    "w": "evening",
+    "ipa": "/ˈiːvnɪŋ/",
+    "pos": "n",
+    "vi": "buổi tối",
+    "ex": "See you this evening!",
+    "exVi": "Hẹn gặp tối nay nhé!",
+    "topic": "listen-a1-3"
+   }
+  ]
+ },
+ {
+  "id": "a2-1",
+  "level": "A2",
+  "title": "Kỳ nghỉ ở Đà Nẵng",
+  "kind": "Kể chuyện",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "Last summer, my family went to Da Nang for a week.",
+    "vi": "Hè năm ngoái, gia đình tôi đi Đà Nẵng một tuần."
+   },
+   {
+    "speaker": null,
+    "en": "We stayed in a hotel near the beach.",
+    "vi": "Chúng tôi ở một khách sạn gần biển."
+   },
+   {
+    "speaker": null,
+    "en": "Every morning, we swam in the sea.",
+    "vi": "Sáng nào chúng tôi cũng bơi ở biển."
+   },
+   {
+    "speaker": null,
+    "en": "One day, we visited the Marble Mountains and took lots of photos.",
+    "vi": "Một hôm, chúng tôi thăm Ngũ Hành Sơn và chụp rất nhiều ảnh."
+   },
+   {
+    "speaker": null,
+    "en": "The food was delicious, especially the seafood.",
+    "vi": "Đồ ăn rất ngon, đặc biệt là hải sản."
+   },
+   {
+    "speaker": null,
+    "en": "On the last day, it rained, so we went shopping.",
+    "vi": "Ngày cuối trời mưa nên chúng tôi đi mua sắm."
+   },
+   {
+    "speaker": null,
+    "en": "It was the best holiday ever!",
+    "vi": "Đó là kỳ nghỉ tuyệt nhất từ trước tới nay!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How long did they stay in Da Nang?",
+    "options": [
+     "a weekend",
+     "a week",
+     "a month"
+    ],
+    "answer": 1,
+    "explain": "“for a week”"
+   },
+   {
+    "q": "Where did they stay?",
+    "options": [
+     "with friends",
+     "in a hotel near the beach",
+     "in the city centre"
+    ],
+    "answer": 1,
+    "explain": "“We stayed in a hotel near the beach.”"
+   },
+   {
+    "q": "What happened on the last day?",
+    "options": [
+     "it rained",
+     "they swam all day",
+     "they flew home early"
+    ],
+    "answer": 0,
+    "explain": "“On the last day, it rained, so we went shopping.”"
+   }
+  ],
+  "words": [
+   {
+    "w": "stay",
+    "ipa": "/steɪ/",
+    "pos": "v",
+    "vi": "ở, lưu trú",
+    "ex": "We stayed in a hotel.",
+    "exVi": "Chúng tôi ở khách sạn.",
+    "topic": "listen-a2-1"
+   },
+   {
+    "w": "beach",
+    "ipa": "/biːtʃ/",
+    "pos": "n",
+    "vi": "bãi biển",
+    "ex": "Let's go to the beach.",
+    "exVi": "Đi biển đi.",
+    "topic": "listen-a2-1"
+   },
+   {
+    "w": "visit",
+    "ipa": "/ˈvɪzɪt/",
+    "pos": "v",
+    "vi": "thăm",
+    "ex": "We visited my grandparents.",
+    "exVi": "Chúng tôi thăm ông bà.",
+    "topic": "listen-a2-1"
+   },
+   {
+    "w": "seafood",
+    "ipa": "/ˈsiːfuːd/",
+    "pos": "n",
+    "vi": "hải sản",
+    "ex": "I love seafood.",
+    "exVi": "Tôi rất thích hải sản.",
+    "topic": "listen-a2-1"
+   },
+   {
+    "w": "especially",
+    "ipa": "/ɪˈspeʃəli/",
+    "pos": "adv",
+    "vi": "đặc biệt là",
+    "ex": "I like fruit, especially mango.",
+    "exVi": "Tôi thích trái cây, đặc biệt là xoài.",
+    "topic": "listen-a2-1"
+   },
+   {
+    "w": "holiday",
+    "ipa": "/ˈhɒlədeɪ/",
+    "pos": "n",
+    "vi": "kỳ nghỉ",
+    "ex": "Have a nice holiday!",
+    "exVi": "Chúc kỳ nghỉ vui vẻ!",
+    "topic": "listen-a2-1"
+   }
+  ]
+ },
+ {
+  "id": "a2-2",
+  "level": "A2",
+  "title": "Gọi điện đặt bàn",
+  "kind": "Hội thoại",
+  "speakers": [
+   "Restaurant",
+   "Lan"
+  ],
+  "lines": [
+   {
+    "speaker": 0,
+    "en": "Good afternoon, Luna Restaurant. How can I help you?",
+    "vi": "Chào buổi chiều, nhà hàng Luna xin nghe. Tôi giúp gì được ạ?"
+   },
+   {
+    "speaker": 1,
+    "en": "Hi, I'd like to book a table for Saturday evening, please.",
+    "vi": "Chào bạn, tôi muốn đặt bàn tối thứ Bảy."
+   },
+   {
+    "speaker": 0,
+    "en": "Of course. For how many people?",
+    "vi": "Vâng. Cho bao nhiêu người ạ?"
+   },
+   {
+    "speaker": 1,
+    "en": "Four people, at seven o'clock.",
+    "vi": "Bốn người, lúc bảy giờ."
+   },
+   {
+    "speaker": 0,
+    "en": "Let me check. Sorry, seven o'clock is full. Is half past seven OK?",
+    "vi": "Để tôi kiểm tra. Xin lỗi, bảy giờ đã kín chỗ. Bảy rưỡi được không ạ?"
+   },
+   {
+    "speaker": 1,
+    "en": "Yes, that's fine.",
+    "vi": "Vâng, được."
+   },
+   {
+    "speaker": 0,
+    "en": "Can I have your name and phone number?",
+    "vi": "Cho tôi xin tên và số điện thoại?"
+   },
+   {
+    "speaker": 1,
+    "en": "It's Lan Tran, and my number is oh nine one two, three four five, six seven eight.",
+    "vi": "Tôi là Lan Trần, số của tôi là 0912 345 678."
+   },
+   {
+    "speaker": 0,
+    "en": "Great. See you on Saturday!",
+    "vi": "Tuyệt. Hẹn gặp bạn thứ Bảy!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Which day is the booking for?",
+    "options": [
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "answer": 1,
+    "explain": "“Saturday evening”"
+   },
+   {
+    "q": "How many people?",
+    "options": [
+     "two",
+     "four",
+     "six"
+    ],
+    "answer": 1,
+    "explain": "“Four people”"
+   },
+   {
+    "q": "What time is the table booked for?",
+    "options": [
+     "7:00",
+     "7:30",
+     "8:00"
+    ],
+    "answer": 1,
+    "explain": "Bảy giờ kín chỗ nên đổi sang “half past seven” = 7:30."
+   }
+  ],
+  "words": [
+   {
+    "w": "book",
+    "ipa": "/bʊk/",
+    "pos": "v",
+    "vi": "đặt (chỗ)",
+    "ex": "I'd like to book a table.",
+    "exVi": "Tôi muốn đặt bàn.",
+    "topic": "listen-a2-2"
+   },
+   {
+    "w": "check",
+    "ipa": "/tʃek/",
+    "pos": "v",
+    "vi": "kiểm tra",
+    "ex": "Let me check.",
+    "exVi": "Để tôi kiểm tra.",
+    "topic": "listen-a2-2"
+   },
+   {
+    "w": "full",
+    "ipa": "/fʊl/",
+    "pos": "adj",
+    "vi": "kín chỗ, đầy",
+    "ex": "Sorry, we're full tonight.",
+    "exVi": "Xin lỗi, tối nay hết chỗ.",
+    "topic": "listen-a2-2"
+   },
+   {
+    "w": "half past",
+    "ipa": "/ˌhɑːf ˈpɑːst/",
+    "pos": "phr",
+    "vi": "rưỡi (giờ)",
+    "ex": "It's half past seven.",
+    "exVi": "Bây giờ là bảy rưỡi.",
+    "topic": "listen-a2-2"
+   },
+   {
+    "w": "number",
+    "ipa": "/ˈnʌmbə/",
+    "pos": "n",
+    "vi": "số",
+    "ex": "What's your phone number?",
+    "exVi": "Số điện thoại của bạn là gì?",
+    "topic": "listen-a2-2"
+   },
+   {
+    "w": "evening",
+    "ipa": "/ˈiːvnɪŋ/",
+    "pos": "n",
+    "vi": "buổi tối",
+    "ex": "on Saturday evening",
+    "exVi": "vào tối thứ Bảy",
+    "topic": "listen-a2-2"
+   }
+  ]
+ },
+ {
+  "id": "a2-3",
+  "level": "A2",
+  "title": "Thông báo ở nhà ga",
+  "kind": "Thông báo",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "Good morning, passengers.",
+    "vi": "Xin chào quý hành khách."
+   },
+   {
+    "speaker": null,
+    "en": "The nine fifteen train to Manchester is delayed by twenty minutes.",
+    "vi": "Chuyến tàu 9 giờ 15 đi Manchester bị trễ hai mươi phút."
+   },
+   {
+    "speaker": null,
+    "en": "We are sorry for any inconvenience.",
+    "vi": "Chúng tôi xin lỗi vì sự bất tiện này."
+   },
+   {
+    "speaker": null,
+    "en": "The train will now leave from platform four, not platform two.",
+    "vi": "Tàu sẽ khởi hành từ sân ga số bốn, không phải số hai."
+   },
+   {
+    "speaker": null,
+    "en": "Passengers for Liverpool, please change at Crewe.",
+    "vi": "Hành khách đi Liverpool vui lòng đổi tàu ở Crewe."
+   },
+   {
+    "speaker": null,
+    "en": "Please keep your bags with you at all times. Thank you.",
+    "vi": "Vui lòng luôn giữ hành lý bên mình. Xin cảm ơn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How late is the train?",
+    "options": [
+     "15 minutes",
+     "20 minutes",
+     "2 hours"
+    ],
+    "answer": 1,
+    "explain": "“delayed by twenty minutes”"
+   },
+   {
+    "q": "Which platform will the train leave from?",
+    "options": [
+     "two",
+     "four",
+     "nine"
+    ],
+    "answer": 1,
+    "explain": "“platform four, not platform two”"
+   },
+   {
+    "q": "What should passengers for Liverpool do?",
+    "options": [
+     "stay on the train",
+     "change at Crewe",
+     "take a bus"
+    ],
+    "answer": 1,
+    "explain": "“please change at Crewe”"
+   }
+  ],
+  "words": [
+   {
+    "w": "passenger",
+    "ipa": "/ˈpæsɪndʒə/",
+    "pos": "n",
+    "vi": "hành khách",
+    "ex": "All passengers, please board now.",
+    "exVi": "Mời hành khách lên tàu.",
+    "topic": "listen-a2-3"
+   },
+   {
+    "w": "delayed",
+    "ipa": "/dɪˈleɪd/",
+    "pos": "adj",
+    "vi": "bị trễ",
+    "ex": "My flight is delayed.",
+    "exVi": "Chuyến bay của tôi bị trễ.",
+    "topic": "listen-a2-3"
+   },
+   {
+    "w": "platform",
+    "ipa": "/ˈplætfɔːm/",
+    "pos": "n",
+    "vi": "sân ga",
+    "ex": "The train leaves from platform 4.",
+    "exVi": "Tàu chạy từ sân ga 4.",
+    "topic": "listen-a2-3"
+   },
+   {
+    "w": "inconvenience",
+    "ipa": "/ˌɪnkənˈviːniəns/",
+    "pos": "n",
+    "vi": "sự bất tiện",
+    "ex": "Sorry for the inconvenience.",
+    "exVi": "Xin lỗi vì sự bất tiện.",
+    "topic": "listen-a2-3"
+   },
+   {
+    "w": "change",
+    "ipa": "/tʃeɪndʒ/",
+    "pos": "v",
+    "vi": "đổi (tàu, xe)",
+    "ex": "Change at the next station.",
+    "exVi": "Đổi tàu ở ga tới.",
+    "topic": "listen-a2-3"
+   },
+   {
+    "w": "at all times",
+    "ipa": "/ət ˌɔːl ˈtaɪmz/",
+    "pos": "phr",
+    "vi": "lúc nào cũng",
+    "ex": "Keep your ticket with you at all times.",
+    "exVi": "Luôn giữ vé bên mình.",
+    "topic": "listen-a2-3"
+   }
+  ]
+ },
+ {
+  "id": "b1-1",
+  "level": "B1",
+  "title": "Làm việc ở nhà: lợi và hại",
+  "kind": "Ý kiến",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "Since the pandemic, many people have started working from home.",
+    "vi": "Từ sau đại dịch, nhiều người bắt đầu làm việc ở nhà."
+   },
+   {
+    "speaker": null,
+    "en": "I've been doing it for three years now, and I have mixed feelings about it.",
+    "vi": "Tôi đã làm vậy được ba năm, và tôi có cảm xúc lẫn lộn."
+   },
+   {
+    "speaker": null,
+    "en": "On the one hand, I don't have to commute, so I save about two hours a day.",
+    "vi": "Một mặt, tôi không phải đi lại, nên tiết kiệm khoảng hai tiếng mỗi ngày."
+   },
+   {
+    "speaker": null,
+    "en": "I can also organise my time more flexibly.",
+    "vi": "Tôi cũng sắp xếp thời gian linh hoạt hơn."
+   },
+   {
+    "speaker": null,
+    "en": "On the other hand, I sometimes feel lonely, and it's hard to separate work from my private life.",
+    "vi": "Mặt khác, đôi khi tôi thấy cô đơn và khó tách công việc khỏi đời sống riêng."
+   },
+   {
+    "speaker": null,
+    "en": "My solution is to go to a co-working space twice a week.",
+    "vi": "Giải pháp của tôi là đến không gian làm việc chung hai lần một tuần."
+   },
+   {
+    "speaker": null,
+    "en": "That way, I get the best of both worlds.",
+    "vi": "Bằng cách đó, tôi được cả đôi đường."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How long has the speaker worked from home?",
+    "options": [
+     "two years",
+     "three years",
+     "since last month"
+    ],
+    "answer": 1,
+    "explain": "“for three years now”"
+   },
+   {
+    "q": "What is the main advantage mentioned first?",
+    "options": [
+     "a higher salary",
+     "no commuting",
+     "more meetings"
+    ],
+    "answer": 1,
+    "explain": "“I don't have to commute, so I save about two hours a day.”"
+   },
+   {
+    "q": "What is the speaker's solution to loneliness?",
+    "options": [
+     "moving to a new city",
+     "going to a co-working space twice a week",
+     "getting a pet"
+    ],
+    "answer": 1,
+    "explain": "“go to a co-working space twice a week”"
+   }
+  ],
+  "words": [
+   {
+    "w": "commute",
+    "ipa": "/kəˈmjuːt/",
+    "pos": "v",
+    "vi": "đi lại (đi làm)",
+    "ex": "I commute by bus every day.",
+    "exVi": "Ngày nào tôi cũng đi làm bằng xe buýt.",
+    "topic": "listen-b1-1"
+   },
+   {
+    "w": "flexibly",
+    "ipa": "/ˈfleksəbli/",
+    "pos": "adv",
+    "vi": "một cách linh hoạt",
+    "ex": "We can work flexibly.",
+    "exVi": "Chúng tôi có thể làm việc linh hoạt.",
+    "topic": "listen-b1-1"
+   },
+   {
+    "w": "lonely",
+    "ipa": "/ˈləʊnli/",
+    "pos": "adj",
+    "vi": "cô đơn",
+    "ex": "She felt lonely in the new city.",
+    "exVi": "Cô ấy thấy cô đơn ở thành phố mới.",
+    "topic": "listen-b1-1"
+   },
+   {
+    "w": "separate",
+    "ipa": "/ˈsepəreɪt/",
+    "pos": "v",
+    "vi": "tách biệt",
+    "ex": "Separate work from your private life.",
+    "exVi": "Hãy tách công việc khỏi đời tư.",
+    "topic": "listen-b1-1"
+   },
+   {
+    "w": "solution",
+    "ipa": "/səˈluːʃn/",
+    "pos": "n",
+    "vi": "giải pháp",
+    "ex": "We need a better solution.",
+    "exVi": "Chúng ta cần giải pháp tốt hơn.",
+    "topic": "listen-b1-1"
+   },
+   {
+    "w": "the best of both worlds",
+    "ipa": "/ðə ˌbest əv ˌbəʊθ ˈwɜːldz/",
+    "pos": "idiom",
+    "vi": "được cả đôi đường",
+    "ex": "Part-time study gives you the best of both worlds.",
+    "exVi": "Học bán thời gian giúp bạn được cả đôi đường.",
+    "topic": "listen-b1-1"
+   }
+  ]
+ },
+ {
+  "id": "b1-2",
+  "level": "B1",
+  "title": "Mất ngủ – ở phòng khám",
+  "kind": "Hội thoại",
+  "speakers": [
+   "Doctor",
+   "Patient"
+  ],
+  "lines": [
+   {
+    "speaker": 0,
+    "en": "So, what brings you here today?",
+    "vi": "Hôm nay bạn đến khám vì việc gì?"
+   },
+   {
+    "speaker": 1,
+    "en": "I've been having trouble sleeping for about a month.",
+    "vi": "Tôi bị khó ngủ khoảng một tháng nay."
+   },
+   {
+    "speaker": 0,
+    "en": "I see. Do you drink coffee in the afternoon?",
+    "vi": "Tôi hiểu. Bạn có uống cà phê buổi chiều không?"
+   },
+   {
+    "speaker": 1,
+    "en": "Well, I usually have two or three cups after lunch.",
+    "vi": "À, tôi thường uống hai ba tách sau bữa trưa."
+   },
+   {
+    "speaker": 0,
+    "en": "That might be part of the problem. Caffeine can stay in your body for up to eight hours.",
+    "vi": "Đó có thể là một phần nguyên nhân. Caffeine có thể ở trong cơ thể tới tám tiếng."
+   },
+   {
+    "speaker": 1,
+    "en": "Really? I had no idea.",
+    "vi": "Thật ạ? Tôi không hề biết."
+   },
+   {
+    "speaker": 0,
+    "en": "I'd suggest cutting down and avoiding screens for an hour before bed. If things don't improve in two weeks, come back and see me.",
+    "vi": "Tôi khuyên bạn uống ít lại và tránh màn hình một tiếng trước khi ngủ. Nếu hai tuần không đỡ thì quay lại gặp tôi."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is the patient's problem?",
+    "options": [
+     "headaches",
+     "trouble sleeping",
+     "a stomach ache"
+    ],
+    "answer": 1,
+    "explain": "“I've been having trouble sleeping”"
+   },
+   {
+    "q": "How long can caffeine stay in the body?",
+    "options": [
+     "up to two hours",
+     "up to five hours",
+     "up to eight hours"
+    ],
+    "answer": 2,
+    "explain": "“for up to eight hours”"
+   },
+   {
+    "q": "What does the doctor advise?",
+    "options": [
+     "taking sleeping pills",
+     "drinking less coffee and avoiding screens before bed",
+     "exercising at night"
+    ],
+    "answer": 1,
+    "explain": "“cutting down and avoiding screens for an hour before bed”"
+   }
+  ],
+  "words": [
+   {
+    "w": "trouble",
+    "ipa": "/ˈtrʌbl/",
+    "pos": "n",
+    "vi": "khó khăn, rắc rối",
+    "ex": "I have trouble sleeping.",
+    "exVi": "Tôi bị khó ngủ.",
+    "topic": "listen-b1-2"
+   },
+   {
+    "w": "caffeine",
+    "ipa": "/ˈkæfiːn/",
+    "pos": "n",
+    "vi": "cafein",
+    "ex": "Tea also contains caffeine.",
+    "exVi": "Trà cũng có cafein.",
+    "topic": "listen-b1-2"
+   },
+   {
+    "w": "suggest",
+    "ipa": "/səˈdʒest/",
+    "pos": "v",
+    "vi": "đề nghị, khuyên",
+    "ex": "I suggest taking a break.",
+    "exVi": "Tôi đề nghị nghỉ một chút.",
+    "topic": "listen-b1-2"
+   },
+   {
+    "w": "cut down",
+    "ipa": "/ˌkʌt ˈdaʊn/",
+    "pos": "phr v",
+    "vi": "cắt giảm",
+    "ex": "Try to cut down on sugar.",
+    "exVi": "Hãy cố giảm đường.",
+    "topic": "listen-b1-2"
+   },
+   {
+    "w": "avoid",
+    "ipa": "/əˈvɔɪd/",
+    "pos": "v",
+    "vi": "tránh",
+    "ex": "Avoid screens before bed.",
+    "exVi": "Tránh màn hình trước khi ngủ.",
+    "topic": "listen-b1-2"
+   },
+   {
+    "w": "improve",
+    "ipa": "/ɪmˈpruːv/",
+    "pos": "v",
+    "vi": "cải thiện",
+    "ex": "Your English will improve.",
+    "exVi": "Tiếng Anh của bạn sẽ tiến bộ.",
+    "topic": "listen-b1-2"
+   }
+  ]
+ },
+ {
+  "id": "b1-3",
+  "level": "B1",
+  "title": "Tin ngắn: công viên mới",
+  "kind": "Tin tức",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "The city council has announced plans to turn an old car park into a green space.",
+    "vi": "Hội đồng thành phố công bố kế hoạch biến một bãi đỗ xe cũ thành không gian xanh."
+   },
+   {
+    "speaker": null,
+    "en": "The new park, which will open next spring, will include a children's playground, a small lake and over three hundred trees.",
+    "vi": "Công viên mới, mở cửa vào mùa xuân năm sau, sẽ có sân chơi trẻ em, một hồ nhỏ và hơn ba trăm cây xanh."
+   },
+   {
+    "speaker": null,
+    "en": "Local residents have welcomed the news, saying the area badly needs more nature.",
+    "vi": "Người dân địa phương hoan nghênh tin này, cho rằng khu vực rất cần thêm thiên nhiên."
+   },
+   {
+    "speaker": null,
+    "en": "However, some shop owners are worried about losing parking spaces for their customers.",
+    "vi": "Tuy nhiên, một số chủ cửa hàng lo mất chỗ đỗ xe cho khách."
+   },
+   {
+    "speaker": null,
+    "en": "The council says a new car park will be built nearby.",
+    "vi": "Hội đồng cho biết một bãi đỗ xe mới sẽ được xây gần đó."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What will the park replace?",
+    "options": [
+     "an old car park",
+     "a shopping centre",
+     "a school"
+    ],
+    "answer": 0,
+    "explain": "“turn an old car park into a green space”"
+   },
+   {
+    "q": "When will the park open?",
+    "options": [
+     "this summer",
+     "next spring",
+     "in two years"
+    ],
+    "answer": 1,
+    "explain": "“which will open next spring”"
+   },
+   {
+    "q": "Why are some shop owners worried?",
+    "options": [
+     "noise",
+     "losing parking spaces",
+     "higher rent"
+    ],
+    "answer": 1,
+    "explain": "“worried about losing parking spaces”"
+   }
+  ],
+  "words": [
+   {
+    "w": "council",
+    "ipa": "/ˈkaʊnsl/",
+    "pos": "n",
+    "vi": "hội đồng (thành phố)",
+    "ex": "The council built a new library.",
+    "exVi": "Hội đồng xây thư viện mới.",
+    "topic": "listen-b1-3"
+   },
+   {
+    "w": "announce",
+    "ipa": "/əˈnaʊns/",
+    "pos": "v",
+    "vi": "thông báo, công bố",
+    "ex": "They announced the results.",
+    "exVi": "Họ công bố kết quả.",
+    "topic": "listen-b1-3"
+   },
+   {
+    "w": "resident",
+    "ipa": "/ˈrezɪdənt/",
+    "pos": "n",
+    "vi": "cư dân",
+    "ex": "Local residents are happy.",
+    "exVi": "Cư dân địa phương rất vui.",
+    "topic": "listen-b1-3"
+   },
+   {
+    "w": "welcome",
+    "ipa": "/ˈwelkəm/",
+    "pos": "v",
+    "vi": "hoan nghênh",
+    "ex": "We welcome your ideas.",
+    "exVi": "Chúng tôi hoan nghênh ý kiến của bạn.",
+    "topic": "listen-b1-3"
+   },
+   {
+    "w": "badly",
+    "ipa": "/ˈbædli/",
+    "pos": "adv",
+    "vi": "rất (cần)",
+    "ex": "The house badly needs painting.",
+    "exVi": "Ngôi nhà rất cần sơn lại.",
+    "topic": "listen-b1-3"
+   },
+   {
+    "w": "nearby",
+    "ipa": "/ˌnɪəˈbaɪ/",
+    "pos": "adv",
+    "vi": "gần đó",
+    "ex": "Is there a bank nearby?",
+    "exVi": "Gần đây có ngân hàng không?",
+    "topic": "listen-b1-3"
+   }
+  ]
+ },
+ {
+  "id": "b2-1",
+  "level": "B2",
+  "title": "Podcast: xây dựng thói quen",
+  "kind": "Podcast",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "Most of us believe that motivation is what drives change, but research suggests otherwise.",
+    "vi": "Hầu hết chúng ta tin động lực tạo ra thay đổi, nhưng nghiên cứu cho thấy điều ngược lại."
+   },
+   {
+    "speaker": null,
+    "en": "Motivation tends to fluctuate, so relying on it is a recipe for disappointment.",
+    "vi": "Động lực thường lên xuống thất thường, nên dựa vào nó dễ dẫn tới thất vọng."
+   },
+   {
+    "speaker": null,
+    "en": "Instead, psychologists recommend designing your environment so that good habits require less effort.",
+    "vi": "Thay vào đó, các nhà tâm lý khuyên hãy thiết kế môi trường để thói quen tốt cần ít nỗ lực hơn."
+   },
+   {
+    "speaker": null,
+    "en": "If you want to read more, for example, leave a book on your pillow rather than on a shelf.",
+    "vi": "Ví dụ muốn đọc nhiều hơn, hãy để sách trên gối thay vì trên kệ."
+   },
+   {
+    "speaker": null,
+    "en": "Small, consistent actions, repeated until they become automatic, are far more powerful than occasional bursts of enthusiasm.",
+    "vi": "Những hành động nhỏ, đều đặn, lặp lại tới khi thành tự động, mạnh hơn nhiều so với những lúc hăng hái nhất thời."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is the main idea?",
+    "options": [
+     "Motivation is all you need.",
+     "Design your environment to make good habits easier.",
+     "Habits cannot really change."
+    ],
+    "answer": 1,
+    "explain": "Nói rằng nên “designing your environment so that good habits require less effort”."
+   },
+   {
+    "q": "What is the book example?",
+    "options": [
+     "Buy more books.",
+     "Leave a book on your pillow.",
+     "Only read at weekends."
+    ],
+    "answer": 1,
+    "explain": "“leave a book on your pillow rather than on a shelf”"
+   },
+   {
+    "q": "According to the speaker, occasional bursts of enthusiasm are…",
+    "options": [
+     "less powerful than small consistent actions",
+     "the key to success",
+     "recommended by psychologists"
+    ],
+    "answer": 0,
+    "explain": "“far more powerful than occasional bursts of enthusiasm” – hành động nhỏ đều đặn mạnh hơn."
+   }
+  ],
+  "words": [
+   {
+    "w": "fluctuate",
+    "ipa": "/ˈflʌktʃueɪt/",
+    "pos": "v",
+    "vi": "dao động, lên xuống",
+    "ex": "Prices fluctuate every week.",
+    "exVi": "Giá cả lên xuống hằng tuần.",
+    "topic": "listen-b2-1"
+   },
+   {
+    "w": "rely on",
+    "ipa": "/rɪˈlaɪ ɒn/",
+    "pos": "phr v",
+    "vi": "dựa vào",
+    "ex": "Don't rely on luck.",
+    "exVi": "Đừng dựa vào may mắn.",
+    "topic": "listen-b2-1"
+   },
+   {
+    "w": "a recipe for disaster",
+    "ipa": "/ə ˈresəpi fə dɪˈzɑːstə/",
+    "pos": "idiom",
+    "vi": "công thức dẫn tới thảm họa",
+    "ex": "No plan is a recipe for disaster.",
+    "exVi": "Không có kế hoạch là dễ hỏng việc.",
+    "topic": "listen-b2-1"
+   },
+   {
+    "w": "consistent",
+    "ipa": "/kənˈsɪstənt/",
+    "pos": "adj",
+    "vi": "đều đặn, nhất quán",
+    "ex": "Be consistent with your practice.",
+    "exVi": "Hãy luyện tập đều đặn.",
+    "topic": "listen-b2-1"
+   },
+   {
+    "w": "automatic",
+    "ipa": "/ˌɔːtəˈmætɪk/",
+    "pos": "adj",
+    "vi": "tự động",
+    "ex": "Driving becomes automatic.",
+    "exVi": "Lái xe dần trở thành phản xạ.",
+    "topic": "listen-b2-1"
+   },
+   {
+    "w": "burst",
+    "ipa": "/bɜːst/",
+    "pos": "n",
+    "vi": "cơn, đợt bùng lên",
+    "ex": "a burst of energy",
+    "exVi": "một đợt năng lượng bùng lên",
+    "topic": "listen-b2-1"
+   }
+  ]
+ },
+ {
+  "id": "b2-2",
+  "level": "B2",
+  "title": "Phỏng vấn: du lịch có trách nhiệm",
+  "kind": "Phỏng vấn",
+  "speakers": [
+   "Host",
+   "Expert"
+  ],
+  "lines": [
+   {
+    "speaker": 0,
+    "en": "Overtourism has become a real problem in many cities. What can travellers do about it?",
+    "vi": "Quá tải du lịch đã thành vấn đề ở nhiều thành phố. Du khách có thể làm gì?"
+   },
+   {
+    "speaker": 1,
+    "en": "Well, one simple step is to travel outside peak season. Prices are lower, and you're not adding to the crowds.",
+    "vi": "Một bước đơn giản là đi ngoài mùa cao điểm. Giá rẻ hơn và bạn không làm đông thêm."
+   },
+   {
+    "speaker": 0,
+    "en": "Some people argue that tourism brings much-needed money to local communities.",
+    "vi": "Có người cho rằng du lịch mang lại nguồn tiền rất cần cho cộng đồng địa phương."
+   },
+   {
+    "speaker": 1,
+    "en": "That's true, but only if the money actually stays there. Staying in locally owned guesthouses and eating at family-run restaurants makes a big difference.",
+    "vi": "Đúng, nhưng chỉ khi tiền thật sự ở lại đó. Ở nhà nghỉ của người địa phương và ăn ở quán gia đình tạo khác biệt lớn."
+   },
+   {
+    "speaker": 0,
+    "en": "So it's not about travelling less, but travelling better?",
+    "vi": "Vậy vấn đề không phải đi ít hơn, mà là đi tốt hơn?"
+   },
+   {
+    "speaker": 1,
+    "en": "Exactly. Being a responsible traveller doesn't mean giving up holidays.",
+    "vi": "Chính xác. Làm du khách có trách nhiệm không có nghĩa là bỏ đi du lịch."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is the expert's first tip?",
+    "options": [
+     "Stay at home.",
+     "Travel outside peak season.",
+     "Only visit big cities."
+    ],
+    "answer": 1,
+    "explain": "“travel outside peak season”"
+   },
+   {
+    "q": "Tourism money helps local people only if…",
+    "options": [
+     "prices are high",
+     "it stays in the community",
+     "tourists spend more"
+    ],
+    "answer": 1,
+    "explain": "“only if the money actually stays there”"
+   },
+   {
+    "q": "What is the expert's overall view?",
+    "options": [
+     "Travel less.",
+     "Travel better.",
+     "Stop flying."
+    ],
+    "answer": 1,
+    "explain": "“not about travelling less, but travelling better” – “Exactly.”"
+   }
+  ],
+  "words": [
+   {
+    "w": "overtourism",
+    "ipa": "/ˌəʊvəˈtʊərɪzəm/",
+    "pos": "n",
+    "vi": "quá tải du lịch",
+    "ex": "Venice suffers from overtourism.",
+    "exVi": "Venice chịu cảnh quá tải du lịch.",
+    "topic": "listen-b2-2"
+   },
+   {
+    "w": "peak season",
+    "ipa": "/ˈpiːk ˌsiːzn/",
+    "pos": "n",
+    "vi": "mùa cao điểm",
+    "ex": "Hotels are expensive in peak season.",
+    "exVi": "Mùa cao điểm khách sạn đắt.",
+    "topic": "listen-b2-2"
+   },
+   {
+    "w": "community",
+    "ipa": "/kəˈmjuːnəti/",
+    "pos": "n",
+    "vi": "cộng đồng",
+    "ex": "The local community is very friendly.",
+    "exVi": "Cộng đồng địa phương rất thân thiện.",
+    "topic": "listen-b2-2"
+   },
+   {
+    "w": "locally owned",
+    "ipa": "/ˌləʊkəli ˈəʊnd/",
+    "pos": "adj",
+    "vi": "do người địa phương sở hữu",
+    "ex": "a locally owned café",
+    "exVi": "một quán cà phê của người địa phương",
+    "topic": "listen-b2-2"
+   },
+   {
+    "w": "family-run",
+    "ipa": "/ˌfæməli ˈrʌn/",
+    "pos": "adj",
+    "vi": "do gia đình điều hành",
+    "ex": "a family-run restaurant",
+    "exVi": "một nhà hàng gia đình",
+    "topic": "listen-b2-2"
+   },
+   {
+    "w": "responsible",
+    "ipa": "/rɪˈspɒnsəbl/",
+    "pos": "adj",
+    "vi": "có trách nhiệm",
+    "ex": "Be a responsible traveller.",
+    "exVi": "Hãy là du khách có trách nhiệm.",
+    "topic": "listen-b2-2"
+   }
+  ]
+ },
+ {
+  "id": "b2-3",
+  "level": "B2",
+  "title": "Bài giảng: vì sao ta hay quên",
+  "kind": "Bài giảng",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "Why do we forget things so quickly?",
+    "vi": "Vì sao chúng ta quên nhanh đến vậy?"
+   },
+   {
+    "speaker": null,
+    "en": "In the 1880s, the psychologist Hermann Ebbinghaus tested his own memory and discovered what is now called the forgetting curve.",
+    "vi": "Vào thập niên 1880, nhà tâm lý học Hermann Ebbinghaus tự kiểm tra trí nhớ của mình và phát hiện ra cái nay gọi là đường cong lãng quên."
+   },
+   {
+    "speaker": null,
+    "en": "He found that we lose a large part of new information within the first day unless we review it.",
+    "vi": "Ông thấy rằng ta mất phần lớn thông tin mới ngay trong ngày đầu nếu không ôn lại."
+   },
+   {
+    "speaker": null,
+    "en": "The good news is that each time we revisit the material, the curve becomes less steep.",
+    "vi": "Tin tốt là mỗi lần ôn lại, đường cong trở nên thoải hơn."
+   },
+   {
+    "speaker": null,
+    "en": "This is the principle behind spaced repetition, the method used by many language learning apps, including the flashcards you've been using here.",
+    "vi": "Đây là nguyên lý của lặp lại ngắt quãng, phương pháp nhiều ứng dụng học ngôn ngữ dùng, kể cả thẻ từ bạn đang dùng ở đây."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Who discovered the forgetting curve?",
+    "options": [
+     "a language teacher",
+     "the psychologist Hermann Ebbinghaus",
+     "an app developer"
+    ],
+    "answer": 1,
+    "explain": "“the psychologist Hermann Ebbinghaus”"
+   },
+   {
+    "q": "When do we lose most new information?",
+    "options": [
+     "within the first day",
+     "after a year",
+     "never"
+    ],
+    "answer": 0,
+    "explain": "“within the first day unless we review it”"
+   },
+   {
+    "q": "Why does spaced repetition work?",
+    "options": [
+     "Reviewing makes us forget more slowly.",
+     "You study for many hours at once.",
+     "You never need to review."
+    ],
+    "answer": 0,
+    "explain": "“each time we revisit the material, the curve becomes less steep”"
+   }
+  ],
+  "words": [
+   {
+    "w": "forgetting curve",
+    "ipa": "/fəˈɡetɪŋ kɜːv/",
+    "pos": "n",
+    "vi": "đường cong lãng quên",
+    "ex": "Review to beat the forgetting curve.",
+    "exVi": "Ôn tập để thắng đường cong lãng quên.",
+    "topic": "listen-b2-3"
+   },
+   {
+    "w": "discover",
+    "ipa": "/dɪˈskʌvə/",
+    "pos": "v",
+    "vi": "khám phá, phát hiện",
+    "ex": "Scientists discovered a new planet.",
+    "exVi": "Các nhà khoa học phát hiện một hành tinh mới.",
+    "topic": "listen-b2-3"
+   },
+   {
+    "w": "review",
+    "ipa": "/rɪˈvjuː/",
+    "pos": "v",
+    "vi": "ôn lại",
+    "ex": "Review your notes every day.",
+    "exVi": "Ôn lại ghi chép mỗi ngày.",
+    "topic": "listen-b2-3"
+   },
+   {
+    "w": "steep",
+    "ipa": "/stiːp/",
+    "pos": "adj",
+    "vi": "dốc",
+    "ex": "The hill is very steep.",
+    "exVi": "Ngọn đồi rất dốc.",
+    "topic": "listen-b2-3"
+   },
+   {
+    "w": "principle",
+    "ipa": "/ˈprɪnsəpl/",
+    "pos": "n",
+    "vi": "nguyên lý, nguyên tắc",
+    "ex": "the basic principle",
+    "exVi": "nguyên lý cơ bản",
+    "topic": "listen-b2-3"
+   },
+   {
+    "w": "spaced repetition",
+    "ipa": "/ˌspeɪst ˌrepəˈtɪʃn/",
+    "pos": "n",
+    "vi": "lặp lại ngắt quãng",
+    "ex": "Spaced repetition helps you remember words.",
+    "exVi": "Lặp lại ngắt quãng giúp nhớ từ.",
+    "topic": "listen-b2-3"
+   }
+  ]
+ },
+ {
+  "id": "c1-1",
+  "level": "C1",
+  "title": "Tranh luận: AI trong giáo dục",
+  "kind": "Tranh luận",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "Proponents of artificial intelligence in education argue that it can offer every student a personal tutor, adapting to their pace and pinpointing gaps in their understanding.",
+    "vi": "Người ủng hộ AI trong giáo dục cho rằng nó có thể cho mỗi học sinh một gia sư riêng, theo nhịp độ của các em và chỉ ra chính xác chỗ hổng kiến thức."
+   },
+   {
+    "speaker": null,
+    "en": "Critics, however, caution that over-reliance on such tools may erode the very skills education is meant to develop: perseverance, critical thinking and the ability to tolerate not knowing the answer straight away.",
+    "vi": "Tuy nhiên, người phản đối cảnh báo việc lệ thuộc quá mức có thể bào mòn chính những kỹ năng giáo dục cần phát triển: sự kiên trì, tư duy phản biện và khả năng chấp nhận chưa biết ngay đáp án."
+   },
+   {
+    "speaker": null,
+    "en": "Perhaps the most compelling position lies somewhere in between: treating AI as a scaffold that is gradually removed as learners become more independent, rather than as a permanent crutch.",
+    "vi": "Có lẽ quan điểm thuyết phục nhất nằm ở giữa: coi AI như giàn giáo được tháo dần khi người học tự lập hơn, chứ không phải chiếc nạng dùng mãi."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What do proponents say AI can do?",
+    "options": [
+     "replace schools",
+     "act as a personal tutor",
+     "make exams easier"
+    ],
+    "answer": 1,
+    "explain": "“offer every student a personal tutor”"
+   },
+   {
+    "q": "What are critics worried about?",
+    "options": [
+     "the cost",
+     "weakening skills such as perseverance",
+     "AI being too slow"
+    ],
+    "answer": 1,
+    "explain": "“erode the very skills … perseverance, critical thinking…”"
+   },
+   {
+    "q": "What position does the speaker find most convincing?",
+    "options": [
+     "Ban AI.",
+     "Use AI as temporary support.",
+     "Rely on AI completely."
+    ],
+    "answer": 1,
+    "explain": "“a scaffold that is gradually removed … rather than as a permanent crutch”"
+   }
+  ],
+  "words": [
+   {
+    "w": "proponent",
+    "ipa": "/prəˈpəʊnənt/",
+    "pos": "n",
+    "vi": "người ủng hộ",
+    "ex": "a proponent of online learning",
+    "exVi": "người ủng hộ học trực tuyến",
+    "topic": "listen-c1-1"
+   },
+   {
+    "w": "pinpoint",
+    "ipa": "/ˈpɪnpɔɪnt/",
+    "pos": "v",
+    "vi": "xác định chính xác",
+    "ex": "We pinpointed the problem.",
+    "exVi": "Chúng tôi xác định chính xác vấn đề.",
+    "topic": "listen-c1-1"
+   },
+   {
+    "w": "erode",
+    "ipa": "/ɪˈrəʊd/",
+    "pos": "v",
+    "vi": "bào mòn",
+    "ex": "Lies erode trust.",
+    "exVi": "Dối trá bào mòn niềm tin.",
+    "topic": "listen-c1-1"
+   },
+   {
+    "w": "perseverance",
+    "ipa": "/ˌpɜːsɪˈvɪərəns/",
+    "pos": "n",
+    "vi": "sự kiên trì",
+    "ex": "Learning a language takes perseverance.",
+    "exVi": "Học ngoại ngữ cần kiên trì.",
+    "topic": "listen-c1-1"
+   },
+   {
+    "w": "compelling",
+    "ipa": "/kəmˈpelɪŋ/",
+    "pos": "adj",
+    "vi": "thuyết phục, hấp dẫn",
+    "ex": "a compelling argument",
+    "exVi": "một lập luận thuyết phục",
+    "topic": "listen-c1-1"
+   },
+   {
+    "w": "crutch",
+    "ipa": "/krʌtʃ/",
+    "pos": "n",
+    "vi": "cái nạng; chỗ dựa (nghĩa bóng)",
+    "ex": "Don't use your phone as a crutch.",
+    "exVi": "Đừng dựa dẫm vào điện thoại.",
+    "topic": "listen-c1-1"
+   }
+  ]
+ },
+ {
+  "id": "c1-2",
+  "level": "C1",
+  "title": "Kể chuyện: những tuần đầu ở Edinburgh",
+  "kind": "Kể chuyện",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "When I first moved to Edinburgh, I was completely out of my depth.",
+    "vi": "Khi mới chuyển đến Edinburgh, tôi hoàn toàn bị choáng ngợp."
+   },
+   {
+    "speaker": null,
+    "en": "Everyone seemed to speak at a hundred miles an hour, and the accent threw me off.",
+    "vi": "Ai cũng như nói nhanh như gió, và giọng địa phương làm tôi lúng túng."
+   },
+   {
+    "speaker": null,
+    "en": "For the first few weeks I kept my head down and barely said a word in seminars.",
+    "vi": "Mấy tuần đầu tôi cứ lặng lẽ và hầu như không nói câu nào trong các buổi thảo luận."
+   },
+   {
+    "speaker": null,
+    "en": "The turning point came when a classmate invited me to a ceilidh, a traditional Scottish dance.",
+    "vi": "Bước ngoặt đến khi một bạn cùng lớp mời tôi đến ceilidh, một buổi khiêu vũ truyền thống Scotland."
+   },
+   {
+    "speaker": null,
+    "en": "I had two left feet, but nobody cared; they just laughed with me.",
+    "vi": "Tôi nhảy vụng về, nhưng chẳng ai bận tâm, họ chỉ cười cùng tôi."
+   },
+   {
+    "speaker": null,
+    "en": "By the end of the night I'd made more friends than in the whole previous month.",
+    "vi": "Hết buổi tối tôi đã có nhiều bạn hơn cả tháng trước cộng lại."
+   },
+   {
+    "speaker": null,
+    "en": "Looking back, it taught me that fluency comes from being willing to make a fool of yourself.",
+    "vi": "Nhìn lại, điều đó dạy tôi rằng sự trôi chảy đến từ việc dám làm mình trông ngốc nghếch."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How did the speaker feel at first?",
+    "options": [
+     "confident",
+     "out of her depth",
+     "bored"
+    ],
+    "answer": 1,
+    "explain": "“I was completely out of my depth.”"
+   },
+   {
+    "q": "What was the turning point?",
+    "options": [
+     "an exam",
+     "a traditional dance party",
+     "a job interview"
+    ],
+    "answer": 1,
+    "explain": "“a ceilidh, a traditional Scottish dance”"
+   },
+   {
+    "q": "What lesson did the speaker learn?",
+    "options": [
+     "Study more grammar.",
+     "Being willing to make mistakes builds fluency.",
+     "Avoid seminars."
+    ],
+    "answer": 1,
+    "explain": "“fluency comes from being willing to make a fool of yourself”"
+   }
+  ],
+  "words": [
+   {
+    "w": "out of one's depth",
+    "ipa": "/ˌaʊt əv wʌnz ˈdepθ/",
+    "pos": "idiom",
+    "vi": "quá sức, bị choáng ngợp",
+    "ex": "I felt out of my depth at the meeting.",
+    "exVi": "Tôi thấy quá sức trong cuộc họp.",
+    "topic": "listen-c1-2"
+   },
+   {
+    "w": "throw someone off",
+    "ipa": "/ˌθrəʊ ˈsʌmwʌn ɒf/",
+    "pos": "phr v",
+    "vi": "làm ai bối rối",
+    "ex": "The question threw me off.",
+    "exVi": "Câu hỏi làm tôi bối rối.",
+    "topic": "listen-c1-2"
+   },
+   {
+    "w": "keep one's head down",
+    "ipa": "/ˌkiːp wʌnz ˌhed ˈdaʊn/",
+    "pos": "idiom",
+    "vi": "lặng lẽ, tránh chú ý",
+    "ex": "He kept his head down and worked.",
+    "exVi": "Anh ấy lặng lẽ làm việc.",
+    "topic": "listen-c1-2"
+   },
+   {
+    "w": "turning point",
+    "ipa": "/ˈtɜːnɪŋ pɔɪnt/",
+    "pos": "n",
+    "vi": "bước ngoặt",
+    "ex": "That trip was a turning point.",
+    "exVi": "Chuyến đi đó là một bước ngoặt.",
+    "topic": "listen-c1-2"
+   },
+   {
+    "w": "have two left feet",
+    "ipa": "/hæv ˌtuː ˌleft ˈfiːt/",
+    "pos": "idiom",
+    "vi": "vụng về (khi nhảy)",
+    "ex": "I can't dance – I've got two left feet.",
+    "exVi": "Tôi không biết nhảy, vụng lắm.",
+    "topic": "listen-c1-2"
+   },
+   {
+    "w": "make a fool of oneself",
+    "ipa": "/ˌmeɪk ə ˈfuːl əv wʌnˈself/",
+    "pos": "idiom",
+    "vi": "làm trò cười, trông ngốc",
+    "ex": "Don't be afraid to make a fool of yourself.",
+    "exVi": "Đừng sợ trông ngốc nghếch.",
+    "topic": "listen-c1-2"
+   }
+  ]
+ },
+ {
+  "id": "c1-3",
+  "level": "C1",
+  "title": "Bản tin kinh tế",
+  "kind": "Tin tức",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "Inflation eased for the third consecutive month in October, falling to 3.1 percent, according to figures released this morning.",
+    "vi": "Theo số liệu công bố sáng nay, lạm phát tháng Mười giảm tháng thứ ba liên tiếp, xuống 3,1%."
+   },
+   {
+    "speaker": null,
+    "en": "The decline was largely driven by lower energy prices, although food costs remained stubbornly high.",
+    "vi": "Mức giảm chủ yếu nhờ giá năng lượng thấp hơn, dù giá thực phẩm vẫn cao dai dẳng."
+   },
+   {
+    "speaker": null,
+    "en": "Analysts say the data strengthens the case for the central bank to hold interest rates steady at its next meeting, rather than raising them further.",
+    "vi": "Giới phân tích cho rằng số liệu này củng cố khả năng ngân hàng trung ương giữ nguyên lãi suất ở cuộc họp tới, thay vì tăng thêm."
+   },
+   {
+    "speaker": null,
+    "en": "Nevertheless, they warn that household budgets are still under considerable strain, as wages have only recently begun to catch up with rising prices.",
+    "vi": "Tuy vậy, họ cảnh báo ngân sách gia đình vẫn chịu áp lực lớn, vì lương mới chỉ bắt đầu theo kịp giá cả."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What happened to inflation in October?",
+    "options": [
+     "It rose to 3.1%.",
+     "It fell to 3.1%.",
+     "It stayed at 3%."
+    ],
+    "answer": 1,
+    "explain": "“eased … falling to 3.1 percent”"
+   },
+   {
+    "q": "What mainly caused the fall?",
+    "options": [
+     "lower energy prices",
+     "higher wages",
+     "cheaper food"
+    ],
+    "answer": 0,
+    "explain": "“largely driven by lower energy prices”"
+   },
+   {
+    "q": "What do analysts expect the central bank to do?",
+    "options": [
+     "raise interest rates",
+     "keep interest rates the same",
+     "cut rates sharply"
+    ],
+    "answer": 1,
+    "explain": "“hold interest rates steady”"
+   }
+  ],
+  "words": [
+   {
+    "w": "consecutive",
+    "ipa": "/kənˈsekjətɪv/",
+    "pos": "adj",
+    "vi": "liên tiếp",
+    "ex": "for the third consecutive year",
+    "exVi": "năm thứ ba liên tiếp",
+    "topic": "listen-c1-3"
+   },
+   {
+    "w": "decline",
+    "ipa": "/dɪˈklaɪn/",
+    "pos": "n",
+    "vi": "sự sụt giảm",
+    "ex": "a sharp decline in sales",
+    "exVi": "doanh số sụt mạnh",
+    "topic": "listen-c1-3"
+   },
+   {
+    "w": "stubbornly",
+    "ipa": "/ˈstʌbənli/",
+    "pos": "adv",
+    "vi": "dai dẳng, cứng đầu",
+    "ex": "Prices remain stubbornly high.",
+    "exVi": "Giá vẫn cao dai dẳng.",
+    "topic": "listen-c1-3"
+   },
+   {
+    "w": "interest rate",
+    "ipa": "/ˈɪntrəst reɪt/",
+    "pos": "n",
+    "vi": "lãi suất",
+    "ex": "The bank raised interest rates.",
+    "exVi": "Ngân hàng tăng lãi suất.",
+    "topic": "listen-c1-3"
+   },
+   {
+    "w": "under strain",
+    "ipa": "/ˌʌndə ˈstreɪn/",
+    "pos": "phr",
+    "vi": "chịu áp lực",
+    "ex": "Hospitals are under strain.",
+    "exVi": "Bệnh viện đang quá tải.",
+    "topic": "listen-c1-3"
+   },
+   {
+    "w": "catch up with",
+    "ipa": "/ˌkætʃ ˈʌp wɪð/",
+    "pos": "phr v",
+    "vi": "theo kịp",
+    "ex": "I need to catch up with my work.",
+    "exVi": "Tôi cần theo kịp công việc.",
+    "topic": "listen-c1-3"
+   }
+  ]
+ },
+ {
+  "id": "c2-1",
+  "level": "C2",
+  "title": "Tiểu luận: ý nghĩa của im lặng",
+  "kind": "Tiểu luận",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "We tend to regard silence as an absence, a gap waiting to be filled.",
+    "vi": "Ta thường xem im lặng là sự vắng mặt, một khoảng trống chờ được lấp đầy."
+   },
+   {
+    "speaker": null,
+    "en": "Yet in many cultures, silence is anything but empty.",
+    "vi": "Thế nhưng ở nhiều nền văn hóa, im lặng hoàn toàn không trống rỗng."
+   },
+   {
+    "speaker": null,
+    "en": "In Finland or Japan, a pause in conversation may signal respect or careful thought, whereas in more talkative cultures the same pause might be read as awkwardness or even hostility.",
+    "vi": "Ở Phần Lan hay Nhật, một quãng lặng trong hội thoại có thể thể hiện sự tôn trọng hoặc suy nghĩ kỹ, trong khi ở những nền văn hóa nói nhiều, cùng quãng lặng đó có thể bị hiểu là ngượng ngùng, thậm chí thù địch."
+   },
+   {
+    "speaker": null,
+    "en": "It is not so much that some people value silence more; rather, they interpret it through an entirely different lens.",
+    "vi": "Không hẳn là một số người coi trọng im lặng hơn, mà là họ nhìn nó qua một lăng kính hoàn toàn khác."
+   },
+   {
+    "speaker": null,
+    "en": "Misreading these cues can quietly undermine relationships, which is why intercultural competence involves learning to listen not only to words, but to the spaces between them.",
+    "vi": "Hiểu sai những tín hiệu này có thể âm thầm làm xói mòn các mối quan hệ, vì vậy năng lực liên văn hóa bao gồm việc học lắng nghe không chỉ lời nói mà cả những khoảng lặng giữa chúng."
+   }
+  ],
+  "questions": [
+   {
+    "q": "In Finland or Japan, a pause may signal…",
+    "options": [
+     "anger",
+     "respect or careful thought",
+     "boredom"
+    ],
+    "answer": 1,
+    "explain": "“may signal respect or careful thought”"
+   },
+   {
+    "q": "What is the key point about silence?",
+    "options": [
+     "Some cultures dislike talking.",
+     "Cultures interpret silence differently.",
+     "Silence is always awkward."
+    ],
+    "answer": 1,
+    "explain": "“they interpret it through an entirely different lens”"
+   },
+   {
+    "q": "Intercultural competence involves…",
+    "options": [
+     "speaking more",
+     "listening to pauses as well as words",
+     "avoiding silence"
+    ],
+    "answer": 1,
+    "explain": "“listen not only to words, but to the spaces between them”"
+   }
+  ],
+  "words": [
+   {
+    "w": "absence",
+    "ipa": "/ˈæbsəns/",
+    "pos": "n",
+    "vi": "sự vắng mặt",
+    "ex": "in the absence of evidence",
+    "exVi": "khi không có bằng chứng",
+    "topic": "listen-c2-1"
+   },
+   {
+    "w": "anything but",
+    "ipa": "/ˈeniθɪŋ bʌt/",
+    "pos": "phr",
+    "vi": "hoàn toàn không",
+    "ex": "The test was anything but easy.",
+    "exVi": "Bài kiểm tra chẳng dễ chút nào.",
+    "topic": "listen-c2-1"
+   },
+   {
+    "w": "hostility",
+    "ipa": "/hɒˈstɪləti/",
+    "pos": "n",
+    "vi": "sự thù địch",
+    "ex": "He spoke without hostility.",
+    "exVi": "Anh ấy nói không chút thù địch.",
+    "topic": "listen-c2-1"
+   },
+   {
+    "w": "lens",
+    "ipa": "/lenz/",
+    "pos": "n",
+    "vi": "lăng kính (cách nhìn)",
+    "ex": "through a historical lens",
+    "exVi": "qua lăng kính lịch sử",
+    "topic": "listen-c2-1"
+   },
+   {
+    "w": "cue",
+    "ipa": "/kjuː/",
+    "pos": "n",
+    "vi": "tín hiệu, gợi ý",
+    "ex": "She missed the social cues.",
+    "exVi": "Cô ấy bỏ lỡ các tín hiệu giao tiếp.",
+    "topic": "listen-c2-1"
+   },
+   {
+    "w": "undermine",
+    "ipa": "/ˌʌndəˈmaɪn/",
+    "pos": "v",
+    "vi": "làm suy yếu, xói mòn",
+    "ex": "Rumours can undermine trust.",
+    "exVi": "Tin đồn có thể làm xói mòn niềm tin.",
+    "topic": "listen-c2-1"
+   }
+  ]
+ },
+ {
+  "id": "c2-2",
+  "level": "C2",
+  "title": "Phỏng vấn nhà khoa học thần kinh",
+  "kind": "Phỏng vấn",
+  "speakers": [
+   "Host",
+   "Scientist"
+  ],
+  "lines": [
+   {
+    "speaker": 0,
+    "en": "Your latest paper challenges some long-held assumptions. Could you unpack that for our listeners?",
+    "vi": "Bài báo mới nhất của bà thách thức một số giả định lâu đời. Bà có thể giải thích rõ cho thính giả không?"
+   },
+   {
+    "speaker": 1,
+    "en": "Certainly. For decades, it was taken for granted that the adult brain couldn't produce new neurons. Our findings, along with a growing body of research, suggest that's an oversimplification.",
+    "vi": "Tất nhiên. Hàng chục năm, người ta mặc định não người trưởng thành không tạo được nơ-ron mới. Kết quả của chúng tôi, cùng ngày càng nhiều nghiên cứu, cho thấy đó là cách nhìn quá đơn giản."
+   },
+   {
+    "speaker": 0,
+    "en": "Does that mean we can grow new brain cells at any age?",
+    "vi": "Vậy có nghĩa là ta có thể tạo tế bào não mới ở mọi lứa tuổi?"
+   },
+   {
+    "speaker": 1,
+    "en": "I'd be wary of overstating it. The evidence points to limited regeneration in specific regions, and it's heavily influenced by factors like sleep and exercise.",
+    "vi": "Tôi sẽ thận trọng không phóng đại. Bằng chứng cho thấy sự tái tạo có giới hạn ở một số vùng nhất định, và chịu ảnh hưởng lớn từ giấc ngủ, vận động."
+   },
+   {
+    "speaker": 0,
+    "en": "So the headline would be…?",
+    "vi": "Vậy tiêu đề sẽ là…?"
+   },
+   {
+    "speaker": 1,
+    "en": "Not 'miracle cure', I'm afraid, but 'lifestyle matters more than we thought'.",
+    "vi": "E rằng không phải “thần dược”, mà là “lối sống quan trọng hơn ta tưởng”."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What was the long-held assumption?",
+    "options": [
+     "The adult brain cannot make new neurons.",
+     "The brain stops working at 30.",
+     "Sleep is unimportant."
+    ],
+    "answer": 0,
+    "explain": "“the adult brain couldn't produce new neurons”"
+   },
+   {
+    "q": "What is the scientist's attitude to the findings?",
+    "options": [
+     "cautious about overstating them",
+     "excited about a miracle cure",
+     "unsure about everything"
+    ],
+    "answer": 0,
+    "explain": "“I'd be wary of overstating it.”"
+   },
+   {
+    "q": "What is her key message?",
+    "options": [
+     "Buy supplements.",
+     "Lifestyle matters more than we thought.",
+     "Nothing can be done."
+    ],
+    "answer": 1,
+    "explain": "“lifestyle matters more than we thought”"
+   }
+  ],
+  "words": [
+   {
+    "w": "unpack",
+    "ipa": "/ʌnˈpæk/",
+    "pos": "v",
+    "vi": "giải thích cặn kẽ",
+    "ex": "Let's unpack this idea.",
+    "exVi": "Hãy phân tích kỹ ý này.",
+    "topic": "listen-c2-2"
+   },
+   {
+    "w": "take for granted",
+    "ipa": "/ˌteɪk fə ˈɡrɑːntɪd/",
+    "pos": "phr",
+    "vi": "mặc định, coi là đương nhiên",
+    "ex": "Don't take your health for granted.",
+    "exVi": "Đừng coi sức khỏe là điều đương nhiên.",
+    "topic": "listen-c2-2"
+   },
+   {
+    "w": "a growing body of",
+    "ipa": "/ə ˌɡrəʊɪŋ ˈbɒdi əv/",
+    "pos": "phr",
+    "vi": "ngày càng nhiều (nghiên cứu, bằng chứng)",
+    "ex": "a growing body of evidence",
+    "exVi": "ngày càng nhiều bằng chứng",
+    "topic": "listen-c2-2"
+   },
+   {
+    "w": "oversimplification",
+    "ipa": "/ˌəʊvəˌsɪmplɪfɪˈkeɪʃn/",
+    "pos": "n",
+    "vi": "sự đơn giản hóa quá mức",
+    "ex": "That's an oversimplification.",
+    "exVi": "Đó là cách nói quá đơn giản.",
+    "topic": "listen-c2-2"
+   },
+   {
+    "w": "wary",
+    "ipa": "/ˈweəri/",
+    "pos": "adj",
+    "vi": "thận trọng, dè chừng",
+    "ex": "Be wary of easy answers.",
+    "exVi": "Hãy dè chừng những câu trả lời dễ dãi.",
+    "topic": "listen-c2-2"
+   },
+   {
+    "w": "overstate",
+    "ipa": "/ˌəʊvəˈsteɪt/",
+    "pos": "v",
+    "vi": "nói quá, phóng đại",
+    "ex": "Don't overstate the risks.",
+    "exVi": "Đừng phóng đại rủi ro.",
+    "topic": "listen-c2-2"
+   }
+  ]
+ },
+ {
+  "id": "c2-3",
+  "level": "C2",
+  "title": "Bàn về dịch thuật",
+  "kind": "Tiểu luận",
+  "speakers": null,
+  "lines": [
+   {
+    "speaker": null,
+    "en": "Every translator faces the same impossible choice: to be faithful to the letter or to the spirit of a text.",
+    "vi": "Mọi dịch giả đều đối mặt cùng một lựa chọn bất khả: trung thành với câu chữ hay với tinh thần của văn bản."
+   },
+   {
+    "speaker": null,
+    "en": "A word-for-word rendering may preserve the surface meaning while stripping away the humour, rhythm and cultural resonance that made the original worth reading.",
+    "vi": "Bản dịch từng chữ có thể giữ nghĩa bề mặt nhưng tước đi sự hài hước, nhịp điệu và âm hưởng văn hóa khiến bản gốc đáng đọc."
+   },
+   {
+    "speaker": null,
+    "en": "Conversely, a free translation risks substituting the translator's voice for the author's.",
+    "vi": "Ngược lại, bản dịch thoát ý có nguy cơ lấy giọng dịch giả thay cho giọng tác giả."
+   },
+   {
+    "speaker": null,
+    "en": "The finest translators, arguably, do not resolve this tension so much as negotiate it sentence by sentence, accepting that something will inevitably be lost, and occasionally, something unexpectedly gained.",
+    "vi": "Có thể nói, những dịch giả giỏi nhất không giải quyết dứt điểm mâu thuẫn này mà thương lượng với nó từng câu, chấp nhận rằng chắc chắn sẽ mất đi điều gì đó, và đôi khi, bất ngờ được thêm điều gì đó."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is the translator's dilemma?",
+    "options": [
+     "speed versus cost",
+     "faithfulness to the letter versus the spirit",
+     "old words versus new words"
+    ],
+    "answer": 1,
+    "explain": "“faithful to the letter or to the spirit of a text”"
+   },
+   {
+    "q": "What is the risk of a free translation?",
+    "options": [
+     "It is too literal.",
+     "It replaces the author's voice with the translator's.",
+     "It is too short."
+    ],
+    "answer": 1,
+    "explain": "“substituting the translator's voice for the author's”"
+   },
+   {
+    "q": "What do the best translators do?",
+    "options": [
+     "eliminate all loss",
+     "negotiate the tension sentence by sentence",
+     "always translate word for word"
+    ],
+    "answer": 1,
+    "explain": "“negotiate it sentence by sentence”"
+   }
+  ],
+  "words": [
+   {
+    "w": "faithful",
+    "ipa": "/ˈfeɪθfl/",
+    "pos": "adj",
+    "vi": "trung thành, sát (bản gốc)",
+    "ex": "a faithful translation",
+    "exVi": "một bản dịch sát nghĩa",
+    "topic": "listen-c2-3"
+   },
+   {
+    "w": "rendering",
+    "ipa": "/ˈrendərɪŋ/",
+    "pos": "n",
+    "vi": "bản dịch, cách thể hiện",
+    "ex": "a beautiful rendering of the poem",
+    "exVi": "bản dịch hay của bài thơ",
+    "topic": "listen-c2-3"
+   },
+   {
+    "w": "resonance",
+    "ipa": "/ˈrezənəns/",
+    "pos": "n",
+    "vi": "âm hưởng, sự gợi cảm xúc",
+    "ex": "The story has a deep emotional resonance.",
+    "exVi": "Câu chuyện có âm hưởng cảm xúc sâu sắc.",
+    "topic": "listen-c2-3"
+   },
+   {
+    "w": "conversely",
+    "ipa": "/ˈkɒnvɜːsli/",
+    "pos": "adv",
+    "vi": "ngược lại",
+    "ex": "Conversely, prices may fall.",
+    "exVi": "Ngược lại, giá có thể giảm.",
+    "topic": "listen-c2-3"
+   },
+   {
+    "w": "arguably",
+    "ipa": "/ˈɑːɡjuəbli/",
+    "pos": "adv",
+    "vi": "có thể nói là",
+    "ex": "She is arguably the best player.",
+    "exVi": "Có thể nói cô ấy là cầu thủ giỏi nhất.",
+    "topic": "listen-c2-3"
+   },
+   {
+    "w": "inevitably",
+    "ipa": "/ɪnˈevɪtəbli/",
+    "pos": "adv",
+    "vi": "chắc chắn, không tránh khỏi",
+    "ex": "Mistakes will inevitably happen.",
+    "exVi": "Sai sót chắc chắn sẽ xảy ra.",
+    "topic": "listen-c2-3"
+   }
+  ]
+ }
+]

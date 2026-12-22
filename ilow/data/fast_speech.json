@@ -1,0 +1,357 @@
+{
+  "name": "Nói nhanh như người bản xứ (connected speech)",
+  "groups": [
+    {
+      "id": "reduce",
+      "title": "Rút gọn",
+      "en": "Reductions",
+      "intro": "Hai, ba từ hay đi cùng nhau bị nói gộp thành một: going to → gonna, want to → wanna, got to → gotta. Rất phổ biến khi nói và nhắn tin thân mật, nhưng không dùng trong bài viết trang trọng.",
+      "items": [
+        {
+          "full": "I've got to go.",
+          "fast": "I gotta go.",
+          "ipa_slow": "/aɪv ˈɡɒt tə ˈɡəʊ/",
+          "ipa_fast": "/aɪ ˈɡɒtə ˈɡəʊ/",
+          "vi": "Mình phải đi rồi.",
+          "note": "got to → gotta; “I've” gần như biến mất."
+        },
+        {
+          "full": "I'm going to call you.",
+          "fast": "I'm gonna call you.",
+          "ipa_slow": "/aɪm ˈɡəʊɪŋ tə ˈkɔːl juː/",
+          "ipa_fast": "/aɪm ˈɡʌnə ˈkɔːl jə/",
+          "vi": "Mình sẽ gọi cho bạn.",
+          "note": "going to + động từ → gonna. Nhưng “I'm going to Hanoi” (đi tới nơi nào đó) thì KHÔNG nói gonna."
+        },
+        {
+          "full": "Do you want to come?",
+          "fast": "D'you wanna come?",
+          "ipa_slow": "/də juː ˈwɒnt tə ˈkʌm/",
+          "ipa_fast": "/djə ˈwɒnə ˈkʌm/",
+          "vi": "Bạn có muốn đến không?",
+          "note": "want to → wanna; do you → d'you /djə/."
+        },
+        {
+          "full": "Let me see.",
+          "fast": "Lemme see.",
+          "ipa_slow": "/ˈlet mi ˈsiː/",
+          "ipa_fast": "/ˈlemi ˈsiː/",
+          "vi": "Để mình xem.",
+          "note": "let me → lemme: /t/ bị nuốt."
+        },
+        {
+          "full": "Give me a minute.",
+          "fast": "Gimme a minute.",
+          "ipa_slow": "/ˈɡɪv mi ə ˈmɪnɪt/",
+          "ipa_fast": "/ˈɡɪmi ə ˈmɪnɪt/",
+          "vi": "Cho mình một phút.",
+          "note": "give me → gimme: /v/ bị nuốt."
+        },
+        {
+          "full": "I don't know.",
+          "fast": "I dunno.",
+          "ipa_slow": "/aɪ ˈdəʊnt ˈnəʊ/",
+          "ipa_fast": "/aɪ dəˈnəʊ/",
+          "vi": "Mình không biết.",
+          "note": "don't know → dunno. Rất thân mật."
+        },
+        {
+          "full": "It's kind of cold.",
+          "fast": "It's kinda cold.",
+          "ipa_slow": "/ɪts ˈkaɪnd əv ˈkəʊld/",
+          "ipa_fast": "/ɪts ˈkaɪndə ˈkəʊld/",
+          "vi": "Trời hơi lạnh.",
+          "note": "kind of → kinda (= hơi hơi, kiểu như)."
+        },
+        {
+          "full": "I should have known.",
+          "fast": "I shoulda known.",
+          "ipa_slow": "/aɪ ˈʃʊd həv ˈnəʊn/",
+          "ipa_fast": "/aɪ ˈʃʊdə ˈnəʊn/",
+          "vi": "Lẽ ra mình phải biết.",
+          "note": "should have → shoulda /ˈʃʊdə/. Tương tự: could have → coulda, would have → woulda. Đừng viết “should of”!"
+        }
+      ]
+    },
+    {
+      "id": "assim",
+      "title": "Biến âm với “you”",
+      "en": "Assimilation",
+      "intro": "Khi /d/ hoặc /t/ đứng trước “you” /j/, hai âm hòa vào nhau: /d/ + /j/ → /dʒ/ (như “gi”), /t/ + /j/ → /tʃ/ (như “ch”). Did you → “didja”, meet you → “meetcha”.",
+      "items": [
+        {
+          "full": "Did you eat?",
+          "fast": "Didja eat?",
+          "ipa_slow": "/dɪd juː ˈiːt/",
+          "ipa_fast": "/ˈdɪdʒə ˈiːt/",
+          "vi": "Bạn ăn chưa?",
+          "note": "/d/ + /j/ → /dʒ/: did you → “didja”."
+        },
+        {
+          "full": "Would you like some tea?",
+          "fast": "Wouldja like some tea?",
+          "ipa_slow": "/wʊd juː ˈlaɪk sʌm ˈtiː/",
+          "ipa_fast": "/ˈwʊdʒə ˈlaɪk səm ˈtiː/",
+          "vi": "Bạn uống chút trà nhé?",
+          "note": "would you → /ˈwʊdʒə/; “some” đọc yếu /səm/."
+        },
+        {
+          "full": "Could you help me?",
+          "fast": "Couldja help me?",
+          "ipa_slow": "/kʊd juː ˈhelp miː/",
+          "ipa_fast": "/ˈkʊdʒə ˈhelp mi/",
+          "vi": "Bạn giúp mình được không?",
+          "note": "could you → /ˈkʊdʒə/."
+        },
+        {
+          "full": "Nice to meet you.",
+          "fast": "Nice to meetcha.",
+          "ipa_slow": "/ˈnaɪs tuː ˈmiːt juː/",
+          "ipa_fast": "/ˈnaɪs tə ˈmiːtʃə/",
+          "vi": "Rất vui được gặp bạn.",
+          "note": "/t/ + /j/ → /tʃ/: meet you → “meetcha”; “to” đọc yếu /tə/."
+        },
+        {
+          "full": "Don't you know?",
+          "fast": "Dontcha know?",
+          "ipa_slow": "/ˈdəʊnt juː ˈnəʊ/",
+          "ipa_fast": "/ˈdəʊntʃə ˈnəʊ/",
+          "vi": "Bạn không biết à?",
+          "note": "don't you → “dontcha”."
+        },
+        {
+          "full": "What are you doing?",
+          "fast": "Whatcha doing?",
+          "ipa_slow": "/ˈwɒt ɑː juː ˈduːɪŋ/",
+          "ipa_fast": "/ˈwɒtʃə ˈduːɪn/",
+          "vi": "Bạn đang làm gì đấy?",
+          "note": "what are you → “whatcha”; -ing cuối thường nghe như /ɪn/."
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "title": "Âm yếu & bỏ /h/",
+      "en": "Weak forms & h-dropping",
+      "intro": "Từ chức năng (he, him, her, them, can, and, of, to…) không mang trọng âm nên đọc rất nhẹ, nguyên âm thành /ə/, âm /h/ ở đầu he, him, her thường bị bỏ khi nói nhanh.",
+      "items": [
+        {
+          "full": "Where did he go?",
+          "fast": "Where'd he go?",
+          "ipa_slow": "/ˈweə dɪd hiː ˈɡəʊ/",
+          "ipa_fast": "/ˈweədi ˈɡəʊ/",
+          "vi": "Anh ấy đi đâu rồi?",
+          "note": "where did → where'd; did he → /dɪdi/ (bỏ /h/), nghe như “where-đi gâu”."
+        },
+        {
+          "full": "Tell him I'm busy.",
+          "fast": "Tell 'im I'm busy.",
+          "ipa_slow": "/ˈtel hɪm aɪm ˈbɪzi/",
+          "ipa_fast": "/ˈtelɪm aɪm ˈbɪzi/",
+          "vi": "Bảo anh ấy là mình bận.",
+          "note": "him → 'im /ɪm/, nối liền với tell: “te-lim”."
+        },
+        {
+          "full": "What's her name?",
+          "fast": "What's 'er name?",
+          "ipa_slow": "/ˈwɒts hɜː ˈneɪm/",
+          "ipa_fast": "/ˈwɒtsə ˈneɪm/",
+          "vi": "Cô ấy tên gì?",
+          "note": "her → /ə/, gần như mất hẳn."
+        },
+        {
+          "full": "Give it to them.",
+          "fast": "Give it to 'em.",
+          "ipa_slow": "/ˈɡɪv ɪt tuː ðem/",
+          "ipa_fast": "/ˈɡɪvɪt tu əm/",
+          "vi": "Đưa nó cho họ.",
+          "note": "them → 'em /əm/."
+        },
+        {
+          "full": "I can do it.",
+          "fast": "I c'n do it.",
+          "ipa_slow": "/aɪ ˈkæn ˈduː ɪt/",
+          "ipa_fast": "/aɪ kən ˈduːɪt/",
+          "vi": "Mình làm được.",
+          "note": "can trong câu khẳng định đọc yếu /kən/. Còn can't luôn đọc mạnh /kɑːnt/. Nghe kỹ để phân biệt!"
+        },
+        {
+          "full": "Fish and chips",
+          "fast": "Fish 'n' chips",
+          "ipa_slow": "/ˈfɪʃ ænd ˈtʃɪps/",
+          "ipa_fast": "/ˌfɪʃ n ˈtʃɪps/",
+          "vi": "Cá và khoai tây chiên",
+          "note": "and → /n/; cũng vậy: rock 'n' roll, salt 'n' pepper."
+        },
+        {
+          "full": "A cup of tea, please.",
+          "fast": "A cuppa tea, please.",
+          "ipa_slow": "/ə ˈkʌp əv ˈtiː pliːz/",
+          "ipa_fast": "/ə ˈkʌpə ˈtiː pliːz/",
+          "vi": "Cho một tách trà nhé.",
+          "note": "of → /ə/: cup of → “cuppa”, rất kiểu Anh."
+        }
+      ]
+    },
+    {
+      "id": "link",
+      "title": "Nối âm",
+      "en": "Linking",
+      "intro": "Phụ âm cuối từ trước nối sang nguyên âm đầu từ sau, nghe như một từ. Giữa hai nguyên âm còn chen âm /w/ hoặc /j/. Người Việt hay đọc tách từng từ nên nghe “cứng”.",
+      "items": [
+        {
+          "full": "Pick it up.",
+          "fast": "Pi-ki-tup.",
+          "ipa_slow": "/ˈpɪk ɪt ˈʌp/",
+          "ipa_fast": "/ˈpɪkɪˈtʌp/",
+          "vi": "Nhặt nó lên.",
+          "note": "/k/ nối sang it, /t/ nối sang up."
+        },
+        {
+          "full": "Turn it off.",
+          "fast": "Tur-ni-toff.",
+          "ipa_slow": "/ˈtɜːn ɪt ˈɒf/",
+          "ipa_fast": "/ˈtɜːnɪˈtɒf/",
+          "vi": "Tắt nó đi.",
+          "note": "/n/ nối sang it, /t/ nối sang off."
+        },
+        {
+          "full": "Check it out!",
+          "fast": "Che-ki-tout!",
+          "ipa_slow": "/ˈtʃek ɪt ˈaʊt/",
+          "ipa_fast": "/ˈtʃekɪˈtaʊt/",
+          "vi": "Xem cái này đi!",
+          "note": "Ba từ nối thành một chuỗi."
+        },
+        {
+          "full": "Not at all.",
+          "fast": "No-ta-tall.",
+          "ipa_slow": "/ˈnɒt æt ˈɔːl/",
+          "ipa_fast": "/ˈnɒtəˈtɔːl/",
+          "vi": "Không có gì đâu.",
+          "note": "not‿at‿all: “at” đọc yếu /ət/."
+        },
+        {
+          "full": "Go away!",
+          "fast": "Go-(w)away!",
+          "ipa_slow": "/ˈɡəʊ əˈweɪ/",
+          "ipa_fast": "/ˈɡəʊ wəˈweɪ/",
+          "vi": "Đi chỗ khác!",
+          "note": "Giữa /əʊ/ và /ə/ chen âm /w/."
+        },
+        {
+          "full": "I agree.",
+          "fast": "I-(y)agree.",
+          "ipa_slow": "/ˈaɪ əˈɡriː/",
+          "ipa_fast": "/ˈaɪ jəˈɡriː/",
+          "vi": "Mình đồng ý.",
+          "note": "Giữa /aɪ/ và /ə/ chen âm /j/."
+        }
+      ]
+    },
+    {
+      "id": "elide",
+      "title": "Nuốt âm",
+      "en": "Elision",
+      "intro": "Âm /t/, /d/ kẹp giữa hai phụ âm thường bị nuốt mất: next week → “nex week”, last night → “las night”.",
+      "items": [
+        {
+          "full": "See you next week.",
+          "fast": "See you nex' week.",
+          "ipa_slow": "/ˈsiː juː ˈnekst ˈwiːk/",
+          "ipa_fast": "/ˈsiː jə ˈneks ˈwiːk/",
+          "vi": "Hẹn gặp tuần sau.",
+          "note": "/t/ trong next bị nuốt vì kẹp giữa /s/ và /w/."
+        },
+        {
+          "full": "I went out last night.",
+          "fast": "I went out las' night.",
+          "ipa_slow": "/aɪ ˈwent ˈaʊt ˈlɑːst ˈnaɪt/",
+          "ipa_fast": "/aɪ ˈwen ˈtaʊt ˈlɑːs ˈnaɪt/",
+          "vi": "Tối qua mình đi chơi.",
+          "note": "last night → /lɑːs naɪt/; went‿out nối âm."
+        },
+        {
+          "full": "Just a moment.",
+          "fast": "Jus' a moment.",
+          "ipa_slow": "/ˈdʒʌst ə ˈməʊmənt/",
+          "ipa_fast": "/ˈdʒʌs tə ˈməʊmənt/",
+          "vi": "Chờ một chút.",
+          "note": "/t/ của just chuyển sang nối với a: “jus-ta”."
+        },
+        {
+          "full": "I don't like it.",
+          "fast": "I don' like it.",
+          "ipa_slow": "/aɪ ˈdəʊnt ˈlaɪk ɪt/",
+          "ipa_fast": "/aɪ ˈdəʊn ˈlaɪkɪt/",
+          "vi": "Mình không thích nó.",
+          "note": "/t/ trong don't bị nuốt trước phụ âm; like‿it nối âm."
+        },
+        {
+          "full": "Can't you see?",
+          "fast": "Can' you see?",
+          "ipa_slow": "/ˈkɑːnt juː ˈsiː/",
+          "ipa_fast": "/ˈkɑːntʃə ˈsiː/",
+          "vi": "Bạn không thấy à?",
+          "note": "t + you → /tʃə/ (biến âm) hoặc /t/ bị nuốt."
+        }
+      ]
+    },
+    {
+      "id": "real",
+      "title": "Câu nói nhanh thực tế",
+      "en": "Real fast speech",
+      "intro": "Kết hợp tất cả hiện tượng trên. Đây là cách bạn sẽ nghe trong phim, podcast hay khi nói chuyện với người bản xứ.",
+      "items": [
+        {
+          "full": "What do you want to do?",
+          "fast": "Whaddaya wanna do?",
+          "ipa_slow": "/ˈwɒt duː juː ˈwɒnt tə ˈduː/",
+          "ipa_fast": "/ˈwɒdəjə ˈwɒnə ˈduː/",
+          "vi": "Bạn muốn làm gì?",
+          "note": "what do you → “whaddaya”; want to → wanna."
+        },
+        {
+          "full": "Where are you going?",
+          "fast": "Where ya going?",
+          "ipa_slow": "/ˈweər ɑː juː ˈɡəʊɪŋ/",
+          "ipa_fast": "/ˈweə jə ˈɡəʊɪn/",
+          "vi": "Bạn đi đâu đấy?",
+          "note": "are gần như mất; you → ya /jə/."
+        },
+        {
+          "full": "How did it go?",
+          "fast": "How'd it go?",
+          "ipa_slow": "/ˈhaʊ dɪd ɪt ˈɡəʊ/",
+          "ipa_fast": "/ˈhaʊdɪt ˈɡəʊ/",
+          "vi": "Mọi việc thế nào rồi?",
+          "note": "how did → how'd; nối với it: “hao-đit gâu”."
+        },
+        {
+          "full": "I'm going to have to go.",
+          "fast": "I'm gonna hafta go.",
+          "ipa_slow": "/aɪm ˈɡəʊɪŋ tə ˈhæv tə ˈɡəʊ/",
+          "ipa_fast": "/aɪm ˈɡʌnə ˈhæftə ˈɡəʊ/",
+          "vi": "Chắc mình phải đi đây.",
+          "note": "going to → gonna; have to → /ˈhæftə/ (v → f)."
+        },
+        {
+          "full": "Are you going to eat that?",
+          "fast": "You gonna eat that?",
+          "ipa_slow": "/ɑː juː ˈɡəʊɪŋ tə ˈiːt ðæt/",
+          "ipa_fast": "/jə ˈɡʌnə ˈiːt ðæt/",
+          "vi": "Bạn có định ăn cái đó không?",
+          "note": "“Are” bị bỏ hẳn ở đầu câu hỏi thân mật."
+        },
+        {
+          "full": "Did you get it?",
+          "fast": "Didja get it?",
+          "ipa_slow": "/dɪd juː ˈɡet ɪt/",
+          "ipa_fast": "/ˈdɪdʒə ˈɡetɪt/",
+          "vi": "Bạn hiểu chưa? / Bạn lấy được chưa?",
+          "note": "did you → didja; get‿it nối âm."
+        }
+      ]
+    }
+  ]
+}

@@ -62,6 +62,16 @@ service cloud.firestore {
     }
 
     // Yêu cầu thêm/sửa nội dung: thành viên tạo (status 'cho'); admin phân nhánh đọc và xử lý yêu cầu, không được tự duyệt yêu cầu của mình, sửa nội dung hay xóa.
+    // Nhật kí đăng nhập & hoạt động: ai đăng nhập cũng chỉ tạo bản ghi của chính mình; chỉ Tài khoản cấp 1 (admin) đọc / xóa.
+    match /nhatky/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'ua', 'ev', 'at'])
+        && request.resource.data.ev is list && request.resource.data.ev.size() <= 41
+        && request.resource.data.at == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
     match /requests/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || resource.data.status == 'duyet' || isStaff());
       allow create: if signedIn()

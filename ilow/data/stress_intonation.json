@@ -1,0 +1,412 @@
+{
+  "word_stress_rules": [
+    {
+      "title": "Danh từ & tính từ 2 âm tiết: thường nhấn âm đầu",
+      "ex": "TA·ble, HAP·py, MO·ther, PRE·sent (món quà)"
+    },
+    {
+      "title": "Động từ 2 âm tiết: thường nhấn âm sau",
+      "ex": "be·GIN, re·LAX, de·CIDE, pre·SENT (trình bày)"
+    },
+    {
+      "title": "Từ đuôi -tion, -sion, -ic, -ical: nhấn ngay trước đuôi",
+      "ex": "in·for·MA·tion, de·CI·sion, e·co·NOM·ic"
+    },
+    {
+      "title": "Từ đuôi -ity, -ify, -graphy, -logy: nhấn âm thứ 3 tính từ cuối",
+      "ex": "u·ni·VER·si·ty, pho·TOG·ra·phy, bi·OL·o·gy"
+    },
+    {
+      "title": "Danh từ ghép: thường nhấn từ đầu",
+      "ex": "BED·room, AIR·port, FOOT·ball"
+    },
+    {
+      "title": "Đuôi -ee, -eer, -ese, -oo: nhấn ngay đuôi",
+      "ex": "em·ploy·EE, vol·un·TEER, Vi·et·nam·ESE, bam·BOO"
+    }
+  ],
+  "words": [
+    {
+      "word": "photograph",
+      "syllables": [
+        "pho",
+        "to",
+        "graph"
+      ],
+      "stressed_syllable": 1,
+      "ipa": "/ˈfəʊtəɡrɑːf/",
+      "note": "Danh từ 3 âm tiết, nhấn âm đầu."
+    },
+    {
+      "word": "photographer",
+      "syllables": [
+        "pho",
+        "tog",
+        "ra",
+        "pher"
+      ],
+      "stressed_syllable": 2,
+      "ipa": "/fəˈtɒɡrəfə/",
+      "note": "Thêm -er, trọng âm dời sang âm 2."
+    },
+    {
+      "word": "photographic",
+      "syllables": [
+        "pho",
+        "to",
+        "graph",
+        "ic"
+      ],
+      "stressed_syllable": 3,
+      "ipa": "/ˌfəʊtəˈɡræfɪk/",
+      "note": "Đuôi -ic: nhấn ngay trước đuôi."
+    },
+    {
+      "word": "record (n)",
+      "syllables": [
+        "rec",
+        "ord"
+      ],
+      "stressed_syllable": 1,
+      "ipa": "/ˈrekɔːd/",
+      "note": "Danh từ: nhấn âm đầu."
+    },
+    {
+      "word": "record (v)",
+      "syllables": [
+        "re",
+        "cord"
+      ],
+      "stressed_syllable": 2,
+      "ipa": "/rɪˈkɔːd/",
+      "note": "Động từ: nhấn âm sau."
+    },
+    {
+      "word": "present (n)",
+      "syllables": [
+        "pres",
+        "ent"
+      ],
+      "stressed_syllable": 1,
+      "ipa": "/ˈpreznt/",
+      "note": "Danh từ (món quà): nhấn âm đầu."
+    },
+    {
+      "word": "present (v)",
+      "syllables": [
+        "pre",
+        "sent"
+      ],
+      "stressed_syllable": 2,
+      "ipa": "/prɪˈzent/",
+      "note": "Động từ (trình bày): nhấn âm sau."
+    },
+    {
+      "word": "information",
+      "syllables": [
+        "in",
+        "for",
+        "ma",
+        "tion"
+      ],
+      "stressed_syllable": 3,
+      "ipa": "/ˌɪnfəˈmeɪʃn/",
+      "note": "Đuôi -tion: nhấn ngay trước đuôi."
+    },
+    {
+      "word": "education",
+      "syllables": [
+        "ed",
+        "u",
+        "ca",
+        "tion"
+      ],
+      "stressed_syllable": 3,
+      "ipa": "/ˌedʒuˈkeɪʃn/",
+      "note": "Đuôi -tion."
+    },
+    {
+      "word": "economic",
+      "syllables": [
+        "e",
+        "co",
+        "nom",
+        "ic"
+      ],
+      "stressed_syllable": 3,
+      "ipa": "/ˌiːkəˈnɒmɪk/",
+      "note": "Đuôi -ic."
+    },
+    {
+      "word": "university",
+      "syllables": [
+        "u",
+        "ni",
+        "ver",
+        "si",
+        "ty"
+      ],
+      "stressed_syllable": 3,
+      "ipa": "/ˌjuːnɪˈvɜːsəti/",
+      "note": "Đuôi -ity: âm thứ 3 tính từ cuối."
+    },
+    {
+      "word": "biology",
+      "syllables": [
+        "bi",
+        "ol",
+        "o",
+        "gy"
+      ],
+      "stressed_syllable": 2,
+      "ipa": "/baɪˈɒlədʒi/",
+      "note": "Đuôi -logy."
+    },
+    {
+      "word": "banana",
+      "syllables": [
+        "ba",
+        "na",
+        "na"
+      ],
+      "stressed_syllable": 2,
+      "ipa": "/bəˈnɑːnə/",
+      "note": "Hay đọc sai thành BA·na·na."
+    },
+    {
+      "word": "hotel",
+      "syllables": [
+        "ho",
+        "tel"
+      ],
+      "stressed_syllable": 2,
+      "ipa": "/həʊˈtel/",
+      "note": "Ngoại lệ: danh từ nhưng nhấn âm sau."
+    },
+    {
+      "word": "computer",
+      "syllables": [
+        "com",
+        "pu",
+        "ter"
+      ],
+      "stressed_syllable": 2,
+      "ipa": "/kəmˈpjuːtə/",
+      "note": "Nhấn âm giữa."
+    },
+    {
+      "word": "comfortable",
+      "syllables": [
+        "com",
+        "fort",
+        "a",
+        "ble"
+      ],
+      "stressed_syllable": 1,
+      "ipa": "/ˈkʌmftəbl/",
+      "note": "Nhấn âm đầu, đọc nhanh chỉ còn 3 âm: KUMF·tə·bl."
+    },
+    {
+      "word": "vegetable",
+      "syllables": [
+        "veg",
+        "e",
+        "ta",
+        "ble"
+      ],
+      "stressed_syllable": 1,
+      "ipa": "/ˈvedʒtəbl/",
+      "note": "Nhấn âm đầu, đọc như VEJ·tə·bl."
+    },
+    {
+      "word": "interesting",
+      "syllables": [
+        "in",
+        "ter",
+        "est",
+        "ing"
+      ],
+      "stressed_syllable": 1,
+      "ipa": "/ˈɪntrəstɪŋ/",
+      "note": "Nhấn âm đầu, không phải in·ter·EST·ing."
+    },
+    {
+      "word": "develop",
+      "syllables": [
+        "de",
+        "vel",
+        "op"
+      ],
+      "stressed_syllable": 2,
+      "ipa": "/dɪˈveləp/",
+      "note": "Nhấn âm 2."
+    },
+    {
+      "word": "important",
+      "syllables": [
+        "im",
+        "por",
+        "tant"
+      ],
+      "stressed_syllable": 2,
+      "ipa": "/ɪmˈpɔːtnt/",
+      "note": "Nhấn âm 2."
+    },
+    {
+      "word": "Vietnamese",
+      "syllables": [
+        "Vi",
+        "et",
+        "nam",
+        "ese"
+      ],
+      "stressed_syllable": 4,
+      "ipa": "/ˌvjetnəˈmiːz/",
+      "note": "Đuôi -ese: nhấn ngay đuôi."
+    },
+    {
+      "word": "employee",
+      "syllables": [
+        "em",
+        "ploy",
+        "ee"
+      ],
+      "stressed_syllable": 3,
+      "ipa": "/ɪmˌplɔɪˈiː/",
+      "note": "Đuôi -ee: nhấn ngay đuôi."
+    },
+    {
+      "word": "begin",
+      "syllables": [
+        "be",
+        "gin"
+      ],
+      "stressed_syllable": 2,
+      "ipa": "/bɪˈɡɪn/",
+      "note": "Động từ 2 âm tiết: nhấn âm sau."
+    },
+    {
+      "word": "happy",
+      "syllables": [
+        "hap",
+        "py"
+      ],
+      "stressed_syllable": 1,
+      "ipa": "/ˈhæpi/",
+      "note": "Tính từ 2 âm tiết: nhấn âm đầu."
+    },
+    {
+      "word": "airport",
+      "syllables": [
+        "air",
+        "port"
+      ],
+      "stressed_syllable": 1,
+      "ipa": "/ˈeəpɔːt/",
+      "note": "Danh từ ghép: nhấn từ đầu."
+    },
+    {
+      "word": "decide",
+      "syllables": [
+        "de",
+        "cide"
+      ],
+      "stressed_syllable": 2,
+      "ipa": "/dɪˈsaɪd/",
+      "note": "Động từ: nhấn âm sau."
+    },
+    {
+      "word": "television",
+      "syllables": [
+        "tel",
+        "e",
+        "vi",
+        "sion"
+      ],
+      "stressed_syllable": 1,
+      "ipa": "/ˈtelɪvɪʒn/",
+      "note": "Kiểu Anh nhấn âm đầu: TEL·e·vi·sion."
+    },
+    {
+      "word": "hamburger",
+      "syllables": [
+        "ham",
+        "bur",
+        "ger"
+      ],
+      "stressed_syllable": 1,
+      "ipa": "/ˈhæmbɜːɡə/",
+      "note": "Nhấn âm đầu."
+    }
+  ],
+  "sentence_stress": [
+    {
+      "sentence": "I WANT to GO to the BEACH.",
+      "vi": "Tôi muốn đi biển."
+    },
+    {
+      "sentence": "SHE'S been WORKING since MORNING.",
+      "vi": "Cô ấy làm việc từ sáng."
+    },
+    {
+      "sentence": "Can you HELP me with my BAG?",
+      "vi": "Bạn giúp mình mang túi nhé?"
+    },
+    {
+      "sentence": "WHERE did you BUY it?",
+      "vi": "Bạn mua nó ở đâu?"
+    },
+    {
+      "sentence": "I'd LIKE a CUP of TEA, PLEASE.",
+      "vi": "Cho mình một tách trà nhé."
+    },
+    {
+      "sentence": "We're MEETING at the CAFÉ at SIX.",
+      "vi": "Chúng mình gặp ở quán cà phê lúc sáu giờ."
+    }
+  ],
+  "intonation_rules": [
+    {
+      "type": "down",
+      "title": "Câu kể: xuống giọng ↘",
+      "ex": "I live in Hanoi. ↘",
+      "why": "Kết thúc ý, nói chắc chắn."
+    },
+    {
+      "type": "down",
+      "title": "Câu hỏi Wh-: xuống giọng ↘",
+      "ex": "Where do you live? ↘",
+      "why": "Người Việt hay lên giọng ở câu này, nghe như đang ngạc nhiên."
+    },
+    {
+      "type": "up",
+      "title": "Câu hỏi Yes/No: lên giọng ↗",
+      "ex": "Do you like coffee? ↗",
+      "why": "Hỏi để nhận câu trả lời có/không."
+    },
+    {
+      "type": "down",
+      "title": "Câu mệnh lệnh: xuống giọng ↘",
+      "ex": "Close the door, please. ↘",
+      "why": ""
+    },
+    {
+      "type": "mix",
+      "title": "Liệt kê: lên ↗ … lên ↗ … xuống ↘ ở mục cuối",
+      "ex": "I bought apples ↗, bananas ↗ and oranges. ↘",
+      "why": "Lên giọng báo hiệu “còn nữa”, xuống giọng báo hiệu “hết rồi”."
+    },
+    {
+      "type": "mix",
+      "title": "Câu hỏi đuôi: xuống ↘ khi chắc chắn, lên ↗ khi thật sự hỏi",
+      "ex": "It's cold, isn't it? ↘ (đồng ý) / You're coming, aren't you? ↗ (không chắc)",
+      "why": ""
+    },
+    {
+      "type": "up",
+      "title": "Hỏi lại vì ngạc nhiên: lên giọng mạnh ↗",
+      "ex": "You quit your job? ↗",
+      "why": "Câu kể nhưng lên giọng thành câu hỏi."
+    }
+  ]
+}

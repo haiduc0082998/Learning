@@ -1,0 +1,597 @@
+{
+  "name": "Hội thoại tình huống",
+  "dialogues": [
+    {
+      "id": "restaurant",
+      "title": "Gọi món ở nhà hàng",
+      "level": "A1",
+      "roles": [
+        "Waiter",
+        "Customer"
+      ],
+      "lines": [
+        {
+          "speaker": "Waiter",
+          "en": "Good evening. Are you ready to order?",
+          "vi": "Chào buổi tối. Anh chị gọi món chưa ạ?"
+        },
+        {
+          "speaker": "Customer",
+          "en": "Yes, I'd like the chicken curry, please.",
+          "vi": "Rồi, cho tôi món cà ri gà."
+        },
+        {
+          "speaker": "Waiter",
+          "en": "Would you like rice or bread with that?",
+          "vi": "Anh chị muốn ăn kèm cơm hay bánh mì ạ?"
+        },
+        {
+          "speaker": "Customer",
+          "en": "Rice, please. Is it very spicy?",
+          "vi": "Cơm nhé. Món này có cay lắm không?"
+        },
+        {
+          "speaker": "Waiter",
+          "en": "It's a little spicy, but not too hot.",
+          "vi": "Hơi cay một chút, nhưng không quá cay ạ."
+        },
+        {
+          "speaker": "Customer",
+          "en": "Great. And a glass of orange juice, please.",
+          "vi": "Tuyệt. Và một ly nước cam nhé."
+        },
+        {
+          "speaker": "Waiter",
+          "en": "Anything else?",
+          "vi": "Anh chị cần gì thêm không ạ?"
+        },
+        {
+          "speaker": "Customer",
+          "en": "No, that's all, thanks.",
+          "vi": "Không, vậy thôi, cảm ơn."
+        },
+        {
+          "speaker": "Waiter",
+          "en": "Your food will be ready in ten minutes.",
+          "vi": "Món của anh chị sẽ có sau mười phút."
+        }
+      ],
+      "key_phrases": [
+        {
+          "en": "Are you ready to order?",
+          "vi": "Anh chị gọi món chưa?"
+        },
+        {
+          "en": "I'd like…, please.",
+          "vi": "Cho tôi…"
+        },
+        {
+          "en": "Anything else?",
+          "vi": "Còn gì nữa không?"
+        },
+        {
+          "en": "That's all, thanks.",
+          "vi": "Vậy thôi, cảm ơn."
+        }
+      ]
+    },
+    {
+      "id": "airport",
+      "title": "Làm thủ tục ở sân bay",
+      "level": "A2",
+      "roles": [
+        "Staff",
+        "Passenger"
+      ],
+      "lines": [
+        {
+          "speaker": "Staff",
+          "en": "Good morning. Can I see your passport, please?",
+          "vi": "Chào buổi sáng. Cho tôi xem hộ chiếu nhé?"
+        },
+        {
+          "speaker": "Passenger",
+          "en": "Here you are.",
+          "vi": "Đây ạ."
+        },
+        {
+          "speaker": "Staff",
+          "en": "Thank you. Where are you flying to today?",
+          "vi": "Cảm ơn. Hôm nay anh chị bay đi đâu?"
+        },
+        {
+          "speaker": "Passenger",
+          "en": "I'm flying to London.",
+          "vi": "Tôi bay đi London."
+        },
+        {
+          "speaker": "Staff",
+          "en": "How many bags are you checking in?",
+          "vi": "Anh chị ký gửi mấy kiện hành lý?"
+        },
+        {
+          "speaker": "Passenger",
+          "en": "Just one, and this is my hand luggage.",
+          "vi": "Chỉ một kiện, còn đây là hành lý xách tay."
+        },
+        {
+          "speaker": "Staff",
+          "en": "Would you like a window or an aisle seat?",
+          "vi": "Anh chị muốn ngồi cạnh cửa sổ hay lối đi?"
+        },
+        {
+          "speaker": "Passenger",
+          "en": "A window seat, please.",
+          "vi": "Cho tôi ghế cạnh cửa sổ."
+        },
+        {
+          "speaker": "Staff",
+          "en": "Here's your boarding pass. Boarding starts at gate twelve at nine thirty.",
+          "vi": "Thẻ lên máy bay của anh chị đây. Lên máy bay ở cửa mười hai lúc chín rưỡi."
+        },
+        {
+          "speaker": "Passenger",
+          "en": "Thank you very much.",
+          "vi": "Cảm ơn nhiều."
+        }
+      ],
+      "key_phrases": [
+        {
+          "en": "Here you are.",
+          "vi": "Đây ạ (khi đưa vật gì)."
+        },
+        {
+          "en": "check in",
+          "vi": "làm thủ tục / ký gửi hành lý"
+        },
+        {
+          "en": "window / aisle seat",
+          "vi": "ghế cửa sổ / lối đi"
+        },
+        {
+          "en": "boarding pass",
+          "vi": "thẻ lên máy bay"
+        }
+      ]
+    },
+    {
+      "id": "shopping",
+      "title": "Mua quần áo",
+      "level": "A1",
+      "roles": [
+        "Shop assistant",
+        "Customer"
+      ],
+      "lines": [
+        {
+          "speaker": "Shop assistant",
+          "en": "Hi there. Can I help you?",
+          "vi": "Xin chào. Tôi giúp gì được ạ?"
+        },
+        {
+          "speaker": "Customer",
+          "en": "Yes, I'm looking for a jacket.",
+          "vi": "Vâng, tôi đang tìm một chiếc áo khoác."
+        },
+        {
+          "speaker": "Shop assistant",
+          "en": "What size are you?",
+          "vi": "Bạn mặc cỡ nào?"
+        },
+        {
+          "speaker": "Customer",
+          "en": "Medium, I think. Can I try this one on?",
+          "vi": "Chắc là cỡ M. Tôi mặc thử cái này được không?"
+        },
+        {
+          "speaker": "Shop assistant",
+          "en": "Of course. The changing rooms are over there.",
+          "vi": "Tất nhiên. Phòng thử đồ ở đằng kia."
+        },
+        {
+          "speaker": "Customer",
+          "en": "It fits well. How much is it?",
+          "vi": "Vừa lắm. Cái này giá bao nhiêu?"
+        },
+        {
+          "speaker": "Shop assistant",
+          "en": "It's forty pounds, but it's twenty percent off today.",
+          "vi": "Bốn mươi bảng, nhưng hôm nay giảm hai mươi phần trăm."
+        },
+        {
+          "speaker": "Customer",
+          "en": "Great, I'll take it. Can I pay by card?",
+          "vi": "Tuyệt, tôi lấy cái này. Tôi trả bằng thẻ được không?"
+        },
+        {
+          "speaker": "Shop assistant",
+          "en": "Sure. Here's your receipt.",
+          "vi": "Được ạ. Biên lai của bạn đây."
+        }
+      ],
+      "key_phrases": [
+        {
+          "en": "I'm looking for…",
+          "vi": "Tôi đang tìm…"
+        },
+        {
+          "en": "Can I try it on?",
+          "vi": "Tôi mặc thử được không?"
+        },
+        {
+          "en": "It fits well.",
+          "vi": "Vừa vặn."
+        },
+        {
+          "en": "I'll take it.",
+          "vi": "Tôi lấy cái này."
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "Hỏi đường",
+      "level": "A1",
+      "roles": [
+        "Tourist",
+        "Local"
+      ],
+      "lines": [
+        {
+          "speaker": "Tourist",
+          "en": "Excuse me, how do I get to the train station?",
+          "vi": "Xin lỗi, đến ga tàu đi đường nào ạ?"
+        },
+        {
+          "speaker": "Local",
+          "en": "Go straight on and turn left at the traffic lights.",
+          "vi": "Đi thẳng rồi rẽ trái ở đèn giao thông."
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Turn left at the traffic lights. Then what?",
+          "vi": "Rẽ trái ở đèn giao thông. Rồi sao nữa ạ?"
+        },
+        {
+          "speaker": "Local",
+          "en": "Walk past the bank, and it's on your right.",
+          "vi": "Đi qua ngân hàng, ga ở bên tay phải bạn."
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Is it far from here?",
+          "vi": "Có xa đây không ạ?"
+        },
+        {
+          "speaker": "Local",
+          "en": "No, it's about five minutes on foot.",
+          "vi": "Không, đi bộ khoảng năm phút."
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Thank you so much!",
+          "vi": "Cảm ơn nhiều ạ!"
+        },
+        {
+          "speaker": "Local",
+          "en": "No problem. Have a nice day!",
+          "vi": "Không có gì. Chúc một ngày tốt lành!"
+        }
+      ],
+      "key_phrases": [
+        {
+          "en": "How do I get to…?",
+          "vi": "Đến … đi thế nào?"
+        },
+        {
+          "en": "Go straight on",
+          "vi": "Đi thẳng"
+        },
+        {
+          "en": "Turn left / right",
+          "vi": "Rẽ trái / phải"
+        },
+        {
+          "en": "It's on your right.",
+          "vi": "Ở bên tay phải bạn."
+        }
+      ]
+    },
+    {
+      "id": "hotel",
+      "title": "Nhận phòng khách sạn",
+      "level": "A2",
+      "roles": [
+        "Receptionist",
+        "Guest"
+      ],
+      "lines": [
+        {
+          "speaker": "Receptionist",
+          "en": "Good afternoon. Welcome to the Riverside Hotel.",
+          "vi": "Chào buổi chiều. Chào mừng đến khách sạn Riverside."
+        },
+        {
+          "speaker": "Guest",
+          "en": "Hi. I have a reservation under the name Nguyen.",
+          "vi": "Chào bạn. Tôi đã đặt phòng tên Nguyễn."
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Let me check. Yes, a double room for three nights.",
+          "vi": "Để tôi kiểm tra. Vâng, một phòng đôi ba đêm."
+        },
+        {
+          "speaker": "Guest",
+          "en": "That's right. Is breakfast included?",
+          "vi": "Đúng rồi. Có bao gồm bữa sáng không?"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Yes, breakfast is served from seven to ten.",
+          "vi": "Có, bữa sáng phục vụ từ bảy đến mười giờ."
+        },
+        {
+          "speaker": "Guest",
+          "en": "What's the Wi-Fi password?",
+          "vi": "Mật khẩu Wi-Fi là gì vậy?"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "It's on your key card. You're in room four oh five.",
+          "vi": "Có ghi trên thẻ phòng. Phòng của bạn là bốn không năm."
+        },
+        {
+          "speaker": "Guest",
+          "en": "Thanks. What time is check-out?",
+          "vi": "Cảm ơn. Mấy giờ phải trả phòng?"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Check-out is at noon. Enjoy your stay!",
+          "vi": "Trả phòng lúc mười hai giờ trưa. Chúc bạn nghỉ ngơi vui vẻ!"
+        }
+      ],
+      "key_phrases": [
+        {
+          "en": "I have a reservation under the name…",
+          "vi": "Tôi đã đặt phòng tên…"
+        },
+        {
+          "en": "Is breakfast included?",
+          "vi": "Có bao gồm bữa sáng không?"
+        },
+        {
+          "en": "check-out",
+          "vi": "trả phòng"
+        },
+        {
+          "en": "Enjoy your stay!",
+          "vi": "Chúc bạn nghỉ vui vẻ!"
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "title": "Đi khám bác sĩ",
+      "level": "A2",
+      "roles": [
+        "Doctor",
+        "Patient"
+      ],
+      "lines": [
+        {
+          "speaker": "Doctor",
+          "en": "Hello. What seems to be the problem?",
+          "vi": "Chào bạn. Bạn bị sao vậy?"
+        },
+        {
+          "speaker": "Patient",
+          "en": "I've had a headache and a sore throat since Monday.",
+          "vi": "Tôi bị đau đầu và đau họng từ thứ Hai."
+        },
+        {
+          "speaker": "Doctor",
+          "en": "Do you have a fever?",
+          "vi": "Bạn có sốt không?"
+        },
+        {
+          "speaker": "Patient",
+          "en": "Yes, a little, especially at night.",
+          "vi": "Có, hơi sốt, nhất là vào ban đêm."
+        },
+        {
+          "speaker": "Doctor",
+          "en": "Let me have a look. Open your mouth, please.",
+          "vi": "Để tôi xem. Bạn há miệng ra nhé."
+        },
+        {
+          "speaker": "Patient",
+          "en": "Is it serious?",
+          "vi": "Có nghiêm trọng không ạ?"
+        },
+        {
+          "speaker": "Doctor",
+          "en": "No, it's just a cold. Drink lots of water and get some rest.",
+          "vi": "Không, chỉ là cảm thôi. Uống nhiều nước và nghỉ ngơi nhé."
+        },
+        {
+          "speaker": "Patient",
+          "en": "Should I take any medicine?",
+          "vi": "Tôi có cần uống thuốc không?"
+        },
+        {
+          "speaker": "Doctor",
+          "en": "Take this twice a day after meals.",
+          "vi": "Uống thuốc này ngày hai lần sau bữa ăn."
+        }
+      ],
+      "key_phrases": [
+        {
+          "en": "What seems to be the problem?",
+          "vi": "Bạn bị làm sao?"
+        },
+        {
+          "en": "I've had… since…",
+          "vi": "Tôi bị… từ…"
+        },
+        {
+          "en": "It's just a cold.",
+          "vi": "Chỉ là cảm thôi."
+        },
+        {
+          "en": "twice a day",
+          "vi": "ngày hai lần"
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "title": "Phỏng vấn xin việc",
+      "level": "B1",
+      "roles": [
+        "Interviewer",
+        "Candidate"
+      ],
+      "lines": [
+        {
+          "speaker": "Interviewer",
+          "en": "Thanks for coming in. Could you tell me a little about yourself?",
+          "vi": "Cảm ơn bạn đã đến. Bạn giới thiệu đôi chút về bản thân nhé?"
+        },
+        {
+          "speaker": "Candidate",
+          "en": "Sure. I graduated in marketing two years ago, and I've worked at a tech company since then.",
+          "vi": "Vâng. Tôi tốt nghiệp ngành marketing hai năm trước và làm ở một công ty công nghệ từ đó."
+        },
+        {
+          "speaker": "Interviewer",
+          "en": "Why do you want to work for us?",
+          "vi": "Vì sao bạn muốn làm việc cho chúng tôi?"
+        },
+        {
+          "speaker": "Candidate",
+          "en": "I really like your products, and I want to grow in an international team.",
+          "vi": "Tôi rất thích sản phẩm của công ty, và tôi muốn phát triển trong môi trường quốc tế."
+        },
+        {
+          "speaker": "Interviewer",
+          "en": "What are your strengths?",
+          "vi": "Điểm mạnh của bạn là gì?"
+        },
+        {
+          "speaker": "Candidate",
+          "en": "I'm organised and I work well under pressure.",
+          "vi": "Tôi làm việc có tổ chức và chịu được áp lực tốt."
+        },
+        {
+          "speaker": "Interviewer",
+          "en": "Do you have any questions for us?",
+          "vi": "Bạn có câu hỏi nào cho chúng tôi không?"
+        },
+        {
+          "speaker": "Candidate",
+          "en": "Yes. What would a typical day look like in this role?",
+          "vi": "Có ạ. Một ngày làm việc điển hình ở vị trí này sẽ như thế nào?"
+        },
+        {
+          "speaker": "Interviewer",
+          "en": "Good question. Let me explain.",
+          "vi": "Câu hỏi hay. Để tôi giải thích."
+        }
+      ],
+      "key_phrases": [
+        {
+          "en": "Tell me about yourself.",
+          "vi": "Giới thiệu về bản thân."
+        },
+        {
+          "en": "I work well under pressure.",
+          "vi": "Tôi làm việc tốt dưới áp lực."
+        },
+        {
+          "en": "What are your strengths?",
+          "vi": "Điểm mạnh của bạn là gì?"
+        },
+        {
+          "en": "Do you have any questions for us?",
+          "vi": "Bạn có câu hỏi gì không?"
+        }
+      ]
+    },
+    {
+      "id": "party",
+      "title": "Làm quen ở bữa tiệc",
+      "level": "A1",
+      "roles": [
+        "Sam",
+        "You"
+      ],
+      "lines": [
+        {
+          "speaker": "Sam",
+          "en": "Hi! I don't think we've met. I'm Sam.",
+          "vi": "Chào! Hình như mình chưa gặp nhau. Mình là Sam."
+        },
+        {
+          "speaker": "You",
+          "en": "Hi Sam, I'm Linh. Nice to meet you.",
+          "vi": "Chào Sam, mình là Linh. Rất vui được gặp bạn."
+        },
+        {
+          "speaker": "Sam",
+          "en": "Nice to meet you too. How do you know Emma?",
+          "vi": "Mình cũng vậy. Bạn quen Emma thế nào?"
+        },
+        {
+          "speaker": "You",
+          "en": "We work together. What about you?",
+          "vi": "Bọn mình làm cùng nhau. Còn bạn?"
+        },
+        {
+          "speaker": "Sam",
+          "en": "We went to university together. So, where are you from?",
+          "vi": "Bọn mình học đại học cùng nhau. Bạn là người ở đâu?"
+        },
+        {
+          "speaker": "You",
+          "en": "I'm from Vietnam. I moved here last year.",
+          "vi": "Mình đến từ Việt Nam. Mình chuyển sang đây năm ngoái."
+        },
+        {
+          "speaker": "Sam",
+          "en": "Oh, cool! How do you like it here?",
+          "vi": "Ồ, hay quá! Bạn thấy ở đây thế nào?"
+        },
+        {
+          "speaker": "You",
+          "en": "I love it, but the weather is a bit cold for me!",
+          "vi": "Mình thích lắm, nhưng thời tiết hơi lạnh với mình!"
+        },
+        {
+          "speaker": "Sam",
+          "en": "Ha, I know what you mean!",
+          "vi": "Haha, mình hiểu ý bạn!"
+        }
+      ],
+      "key_phrases": [
+        {
+          "en": "I don't think we've met.",
+          "vi": "Hình như mình chưa gặp nhau."
+        },
+        {
+          "en": "How do you know…?",
+          "vi": "Bạn quen … thế nào?"
+        },
+        {
+          "en": "How do you like it here?",
+          "vi": "Bạn thấy ở đây thế nào?"
+        },
+        {
+          "en": "I know what you mean.",
+          "vi": "Mình hiểu ý bạn."
+        }
+      ]
+    }
+  ]
+}

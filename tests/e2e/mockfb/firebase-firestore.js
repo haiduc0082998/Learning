@@ -12,7 +12,7 @@ export async function setDoc(r,d){const s=S();s[r.path]=fix(d);SS(s);bump()}
 export async function updateDoc(r,d){const s=S();if(!s[r.path])throw Object.assign(new Error('not-found'),{code:'not-found'});s[r.path]=Object.assign(s[r.path],fix(d,s[r.path]));SS(s);bump()}
 export async function deleteDoc(r){const s=S();delete s[r.path];SS(s);bump()}
 let n=0;export async function addDoc(c,d){const s=S();const id='d'+Date.now()+(n++);s[c.col+'/'+id]=fix(d);SS(s);bump();return{id}}
-export function where(f,op,v){return{f,v}}export function limit(n){return{lim:n}}
+export function where(f,op,v){return{f,v}}export function limit(n){return{lim:n}}export function orderBy(f,d){return{ord:f,dir:d}}
 export function query(c,...q){return{col:c.col,w:q.filter(x=>x.f),lim:(q.find(x=>x.lim)||{}).lim||1e9}}
 function run(q){const s=S(),col=q.col||q.col;const out=[];for(const [p,d] of Object.entries(s)){const parts=p.split('/');const c=parts.slice(0,-1).join('/');if(c!==(q.col))continue;if((q.w||[]).every(w=>d[w.f]===w.v))out.push(wrap(parts[parts.length-1],d))}return out.slice(0,q.lim||1e9)}
 const snap=L=>({forEach:f=>L.forEach(f),size:L.length,docs:L});

@@ -1,0 +1,699 @@
+[
+ {
+  "id": "A1-1",
+  "level": "A1",
+  "title": "Làm quen",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "a1-1"
+   },
+   {
+    "t": "phonics",
+    "ids": [
+     "letters",
+     "cvc"
+    ]
+   },
+   {
+    "t": "grammar",
+    "id": "be"
+   },
+   {
+    "t": "vocabL",
+    "id": "a1-1"
+   },
+   {
+    "t": "shadow",
+    "id": "a1-1"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "family",
+   "food"
+  ]
+ },
+ {
+  "id": "A1-2",
+  "level": "A1",
+  "title": "Đời sống hằng ngày",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "a1-2"
+   },
+   {
+    "t": "phonics",
+    "ids": [
+     "digraph",
+     "magic-e"
+    ]
+   },
+   {
+    "t": "grammar",
+    "id": "present-simple"
+   },
+   {
+    "t": "social",
+    "n": 5
+   },
+   {
+    "t": "vocabL",
+    "id": "a1-2"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "home",
+   "time"
+  ]
+ },
+ {
+  "id": "A1-3",
+  "level": "A1",
+  "title": "Ăn uống & nơi chốn",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "a1-3"
+   },
+   {
+    "t": "phonics",
+    "ids": [
+     "teams"
+    ]
+   },
+   {
+    "t": "grammar",
+    "id": "there-is"
+   },
+   {
+    "t": "grammar",
+    "id": "articles"
+   },
+   {
+    "t": "dialog",
+    "id": "restaurant"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "body",
+   "daily"
+  ]
+ },
+ {
+  "id": "A2-1",
+  "level": "A2",
+  "title": "Kể chuyện đã qua",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "a2-1"
+   },
+   {
+    "t": "ipa",
+    "syms": [
+     "ɪ",
+     "iː",
+     "e",
+     "æ",
+     "ʌ",
+     "ɑː"
+    ]
+   },
+   {
+    "t": "grammar",
+    "id": "present-continuous"
+   },
+   {
+    "t": "grammar",
+    "id": "past-simple"
+   },
+   {
+    "t": "vocabL",
+    "id": "a2-1"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "work",
+   "travel"
+  ]
+ },
+ {
+  "id": "A2-2",
+  "level": "A2",
+  "title": "Mua sắm & đặt chỗ",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "a2-2"
+   },
+   {
+    "t": "ipa",
+    "syms": [
+     "ɒ",
+     "ɔː",
+     "ʊ",
+     "uː",
+     "ɜː",
+     "ə"
+    ]
+   },
+   {
+    "t": "grammar",
+    "id": "countable"
+   },
+   {
+    "t": "dialog",
+    "id": "shopping"
+   },
+   {
+    "t": "vocabL",
+    "id": "a2-2"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "shopping",
+   "health"
+  ]
+ },
+ {
+  "id": "A2-3",
+  "level": "A2",
+  "title": "Đi lại & du lịch",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "a2-3"
+   },
+   {
+    "t": "ipa",
+    "syms": [
+     "θ",
+     "ð",
+     "s",
+     "z",
+     "ʃ",
+     "tʃ"
+    ]
+   },
+   {
+    "t": "grammar",
+    "id": "time-prep"
+   },
+   {
+    "t": "grammar",
+    "id": "future"
+   },
+   {
+    "t": "dialog",
+    "id": "airport"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "feelings",
+   "weather"
+  ]
+ },
+ {
+  "id": "B1-1",
+  "level": "B1",
+  "title": "Công việc & ý kiến",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "b1-1"
+   },
+   {
+    "t": "grammar",
+    "id": "present-perfect"
+   },
+   {
+    "t": "fast",
+    "group": "reduce",
+    "n": 4
+   },
+   {
+    "t": "stressq"
+   },
+   {
+    "t": "vocabL",
+    "id": "b1-1"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "education",
+   "technology"
+  ]
+ },
+ {
+  "id": "B1-2",
+  "level": "B1",
+  "title": "Sức khỏe & lời khuyên",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "b1-2"
+   },
+   {
+    "t": "grammar",
+    "id": "modals"
+   },
+   {
+    "t": "fast",
+    "group": "assim",
+    "n": 3
+   },
+   {
+    "t": "dialog",
+    "id": "doctor"
+   },
+   {
+    "t": "shadow",
+    "id": "b1-2"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "environment",
+   "media"
+  ]
+ },
+ {
+  "id": "B1-3",
+  "level": "B1",
+  "title": "Tin tức & cộng đồng",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "b1-3"
+   },
+   {
+    "t": "grammar",
+    "id": "conditionals"
+   },
+   {
+    "t": "grammar",
+    "id": "passive"
+   },
+   {
+    "t": "fast",
+    "group": "link",
+    "n": 3
+   },
+   {
+    "t": "dialog",
+    "id": "interview"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "money",
+   "relationships"
+  ]
+ },
+ {
+  "id": "B2-1",
+  "level": "B2",
+  "title": "Thói quen & bản thân",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "b2-1"
+   },
+   {
+    "t": "grammar",
+    "id": "cond3"
+   },
+   {
+    "t": "fast",
+    "group": "real",
+    "n": 3
+   },
+   {
+    "t": "vocabL",
+    "id": "b2-1"
+   },
+   {
+    "t": "shadow",
+    "id": "b2-1"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "career",
+   "society"
+  ]
+ },
+ {
+  "id": "B2-2",
+  "level": "B2",
+  "title": "Du lịch & xã hội",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "b2-2"
+   },
+   {
+    "t": "grammar",
+    "id": "reported"
+   },
+   {
+    "t": "intoq"
+   },
+   {
+    "t": "vocabL",
+    "id": "b2-2"
+   },
+   {
+    "t": "shadow",
+    "id": "b2-2"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "science",
+   "law"
+  ]
+ },
+ {
+  "id": "B2-3",
+  "level": "B2",
+  "title": "Học tập hiệu quả",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "b2-3"
+   },
+   {
+    "t": "grammar",
+    "id": "relative"
+   },
+   {
+    "t": "vocabL",
+    "id": "b2-3"
+   },
+   {
+    "t": "dict",
+    "id": "b2-3"
+   },
+   {
+    "t": "shadow",
+    "id": "b2-3"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "arts",
+   "opinion"
+  ]
+ },
+ {
+  "id": "C1-1",
+  "level": "C1",
+  "title": "Tranh luận",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "c1-1"
+   },
+   {
+    "t": "grammar",
+    "id": "inversion"
+   },
+   {
+    "t": "vocabL",
+    "id": "c1-1"
+   },
+   {
+    "t": "dict",
+    "id": "c1-1"
+   },
+   {
+    "t": "shadow",
+    "id": "c1-1"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "academic",
+   "politics"
+  ]
+ },
+ {
+  "id": "C1-2",
+  "level": "C1",
+  "title": "Kể chuyện tự nhiên",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "c1-2"
+   },
+   {
+    "t": "grammar",
+    "id": "cleft"
+   },
+   {
+    "t": "vocabL",
+    "id": "c1-2"
+   },
+   {
+    "t": "dict",
+    "id": "c1-2"
+   },
+   {
+    "t": "shadow",
+    "id": "c1-2"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "economy",
+   "psychology"
+  ]
+ },
+ {
+  "id": "C1-3",
+  "level": "C1",
+  "title": "Tin kinh tế",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "c1-3"
+   },
+   {
+    "t": "grammar",
+    "id": "participle"
+   },
+   {
+    "t": "vocabL",
+    "id": "c1-3"
+   },
+   {
+    "t": "dict",
+    "id": "c1-3"
+   },
+   {
+    "t": "shadow",
+    "id": "c1-3"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "describe",
+   "phrasal"
+  ]
+ },
+ {
+  "id": "C2-1",
+  "level": "C2",
+  "title": "Văn hóa & giao tiếp",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "c2-1"
+   },
+   {
+    "t": "grammar",
+    "id": "subjunctive"
+   },
+   {
+    "t": "vocabL",
+    "id": "c2-1"
+   },
+   {
+    "t": "dict",
+    "id": "c2-1"
+   },
+   {
+    "t": "shadow",
+    "id": "c2-1"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "nuance",
+   "formal"
+  ]
+ },
+ {
+  "id": "C2-2",
+  "level": "C2",
+  "title": "Khoa học",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "c2-2"
+   },
+   {
+    "t": "grammar",
+    "id": "ellipsis"
+   },
+   {
+    "t": "vocabL",
+    "id": "c2-2"
+   },
+   {
+    "t": "dict",
+    "id": "c2-2"
+   },
+   {
+    "t": "shadow",
+    "id": "c2-2"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "idioms2",
+   "adjectives2"
+  ]
+ },
+ {
+  "id": "C2-3",
+  "level": "C2",
+  "title": "Ngôn ngữ & dịch thuật",
+  "lessons": [
+   {
+    "t": "listen",
+    "id": "c2-3"
+   },
+   {
+    "t": "grammar",
+    "id": "collocations"
+   },
+   {
+    "t": "vocabL",
+    "id": "c2-3"
+   },
+   {
+    "t": "dict",
+    "id": "c2-3"
+   },
+   {
+    "t": "shadow",
+    "id": "c2-3"
+   },
+   {
+    "t": "wb"
+   },
+   {
+    "t": "test"
+   }
+  ],
+  "vocabTopics": [
+   "ethics",
+   "discourse"
+  ]
+ }
+]

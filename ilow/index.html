@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6366f1">
+<meta name="description" content="Học phát âm IPA, ghép vần, từ vựng, ngữ pháp và giao tiếp tiếng Anh, có chấm phát âm.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ILOW">
+<title>ILOW – Internet Learning Online Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header>
+  <div class="logo" onclick="app.show('portal')">ILOW <span>Internet Learning Online Web</span></div>
+  <nav class="nav" id="nav">
+    <a data-s="portal" onclick="app.show('portal')">🏠 ILOW</a>
+    <a data-s="home" onclick="app.show('home')">🇬🇧 Tiếng Anh</a>
+    <div class="dd" tabindex="0"><span class="dd-top">🗣️ Phát âm ▾</span><div class="dd-menu">
+      <a data-s="phonics" onclick="app.show('phonics')">Ghép vần (Phonics)</a>
+      <a data-s="ipa" onclick="app.show('ipa')">Khóa IPA (44 âm)</a>
+      <a data-s="chart" onclick="app.show('chart')">Bảng IPA</a>
+      <a data-s="stress" onclick="app.show('stress')">Trọng âm & ngữ điệu</a>
+      <a data-s="fast" onclick="app.show('fast')">Nói nhanh</a>
+    </div></div>
+    <a data-s="kids" onclick="app.show('kids')" class="kids-link">🧸 Trẻ em</a>
+    <a data-s="listen" onclick="app.show('listen')">🎧 Luyện nghe</a>
+    <div class="dd" tabindex="0"><span class="dd-top">🃏 Từ vựng ▾</span><div class="dd-menu">
+      <a data-s="vocab" onclick="app.show('vocab')">Học từ vựng & buổi học</a>
+      <a data-s="dict" onclick="app.show('dict')">📚 Kho từ điển</a>
+      <a onclick="app.openPhrasal()">🔗 Cụm động từ</a>
+      <a data-s="exam" onclick="app.show('exam')">🎓 Luyện thi Cambridge</a>
+    </div></div>
+    <a data-s="grammar" onclick="app.show('grammar')">📘 Ngữ pháp</a>
+    <div class="dd" tabindex="0"><span class="dd-top">💬 Giao tiếp ▾</span><div class="dd-menu">
+      <a data-s="social" onclick="app.show('social')">Câu xã giao</a>
+      <a data-s="dialog" onclick="app.show('dialog')">Hội thoại tình huống</a>
+      <a data-s="courses" onclick="app.show('courses')">Khóa học khác</a>
+      <a data-s="placement" onclick="app.show('placement')">Kiểm tra trình độ</a>
+    </div></div>
+    <a data-s="roadmap" onclick="app.show('roadmap')" class="road-link">🗺️ Lộ trình</a>
+    <a data-s="practice" onclick="app.show('practice')">🎯 Luyện tập</a>
+    <a data-s="progress" onclick="app.show('progress')">📈 Tiến độ</a>
+  </nav>
+  <div style="display:flex;gap:8px;align-items:center">
+  <button class="icon-btn hidden" id="install-btn" onclick="app.installApp()" title="Cài ILOW như ứng dụng">📲 Cài app</button>
+  <button class="icon-btn" id="kids-btn" onclick="app.toggleKids()" title="Bật / tắt chế độ trẻ em">🧸</button>
+  <button class="icon-btn" id="theme-btn" onclick="app.toggleTheme()" title="Đổi chế độ sáng / tối">🌙</button>
+  <button class="icon-btn" id="account-btn" onclick="app.openAccount()" title="Tài khoản & đồng bộ">👤</button>
+  <button class="xp-badge" id="xp-badge" onclick="app.show('home')" title="Chuỗi ngày học · XP hôm nay / mục tiêu">🔥 0 · 0 XP</button>
+  <button class="btn outline small" id="rate-btn" onclick="toggleRate()" title="Đổi tốc độ giọng đọc">🔊 Bình thường</button>
+  <div class="ai-pill" title="Bấm để kiểm tra micro và loa" style="cursor:pointer" onclick="app.deviceCheck()">
+    <span class="dot" id="dot-mic"></span>Micro
+    <span class="dot" id="dot-ai" hidden></span>
+    <span class="dot" id="dot-tts"></span>Giọng đọc
+  </div>
+  </div>
+</header>
+
+<section id="portal-section" class="hidden">
+  <div class="container"><div id="portal-view"></div></div>
+</section>
+
+<section id="subject-section" class="hidden">
+  <div class="container"><div id="subject-view"></div></div>
+</section>
+
+<section id="home-section" class="hidden">
+  <div class="container">
+  <div class="hero">
+    <h1>Học tiếng Anh mỗi ngày cùng ILOW</h1>
+    <p>Phát âm IPA giọng Anh (BBC), từ vựng, ngữ pháp, giao tiếp và nói nhanh như người bản xứ. Đọc to để máy chấm điểm, có hướng dẫn bằng tiếng Việt.</p>
+  </div>
+  <div id="continue-panel"></div>
+  <div class="advisor-box"></div>
+  <div class="daily-slot"></div>
+  <div class="kids-cta" onclick="app.show('kids')"><span>🧸🎨🐱</span><div><b>Góc trẻ em</b><div>Học tiếng Anh bằng hình ảnh, trò chơi và sticker. Nhiều màu sắc, chữ to dễ đọc!</div></div><button class="btn small" onclick="event.stopPropagation();app.toggleKids(true)">Bật chế độ trẻ em</button></div>
+  <div class="place-cta" onclick="app.show('placement')"><span>🧭</span><div><b>Bạn đang ở trình độ nào?</b><div class="muted">Làm bài kiểm tra 10 phút để biết trình độ (A1–C2), mở khóa đúng lộ trình của bạn.</div></div><button class="btn small">Kiểm tra ›</button></div>
+  <h2 class="section-title" style="margin-top:0">📅 Hôm nay</h2>
+  <div id="today-panel"></div>
+  <h2 class="section-title">Học gì hôm nay?</h2>
+  <div class="grid modules">
+    <div class="card mod" onclick="app.show('roadmap')"><div class="mod-ico">🗺️</div><h3>Lộ trình A1 → C2</h3><p>6 cấp × 3 lộ trình. Học tuần tự, qua bài kiểm tra để mở khóa, lên cấp nhận chứng nhận.</p></div>
+    <div class="card mod" onclick="app.show('exam')"><div class="mod-ico">🎓</div><h3>Luyện thi Cambridge</h3><p>Starters, Movers, Flyers, KET, PET: từ vựng & bài luyện theo dạng đề.</p></div>
+    <div class="card mod" onclick="app.show('dict')"><div class="mod-ico">📚</div><h3>Kho từ điển</h3><p>Phát âm Anh/Mỹ, nghĩa, từ loại, ví dụ, video người bản xứ, luyện nói từng từ.</p></div>
+    <div class="card mod" onclick="app.show('listen')"><div class="mod-ico">🎧</div><h3>Luyện nghe</h3><p>18 bài nghe A1–C2, câu hỏi, chép chính tả, nhại lại, từ vựng.</p></div>
+    <div class="card mod" onclick="app.show('phonics')"><div class="mod-ico">🔤</div><h3>Ghép vần</h3><p>26 chữ cái, ghép từ c‑a‑t, chữ ghép sh/ch/th, e câm, vần ee/ai/oa… và tự ghép từ.</p></div>
+    <div class="card mod" onclick="app.show('ipa')"><div class="mod-ico">🗣️</div><h3>Khóa IPA</h3><p>44 âm, mỗi âm 6 bài: cách đọc, video BBC, luyện nói, cặp từ dễ nhầm, mẫu câu, kiểm tra.</p></div>
+    <div class="card mod" onclick="app.show('vocab')"><div class="mod-ico">🃏</div><h3>Từ vựng</h3><p>8 chủ đề, 96 từ. Thẻ ghi nhớ và ôn lại đúng lúc sắp quên (lặp lại ngắt quãng).</p></div>
+    <div class="card mod" onclick="app.show('grammar')"><div class="mod-ico">📘</div><h3>Ngữ pháp</h3><p>24 chủ điểm A1–C2, lỗi người Việt hay mắc, bài tập tự chấm.</p></div>
+    <div class="card mod" onclick="app.show('dialog')"><div class="mod-ico">🎭</div><h3>Hội thoại tình huống</h3><p>Nhà hàng, sân bay, khách sạn, phỏng vấn… Nghe và đóng vai từng câu.</p></div>
+    <div class="card mod" onclick="app.show('social')"><div class="mod-ico">💬</div><h3>Câu xã giao</h3><p>Hey, what's up? · How's it going? · Cách đáp lại tự nhiên.</p></div>
+    <div class="card mod" onclick="app.show('fast')"><div class="mod-ico">⚡</div><h3>Nói nhanh</h3><p>I gotta go · Where'd he go? · Nối âm, nuốt âm, rút gọn.</p></div>
+    <div class="card mod" onclick="app.show('stress')"><div class="mod-ico">〽️</div><h3>Trọng âm & ngữ điệu</h3><p>PHO·to·graph hay pho·TO·graph? Lên hay xuống giọng cuối câu?</p></div>
+    <div class="card mod" onclick="app.show('practice')"><div class="mod-ico">🎯</div><h3>Luyện tập</h3><p>Quiz tổng hợp, chép chính tả, ôn từ chưa đạt.</p></div>
+  </div>
+  </div>
+</section>
+
+<div class="container">
+  <section id="ipa-section" class="hidden">
+    <h2 class="section-title">44 khóa IPA</h2>
+    <div class="filters" id="ipa-filters"></div>
+    <div class="grid ipa" id="ipa-grid"></div>
+  </section>
+
+  <section id="chart-section" class="hidden">
+    <h2 class="section-title">Bảng IPA tổng hợp – 44 âm</h2>
+    <p style="color:var(--text-muted);font-size:14px">Bấm vào ký hiệu để nghe từ mẫu, bấm “Học ›” để vào khóa của âm đó. Ô có viền xanh là khóa đã hoàn thành.</p>
+    <div id="chart-body"></div>
+  </section>
+
+  <section id="social-section" class="hidden">
+    <h2 class="section-title">💬 Giao tiếp xã giao</h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">Những câu người bản xứ nói hằng ngày. Nghe, đọc theo để chấm điểm, học cách đáp lại. Nhãn màu cho biết câu dùng với bạn bè (thân mật) hay lịch sự.
+      <button class="btn small" style="margin-left:6px" onclick="app.startSocialQuiz()">💬 Làm quiz chọn câu đáp</button></p>
+    <div class="filters" id="social-filters"></div>
+    <div id="social-list"></div>
+    <div id="social-chat" style="margin-top:24px"></div>
+  </section>
+
+  <section id="fast-section" class="hidden">
+    <h2 class="section-title">⚡ Nói nhanh như người bản xứ</h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">Người bản xứ không đọc rời từng từ: <b>Where did he go?</b> thành “Where'd‿he go?” /ˈweədi ˈɡəʊ/, <b>I've got to go</b> thành “I gotta go”. Học 6 hiện tượng: rút gọn, biến âm, âm yếu, nối âm, nuốt âm và câu nói nhanh thực tế.
+      <button class="btn small" style="margin-left:6px" onclick="app.startFastQuiz()">⚡ Quiz nghe</button>
+      <button class="btn small" onclick="app.startDictation()">✍️ Chép chính tả</button></p>
+    <div class="filters" id="fast-filters"></div>
+    <div id="fast-list"></div>
+  </section>
+
+  <section id="kids-section" class="hidden">
+    <div class="kids-head"><h2>🧸 Góc trẻ em</h2><div id="kids-stars" class="kids-stars"></div></div>
+    <button class="btn small" style="margin-bottom:10px" onclick="app.examId='starters';app.show('exam')">🎓 Luyện thi Starters · Movers · Flyers ›</button>
+    <div class="kid-tabs" id="kids-tabs"></div>
+    <div id="kids-body"></div>
+  </section>
+
+  <section id="roadmap-section" class="hidden">
+    <h2 class="section-title">🗺️ Lộ trình học A1 → C2</h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">6 cấp, mỗi cấp 3 lộ trình. Học xong tất cả bài và qua bài kiểm tra cuối thì mở lộ trình tiếp theo; xong 3 lộ trình là lên cấp và nhận chứng nhận.</p>
+    <div id="roadmap-body"></div>
+  </section>
+
+  <section id="exam-section" class="hidden">
+    <h2 class="section-title">🎓 Luyện thi Cambridge</h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">Từ vựng và bài luyện theo dạng đề cho 5 kỳ thi: Starters, Movers, Flyers (thiếu nhi), A2 Key (KET) và B1 Preliminary (PET). Danh sách từ do ILOW biên soạn theo chủ đề và độ khó của từng kỳ thi, mang tính tham khảo.</p>
+    <div id="exam-view"></div>
+  </section>
+
+  <section id="dict-section" class="hidden">
+    <h2 class="section-title">📚 Kho từ điển</h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">Tất cả từ của ILOW (A1 → C2), lọc theo cấp, từ loại, chủ đề. Mỗi từ có phát âm Anh/Mỹ, tách âm IPA, nghĩa, ví dụ, video người bản xứ dùng từ, luyện nói và ghi chú. Gõ bất kỳ từ tiếng Anh nào để tra.</p>
+    <div id="dict-view"></div>
+  </section>
+
+  <section id="listen-section" class="hidden">
+    <h2 class="section-title">🎧 Luyện nghe</h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">18 bài nghe từ A1 đến C2: hội thoại, tin tức, podcast, bài giảng. Mỗi bài có câu hỏi, chép chính tả, nhại lại (shadowing) và từ vựng. Mẹo: ở thẻ “Lời thoại”, bấm vào từ bất kỳ để tra từ điển.</p>
+    <div id="listen-view"></div>
+  </section>
+
+  <section id="placement-section" class="hidden">
+    <h2 class="section-title">🧭 Trình độ & lộ trình học</h2>
+    <div id="placement-body"></div>
+  </section>
+
+  <section id="phonics-section" class="hidden">
+    <h2 class="section-title">🔤 Ghép vần (Phonics)</h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">Giống đánh vần tiếng Việt: biết chữ nào đọc thành âm gì, rồi ghép âm lại thành từ. Đi lần lượt 6 bước, bấm vào từ để xem ghép âm 🧩, bấm 🎙 để tự đọc.</p>
+    <div class="filters" id="phonics-tabs"></div>
+    <div id="phonics-body"></div>
+  </section>
+
+  <section id="vocab-section" class="hidden">
+    <h2 class="section-title">🃏 Từ vựng A1 → C2</h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">Học bằng thẻ ghi nhớ: xem từ, tự nhớ nghĩa, lật thẻ rồi chọn “Nhớ rồi” hoặc “Chưa nhớ”. Từ bạn nhớ sẽ được hẹn ôn lại sau 1, 2, 4, 7, 15 ngày, đúng lúc sắp quên.
+      <button class="btn small" style="margin-left:6px" onclick="app.startVocabQuiz()">❓ Quiz tất cả</button></p>
+    <div id="vocab-top"></div>
+    <div class="grid" id="vocab-grid"></div>
+  </section>
+
+  <section id="dialog-section" class="hidden">
+    <h2 class="section-title">🎭 Hội thoại tình huống</h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">Nghe cả đoạn hội thoại, rồi <b>đóng vai</b>: máy đọc lời nhân vật kia, đến lượt bạn thì bấm 🎙 nói câu của mình để chấm điểm.</p>
+    <div class="grid" id="dialog-grid"></div>
+    <div id="dialog-view"></div>
+  </section>
+
+  <section id="stress-section" class="hidden">
+    <h2 class="section-title">〽️ Trọng âm & ngữ điệu</h2>
+    <div class="filters" id="stress-tabs"></div>
+    <div id="stress-body"></div>
+  </section>
+
+  <section id="grammar-section" class="hidden">
+    <h2 class="section-title">📘 Ngữ pháp tiếng Anh</h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">24 chủ điểm từ A1 đến C2. Mỗi chủ điểm có 4 bài: lý thuyết (tiếng Việt), ví dụ & lỗi người Việt hay mắc, bài tập tự chấm, luyện viết câu theo mẫu.
+      <button class="btn small" style="margin-left:6px" onclick="app.startGrammarQuiz()">📘 Quiz tổng hợp</button></p>
+    <div class="filters" id="grammar-filters"></div>
+    <div class="grid" id="grammar-grid"></div>
+  </section>
+
+  <section id="courses-section" class="hidden">
+    <h2 class="section-title">Khóa học</h2>
+    <div class="grid" id="courses-grid"></div>
+  </section>
+
+  <section id="course-detail-section" class="hidden">
+    <div class="row">
+      <div class="sidebar" id="course-sidebar"></div>
+      <div class="content-area" id="course-content"></div>
+    </div>
+    <button class="btn outline" id="back-btn" style="margin-top:20px">← Quay lại</button>
+  </section>
+
+  <section id="practice-section" class="hidden">
+    <h2 class="section-title">Luyện tập</h2>
+    <div class="grid" id="practice-grid"></div>
+  </section>
+
+  <section id="progress-section" class="hidden">
+    <h2 class="section-title">Tiến độ học</h2>
+    <div class="dashboard" id="progress-dashboard"></div>
+    <h3 style="margin:22px 0 10px">🏅 Huy hiệu</h3>
+    <div id="progress-badges"></div>
+    <h3 style="margin:22px 0 10px">🗺️ Lộ trình & thói quen học</h3>
+    <div id="progress-road"></div>
+    <div id="progress-tools" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px"></div>
+    <h3 style="margin:10px 0 14px">Khóa IPA</h3>
+    <div class="grid ipa" id="progress-ipa"></div>
+    <h3 style="margin:26px 0 14px">Khóa học khác</h3>
+    <div class="grid" id="progress-courses"></div>
+  </section>
+</div>
+
+<footer>ILOW – Internet Learning Online Web © 2026 · Video mẫu: BBC Learning English – The Sounds of English</footer>
+
+<div class="modal hidden" id="quiz-modal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="app.closeQuiz()" aria-label="Đóng">×</button>
+    <h3 id="quiz-title">Quiz</h3>
+    <div id="quiz-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<button id="road-back" class="road-back hidden" onclick="app.show('roadmap')">🗺️ Về lộ trình</button>
+<nav class="tabbar" id="tabbar">
+  <a data-s="portal" onclick="app.show('portal')"><span>🏠</span>ILOW</a>
+  <a data-s="learn" onclick="app.openMenu()"><span>📚</span>Học</a>
+  <a data-s="roadmap" onclick="app.show('roadmap')"><span>🗺️</span>Lộ trình</a>
+  <a data-s="practice" onclick="app.show('practice')"><span>🎯</span>Luyện tập</a>
+  <a data-s="progress" onclick="app.show('progress')"><span>📈</span>Tiến độ</a>
+</nav>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/grammar.js"></script>
+<script src="assets/js/grammar2.js"></script>
+<script src="assets/js/fast.js"></script>
+<script src="assets/js/vocab.js"></script>
+<script src="assets/js/wordbank2.js"></script>
+<script src="assets/js/wordbank3.js"></script>
+<script src="assets/js/wordbank4.js"></script>
+<script src="assets/js/wordbank.js"></script>
+<script src="assets/js/dialogs.js"></script>
+<script src="assets/js/stress.js"></script>
+<script src="assets/js/features.js"></script>
+<script src="assets/js/phonics.js"></script>
+<script src="assets/js/upgrade.js"></script>
+<script src="assets/js/kids.js"></script>
+<script src="assets/js/listening.js"></script>
+<script src="assets/js/curriculum.js"></script>
+<script src="assets/js/daily.js"></script>
+<script src="assets/js/dict.js"></script>
+<script src="assets/js/wordhub.js"></script>
+<script src="assets/js/wordimg.js"></script>
+<script src="assets/js/exams-data.js"></script>
+<script src="assets/js/exams-data2.js"></script>
+<script src="assets/js/exams.js"></script>
+<script src="assets/js/badges.js"></script>
+<script src="assets/js/subject-engine.js"></script>
+<script src="assets/js/sub-ja.js"></script>
+<script src="assets/js/sub-ko.js"></script>
+<script src="assets/js/sub-zh.js"></script>
+<script src="assets/js/sub-math.js"></script>
+<script src="assets/js/sub-math-th.js"></script>
+<script src="assets/js/sub-phys.js"></script>
+<script src="assets/js/sub-chem.js"></script>
+<script src="assets/js/sub-bio.js"></script>
+<script src="assets/js/sub-van.js"></script>
+<script src="assets/js/sub-soroban.js"></script>
+<script src="assets/js/sub-piano.js"></script>
+<script src="assets/js/subjects.js"></script>
+<script src="assets/js/profile.js"></script>
+<script src="assets/js/tutor.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ai-backend.js"></script>
+</body>
+</html>

@@ -1,0 +1,5163 @@
+[
+ {
+  "id": "starters",
+  "name": "Pre A1 Starters",
+  "cefr": "Pre-A1",
+  "papers": [
+   [
+    "🎧 Nghe",
+    "khoảng 20 phút",
+    "4 phần · 20 câu"
+   ],
+   [
+    "📖 Đọc & Viết",
+    "20 phút",
+    "5 phần · 25 câu"
+   ],
+   [
+    "🗣️ Nói",
+    "3–5 phút",
+    "4 phần"
+   ]
+  ],
+  "words": [
+   {
+    "word": "apple",
+    "ipa": "/ˈæpl/",
+    "vi": "quả táo",
+    "emoji": "🍎",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "banana",
+    "ipa": "/bəˈnɑːnə/",
+    "vi": "quả chuối",
+    "emoji": "🍌",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "orange",
+    "ipa": "/ˈɒrɪndʒ/",
+    "vi": "quả cam",
+    "emoji": "🍊",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "cake",
+    "ipa": "/keɪk/",
+    "vi": "bánh ngọt",
+    "emoji": "🎂",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "ice cream",
+    "ipa": "/ˌaɪs ˈkriːm/",
+    "vi": "kem",
+    "emoji": "🍦",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "milk",
+    "ipa": "/mɪlk/",
+    "vi": "sữa",
+    "emoji": "🥛",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "egg",
+    "ipa": "/eɡ/",
+    "vi": "quả trứng",
+    "emoji": "🥚",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bread",
+    "ipa": "/bred/",
+    "vi": "bánh mì",
+    "emoji": "🍞",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "carrot",
+    "ipa": "/ˈkærət/",
+    "vi": "cà rốt",
+    "emoji": "🥕",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "burger",
+    "ipa": "/ˈbɜːɡə/",
+    "vi": "bánh mì kẹp",
+    "emoji": "🍔",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "cat",
+    "ipa": "/kæt/",
+    "vi": "con mèo",
+    "emoji": "🐱",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "dog",
+    "ipa": "/dɒɡ/",
+    "vi": "con chó",
+    "emoji": "🐶",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "fish",
+    "ipa": "/fɪʃ/",
+    "vi": "con cá",
+    "emoji": "🐟",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bird",
+    "ipa": "/bɜːd/",
+    "vi": "con chim",
+    "emoji": "🐦",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "horse",
+    "ipa": "/hɔːs/",
+    "vi": "con ngựa",
+    "emoji": "🐴",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "cow",
+    "ipa": "/kaʊ/",
+    "vi": "con bò",
+    "emoji": "🐮",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "duck",
+    "ipa": "/dʌk/",
+    "vi": "con vịt",
+    "emoji": "🦆",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "frog",
+    "ipa": "/frɒɡ/",
+    "vi": "con ếch",
+    "emoji": "🐸",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "spider",
+    "ipa": "/ˈspaɪdə/",
+    "vi": "con nhện",
+    "emoji": "🕷️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "snake",
+    "ipa": "/sneɪk/",
+    "vi": "con rắn",
+    "emoji": "🐍",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "giraffe",
+    "ipa": "/dʒəˈrɑːf/",
+    "vi": "hươu cao cổ",
+    "emoji": "🦒",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "hippo",
+    "ipa": "/ˈhɪpəʊ/",
+    "vi": "hà mã",
+    "emoji": "🦛",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "crocodile",
+    "ipa": "/ˈkrɒkədaɪl/",
+    "vi": "cá sấu",
+    "emoji": "🐊",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "monkey",
+    "ipa": "/ˈmʌŋki/",
+    "vi": "con khỉ",
+    "emoji": "🐵",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "elephant",
+    "ipa": "/ˈelɪfənt/",
+    "vi": "con voi",
+    "emoji": "🐘",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "goat",
+    "ipa": "/ɡəʊt/",
+    "vi": "con dê",
+    "emoji": "🐐",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "sheep",
+    "ipa": "/ʃiːp/",
+    "vi": "con cừu",
+    "emoji": "🐑",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "mouse",
+    "ipa": "/maʊs/",
+    "vi": "con chuột",
+    "emoji": "🐭",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "ball",
+    "ipa": "/bɔːl/",
+    "vi": "quả bóng",
+    "emoji": "⚽",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "doll",
+    "ipa": "/dɒl/",
+    "vi": "búp bê",
+    "emoji": "🪆",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "kite",
+    "ipa": "/kaɪt/",
+    "vi": "cái diều",
+    "emoji": "🪁",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "robot",
+    "ipa": "/ˈrəʊbɒt/",
+    "vi": "người máy",
+    "emoji": "🤖",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "train",
+    "ipa": "/treɪn/",
+    "vi": "tàu hỏa",
+    "emoji": "🚂",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "car",
+    "ipa": "/kɑː/",
+    "vi": "xe hơi",
+    "emoji": "🚗",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bike",
+    "ipa": "/baɪk/",
+    "vi": "xe đạp",
+    "emoji": "🚲",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "boat",
+    "ipa": "/bəʊt/",
+    "vi": "con thuyền",
+    "emoji": "⛵",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "plane",
+    "ipa": "/pleɪn/",
+    "vi": "máy bay",
+    "emoji": "✈️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "book",
+    "ipa": "/bʊk/",
+    "vi": "quyển sách",
+    "emoji": "📖",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "pen",
+    "ipa": "/pen/",
+    "vi": "bút mực",
+    "emoji": "🖊️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "pencil",
+    "ipa": "/ˈpensl/",
+    "vi": "bút chì",
+    "emoji": "✏️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "ruler",
+    "ipa": "/ˈruːlə/",
+    "vi": "thước kẻ",
+    "emoji": "📏",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bag",
+    "ipa": "/bæɡ/",
+    "vi": "cặp sách",
+    "emoji": "🎒",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "computer",
+    "ipa": "/kəmˈpjuːtə/",
+    "vi": "máy tính",
+    "emoji": "💻",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "clock",
+    "ipa": "/klɒk/",
+    "vi": "đồng hồ",
+    "emoji": "🕐",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "door",
+    "ipa": "/dɔː/",
+    "vi": "cửa ra vào",
+    "emoji": "🚪",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bed",
+    "ipa": "/bed/",
+    "vi": "giường",
+    "emoji": "🛏️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "chair",
+    "ipa": "/tʃeə/",
+    "vi": "ghế",
+    "emoji": "🪑",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "table",
+    "ipa": "/ˈteɪbl/",
+    "vi": "bàn",
+    "emoji": "🍽️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "house",
+    "ipa": "/haʊs/",
+    "vi": "ngôi nhà",
+    "emoji": "🏠",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "flower",
+    "ipa": "/ˈflaʊə/",
+    "vi": "bông hoa",
+    "emoji": "🌸",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "tree",
+    "ipa": "/triː/",
+    "vi": "cái cây",
+    "emoji": "🌳",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "sun",
+    "ipa": "/sʌn/",
+    "vi": "mặt trời",
+    "emoji": "☀️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "hat",
+    "ipa": "/hæt/",
+    "vi": "mũ",
+    "emoji": "👒",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "shoe",
+    "ipa": "/ʃuː/",
+    "vi": "chiếc giày",
+    "emoji": "👟",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "sock",
+    "ipa": "/sɒk/",
+    "vi": "chiếc tất",
+    "emoji": "🧦",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "T-shirt",
+    "ipa": "/ˈtiː ʃɜːt/",
+    "vi": "áo phông",
+    "emoji": "👕",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "dress",
+    "ipa": "/dres/",
+    "vi": "váy",
+    "emoji": "👗",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "glasses",
+    "ipa": "/ˈɡlɑːsɪz/",
+    "vi": "kính",
+    "emoji": "👓",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "eye",
+    "ipa": "/aɪ/",
+    "vi": "mắt",
+    "emoji": "👁️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "ear",
+    "ipa": "/ɪə/",
+    "vi": "tai",
+    "emoji": "👂",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "nose",
+    "ipa": "/nəʊz/",
+    "vi": "mũi",
+    "emoji": "👃",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "hand",
+    "ipa": "/hænd/",
+    "vi": "bàn tay",
+    "emoji": "✋",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "foot",
+    "ipa": "/fʊt/",
+    "vi": "bàn chân",
+    "emoji": "🦶",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "baby",
+    "ipa": "/ˈbeɪbi/",
+    "vi": "em bé",
+    "emoji": "👶",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "boy",
+    "ipa": "/bɔɪ/",
+    "vi": "cậu bé",
+    "emoji": "👦",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "girl",
+    "ipa": "/ɡɜːl/",
+    "vi": "cô bé",
+    "emoji": "👧",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "happy",
+    "ipa": "/ˈhæpi/",
+    "vi": "vui vẻ",
+    "emoji": "😀",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "sad",
+    "ipa": "/sæd/",
+    "vi": "buồn",
+    "emoji": "😢",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "red",
+    "ipa": "/red/",
+    "vi": "màu đỏ",
+    "emoji": "🟥",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "blue",
+    "ipa": "/bluː/",
+    "vi": "màu xanh dương",
+    "emoji": "🟦",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "lemon",
+    "ipa": "/ˈlemən/",
+    "vi": "quả chanh",
+    "emoji": "🍋",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "pear",
+    "ipa": "/peə/",
+    "vi": "quả lê",
+    "emoji": "🍐",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "pineapple",
+    "ipa": "/ˈpaɪnæpl/",
+    "vi": "quả dứa",
+    "emoji": "🍍",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "tomato",
+    "ipa": "/təˈmɑːtəʊ/",
+    "vi": "cà chua",
+    "emoji": "🍅",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "potato",
+    "ipa": "/pəˈteɪtəʊ/",
+    "vi": "khoai tây",
+    "emoji": "🥔",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "chips",
+    "ipa": "/tʃɪps/",
+    "vi": "khoai tây chiên",
+    "emoji": "🍟",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "rice",
+    "ipa": "/raɪs/",
+    "vi": "cơm",
+    "emoji": "🍚",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "chocolate",
+    "ipa": "/ˈtʃɒklət/",
+    "vi": "sô-cô-la",
+    "emoji": "🍫",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "juice",
+    "ipa": "/dʒuːs/",
+    "vi": "nước ép",
+    "emoji": "🧃",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "water",
+    "ipa": "/ˈwɔːtə/",
+    "vi": "nước",
+    "emoji": "💧",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "lizard",
+    "ipa": "/ˈlɪzəd/",
+    "vi": "thằn lằn",
+    "emoji": "🦎",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "tiger",
+    "ipa": "/ˈtaɪɡə/",
+    "vi": "con hổ",
+    "emoji": "🐯",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "zebra",
+    "ipa": "/ˈzebrə/",
+    "vi": "ngựa vằn",
+    "emoji": "🦓",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "chicken",
+    "ipa": "/ˈtʃɪkɪn/",
+    "vi": "con gà",
+    "emoji": "🐔",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bee",
+    "ipa": "/biː/",
+    "vi": "con ong",
+    "emoji": "🐝",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "jellyfish",
+    "ipa": "/ˈdʒelifɪʃ/",
+    "vi": "con sứa",
+    "emoji": "🪼",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "lorry",
+    "ipa": "/ˈlɒri/",
+    "vi": "xe tải",
+    "emoji": "🚚",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "helicopter",
+    "ipa": "/ˈhelɪkɒptə/",
+    "vi": "trực thăng",
+    "emoji": "🚁",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bus",
+    "ipa": "/bʌs/",
+    "vi": "xe buýt",
+    "emoji": "🚌",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "teddy bear",
+    "ipa": "/ˈtedi beə/",
+    "vi": "gấu bông",
+    "emoji": "🧸",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "guitar",
+    "ipa": "/ɡɪˈtɑː/",
+    "vi": "đàn ghi-ta",
+    "emoji": "🎸",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "piano",
+    "ipa": "/piˈænəʊ/",
+    "vi": "đàn piano",
+    "emoji": "🎹",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "phone",
+    "ipa": "/fəʊn/",
+    "vi": "điện thoại",
+    "emoji": "📱",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "lamp",
+    "ipa": "/læmp/",
+    "vi": "cái đèn",
+    "emoji": "💡",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "window",
+    "ipa": "/ˈwɪndəʊ/",
+    "vi": "cửa sổ",
+    "emoji": "🪟",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "sofa",
+    "ipa": "/ˈsəʊfə/",
+    "vi": "ghế sô-pha",
+    "emoji": "🛋️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bath",
+    "ipa": "/bɑːθ/",
+    "vi": "bồn tắm",
+    "emoji": "🛁",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "garden",
+    "ipa": "/ˈɡɑːdn/",
+    "vi": "khu vườn",
+    "emoji": "🏡",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "mirror",
+    "ipa": "/ˈmɪrə/",
+    "vi": "cái gương",
+    "emoji": "🪞",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "box",
+    "ipa": "/bɒks/",
+    "vi": "cái hộp",
+    "emoji": "📦",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "beach",
+    "ipa": "/biːtʃ/",
+    "vi": "bãi biển",
+    "emoji": "🏖️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "sea",
+    "ipa": "/siː/",
+    "vi": "biển",
+    "emoji": "🌊",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "shell",
+    "ipa": "/ʃel/",
+    "vi": "vỏ sò",
+    "emoji": "🐚",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "skirt",
+    "ipa": "/skɜːt/",
+    "vi": "chân váy",
+    "emoji": "👗",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "trousers",
+    "ipa": "/ˈtraʊzəz/",
+    "vi": "quần dài",
+    "emoji": "👖",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "jeans",
+    "ipa": "/dʒiːnz/",
+    "vi": "quần bò",
+    "emoji": "👖",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "boots",
+    "ipa": "/buːts/",
+    "vi": "đôi bốt",
+    "emoji": "👢",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "watch",
+    "ipa": "/wɒtʃ/",
+    "vi": "đồng hồ đeo tay",
+    "emoji": "⌚",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "mouth",
+    "ipa": "/maʊθ/",
+    "vi": "miệng",
+    "emoji": "👄",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "arm",
+    "ipa": "/ɑːm/",
+    "vi": "cánh tay",
+    "emoji": "💪",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "face",
+    "ipa": "/feɪs/",
+    "vi": "khuôn mặt",
+    "emoji": "🙂",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "hair",
+    "ipa": "/heə/",
+    "vi": "tóc",
+    "emoji": "💇",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "mum",
+    "ipa": "/mʌm/",
+    "vi": "mẹ",
+    "emoji": "👩",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "dad",
+    "ipa": "/dæd/",
+    "vi": "bố",
+    "emoji": "👨",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "grandma",
+    "ipa": "/ˈɡrænmɑː/",
+    "vi": "bà",
+    "emoji": "👵",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "grandpa",
+    "ipa": "/ˈɡrænpɑː/",
+    "vi": "ông",
+    "emoji": "👴",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "green",
+    "ipa": "/ɡriːn/",
+    "vi": "màu xanh lá",
+    "emoji": "🟩",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "yellow",
+    "ipa": "/ˈjeləʊ/",
+    "vi": "màu vàng",
+    "emoji": "🟨",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "purple",
+    "ipa": "/ˈpɜːpl/",
+    "vi": "màu tím",
+    "emoji": "🟪",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "brown",
+    "ipa": "/braʊn/",
+    "vi": "màu nâu",
+    "emoji": "🟫",
+    "definition": null,
+    "example": null
+   }
+  ],
+  "speakingQuestions": [],
+  "reading": []
+ },
+ {
+  "id": "movers",
+  "name": "A1 Movers",
+  "cefr": "A1",
+  "papers": [
+   [
+    "🎧 Nghe",
+    "khoảng 25 phút",
+    "5 phần · 25 câu"
+   ],
+   [
+    "📖 Đọc & Viết",
+    "30 phút",
+    "6 phần · 39 câu"
+   ],
+   [
+    "🗣️ Nói",
+    "5–7 phút",
+    "4 phần"
+   ]
+  ],
+  "words": [
+   {
+    "word": "bat",
+    "ipa": "/bæt/",
+    "vi": "con dơi",
+    "emoji": "🦇",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bear",
+    "ipa": "/beə/",
+    "vi": "con gấu",
+    "emoji": "🐻",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "dolphin",
+    "ipa": "/ˈdɒlfɪn/",
+    "vi": "cá heo",
+    "emoji": "🐬",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "kangaroo",
+    "ipa": "/ˌkæŋɡəˈruː/",
+    "vi": "chuột túi",
+    "emoji": "🦘",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "lion",
+    "ipa": "/ˈlaɪən/",
+    "vi": "sư tử",
+    "emoji": "🦁",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "panda",
+    "ipa": "/ˈpændə/",
+    "vi": "gấu trúc",
+    "emoji": "🐼",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "penguin",
+    "ipa": "/ˈpeŋɡwɪn/",
+    "vi": "chim cánh cụt",
+    "emoji": "🐧",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "rabbit",
+    "ipa": "/ˈræbɪt/",
+    "vi": "con thỏ",
+    "emoji": "🐰",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "whale",
+    "ipa": "/weɪl/",
+    "vi": "cá voi",
+    "emoji": "🐋",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "shark",
+    "ipa": "/ʃɑːk/",
+    "vi": "cá mập",
+    "emoji": "🦈",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "parrot",
+    "ipa": "/ˈpærət/",
+    "vi": "con vẹt",
+    "emoji": "🦜",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "cheese",
+    "ipa": "/tʃiːz/",
+    "vi": "phô mai",
+    "emoji": "🧀",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "pizza",
+    "ipa": "/ˈpiːtsə/",
+    "vi": "bánh pizza",
+    "emoji": "🍕",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "sandwich",
+    "ipa": "/ˈsænwɪtʃ/",
+    "vi": "bánh mì kẹp",
+    "emoji": "🥪",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "soup",
+    "ipa": "/suːp/",
+    "vi": "súp",
+    "emoji": "🍲",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "pancake",
+    "ipa": "/ˈpænkeɪk/",
+    "vi": "bánh kếp",
+    "emoji": "🥞",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "noodles",
+    "ipa": "/ˈnuːdlz/",
+    "vi": "mì",
+    "emoji": "🍜",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "watermelon",
+    "ipa": "/ˈwɔːtəmelən/",
+    "vi": "dưa hấu",
+    "emoji": "🍉",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "grapes",
+    "ipa": "/ɡreɪps/",
+    "vi": "quả nho",
+    "emoji": "🍇",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "lemonade",
+    "ipa": "/ˌleməˈneɪd/",
+    "vi": "nước chanh",
+    "emoji": "🍋",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bus stop",
+    "ipa": "/ˈbʌs stɒp/",
+    "vi": "trạm xe buýt",
+    "emoji": "🚏",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "hospital",
+    "ipa": "/ˈhɒspɪtl/",
+    "vi": "bệnh viện",
+    "emoji": "🏥",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "library",
+    "ipa": "/ˈlaɪbrəri/",
+    "vi": "thư viện",
+    "emoji": "📚",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "market",
+    "ipa": "/ˈmɑːkɪt/",
+    "vi": "chợ",
+    "emoji": "🛒",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "park",
+    "ipa": "/pɑːk/",
+    "vi": "công viên",
+    "emoji": "🏞️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "cinema",
+    "ipa": "/ˈsɪnəmə/",
+    "vi": "rạp chiếu phim",
+    "emoji": "🎬",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "swimming pool",
+    "ipa": "/ˈswɪmɪŋ puːl/",
+    "vi": "bể bơi",
+    "emoji": "🏊",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "zoo",
+    "ipa": "/zuː/",
+    "vi": "sở thú",
+    "emoji": "🦓",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "farm",
+    "ipa": "/fɑːm/",
+    "vi": "nông trại",
+    "emoji": "🚜",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "city",
+    "ipa": "/ˈsɪti/",
+    "vi": "thành phố",
+    "emoji": "🏙️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "doctor",
+    "ipa": "/ˈdɒktə/",
+    "vi": "bác sĩ",
+    "emoji": "🧑‍⚕️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "nurse",
+    "ipa": "/nɜːs/",
+    "vi": "y tá",
+    "emoji": "👩‍⚕️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "farmer",
+    "ipa": "/ˈfɑːmə/",
+    "vi": "nông dân",
+    "emoji": "🧑‍🌾",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "pirate",
+    "ipa": "/ˈpaɪrət/",
+    "vi": "cướp biển",
+    "emoji": "🏴‍☠️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "clown",
+    "ipa": "/klaʊn/",
+    "vi": "chú hề",
+    "emoji": "🤡",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "teacher",
+    "ipa": "/ˈtiːtʃə/",
+    "vi": "giáo viên",
+    "emoji": "🧑‍🏫",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "cold",
+    "ipa": "/kəʊld/",
+    "vi": "lạnh; bị cảm",
+    "emoji": "🥶",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "cough",
+    "ipa": "/kɒf/",
+    "vi": "ho",
+    "emoji": "😷",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "headache",
+    "ipa": "/ˈhedeɪk/",
+    "vi": "đau đầu",
+    "emoji": "🤕",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "toothache",
+    "ipa": "/ˈtuːθeɪk/",
+    "vi": "đau răng",
+    "emoji": "🦷",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "temperature",
+    "ipa": "/ˈtemprətʃə/",
+    "vi": "nhiệt độ; sốt",
+    "emoji": "🌡️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "rain",
+    "ipa": "/reɪn/",
+    "vi": "mưa",
+    "emoji": "🌧️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "snow",
+    "ipa": "/snəʊ/",
+    "vi": "tuyết",
+    "emoji": "❄️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "wind",
+    "ipa": "/wɪnd/",
+    "vi": "gió",
+    "emoji": "🌬️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "cloud",
+    "ipa": "/klaʊd/",
+    "vi": "đám mây",
+    "emoji": "☁️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "rainbow",
+    "ipa": "/ˈreɪnbəʊ/",
+    "vi": "cầu vồng",
+    "emoji": "🌈",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "moon",
+    "ipa": "/muːn/",
+    "vi": "mặt trăng",
+    "emoji": "🌙",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "star",
+    "ipa": "/stɑː/",
+    "vi": "ngôi sao",
+    "emoji": "⭐",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "mountain",
+    "ipa": "/ˈmaʊntən/",
+    "vi": "ngọn núi",
+    "emoji": "⛰️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "river",
+    "ipa": "/ˈrɪvə/",
+    "vi": "con sông",
+    "emoji": "🏞️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "island",
+    "ipa": "/ˈaɪlənd/",
+    "vi": "hòn đảo",
+    "emoji": "🏝️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "jacket",
+    "ipa": "/ˈdʒækɪt/",
+    "vi": "áo khoác",
+    "emoji": "🧥",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "scarf",
+    "ipa": "/skɑːf/",
+    "vi": "khăn quàng",
+    "emoji": "🧣",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "glove",
+    "ipa": "/ɡlʌv/",
+    "vi": "găng tay",
+    "emoji": "🧤",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "helmet",
+    "ipa": "/ˈhelmɪt/",
+    "vi": "mũ bảo hiểm",
+    "emoji": "⛑️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "present",
+    "ipa": "/ˈpreznt/",
+    "vi": "món quà",
+    "emoji": "🎁",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "balloon",
+    "ipa": "/bəˈluːn/",
+    "vi": "bóng bay",
+    "emoji": "🎈",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "camera",
+    "ipa": "/ˈkæmərə/",
+    "vi": "máy ảnh",
+    "emoji": "📷",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "ticket",
+    "ipa": "/ˈtɪkɪt/",
+    "vi": "vé",
+    "emoji": "🎫",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "map",
+    "ipa": "/mæp/",
+    "vi": "bản đồ",
+    "emoji": "🗺️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "dance",
+    "ipa": "/dɑːns/",
+    "vi": "nhảy múa",
+    "emoji": "💃",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "swim",
+    "ipa": "/swɪm/",
+    "vi": "bơi",
+    "emoji": "🏊",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "climb",
+    "ipa": "/klaɪm/",
+    "vi": "leo trèo",
+    "emoji": "🧗",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "skate",
+    "ipa": "/skeɪt/",
+    "vi": "trượt băng",
+    "emoji": "⛸️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "sleep",
+    "ipa": "/sliːp/",
+    "vi": "ngủ",
+    "emoji": "😴",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "laugh",
+    "ipa": "/lɑːf/",
+    "vi": "cười lớn",
+    "emoji": "😂",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "cry",
+    "ipa": "/kraɪ/",
+    "vi": "khóc",
+    "emoji": "😭",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "angry",
+    "ipa": "/ˈæŋɡri/",
+    "vi": "tức giận",
+    "emoji": "😠",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "hungry",
+    "ipa": "/ˈhʌŋɡri/",
+    "vi": "đói",
+    "emoji": "🤤",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "thirsty",
+    "ipa": "/ˈθɜːsti/",
+    "vi": "khát",
+    "emoji": "🥤",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "tired",
+    "ipa": "/ˈtaɪəd/",
+    "vi": "mệt",
+    "emoji": "🥱",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "quiet",
+    "ipa": "/ˈkwaɪət/",
+    "vi": "yên lặng",
+    "emoji": "🤫",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "dragon",
+    "ipa": "/ˈdræɡən/",
+    "vi": "con rồng",
+    "emoji": "🐉",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "fly",
+    "ipa": "/flaɪ/",
+    "vi": "con ruồi",
+    "emoji": "🪰",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "snail",
+    "ipa": "/sneɪl/",
+    "vi": "con ốc sên",
+    "emoji": "🐌",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "owl",
+    "ipa": "/aʊl/",
+    "vi": "con cú",
+    "emoji": "🦉",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "squirrel",
+    "ipa": "/ˈskwɪrəl/",
+    "vi": "con sóc",
+    "emoji": "🐿️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "beetle",
+    "ipa": "/ˈbiːtl/",
+    "vi": "bọ cánh cứng",
+    "emoji": "🪲",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bottle",
+    "ipa": "/ˈbɒtl/",
+    "vi": "cái chai",
+    "emoji": "🍾",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bowl",
+    "ipa": "/bəʊl/",
+    "vi": "cái bát",
+    "emoji": "🥣",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "cup",
+    "ipa": "/kʌp/",
+    "vi": "cái cốc",
+    "emoji": "☕",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "fork",
+    "ipa": "/fɔːk/",
+    "vi": "cái dĩa",
+    "emoji": "🍴",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "knife",
+    "ipa": "/naɪf/",
+    "vi": "con dao",
+    "emoji": "🔪",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "plate",
+    "ipa": "/pleɪt/",
+    "vi": "cái đĩa",
+    "emoji": "🍽️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "salad",
+    "ipa": "/ˈsæləd/",
+    "vi": "rau trộn",
+    "emoji": "🥗",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "sausage",
+    "ipa": "/ˈsɒsɪdʒ/",
+    "vi": "xúc xích",
+    "emoji": "🌭",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "pasta",
+    "ipa": "/ˈpæstə/",
+    "vi": "mì Ý",
+    "emoji": "🍝",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "honey",
+    "ipa": "/ˈhʌni/",
+    "vi": "mật ong",
+    "emoji": "🍯",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "toothbrush",
+    "ipa": "/ˈtuːθbrʌʃ/",
+    "vi": "bàn chải đánh răng",
+    "emoji": "🪥",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "towel",
+    "ipa": "/ˈtaʊəl/",
+    "vi": "khăn tắm",
+    "emoji": "🧺",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "blanket",
+    "ipa": "/ˈblæŋkɪt/",
+    "vi": "chăn",
+    "emoji": "🛌",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "basket",
+    "ipa": "/ˈbɑːskɪt/",
+    "vi": "cái giỏ",
+    "emoji": "🧺",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "ladder",
+    "ipa": "/ˈlædə/",
+    "vi": "cái thang",
+    "emoji": "🪜",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "roof",
+    "ipa": "/ruːf/",
+    "vi": "mái nhà",
+    "emoji": "🏠",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "stairs",
+    "ipa": "/steəz/",
+    "vi": "cầu thang",
+    "emoji": "🪜",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "lift",
+    "ipa": "/lɪft/",
+    "vi": "thang máy",
+    "emoji": "🛗",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "shop",
+    "ipa": "/ʃɒp/",
+    "vi": "cửa hàng",
+    "emoji": "🏪",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "café",
+    "ipa": "/ˈkæfeɪ/",
+    "vi": "quán cà phê",
+    "emoji": "☕",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "playground",
+    "ipa": "/ˈpleɪɡraʊnd/",
+    "vi": "sân chơi",
+    "emoji": "🛝",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "supermarket",
+    "ipa": "/ˈsuːpəmɑːkɪt/",
+    "vi": "siêu thị",
+    "emoji": "🛒",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "cave",
+    "ipa": "/keɪv/",
+    "vi": "hang động",
+    "emoji": "🕳️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "field",
+    "ipa": "/fiːld/",
+    "vi": "cánh đồng",
+    "emoji": "🌾",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "forest",
+    "ipa": "/ˈfɒrɪst/",
+    "vi": "khu rừng",
+    "emoji": "🌲",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "lake",
+    "ipa": "/leɪk/",
+    "vi": "hồ nước",
+    "emoji": "🏞️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "waterfall",
+    "ipa": "/ˈwɔːtəfɔːl/",
+    "vi": "thác nước",
+    "emoji": "💦",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "leaf",
+    "ipa": "/liːf/",
+    "vi": "chiếc lá",
+    "emoji": "🍃",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "grass",
+    "ipa": "/ɡrɑːs/",
+    "vi": "cỏ",
+    "emoji": "🌱",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "stomach-ache",
+    "ipa": "/ˈstʌmək eɪk/",
+    "vi": "đau bụng",
+    "emoji": "🤢",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "earache",
+    "ipa": "/ˈɪəreɪk/",
+    "vi": "đau tai",
+    "emoji": "👂",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "hot",
+    "ipa": "/hɒt/",
+    "vi": "nóng",
+    "emoji": "🥵",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "weak",
+    "ipa": "/wiːk/",
+    "vi": "yếu",
+    "emoji": "😩",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "strong",
+    "ipa": "/strɒŋ/",
+    "vi": "khỏe",
+    "emoji": "💪",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "fat",
+    "ipa": "/fæt/",
+    "vi": "béo",
+    "emoji": "🐷",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "thin",
+    "ipa": "/θɪn/",
+    "vi": "gầy",
+    "emoji": "🦒",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "ill",
+    "ipa": "/ɪl/",
+    "vi": "ốm",
+    "emoji": "🤒",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "email",
+    "ipa": "/ˈiːmeɪl/",
+    "vi": "thư điện tử",
+    "emoji": "📧",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "drive",
+    "ipa": "/draɪv/",
+    "vi": "lái xe",
+    "emoji": "🚗",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "fish",
+    "ipa": "/fɪʃ/",
+    "vi": "câu cá",
+    "emoji": "🎣",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "jump",
+    "ipa": "/dʒʌmp/",
+    "vi": "nhảy",
+    "emoji": "🤸",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "shout",
+    "ipa": "/ʃaʊt/",
+    "vi": "hét",
+    "emoji": "📢",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "sail",
+    "ipa": "/seɪl/",
+    "vi": "đi thuyền buồm",
+    "emoji": "⛵",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "catch",
+    "ipa": "/kætʃ/",
+    "vi": "bắt (bóng)",
+    "emoji": "🤾",
+    "definition": null,
+    "example": null
+   }
+  ],
+  "speakingQuestions": [],
+  "reading": []
+ },
+ {
+  "id": "flyers",
+  "name": "A2 Flyers",
+  "cefr": "A2",
+  "papers": [
+   [
+    "🎧 Nghe",
+    "khoảng 25 phút",
+    "5 phần · 25 câu"
+   ],
+   [
+    "📖 Đọc & Viết",
+    "40 phút",
+    "7 phần · 44 câu"
+   ],
+   [
+    "🗣️ Nói",
+    "7–9 phút",
+    "4 phần"
+   ]
+  ],
+  "words": [
+   {
+    "word": "airport",
+    "ipa": "/ˈeəpɔːt/",
+    "vi": "sân bay",
+    "emoji": "🛫",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "passenger",
+    "ipa": "/ˈpæsɪndʒə/",
+    "vi": "hành khách",
+    "emoji": "🧳",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "suitcase",
+    "ipa": "/ˈsuːtkeɪs/",
+    "vi": "vali",
+    "emoji": "🧳",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "passport",
+    "ipa": "/ˈpɑːspɔːt/",
+    "vi": "hộ chiếu",
+    "emoji": "🛂",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "tent",
+    "ipa": "/tent/",
+    "vi": "cái lều",
+    "emoji": "⛺",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "torch",
+    "ipa": "/tɔːtʃ/",
+    "vi": "đèn pin",
+    "emoji": "🔦",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "compass",
+    "ipa": "/ˈkʌmpəs/",
+    "vi": "la bàn",
+    "emoji": "🧭",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "envelope",
+    "ipa": "/ˈenvələʊp/",
+    "vi": "phong bì",
+    "emoji": "✉️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "stamp",
+    "ipa": "/stæmp/",
+    "vi": "con tem",
+    "emoji": "📮",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "newspaper",
+    "ipa": "/ˈnjuːzpeɪpə/",
+    "vi": "tờ báo",
+    "emoji": "📰",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "magazine",
+    "ipa": "/ˌmæɡəˈziːn/",
+    "vi": "tạp chí",
+    "emoji": "📖",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "calendar",
+    "ipa": "/ˈkælɪndə/",
+    "vi": "lịch",
+    "emoji": "📅",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "diary",
+    "ipa": "/ˈdaɪəri/",
+    "vi": "nhật ký",
+    "emoji": "📔",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "dictionary",
+    "ipa": "/ˈdɪkʃənri/",
+    "vi": "từ điển",
+    "emoji": "📕",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "scissors",
+    "ipa": "/ˈsɪzəz/",
+    "vi": "cái kéo",
+    "emoji": "✂️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "glue",
+    "ipa": "/ɡluː/",
+    "vi": "keo dán",
+    "emoji": "🧴",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "rucksack",
+    "ipa": "/ˈrʌksæk/",
+    "vi": "ba lô",
+    "emoji": "🎒",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "umbrella",
+    "ipa": "/ʌmˈbrelə/",
+    "vi": "cái ô",
+    "emoji": "☂️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "wallet",
+    "ipa": "/ˈwɒlɪt/",
+    "vi": "ví tiền",
+    "emoji": "👛",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "necklace",
+    "ipa": "/ˈnekləs/",
+    "vi": "vòng cổ",
+    "emoji": "📿",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "ring",
+    "ipa": "/rɪŋ/",
+    "vi": "nhẫn",
+    "emoji": "💍",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "crown",
+    "ipa": "/kraʊn/",
+    "vi": "vương miện",
+    "emoji": "👑",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "castle",
+    "ipa": "/ˈkɑːsl/",
+    "vi": "lâu đài",
+    "emoji": "🏰",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "museum",
+    "ipa": "/mjuˈziːəm/",
+    "vi": "bảo tàng",
+    "emoji": "🏛️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "factory",
+    "ipa": "/ˈfæktri/",
+    "vi": "nhà máy",
+    "emoji": "🏭",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bridge",
+    "ipa": "/brɪdʒ/",
+    "vi": "cây cầu",
+    "emoji": "🌉",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "police station",
+    "ipa": "/pəˈliːs steɪʃn/",
+    "vi": "đồn cảnh sát",
+    "emoji": "🚓",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "fire station",
+    "ipa": "/ˈfaɪə steɪʃn/",
+    "vi": "trạm cứu hỏa",
+    "emoji": "🚒",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "hotel",
+    "ipa": "/həʊˈtel/",
+    "vi": "khách sạn",
+    "emoji": "🏨",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "restaurant",
+    "ipa": "/ˈrestrɒnt/",
+    "vi": "nhà hàng",
+    "emoji": "🍽️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "astronaut",
+    "ipa": "/ˈæstrənɔːt/",
+    "vi": "phi hành gia",
+    "emoji": "🧑‍🚀",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "dentist",
+    "ipa": "/ˈdentɪst/",
+    "vi": "nha sĩ",
+    "emoji": "🦷",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "engineer",
+    "ipa": "/ˌendʒɪˈnɪə/",
+    "vi": "kỹ sư",
+    "emoji": "👷",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "journalist",
+    "ipa": "/ˈdʒɜːnəlɪst/",
+    "vi": "nhà báo",
+    "emoji": "🎙️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "mechanic",
+    "ipa": "/məˈkænɪk/",
+    "vi": "thợ máy",
+    "emoji": "🔧",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "photographer",
+    "ipa": "/fəˈtɒɡrəfə/",
+    "vi": "nhiếp ảnh gia",
+    "emoji": "📸",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "police officer",
+    "ipa": "/pəˈliːs ɒfɪsə/",
+    "vi": "cảnh sát",
+    "emoji": "👮",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "waiter",
+    "ipa": "/ˈweɪtə/",
+    "vi": "bồi bàn",
+    "emoji": "🤵",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "king",
+    "ipa": "/kɪŋ/",
+    "vi": "nhà vua",
+    "emoji": "🤴",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "queen",
+    "ipa": "/kwiːn/",
+    "vi": "nữ hoàng",
+    "emoji": "👸",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "planet",
+    "ipa": "/ˈplænɪt/",
+    "vi": "hành tinh",
+    "emoji": "🪐",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "rocket",
+    "ipa": "/ˈrɒkɪt/",
+    "vi": "tên lửa",
+    "emoji": "🚀",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "space",
+    "ipa": "/speɪs/",
+    "vi": "vũ trụ",
+    "emoji": "🌌",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "desert",
+    "ipa": "/ˈdezət/",
+    "vi": "sa mạc",
+    "emoji": "🏜️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "volcano",
+    "ipa": "/vɒlˈkeɪnəʊ/",
+    "vi": "núi lửa",
+    "emoji": "🌋",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "storm",
+    "ipa": "/stɔːm/",
+    "vi": "cơn bão",
+    "emoji": "⛈️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "fog",
+    "ipa": "/fɒɡ/",
+    "vi": "sương mù",
+    "emoji": "🌫️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "ice",
+    "ipa": "/aɪs/",
+    "vi": "băng, đá",
+    "emoji": "🧊",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "insect",
+    "ipa": "/ˈɪnsekt/",
+    "vi": "côn trùng",
+    "emoji": "🐞",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "butterfly",
+    "ipa": "/ˈbʌtəflaɪ/",
+    "vi": "con bướm",
+    "emoji": "🦋",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "eagle",
+    "ipa": "/ˈiːɡl/",
+    "vi": "đại bàng",
+    "emoji": "🦅",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "octopus",
+    "ipa": "/ˈɒktəpəs/",
+    "vi": "bạch tuộc",
+    "emoji": "🐙",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "tortoise",
+    "ipa": "/ˈtɔːtəs/",
+    "vi": "con rùa",
+    "emoji": "🐢",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "wolf",
+    "ipa": "/wʊlf/",
+    "vi": "chó sói",
+    "emoji": "🐺",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "dinosaur",
+    "ipa": "/ˈdaɪnəsɔː/",
+    "vi": "khủng long",
+    "emoji": "🦕",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "violin",
+    "ipa": "/ˌvaɪəˈlɪn/",
+    "vi": "đàn vi-ô-lông",
+    "emoji": "🎻",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "drum",
+    "ipa": "/drʌm/",
+    "vi": "cái trống",
+    "emoji": "🥁",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "trumpet",
+    "ipa": "/ˈtrʌmpɪt/",
+    "vi": "kèn trumpet",
+    "emoji": "🎺",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "guitar",
+    "ipa": "/ɡɪˈtɑː/",
+    "vi": "đàn ghi-ta",
+    "emoji": "🎸",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "medal",
+    "ipa": "/ˈmedl/",
+    "vi": "huy chương",
+    "emoji": "🏅",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "prize",
+    "ipa": "/praɪz/",
+    "vi": "giải thưởng",
+    "emoji": "🏆",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "competition",
+    "ipa": "/ˌkɒmpəˈtɪʃn/",
+    "vi": "cuộc thi",
+    "emoji": "🥇",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "festival",
+    "ipa": "/ˈfestɪvl/",
+    "vi": "lễ hội",
+    "emoji": "🎉",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "surprised",
+    "ipa": "/səˈpraɪzd/",
+    "vi": "ngạc nhiên",
+    "emoji": "😲",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "worried",
+    "ipa": "/ˈwʌrid/",
+    "vi": "lo lắng",
+    "emoji": "😟",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bored",
+    "ipa": "/bɔːd/",
+    "vi": "chán",
+    "emoji": "😑",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "brave",
+    "ipa": "/breɪv/",
+    "vi": "dũng cảm",
+    "emoji": "🦸",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "famous",
+    "ipa": "/ˈfeɪməs/",
+    "vi": "nổi tiếng",
+    "emoji": "🌟",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "dangerous",
+    "ipa": "/ˈdeɪndʒərəs/",
+    "vi": "nguy hiểm",
+    "emoji": "⚠️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "fast",
+    "ipa": "/fɑːst/",
+    "vi": "nhanh",
+    "emoji": "💨",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "alien",
+    "ipa": "/ˈeɪliən/",
+    "vi": "người ngoài hành tinh",
+    "emoji": "👽",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "ambulance",
+    "ipa": "/ˈæmbjələns/",
+    "vi": "xe cứu thương",
+    "emoji": "🚑",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bicycle",
+    "ipa": "/ˈbaɪsɪkl/",
+    "vi": "xe đạp",
+    "emoji": "🚲",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "motorbike",
+    "ipa": "/ˈməʊtəbaɪk/",
+    "vi": "xe máy",
+    "emoji": "🏍️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "taxi",
+    "ipa": "/ˈtæksi/",
+    "vi": "xe taxi",
+    "emoji": "🚕",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "underground",
+    "ipa": "/ˈʌndəɡraʊnd/",
+    "vi": "tàu điện ngầm",
+    "emoji": "🚇",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "station",
+    "ipa": "/ˈsteɪʃn/",
+    "vi": "nhà ga",
+    "emoji": "🚉",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "college",
+    "ipa": "/ˈkɒlɪdʒ/",
+    "vi": "trường cao đẳng",
+    "emoji": "🎓",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "university",
+    "ipa": "/ˌjuːnɪˈvɜːsəti/",
+    "vi": "đại học",
+    "emoji": "🏫",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "office",
+    "ipa": "/ˈɒfɪs/",
+    "vi": "văn phòng",
+    "emoji": "🏢",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "bank",
+    "ipa": "/bæŋk/",
+    "vi": "ngân hàng",
+    "emoji": "🏦",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "post office",
+    "ipa": "/ˈpəʊst ɒfɪs/",
+    "vi": "bưu điện",
+    "emoji": "🏤",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "gold",
+    "ipa": "/ɡəʊld/",
+    "vi": "vàng (kim loại)",
+    "emoji": "🥇",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "silver",
+    "ipa": "/ˈsɪlvə/",
+    "vi": "bạc",
+    "emoji": "🥈",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "plastic",
+    "ipa": "/ˈplæstɪk/",
+    "vi": "nhựa",
+    "emoji": "🧴",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "wool",
+    "ipa": "/wʊl/",
+    "vi": "len",
+    "emoji": "🧶",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "metal",
+    "ipa": "/ˈmetl/",
+    "vi": "kim loại",
+    "emoji": "🔩",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "glass",
+    "ipa": "/ɡlɑːs/",
+    "vi": "thủy tinh; cái ly",
+    "emoji": "🥛",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "key",
+    "ipa": "/kiː/",
+    "vi": "chìa khóa",
+    "emoji": "🔑",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "letter",
+    "ipa": "/ˈletə/",
+    "vi": "lá thư",
+    "emoji": "💌",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "fire",
+    "ipa": "/ˈfaɪə/",
+    "vi": "lửa",
+    "emoji": "🔥",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "smoke",
+    "ipa": "/sməʊk/",
+    "vi": "khói",
+    "emoji": "💨",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "light",
+    "ipa": "/laɪt/",
+    "vi": "ánh sáng",
+    "emoji": "💡",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "sky",
+    "ipa": "/skaɪ/",
+    "vi": "bầu trời",
+    "emoji": "🌌",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "north",
+    "ipa": "/nɔːθ/",
+    "vi": "phía bắc",
+    "emoji": "⬆️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "south",
+    "ipa": "/saʊθ/",
+    "vi": "phía nam",
+    "emoji": "⬇️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "east",
+    "ipa": "/iːst/",
+    "vi": "phía đông",
+    "emoji": "➡️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "west",
+    "ipa": "/west/",
+    "vi": "phía tây",
+    "emoji": "⬅️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "pyramid",
+    "ipa": "/ˈpɪrəmɪd/",
+    "vi": "kim tự tháp",
+    "emoji": "🔺",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "village",
+    "ipa": "/ˈvɪlɪdʒ/",
+    "vi": "ngôi làng",
+    "emoji": "🏘️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "mosque",
+    "ipa": "/mɒsk/",
+    "vi": "nhà thờ Hồi giáo",
+    "emoji": "🕌",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "temple",
+    "ipa": "/ˈtempl/",
+    "vi": "đền chùa",
+    "emoji": "🛕",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "jungle",
+    "ipa": "/ˈdʒʌŋɡl/",
+    "vi": "rừng rậm",
+    "emoji": "🌴",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "moon",
+    "ipa": "/muːn/",
+    "vi": "mặt trăng",
+    "emoji": "🌕",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "spoon",
+    "ipa": "/spuːn/",
+    "vi": "cái thìa",
+    "emoji": "🥄",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "flour",
+    "ipa": "/ˈflaʊə/",
+    "vi": "bột mì",
+    "emoji": "🌾",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "butter",
+    "ipa": "/ˈbʌtə/",
+    "vi": "bơ",
+    "emoji": "🧈",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "salt",
+    "ipa": "/sɔːlt/",
+    "vi": "muối",
+    "emoji": "🧂",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "pepper",
+    "ipa": "/ˈpepə/",
+    "vi": "hạt tiêu; ớt",
+    "emoji": "🌶️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "biscuit",
+    "ipa": "/ˈbɪskɪt/",
+    "vi": "bánh quy",
+    "emoji": "🍪",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "headphones",
+    "ipa": "/ˈhedfəʊnz/",
+    "vi": "tai nghe",
+    "emoji": "🎧",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "keyboard",
+    "ipa": "/ˈkiːbɔːd/",
+    "vi": "bàn phím",
+    "emoji": "⌨️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "screen",
+    "ipa": "/skriːn/",
+    "vi": "màn hình",
+    "emoji": "🖥️",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "backpack",
+    "ipa": "/ˈbækpæk/",
+    "vi": "ba lô",
+    "emoji": "🎒",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "belt",
+    "ipa": "/belt/",
+    "vi": "thắt lưng",
+    "emoji": "🥋",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "uniform",
+    "ipa": "/ˈjuːnɪfɔːm/",
+    "vi": "đồng phục",
+    "emoji": "🥼",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "fantastic",
+    "ipa": "/fænˈtæstɪk/",
+    "vi": "tuyệt vời",
+    "emoji": "🤩",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "excellent",
+    "ipa": "/ˈeksələnt/",
+    "vi": "xuất sắc",
+    "emoji": "💯",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "silly",
+    "ipa": "/ˈsɪli/",
+    "vi": "ngớ ngẩn",
+    "emoji": "🤪",
+    "definition": null,
+    "example": null
+   },
+   {
+    "word": "asleep",
+    "ipa": "/əˈsliːp/",
+    "vi": "đang ngủ",
+    "emoji": "😴",
+    "definition": null,
+    "example": null
+   }
+  ],
+  "speakingQuestions": [],
+  "reading": []
+ },
+ {
+  "id": "ket",
+  "name": "A2 Key (KET)",
+  "cefr": "A2",
+  "papers": [
+   [
+    "📖 Đọc & Viết",
+    "60 phút",
+    "7 phần · 32 câu"
+   ],
+   [
+    "🎧 Nghe",
+    "khoảng 30 phút",
+    "5 phần · 25 câu"
+   ],
+   [
+    "🗣️ Nói",
+    "8–10 phút",
+    "2 phần, thi theo cặp"
+   ]
+  ],
+  "words": [
+   {
+    "word": "appointment",
+    "ipa": "/əˈpɔɪntmənt/",
+    "vi": "cuộc hẹn",
+    "emoji": null,
+    "definition": "a time you have arranged to meet someone, e.g. a doctor",
+    "example": "I have a dentist appointment at three."
+   },
+   {
+    "word": "borrow",
+    "ipa": "/ˈbɒrəʊ/",
+    "vi": "mượn",
+    "emoji": null,
+    "definition": "to take something that you will give back later",
+    "example": "Can I borrow your pen?"
+   },
+   {
+    "word": "lend",
+    "ipa": "/lend/",
+    "vi": "cho mượn",
+    "emoji": null,
+    "definition": "to give something to someone for a short time",
+    "example": "Could you lend me ten pounds?"
+   },
+   {
+    "word": "cancel",
+    "ipa": "/ˈkænsl/",
+    "vi": "hủy",
+    "emoji": null,
+    "definition": "to say that something planned will not happen",
+    "example": "They cancelled the concert because of the rain."
+   },
+   {
+    "word": "reserve",
+    "ipa": "/rɪˈzɜːv/",
+    "vi": "đặt trước",
+    "emoji": null,
+    "definition": "to arrange to have a table, room or seat later",
+    "example": "I'd like to reserve a table for two."
+   },
+   {
+    "word": "receipt",
+    "ipa": "/rɪˈsiːt/",
+    "vi": "biên lai",
+    "emoji": null,
+    "definition": "a piece of paper that shows you paid for something",
+    "example": "Keep the receipt in case you need to return it."
+   },
+   {
+    "word": "change",
+    "ipa": "/tʃeɪndʒ/",
+    "vi": "tiền thối lại",
+    "emoji": null,
+    "definition": "the money you get back when you pay too much",
+    "example": "Here's your change."
+   },
+   {
+    "word": "price",
+    "ipa": "/praɪs/",
+    "vi": "giá",
+    "emoji": null,
+    "definition": "the amount of money you pay for something",
+    "example": "The price of bread has gone up."
+   },
+   {
+    "word": "sale",
+    "ipa": "/seɪl/",
+    "vi": "đợt giảm giá",
+    "emoji": null,
+    "definition": "a time when shops sell things cheaply",
+    "example": "I bought this jacket in the sale."
+   },
+   {
+    "word": "size",
+    "ipa": "/saɪz/",
+    "vi": "kích cỡ",
+    "emoji": null,
+    "definition": "how big or small something is",
+    "example": "What size shoes do you wear?"
+   },
+   {
+    "word": "customer",
+    "ipa": "/ˈkʌstəmə/",
+    "vi": "khách hàng",
+    "emoji": null,
+    "definition": "a person who buys things from a shop",
+    "example": "The shop was full of customers."
+   },
+   {
+    "word": "guest",
+    "ipa": "/ɡest/",
+    "vi": "khách mời",
+    "emoji": null,
+    "definition": "a person you invite to your home or party",
+    "example": "We had twenty guests at the wedding."
+   },
+   {
+    "word": "invite",
+    "ipa": "/ɪnˈvaɪt/",
+    "vi": "mời",
+    "emoji": null,
+    "definition": "to ask someone to come to an event",
+    "example": "She invited me to her birthday party."
+   },
+   {
+    "word": "celebrate",
+    "ipa": "/ˈselɪbreɪt/",
+    "vi": "ăn mừng",
+    "emoji": null,
+    "definition": "to do something fun on a special day",
+    "example": "We celebrated with a big dinner."
+   },
+   {
+    "word": "journey",
+    "ipa": "/ˈdʒɜːni/",
+    "vi": "chuyến đi",
+    "emoji": null,
+    "definition": "travelling from one place to another",
+    "example": "The journey took six hours."
+   },
+   {
+    "word": "platform",
+    "ipa": "/ˈplætfɔːm/",
+    "vi": "sân ga",
+    "emoji": null,
+    "definition": "the place in a station where you get on a train",
+    "example": "The train leaves from platform 2."
+   },
+   {
+    "word": "timetable",
+    "ipa": "/ˈtaɪmteɪbl/",
+    "vi": "thời gian biểu",
+    "emoji": null,
+    "definition": "a list of times when buses, trains or classes happen",
+    "example": "Check the bus timetable online."
+   },
+   {
+    "word": "luggage",
+    "ipa": "/ˈlʌɡɪdʒ/",
+    "vi": "hành lý",
+    "emoji": null,
+    "definition": "the bags you take when you travel",
+    "example": "How much luggage can I take?"
+   },
+   {
+    "word": "delay",
+    "ipa": "/dɪˈleɪ/",
+    "vi": "sự chậm trễ",
+    "emoji": null,
+    "definition": "when something happens later than planned",
+    "example": "There was a long delay at the airport."
+   },
+   {
+    "word": "abroad",
+    "ipa": "/əˈbrɔːd/",
+    "vi": "ở nước ngoài",
+    "emoji": null,
+    "definition": "in or to another country",
+    "example": "My sister works abroad."
+   },
+   {
+    "word": "sightseeing",
+    "ipa": "/ˈsaɪtsiːɪŋ/",
+    "vi": "tham quan",
+    "emoji": null,
+    "definition": "visiting famous places as a tourist",
+    "example": "We went sightseeing in Hue."
+   },
+   {
+    "word": "guidebook",
+    "ipa": "/ˈɡaɪdbʊk/",
+    "vi": "sách hướng dẫn du lịch",
+    "emoji": null,
+    "definition": "a book with information for tourists",
+    "example": "The guidebook recommends this café."
+   },
+   {
+    "word": "neighbour",
+    "ipa": "/ˈneɪbə/",
+    "vi": "hàng xóm",
+    "emoji": null,
+    "definition": "a person who lives next to you",
+    "example": "Our neighbour has a big dog."
+   },
+   {
+    "word": "flat",
+    "ipa": "/flæt/",
+    "vi": "căn hộ",
+    "emoji": null,
+    "definition": "a home on one floor of a building",
+    "example": "They live in a small flat."
+   },
+   {
+    "word": "furniture",
+    "ipa": "/ˈfɜːnɪtʃə/",
+    "vi": "đồ nội thất",
+    "emoji": null,
+    "definition": "things like beds, chairs and tables",
+    "example": "We bought new furniture for the living room."
+   },
+   {
+    "word": "rent",
+    "ipa": "/rent/",
+    "vi": "tiền thuê nhà",
+    "emoji": null,
+    "definition": "money you pay to live in someone's home",
+    "example": "The rent is due on Monday."
+   },
+   {
+    "word": "downstairs",
+    "ipa": "/ˌdaʊnˈsteəz/",
+    "vi": "ở tầng dưới",
+    "emoji": null,
+    "definition": "on a lower floor of a building",
+    "example": "The kitchen is downstairs."
+   },
+   {
+    "word": "recipe",
+    "ipa": "/ˈresəpi/",
+    "vi": "công thức nấu ăn",
+    "emoji": null,
+    "definition": "instructions for cooking something",
+    "example": "This is my grandmother's recipe."
+   },
+   {
+    "word": "snack",
+    "ipa": "/snæk/",
+    "vi": "bữa ăn nhẹ",
+    "emoji": null,
+    "definition": "a small amount of food between meals",
+    "example": "I usually have a snack at four."
+   },
+   {
+    "word": "vegetarian",
+    "ipa": "/ˌvedʒəˈteəriən/",
+    "vi": "ăn chay",
+    "emoji": null,
+    "definition": "not eating meat or fish",
+    "example": "Is there a vegetarian dish?"
+   },
+   {
+    "word": "homework",
+    "ipa": "/ˈhəʊmwɜːk/",
+    "vi": "bài tập về nhà",
+    "emoji": null,
+    "definition": "school work you do at home",
+    "example": "I finished my homework early."
+   },
+   {
+    "word": "subject",
+    "ipa": "/ˈsʌbdʒɪkt/",
+    "vi": "môn học",
+    "emoji": null,
+    "definition": "something you study at school, like maths",
+    "example": "History is my favourite subject."
+   },
+   {
+    "word": "exam",
+    "ipa": "/ɪɡˈzæm/",
+    "vi": "kỳ thi",
+    "emoji": null,
+    "definition": "an important test at school",
+    "example": "She passed all her exams."
+   },
+   {
+    "word": "uniform",
+    "ipa": "/ˈjuːnɪfɔːm/",
+    "vi": "đồng phục",
+    "emoji": null,
+    "definition": "special clothes that people at a school wear",
+    "example": "We wear a blue uniform."
+   },
+   {
+    "word": "career",
+    "ipa": "/kəˈrɪə/",
+    "vi": "sự nghiệp",
+    "emoji": null,
+    "definition": "the jobs you do in your life",
+    "example": "He wants a career in music."
+   },
+   {
+    "word": "earn",
+    "ipa": "/ɜːn/",
+    "vi": "kiếm (tiền)",
+    "emoji": null,
+    "definition": "to get money for working",
+    "example": "She earns a lot as a pilot."
+   },
+   {
+    "word": "interview",
+    "ipa": "/ˈɪntəvjuː/",
+    "vi": "phỏng vấn",
+    "emoji": null,
+    "definition": "a meeting where someone asks you questions for a job",
+    "example": "I have a job interview tomorrow."
+   },
+   {
+    "word": "manager",
+    "ipa": "/ˈmænɪdʒə/",
+    "vi": "quản lý",
+    "emoji": null,
+    "definition": "a person who controls a shop or team",
+    "example": "Can I speak to the manager?"
+   },
+   {
+    "word": "member",
+    "ipa": "/ˈmembə/",
+    "vi": "thành viên",
+    "emoji": null,
+    "definition": "a person who belongs to a club or group",
+    "example": "I'm a member of the tennis club."
+   },
+   {
+    "word": "team",
+    "ipa": "/tiːm/",
+    "vi": "đội",
+    "emoji": null,
+    "definition": "a group of people who play or work together",
+    "example": "Our team won the match."
+   },
+   {
+    "word": "competition",
+    "ipa": "/ˌkɒmpəˈtɪʃn/",
+    "vi": "cuộc thi",
+    "emoji": null,
+    "definition": "an event where people try to win",
+    "example": "She entered a photo competition."
+   },
+   {
+    "word": "equipment",
+    "ipa": "/ɪˈkwɪpmənt/",
+    "vi": "dụng cụ, thiết bị",
+    "emoji": null,
+    "definition": "the things you need to do an activity",
+    "example": "Bring your sports equipment."
+   },
+   {
+    "word": "hobby",
+    "ipa": "/ˈhɒbi/",
+    "vi": "sở thích",
+    "emoji": null,
+    "definition": "something you enjoy doing in your free time",
+    "example": "Painting is my hobby."
+   },
+   {
+    "word": "exhibition",
+    "ipa": "/ˌeksɪˈbɪʃn/",
+    "vi": "triển lãm",
+    "emoji": null,
+    "definition": "a show of art or objects that people go to see",
+    "example": "There's a new exhibition at the museum."
+   },
+   {
+    "word": "weather forecast",
+    "ipa": "/ˈweðə fɔːkɑːst/",
+    "vi": "dự báo thời tiết",
+    "emoji": null,
+    "definition": "information about what the weather will be like",
+    "example": "The weather forecast says it will rain."
+   },
+   {
+    "word": "cloudy",
+    "ipa": "/ˈklaʊdi/",
+    "vi": "nhiều mây",
+    "emoji": null,
+    "definition": "with a lot of clouds in the sky",
+    "example": "It's cloudy but warm."
+   },
+   {
+    "word": "temperature",
+    "ipa": "/ˈtemprətʃə/",
+    "vi": "nhiệt độ",
+    "emoji": null,
+    "definition": "how hot or cold something is",
+    "example": "The temperature is 30 degrees."
+   },
+   {
+    "word": "medicine",
+    "ipa": "/ˈmedsn/",
+    "vi": "thuốc",
+    "emoji": null,
+    "definition": "something you take when you are ill",
+    "example": "Take this medicine after meals."
+   },
+   {
+    "word": "ill",
+    "ipa": "/ɪl/",
+    "vi": "ốm",
+    "emoji": null,
+    "definition": "not feeling well",
+    "example": "I was ill last week."
+   },
+   {
+    "word": "healthy",
+    "ipa": "/ˈhelθi/",
+    "vi": "khỏe mạnh",
+    "emoji": null,
+    "definition": "good for your body; not ill",
+    "example": "Fruit is healthy."
+   },
+   {
+    "word": "message",
+    "ipa": "/ˈmesɪdʒ/",
+    "vi": "tin nhắn",
+    "emoji": null,
+    "definition": "a short piece of writing you send to someone",
+    "example": "I sent you a message."
+   },
+   {
+    "word": "website",
+    "ipa": "/ˈwebsaɪt/",
+    "vi": "trang web",
+    "emoji": null,
+    "definition": "a place on the internet with information",
+    "example": "Book tickets on our website."
+   },
+   {
+    "word": "download",
+    "ipa": "/ˌdaʊnˈləʊd/",
+    "vi": "tải xuống",
+    "emoji": null,
+    "definition": "to copy something from the internet to a computer",
+    "example": "Download the free app."
+   },
+   {
+    "word": "expensive",
+    "ipa": "/ɪkˈspensɪv/",
+    "vi": "đắt",
+    "emoji": null,
+    "definition": "costing a lot of money",
+    "example": "This hotel is too expensive."
+   },
+   {
+    "word": "cheap",
+    "ipa": "/tʃiːp/",
+    "vi": "rẻ",
+    "emoji": null,
+    "definition": "not costing much money",
+    "example": "Buses are cheap here."
+   },
+   {
+    "word": "crowded",
+    "ipa": "/ˈkraʊdɪd/",
+    "vi": "đông đúc",
+    "emoji": null,
+    "definition": "full of people",
+    "example": "The beach was very crowded."
+   },
+   {
+    "word": "dangerous",
+    "ipa": "/ˈdeɪndʒərəs/",
+    "vi": "nguy hiểm",
+    "emoji": null,
+    "definition": "likely to hurt you",
+    "example": "It's dangerous to swim here."
+   },
+   {
+    "word": "friendly",
+    "ipa": "/ˈfrendli/",
+    "vi": "thân thiện",
+    "emoji": null,
+    "definition": "kind and nice to other people",
+    "example": "The staff were very friendly."
+   },
+   {
+    "word": "excited",
+    "ipa": "/ɪkˈsaɪtɪd/",
+    "vi": "háo hức",
+    "emoji": null,
+    "definition": "very happy about something that will happen",
+    "example": "I'm excited about the trip."
+   },
+   {
+    "word": "boring",
+    "ipa": "/ˈbɔːrɪŋ/",
+    "vi": "nhàm chán",
+    "emoji": null,
+    "definition": "not interesting",
+    "example": "The film was boring."
+   },
+   {
+    "word": "favourite",
+    "ipa": "/ˈfeɪvərɪt/",
+    "vi": "yêu thích nhất",
+    "emoji": null,
+    "definition": "liked more than all the others",
+    "example": "What's your favourite food?"
+   },
+   {
+    "word": "possible",
+    "ipa": "/ˈpɒsəbl/",
+    "vi": "có thể",
+    "emoji": null,
+    "definition": "able to happen or be done",
+    "example": "Is it possible to change my ticket?"
+   },
+   {
+    "word": "arrive",
+    "ipa": "/əˈraɪv/",
+    "vi": "đến nơi",
+    "emoji": null,
+    "definition": "to get to a place",
+    "example": "We arrived at midnight."
+   },
+   {
+    "word": "forget",
+    "ipa": "/fəˈɡet/",
+    "vi": "quên",
+    "emoji": null,
+    "definition": "to not remember something",
+    "example": "Don't forget your keys."
+   },
+   {
+    "word": "prefer",
+    "ipa": "/prɪˈfɜː/",
+    "vi": "thích hơn",
+    "emoji": null,
+    "definition": "to like one thing more than another",
+    "example": "I prefer tea to coffee."
+   },
+   {
+    "word": "explain",
+    "ipa": "/ɪkˈspleɪn/",
+    "vi": "giải thích",
+    "emoji": null,
+    "definition": "to make something clear and easy to understand",
+    "example": "Can you explain the rules?"
+   },
+   {
+    "word": "decide",
+    "ipa": "/dɪˈsaɪd/",
+    "vi": "quyết định",
+    "emoji": null,
+    "definition": "to choose to do something after thinking",
+    "example": "We decided to go by train."
+   },
+   {
+    "word": "improve",
+    "ipa": "/ɪmˈpruːv/",
+    "vi": "cải thiện",
+    "emoji": null,
+    "definition": "to become better or make something better",
+    "example": "My English is improving."
+   },
+   {
+    "word": "spend",
+    "ipa": "/spend/",
+    "vi": "tiêu; dành",
+    "emoji": null,
+    "definition": "to use money or time",
+    "example": "I spend a lot on books."
+   },
+   {
+    "word": "visit",
+    "ipa": "/ˈvɪzɪt/",
+    "vi": "thăm",
+    "emoji": null,
+    "definition": "to go and see a person or place",
+    "example": "We visited my aunt in Hanoi."
+   },
+   {
+    "word": "advice",
+    "ipa": "/ədˈvaɪs/",
+    "vi": "lời khuyên",
+    "emoji": null,
+    "definition": "an opinion you give someone about what they should do",
+    "example": "My teacher gave me good advice."
+   },
+   {
+    "word": "agree",
+    "ipa": "/əˈɡriː/",
+    "vi": "đồng ý",
+    "emoji": null,
+    "definition": "to have the same opinion as someone",
+    "example": "I agree with you."
+   },
+   {
+    "word": "allow",
+    "ipa": "/əˈlaʊ/",
+    "vi": "cho phép",
+    "emoji": null,
+    "definition": "to let someone do something",
+    "example": "Phones are not allowed in class."
+   },
+   {
+    "word": "answer",
+    "ipa": "/ˈɑːnsə/",
+    "vi": "câu trả lời",
+    "emoji": null,
+    "definition": "what you say or write when someone asks a question",
+    "example": "I don't know the answer."
+   },
+   {
+    "word": "area",
+    "ipa": "/ˈeəriə/",
+    "vi": "khu vực",
+    "emoji": null,
+    "definition": "a part of a town or country",
+    "example": "We live in a quiet area."
+   },
+   {
+    "word": "believe",
+    "ipa": "/bɪˈliːv/",
+    "vi": "tin",
+    "emoji": null,
+    "definition": "to think that something is true",
+    "example": "I believe she's right."
+   },
+   {
+    "word": "belong",
+    "ipa": "/bɪˈlɒŋ/",
+    "vi": "thuộc về",
+    "emoji": null,
+    "definition": "to be owned by someone",
+    "example": "Does this bag belong to you?"
+   },
+   {
+    "word": "bill",
+    "ipa": "/bɪl/",
+    "vi": "hóa đơn",
+    "emoji": null,
+    "definition": "a paper that shows how much you must pay",
+    "example": "Can we have the bill, please?"
+   },
+   {
+    "word": "brochure",
+    "ipa": "/ˈbrəʊʃə/",
+    "vi": "tờ quảng cáo",
+    "emoji": null,
+    "definition": "a thin book with pictures and information about a place or product",
+    "example": "Take a brochure about the tours."
+   },
+   {
+    "word": "choose",
+    "ipa": "/tʃuːz/",
+    "vi": "chọn",
+    "emoji": null,
+    "definition": "to decide which one you want",
+    "example": "Choose a seat by the window."
+   },
+   {
+    "word": "clothes",
+    "ipa": "/kləʊðz/",
+    "vi": "quần áo",
+    "emoji": null,
+    "definition": "things you wear, like shirts and trousers",
+    "example": "I need new clothes for school."
+   },
+   {
+    "word": "coach",
+    "ipa": "/kəʊtʃ/",
+    "vi": "xe khách; huấn luyện viên",
+    "emoji": null,
+    "definition": "a comfortable bus for long journeys",
+    "example": "We went to Da Lat by coach."
+   },
+   {
+    "word": "comfortable",
+    "ipa": "/ˈkʌmftəbl/",
+    "vi": "thoải mái",
+    "emoji": null,
+    "definition": "making you feel relaxed",
+    "example": "This sofa is very comfortable."
+   },
+   {
+    "word": "cost",
+    "ipa": "/kɒst/",
+    "vi": "có giá",
+    "emoji": null,
+    "definition": "to have a price",
+    "example": "How much does it cost?"
+   },
+   {
+    "word": "dessert",
+    "ipa": "/dɪˈzɜːt/",
+    "vi": "món tráng miệng",
+    "emoji": null,
+    "definition": "sweet food you eat after a meal",
+    "example": "We had ice cream for dessert."
+   },
+   {
+    "word": "different",
+    "ipa": "/ˈdɪfrənt/",
+    "vi": "khác",
+    "emoji": null,
+    "definition": "not the same",
+    "example": "My sister and I are very different."
+   },
+   {
+    "word": "difficult",
+    "ipa": "/ˈdɪfɪkəlt/",
+    "vi": "khó",
+    "emoji": null,
+    "definition": "not easy",
+    "example": "The test was difficult."
+   },
+   {
+    "word": "early",
+    "ipa": "/ˈɜːli/",
+    "vi": "sớm",
+    "emoji": null,
+    "definition": "before the usual or planned time",
+    "example": "I got up early this morning."
+   },
+   {
+    "word": "enjoy",
+    "ipa": "/ɪnˈdʒɔɪ/",
+    "vi": "thích, tận hưởng",
+    "emoji": null,
+    "definition": "to get pleasure from something",
+    "example": "Did you enjoy the film?"
+   },
+   {
+    "word": "enter",
+    "ipa": "/ˈentə/",
+    "vi": "đi vào; tham gia",
+    "emoji": null,
+    "definition": "to go into a place; to take part in a competition",
+    "example": "You can enter the museum for free."
+   },
+   {
+    "word": "fail",
+    "ipa": "/feɪl/",
+    "vi": "trượt",
+    "emoji": null,
+    "definition": "to not pass a test",
+    "example": "He failed his driving test."
+   },
+   {
+    "word": "festival",
+    "ipa": "/ˈfestɪvl/",
+    "vi": "lễ hội",
+    "emoji": null,
+    "definition": "a special event with music, food and fun",
+    "example": "The music festival is in July."
+   },
+   {
+    "word": "form",
+    "ipa": "/fɔːm/",
+    "vi": "mẫu đơn",
+    "emoji": null,
+    "definition": "a paper with spaces where you write information",
+    "example": "Please fill in this form."
+   },
+   {
+    "word": "gift",
+    "ipa": "/ɡɪft/",
+    "vi": "quà tặng",
+    "emoji": null,
+    "definition": "something you give to someone",
+    "example": "This is a gift for you."
+   },
+   {
+    "word": "hurry",
+    "ipa": "/ˈhʌri/",
+    "vi": "vội",
+    "emoji": null,
+    "definition": "to move or do things quickly",
+    "example": "Hurry! The bus is coming."
+   },
+   {
+    "word": "instead",
+    "ipa": "/ɪnˈsted/",
+    "vi": "thay vào đó",
+    "emoji": null,
+    "definition": "in place of something else",
+    "example": "Let's walk instead of taking a taxi."
+   },
+   {
+    "word": "kind",
+    "ipa": "/kaɪnd/",
+    "vi": "tốt bụng",
+    "emoji": null,
+    "definition": "nice and helpful to other people",
+    "example": "It was kind of you to help."
+   },
+   {
+    "word": "lesson",
+    "ipa": "/ˈlesn/",
+    "vi": "bài học, tiết học",
+    "emoji": null,
+    "definition": "a time when someone teaches you something",
+    "example": "I have a guitar lesson on Friday."
+   },
+   {
+    "word": "lost",
+    "ipa": "/lɒst/",
+    "vi": "bị lạc",
+    "emoji": null,
+    "definition": "not knowing where you are",
+    "example": "We got lost in the old town."
+   },
+   {
+    "word": "meal",
+    "ipa": "/miːl/",
+    "vi": "bữa ăn",
+    "emoji": null,
+    "definition": "food you eat at breakfast, lunch or dinner",
+    "example": "Dinner is my favourite meal."
+   },
+   {
+    "word": "noisy",
+    "ipa": "/ˈnɔɪzi/",
+    "vi": "ồn ào",
+    "emoji": null,
+    "definition": "making a lot of noise",
+    "example": "The street is very noisy at night."
+   },
+   {
+    "word": "online",
+    "ipa": "/ˌɒnˈlaɪn/",
+    "vi": "trên mạng",
+    "emoji": null,
+    "definition": "using the internet",
+    "example": "I bought the tickets online."
+   },
+   {
+    "word": "pack",
+    "ipa": "/pæk/",
+    "vi": "đóng gói, xếp đồ",
+    "emoji": null,
+    "definition": "to put things into a bag for a trip",
+    "example": "Have you packed your suitcase?"
+   },
+   {
+    "word": "passport",
+    "ipa": "/ˈpɑːspɔːt/",
+    "vi": "hộ chiếu",
+    "emoji": null,
+    "definition": "a document you need to travel to other countries",
+    "example": "Don't forget your passport."
+   },
+   {
+    "word": "photograph",
+    "ipa": "/ˈfəʊtəɡrɑːf/",
+    "vi": "bức ảnh",
+    "emoji": null,
+    "definition": "a picture made with a camera",
+    "example": "She took a photograph of the sea."
+   },
+   {
+    "word": "plan",
+    "ipa": "/plæn/",
+    "vi": "kế hoạch",
+    "emoji": null,
+    "definition": "something you have decided to do",
+    "example": "What are your plans for the weekend?"
+   },
+   {
+    "word": "quiet",
+    "ipa": "/ˈkwaɪət/",
+    "vi": "yên tĩnh",
+    "emoji": null,
+    "definition": "with little noise",
+    "example": "The library is quiet."
+   },
+   {
+    "word": "remember",
+    "ipa": "/rɪˈmembə/",
+    "vi": "nhớ",
+    "emoji": null,
+    "definition": "to keep something in your mind",
+    "example": "Remember to call your mum."
+   },
+   {
+    "word": "return",
+    "ipa": "/rɪˈtɜːn/",
+    "vi": "quay lại; trả lại",
+    "emoji": null,
+    "definition": "to go back or give back",
+    "example": "Please return the books by Friday."
+   },
+   {
+    "word": "same",
+    "ipa": "/seɪm/",
+    "vi": "giống nhau",
+    "emoji": null,
+    "definition": "not different",
+    "example": "We go to the same school."
+   },
+   {
+    "word": "souvenir",
+    "ipa": "/ˌsuːvəˈnɪə/",
+    "vi": "quà lưu niệm",
+    "emoji": null,
+    "definition": "something you buy to remember a place",
+    "example": "I bought a souvenir in Hoi An."
+   },
+   {
+    "word": "special",
+    "ipa": "/ˈspeʃl/",
+    "vi": "đặc biệt",
+    "emoji": null,
+    "definition": "different from usual and important",
+    "example": "Today is a special day."
+   },
+   {
+    "word": "tired",
+    "ipa": "/ˈtaɪəd/",
+    "vi": "mệt",
+    "emoji": null,
+    "definition": "needing rest or sleep",
+    "example": "I'm tired after the long walk."
+   },
+   {
+    "word": "tour",
+    "ipa": "/tʊə/",
+    "vi": "chuyến tham quan",
+    "emoji": null,
+    "definition": "a visit to see different places",
+    "example": "We went on a tour of the city."
+   },
+   {
+    "word": "wait",
+    "ipa": "/weɪt/",
+    "vi": "chờ",
+    "emoji": null,
+    "definition": "to stay until someone comes or something happens",
+    "example": "Wait for me at the station."
+   },
+   {
+    "word": "wonderful",
+    "ipa": "/ˈwʌndəfl/",
+    "vi": "tuyệt vời",
+    "emoji": null,
+    "definition": "very good",
+    "example": "We had a wonderful holiday."
+   },
+   {
+    "word": "worried",
+    "ipa": "/ˈwʌrid/",
+    "vi": "lo lắng",
+    "emoji": null,
+    "definition": "unhappy because you think something bad may happen",
+    "example": "She's worried about her exam."
+   },
+   {
+    "word": "yet",
+    "ipa": "/jet/",
+    "vi": "chưa (câu phủ định/hỏi)",
+    "emoji": null,
+    "definition": "until now",
+    "example": "I haven't finished yet."
+   }
+  ],
+  "speakingQuestions": [
+   {
+    "question": "What's your name? How do you spell it?",
+    "sample": "My name is Lan. That's L-A-N."
+   },
+   {
+    "question": "Where do you live?",
+    "sample": "I live in Da Nang, near the beach."
+   },
+   {
+    "question": "Who do you live with?",
+    "sample": "I live with my parents and my younger brother."
+   },
+   {
+    "question": "What do you do? Do you work or study?",
+    "sample": "I'm a student. I study at a secondary school."
+   },
+   {
+    "question": "What's your favourite subject at school? Why?",
+    "sample": "My favourite subject is English because it's fun and useful."
+   },
+   {
+    "question": "What do you usually do at the weekend?",
+    "sample": "I usually play badminton and visit my grandparents."
+   },
+   {
+    "question": "Tell me about your best friend.",
+    "sample": "My best friend is Minh. He's funny and very kind."
+   },
+   {
+    "question": "What did you do last weekend?",
+    "sample": "Last weekend I went to the cinema with my friends."
+   },
+   {
+    "question": "What kind of food do you like?",
+    "sample": "I like Vietnamese food, especially pho and spring rolls."
+   },
+   {
+    "question": "Where did you go on your last holiday?",
+    "sample": "I went to Nha Trang with my family last summer."
+   },
+   {
+    "question": "How do you get to school or work?",
+    "sample": "I go to school by bike. It takes about fifteen minutes."
+   },
+   {
+    "question": "What do you like doing in your free time?",
+    "sample": "I like listening to music and reading comics."
+   },
+   {
+    "question": "Do you prefer the city or the countryside? Why?",
+    "sample": "I prefer the countryside because it's quiet and green."
+   },
+   {
+    "question": "What are you going to do next summer?",
+    "sample": "I'm going to take an English course and travel to Hanoi."
+   },
+   {
+    "question": "Tell me about your home.",
+    "sample": "I live in a small flat with three bedrooms and a balcony."
+   }
+  ],
+  "reading": [
+   {
+    "text": "📋 SWIMMING POOL\nChildren under 8 must be with an adult at all times.",
+    "question": "What does the notice say?",
+    "options": [
+     "Young children cannot swim alone.",
+     "Adults cannot use the pool.",
+     "The pool is closed for children."
+    ],
+    "answer": 0,
+    "explain": "“must be with an adult” = phải có người lớn đi kèm."
+   },
+   {
+    "text": "💬 Hi Tom, the football match is cancelled because of the rain. Let's watch a film at my house instead. – Ben",
+    "question": "Why is Ben writing?",
+    "options": [
+     "To change their plans.",
+     "To invite Tom to a match.",
+     "To ask Tom for a film."
+    ],
+    "answer": 0,
+    "explain": "Trận bóng bị hủy nên Ben đề nghị xem phim thay thế."
+   },
+   {
+    "text": "🏪 SALE – Everything half price this weekend only!",
+    "question": "What does the sign mean?",
+    "options": [
+     "Prices are 50% lower on Saturday and Sunday.",
+     "The shop closes at the weekend.",
+     "You can buy two things for one price every day."
+    ],
+    "answer": 0,
+    "explain": "half price = giảm một nửa; this weekend only = chỉ cuối tuần này."
+   },
+   {
+    "text": "📚 Library books must be returned within 14 days.",
+    "question": "When must you bring the books back?",
+    "options": [
+     "Within two weeks.",
+     "After 14 days.",
+     "On day 40."
+    ],
+    "answer": 0,
+    "explain": "14 days = 2 weeks; within = trong vòng."
+   },
+   {
+    "text": "🚫 Please do not feed the animals.",
+    "question": "Where would you see this sign?",
+    "options": [
+     "At a zoo.",
+     "In a restaurant.",
+     "In a classroom."
+    ],
+    "answer": 0,
+    "explain": "feed the animals = cho động vật ăn → sở thú."
+   },
+   {
+    "text": "💬 Mum, I'm at Anna's. Her dad will drive me home at 9. Don't wait for me for dinner! – Lily",
+    "question": "What will Lily do?",
+    "options": [
+     "Eat at Anna's house.",
+     "Drive home at 9.",
+     "Cook dinner for her mum."
+    ],
+    "answer": 0,
+    "explain": "Don't wait for me for dinner = đừng đợi con ăn tối → ăn ở nhà Anna."
+   },
+   {
+    "text": "🎫 Concert tickets: students £5 – show your student card.",
+    "question": "What do students need to get a cheap ticket?",
+    "options": [
+     "A student card.",
+     "£5 and a photo.",
+     "A ticket from school."
+    ],
+    "answer": 0,
+    "explain": "show your student card = xuất trình thẻ học sinh."
+   },
+   {
+    "text": "🕘 Museum: Open 9:00–17:00. Last entry 16:30.",
+    "question": "What time is the last time you can go in?",
+    "options": [
+     "4:30 pm",
+     "5:00 pm",
+     "9:00 am"
+    ],
+    "answer": 0,
+    "explain": "Last entry 16:30 = 4:30 chiều."
+   },
+   {
+    "text": "⚠️ Wet floor – walk carefully.",
+    "question": "What does the sign tell you?",
+    "options": [
+     "The floor may be slippery.",
+     "You cannot walk here.",
+     "Someone is cleaning the windows."
+    ],
+    "answer": 0,
+    "explain": "Wet floor = sàn ướt, dễ trơn."
+   },
+   {
+    "text": "💬 Jack, can you lend me your English notes? I was ill yesterday and missed the lesson. – Sam",
+    "question": "What does Sam want?",
+    "options": [
+     "To borrow Jack's notes.",
+     "To give Jack some notes.",
+     "To miss an English lesson."
+    ],
+    "answer": 0,
+    "explain": "lend me = cho tôi mượn."
+   }
+  ]
+ },
+ {
+  "id": "pet",
+  "name": "B1 Preliminary (PET)",
+  "cefr": "B1",
+  "papers": [
+   [
+    "📖 Đọc",
+    "45 phút",
+    "6 phần · 32 câu"
+   ],
+   [
+    "✍️ Viết",
+    "45 phút",
+    "2 phần (email + bài viết/truyện)"
+   ],
+   [
+    "🎧 Nghe",
+    "khoảng 30 phút",
+    "4 phần · 25 câu"
+   ],
+   [
+    "🗣️ Nói",
+    "12–17 phút",
+    "4 phần, thi theo cặp"
+   ]
+  ],
+  "words": [
+   {
+    "word": "accommodation",
+    "ipa": "/əˌkɒməˈdeɪʃn/",
+    "vi": "chỗ ở",
+    "emoji": null,
+    "definition": "a place to live or stay, e.g. a hotel room",
+    "example": "The price includes flights and accommodation."
+   },
+   {
+    "word": "achieve",
+    "ipa": "/əˈtʃiːv/",
+    "vi": "đạt được",
+    "emoji": null,
+    "definition": "to succeed in doing something after trying hard",
+    "example": "She achieved her dream of becoming a doctor."
+   },
+   {
+    "word": "advertisement",
+    "ipa": "/ədˈvɜːtɪsmənt/",
+    "vi": "quảng cáo",
+    "emoji": null,
+    "definition": "a picture, film or text that tries to sell something",
+    "example": "I saw an advertisement for a new phone."
+   },
+   {
+    "word": "apply",
+    "ipa": "/əˈplaɪ/",
+    "vi": "nộp đơn",
+    "emoji": null,
+    "definition": "to ask officially for a job or a place at a school",
+    "example": "He applied for a job at the bank."
+   },
+   {
+    "word": "argument",
+    "ipa": "/ˈɑːɡjumənt/",
+    "vi": "cuộc cãi vã; lập luận",
+    "emoji": null,
+    "definition": "an angry talk between people who disagree",
+    "example": "They had an argument about money."
+   },
+   {
+    "word": "attract",
+    "ipa": "/əˈtrækt/",
+    "vi": "thu hút",
+    "emoji": null,
+    "definition": "to make people want to come or look",
+    "example": "The festival attracts thousands of tourists."
+   },
+   {
+    "word": "available",
+    "ipa": "/əˈveɪləbl/",
+    "vi": "có sẵn; rảnh",
+    "emoji": null,
+    "definition": "able to be used or got; free to meet",
+    "example": "Are there any rooms available?"
+   },
+   {
+    "word": "avoid",
+    "ipa": "/əˈvɔɪd/",
+    "vi": "tránh",
+    "emoji": null,
+    "definition": "to stay away from something or not do it",
+    "example": "Try to avoid sugary drinks."
+   },
+   {
+    "word": "behave",
+    "ipa": "/bɪˈheɪv/",
+    "vi": "cư xử",
+    "emoji": null,
+    "definition": "to act in a particular way",
+    "example": "The children behaved very well."
+   },
+   {
+    "word": "brilliant",
+    "ipa": "/ˈbrɪliənt/",
+    "vi": "xuất sắc, tuyệt vời",
+    "emoji": null,
+    "definition": "extremely good or clever",
+    "example": "That's a brilliant idea!"
+   },
+   {
+    "word": "challenge",
+    "ipa": "/ˈtʃælɪndʒ/",
+    "vi": "thử thách",
+    "emoji": null,
+    "definition": "something difficult that tests your ability",
+    "example": "Climbing the mountain was a real challenge."
+   },
+   {
+    "word": "complain",
+    "ipa": "/kəmˈpleɪn/",
+    "vi": "phàn nàn",
+    "emoji": null,
+    "definition": "to say you are not happy about something",
+    "example": "She complained about the cold food."
+   },
+   {
+    "word": "confident",
+    "ipa": "/ˈkɒnfɪdənt/",
+    "vi": "tự tin",
+    "emoji": null,
+    "definition": "sure about your own ability",
+    "example": "He felt confident before the exam."
+   },
+   {
+    "word": "contact",
+    "ipa": "/ˈkɒntækt/",
+    "vi": "liên lạc",
+    "emoji": null,
+    "definition": "to call, write or email someone",
+    "example": "Please contact us for more information."
+   },
+   {
+    "word": "convenient",
+    "ipa": "/kənˈviːniənt/",
+    "vi": "thuận tiện",
+    "emoji": null,
+    "definition": "easy and useful for your plans",
+    "example": "Is Monday convenient for you?"
+   },
+   {
+    "word": "create",
+    "ipa": "/kriˈeɪt/",
+    "vi": "tạo ra",
+    "emoji": null,
+    "definition": "to make something new",
+    "example": "She created a website for her shop."
+   },
+   {
+    "word": "culture",
+    "ipa": "/ˈkʌltʃə/",
+    "vi": "văn hóa",
+    "emoji": null,
+    "definition": "the way of life, ideas and art of a group of people",
+    "example": "I love learning about Japanese culture."
+   },
+   {
+    "word": "deliver",
+    "ipa": "/dɪˈlɪvə/",
+    "vi": "giao hàng",
+    "emoji": null,
+    "definition": "to take goods or letters to a place",
+    "example": "They deliver pizza until midnight."
+   },
+   {
+    "word": "departure",
+    "ipa": "/dɪˈpɑːtʃə/",
+    "vi": "sự khởi hành",
+    "emoji": null,
+    "definition": "the act of leaving a place",
+    "example": "Check the departure time of your flight."
+   },
+   {
+    "word": "disappointed",
+    "ipa": "/ˌdɪsəˈpɔɪntɪd/",
+    "vi": "thất vọng",
+    "emoji": null,
+    "definition": "unhappy because something was not as good as you hoped",
+    "example": "I was disappointed with my result."
+   },
+   {
+    "word": "education",
+    "ipa": "/ˌedʒuˈkeɪʃn/",
+    "vi": "giáo dục",
+    "emoji": null,
+    "definition": "the process of teaching and learning",
+    "example": "Education is free in many countries."
+   },
+   {
+    "word": "encourage",
+    "ipa": "/ɪnˈkʌrɪdʒ/",
+    "vi": "khuyến khích",
+    "emoji": null,
+    "definition": "to give someone confidence to do something",
+    "example": "My teacher encouraged me to try again."
+   },
+   {
+    "word": "environment",
+    "ipa": "/ɪnˈvaɪrənmənt/",
+    "vi": "môi trường",
+    "emoji": null,
+    "definition": "the air, water and land around us",
+    "example": "We must protect the environment."
+   },
+   {
+    "word": "experience",
+    "ipa": "/ɪkˈspɪəriəns/",
+    "vi": "kinh nghiệm; trải nghiệm",
+    "emoji": null,
+    "definition": "knowledge you get from doing something",
+    "example": "Do you have any work experience?"
+   },
+   {
+    "word": "fashionable",
+    "ipa": "/ˈfæʃnəbl/",
+    "vi": "hợp thời trang",
+    "emoji": null,
+    "definition": "popular at a particular time",
+    "example": "Those boots are very fashionable."
+   },
+   {
+    "word": "gym",
+    "ipa": "/dʒɪm/",
+    "vi": "phòng tập",
+    "emoji": null,
+    "definition": "a place where you do exercise",
+    "example": "I go to the gym after work."
+   },
+   {
+    "word": "historic",
+    "ipa": "/hɪˈstɒrɪk/",
+    "vi": "có tính lịch sử",
+    "emoji": null,
+    "definition": "important in history",
+    "example": "Hoi An is a historic town."
+   },
+   {
+    "word": "improve",
+    "ipa": "/ɪmˈpruːv/",
+    "vi": "cải thiện",
+    "emoji": null,
+    "definition": "to get better or make better",
+    "example": "Reading helps improve your vocabulary."
+   },
+   {
+    "word": "include",
+    "ipa": "/ɪnˈkluːd/",
+    "vi": "bao gồm",
+    "emoji": null,
+    "definition": "to have something as one part of the whole",
+    "example": "Breakfast is included in the price."
+   },
+   {
+    "word": "information",
+    "ipa": "/ˌɪnfəˈmeɪʃn/",
+    "vi": "thông tin",
+    "emoji": null,
+    "definition": "facts about something",
+    "example": "For more information, visit our website."
+   },
+   {
+    "word": "instructions",
+    "ipa": "/ɪnˈstrʌkʃnz/",
+    "vi": "hướng dẫn",
+    "emoji": null,
+    "definition": "information that tells you how to do something",
+    "example": "Read the instructions carefully."
+   },
+   {
+    "word": "journalist",
+    "ipa": "/ˈdʒɜːnəlɪst/",
+    "vi": "nhà báo",
+    "emoji": null,
+    "definition": "a person who writes news stories",
+    "example": "She works as a journalist for a magazine."
+   },
+   {
+    "word": "knowledge",
+    "ipa": "/ˈnɒlɪdʒ/",
+    "vi": "kiến thức",
+    "emoji": null,
+    "definition": "the information you have learned",
+    "example": "He has a good knowledge of history."
+   },
+   {
+    "word": "local",
+    "ipa": "/ˈləʊkl/",
+    "vi": "địa phương",
+    "emoji": null,
+    "definition": "from the area near you",
+    "example": "We bought fruit from the local market."
+   },
+   {
+    "word": "memory",
+    "ipa": "/ˈmeməri/",
+    "vi": "ký ức; trí nhớ",
+    "emoji": null,
+    "definition": "something you remember from the past",
+    "example": "I have happy memories of that holiday."
+   },
+   {
+    "word": "nervous",
+    "ipa": "/ˈnɜːvəs/",
+    "vi": "lo lắng, hồi hộp",
+    "emoji": null,
+    "definition": "worried and a little afraid",
+    "example": "I always get nervous before tests."
+   },
+   {
+    "word": "opinion",
+    "ipa": "/əˈpɪnjən/",
+    "vi": "ý kiến",
+    "emoji": null,
+    "definition": "what you think about something",
+    "example": "In my opinion, the book is better than the film."
+   },
+   {
+    "word": "organise",
+    "ipa": "/ˈɔːɡənaɪz/",
+    "vi": "tổ chức",
+    "emoji": null,
+    "definition": "to plan and arrange an event",
+    "example": "We organised a party for her."
+   },
+   {
+    "word": "pollution",
+    "ipa": "/pəˈluːʃn/",
+    "vi": "ô nhiễm",
+    "emoji": null,
+    "definition": "dirty air, water or land caused by people",
+    "example": "Traffic causes a lot of pollution."
+   },
+   {
+    "word": "popular",
+    "ipa": "/ˈpɒpjələ/",
+    "vi": "phổ biến, được ưa thích",
+    "emoji": null,
+    "definition": "liked by many people",
+    "example": "Football is popular all over the world."
+   },
+   {
+    "word": "practise",
+    "ipa": "/ˈpræktɪs/",
+    "vi": "luyện tập",
+    "emoji": null,
+    "definition": "to do something many times to get better",
+    "example": "Practise speaking every day."
+   },
+   {
+    "word": "prepare",
+    "ipa": "/prɪˈpeə/",
+    "vi": "chuẩn bị",
+    "emoji": null,
+    "definition": "to get ready for something",
+    "example": "I'm preparing for my exam."
+   },
+   {
+    "word": "protect",
+    "ipa": "/prəˈtekt/",
+    "vi": "bảo vệ",
+    "emoji": null,
+    "definition": "to keep someone or something safe",
+    "example": "Sunglasses protect your eyes."
+   },
+   {
+    "word": "purpose",
+    "ipa": "/ˈpɜːpəs/",
+    "vi": "mục đích",
+    "emoji": null,
+    "definition": "the reason why you do something",
+    "example": "What's the purpose of your visit?"
+   },
+   {
+    "word": "recommend",
+    "ipa": "/ˌrekəˈmend/",
+    "vi": "giới thiệu, khuyên",
+    "emoji": null,
+    "definition": "to say that something is good",
+    "example": "Can you recommend a good restaurant?"
+   },
+   {
+    "word": "relax",
+    "ipa": "/rɪˈlæks/",
+    "vi": "thư giãn",
+    "emoji": null,
+    "definition": "to rest and become calm",
+    "example": "I relax by listening to music."
+   },
+   {
+    "word": "reply",
+    "ipa": "/rɪˈplaɪ/",
+    "vi": "trả lời",
+    "emoji": null,
+    "definition": "to answer a message or letter",
+    "example": "Please reply by Friday."
+   },
+   {
+    "word": "responsible",
+    "ipa": "/rɪˈspɒnsəbl/",
+    "vi": "có trách nhiệm",
+    "emoji": null,
+    "definition": "having the job of looking after something",
+    "example": "Who is responsible for this project?"
+   },
+   {
+    "word": "review",
+    "ipa": "/rɪˈvjuː/",
+    "vi": "bài đánh giá",
+    "emoji": null,
+    "definition": "an article that gives an opinion about a film, book, etc.",
+    "example": "The film got great reviews."
+   },
+   {
+    "word": "scenery",
+    "ipa": "/ˈsiːnəri/",
+    "vi": "phong cảnh",
+    "emoji": null,
+    "definition": "the natural things you see, like hills and rivers",
+    "example": "The scenery in Sa Pa is amazing."
+   },
+   {
+    "word": "skill",
+    "ipa": "/skɪl/",
+    "vi": "kỹ năng",
+    "emoji": null,
+    "definition": "the ability to do something well",
+    "example": "Writing is an important skill."
+   },
+   {
+    "word": "solution",
+    "ipa": "/səˈluːʃn/",
+    "vi": "giải pháp",
+    "emoji": null,
+    "definition": "a way to solve a problem",
+    "example": "We need to find a solution quickly."
+   },
+   {
+    "word": "stressed",
+    "ipa": "/strest/",
+    "vi": "căng thẳng",
+    "emoji": null,
+    "definition": "worried and unable to relax",
+    "example": "She feels stressed about work."
+   },
+   {
+    "word": "succeed",
+    "ipa": "/səkˈsiːd/",
+    "vi": "thành công",
+    "emoji": null,
+    "definition": "to do what you tried to do",
+    "example": "He succeeded in passing the test."
+   },
+   {
+    "word": "suggestion",
+    "ipa": "/səˈdʒestʃən/",
+    "vi": "lời đề nghị",
+    "emoji": null,
+    "definition": "an idea you give someone to think about",
+    "example": "Do you have any suggestions?"
+   },
+   {
+    "word": "technology",
+    "ipa": "/tekˈnɒlədʒi/",
+    "vi": "công nghệ",
+    "emoji": null,
+    "definition": "machines and computers that help us do things",
+    "example": "Technology changes very quickly."
+   },
+   {
+    "word": "traditional",
+    "ipa": "/trəˈdɪʃənl/",
+    "vi": "truyền thống",
+    "emoji": null,
+    "definition": "following old customs",
+    "example": "We wore traditional clothes at Tet."
+   },
+   {
+    "word": "unusual",
+    "ipa": "/ʌnˈjuːʒuəl/",
+    "vi": "khác thường",
+    "emoji": null,
+    "definition": "different from what is normal",
+    "example": "What an unusual name!"
+   },
+   {
+    "word": "volunteer",
+    "ipa": "/ˌvɒlənˈtɪə/",
+    "vi": "tình nguyện viên",
+    "emoji": null,
+    "definition": "a person who works without being paid",
+    "example": "She works as a volunteer at the hospital."
+   },
+   {
+    "word": "wildlife",
+    "ipa": "/ˈwaɪldlaɪf/",
+    "vi": "động vật hoang dã",
+    "emoji": null,
+    "definition": "animals and plants that live in nature",
+    "example": "The park is full of wildlife."
+   },
+   {
+    "word": "worth",
+    "ipa": "/wɜːθ/",
+    "vi": "đáng giá",
+    "emoji": null,
+    "definition": "good or useful enough to do",
+    "example": "The museum is worth visiting."
+   },
+   {
+    "word": "admire",
+    "ipa": "/ədˈmaɪə/",
+    "vi": "ngưỡng mộ",
+    "emoji": null,
+    "definition": "to respect and like someone for what they do",
+    "example": "I admire her courage."
+   },
+   {
+    "word": "ancient",
+    "ipa": "/ˈeɪnʃənt/",
+    "vi": "cổ xưa",
+    "emoji": null,
+    "definition": "very old; from a long time ago",
+    "example": "We visited an ancient temple."
+   },
+   {
+    "word": "anxious",
+    "ipa": "/ˈæŋkʃəs/",
+    "vi": "lo âu",
+    "emoji": null,
+    "definition": "worried and nervous",
+    "example": "I felt anxious before the interview."
+   },
+   {
+    "word": "appreciate",
+    "ipa": "/əˈpriːʃieɪt/",
+    "vi": "trân trọng",
+    "emoji": null,
+    "definition": "to be grateful for something",
+    "example": "I really appreciate your help."
+   },
+   {
+    "word": "atmosphere",
+    "ipa": "/ˈætməsfɪə/",
+    "vi": "bầu không khí",
+    "emoji": null,
+    "definition": "the feeling or mood of a place",
+    "example": "The café has a relaxing atmosphere."
+   },
+   {
+    "word": "benefit",
+    "ipa": "/ˈbenɪfɪt/",
+    "vi": "lợi ích",
+    "emoji": null,
+    "definition": "a good result or advantage",
+    "example": "Exercise has many benefits."
+   },
+   {
+    "word": "budget",
+    "ipa": "/ˈbʌdʒɪt/",
+    "vi": "ngân sách",
+    "emoji": null,
+    "definition": "the amount of money you can spend",
+    "example": "We're travelling on a small budget."
+   },
+   {
+    "word": "campaign",
+    "ipa": "/kæmˈpeɪn/",
+    "vi": "chiến dịch",
+    "emoji": null,
+    "definition": "planned activities to achieve something",
+    "example": "They started a campaign to save the forest."
+   },
+   {
+    "word": "cancel",
+    "ipa": "/ˈkænsl/",
+    "vi": "hủy",
+    "emoji": null,
+    "definition": "to decide that a planned event will not happen",
+    "example": "The flight was cancelled."
+   },
+   {
+    "word": "celebrity",
+    "ipa": "/səˈlebrəti/",
+    "vi": "người nổi tiếng",
+    "emoji": null,
+    "definition": "a famous person, especially in entertainment",
+    "example": "The restaurant is popular with celebrities."
+   },
+   {
+    "word": "commute",
+    "ipa": "/kəˈmjuːt/",
+    "vi": "đi làm hằng ngày (đường xa)",
+    "emoji": null,
+    "definition": "to travel regularly between home and work",
+    "example": "I commute by train every day."
+   },
+   {
+    "word": "compare",
+    "ipa": "/kəmˈpeə/",
+    "vi": "so sánh",
+    "emoji": null,
+    "definition": "to look at how things are similar or different",
+    "example": "Compare prices before you buy."
+   },
+   {
+    "word": "consider",
+    "ipa": "/kənˈsɪdə/",
+    "vi": "cân nhắc",
+    "emoji": null,
+    "definition": "to think carefully about something",
+    "example": "I'm considering a new job."
+   },
+   {
+    "word": "damage",
+    "ipa": "/ˈdæmɪdʒ/",
+    "vi": "sự hư hại",
+    "emoji": null,
+    "definition": "harm that makes something broken or less good",
+    "example": "The storm caused a lot of damage."
+   },
+   {
+    "word": "determined",
+    "ipa": "/dɪˈtɜːmɪnd/",
+    "vi": "quyết tâm",
+    "emoji": null,
+    "definition": "wanting to do something very much",
+    "example": "She's determined to win."
+   },
+   {
+    "word": "develop",
+    "ipa": "/dɪˈveləp/",
+    "vi": "phát triển",
+    "emoji": null,
+    "definition": "to grow or make something grow",
+    "example": "The city has developed quickly."
+   },
+   {
+    "word": "emergency",
+    "ipa": "/ɪˈmɜːdʒənsi/",
+    "vi": "tình huống khẩn cấp",
+    "emoji": null,
+    "definition": "a dangerous situation that needs fast action",
+    "example": "In an emergency, call 115."
+   },
+   {
+    "word": "entertainment",
+    "ipa": "/ˌentəˈteɪnmənt/",
+    "vi": "sự giải trí",
+    "emoji": null,
+    "definition": "films, music and shows that people enjoy",
+    "example": "The hotel offers evening entertainment."
+   },
+   {
+    "word": "equipment",
+    "ipa": "/ɪˈkwɪpmənt/",
+    "vi": "thiết bị",
+    "emoji": null,
+    "definition": "the tools or machines you need for an activity",
+    "example": "The gym has modern equipment."
+   },
+   {
+    "word": "especially",
+    "ipa": "/ɪˈspeʃəli/",
+    "vi": "đặc biệt là",
+    "emoji": null,
+    "definition": "more than usual",
+    "example": "I love fruit, especially mangoes."
+   },
+   {
+    "word": "exhausted",
+    "ipa": "/ɪɡˈzɔːstɪd/",
+    "vi": "kiệt sức",
+    "emoji": null,
+    "definition": "extremely tired",
+    "example": "I was exhausted after the marathon."
+   },
+   {
+    "word": "expect",
+    "ipa": "/ɪkˈspekt/",
+    "vi": "mong đợi",
+    "emoji": null,
+    "definition": "to think something will happen",
+    "example": "I expect the bus will be late."
+   },
+   {
+    "word": "fascinating",
+    "ipa": "/ˈfæsɪneɪtɪŋ/",
+    "vi": "cực kỳ thú vị",
+    "emoji": null,
+    "definition": "extremely interesting",
+    "example": "The museum was fascinating."
+   },
+   {
+    "word": "generous",
+    "ipa": "/ˈdʒenərəs/",
+    "vi": "hào phóng",
+    "emoji": null,
+    "definition": "happy to give money, time or help",
+    "example": "My uncle is very generous."
+   },
+   {
+    "word": "gradually",
+    "ipa": "/ˈɡrædʒuəli/",
+    "vi": "dần dần",
+    "emoji": null,
+    "definition": "slowly over a period of time",
+    "example": "My English gradually improved."
+   },
+   {
+    "word": "impressive",
+    "ipa": "/ɪmˈpresɪv/",
+    "vi": "ấn tượng",
+    "emoji": null,
+    "definition": "making you admire it",
+    "example": "The view from the top is impressive."
+   },
+   {
+    "word": "independent",
+    "ipa": "/ˌɪndɪˈpendənt/",
+    "vi": "độc lập",
+    "emoji": null,
+    "definition": "not needing help from others",
+    "example": "Teenagers want to be independent."
+   },
+   {
+    "word": "inspire",
+    "ipa": "/ɪnˈspaɪə/",
+    "vi": "truyền cảm hứng",
+    "emoji": null,
+    "definition": "to make someone want to do something good",
+    "example": "Her story inspired me."
+   },
+   {
+    "word": "messy",
+    "ipa": "/ˈmesi/",
+    "vi": "bừa bộn",
+    "emoji": null,
+    "definition": "untidy and dirty",
+    "example": "My brother's room is always messy."
+   },
+   {
+    "word": "negative",
+    "ipa": "/ˈneɡətɪv/",
+    "vi": "tiêu cực",
+    "emoji": null,
+    "definition": "bad or harmful; not hopeful",
+    "example": "Don't be so negative!"
+   },
+   {
+    "word": "occasionally",
+    "ipa": "/əˈkeɪʒənəli/",
+    "vi": "thỉnh thoảng",
+    "emoji": null,
+    "definition": "sometimes, but not often",
+    "example": "I occasionally eat fast food."
+   },
+   {
+    "word": "patient",
+    "ipa": "/ˈpeɪʃnt/",
+    "vi": "kiên nhẫn",
+    "emoji": null,
+    "definition": "able to wait calmly",
+    "example": "Be patient, the results are coming."
+   },
+   {
+    "word": "permission",
+    "ipa": "/pəˈmɪʃn/",
+    "vi": "sự cho phép",
+    "emoji": null,
+    "definition": "when someone allows you to do something",
+    "example": "You need permission to film here."
+   },
+   {
+    "word": "positive",
+    "ipa": "/ˈpɒzətɪv/",
+    "vi": "tích cực",
+    "emoji": null,
+    "definition": "good or useful; hopeful",
+    "example": "She has a positive attitude."
+   },
+   {
+    "word": "pressure",
+    "ipa": "/ˈpreʃə/",
+    "vi": "áp lực",
+    "emoji": null,
+    "definition": "a feeling of worry because of things you must do",
+    "example": "Students are under a lot of pressure."
+   },
+   {
+    "word": "reduce",
+    "ipa": "/rɪˈdjuːs/",
+    "vi": "giảm",
+    "emoji": null,
+    "definition": "to make something smaller or less",
+    "example": "We should reduce plastic waste."
+   },
+   {
+    "word": "reliable",
+    "ipa": "/rɪˈlaɪəbl/",
+    "vi": "đáng tin cậy",
+    "emoji": null,
+    "definition": "that you can trust",
+    "example": "This car is very reliable."
+   },
+   {
+    "word": "remind",
+    "ipa": "/rɪˈmaɪnd/",
+    "vi": "nhắc nhở",
+    "emoji": null,
+    "definition": "to make someone remember something",
+    "example": "Remind me to buy milk."
+   },
+   {
+    "word": "rescue",
+    "ipa": "/ˈreskjuː/",
+    "vi": "giải cứu",
+    "emoji": null,
+    "definition": "to save someone from danger",
+    "example": "Firefighters rescued the cat."
+   },
+   {
+    "word": "satisfied",
+    "ipa": "/ˈsætɪsfaɪd/",
+    "vi": "hài lòng",
+    "emoji": null,
+    "definition": "pleased with what happened",
+    "example": "Are you satisfied with the service?"
+   },
+   {
+    "word": "schedule",
+    "ipa": "/ˈʃedjuːl/",
+    "vi": "lịch trình",
+    "emoji": null,
+    "definition": "a plan of when things will happen",
+    "example": "I have a busy schedule this week."
+   },
+   {
+    "word": "spectacular",
+    "ipa": "/spekˈtækjələ/",
+    "vi": "ngoạn mục",
+    "emoji": null,
+    "definition": "very exciting to look at",
+    "example": "The fireworks were spectacular."
+   },
+   {
+    "word": "survive",
+    "ipa": "/səˈvaɪv/",
+    "vi": "sống sót",
+    "emoji": null,
+    "definition": "to continue to live after a dangerous event",
+    "example": "Only two people survived the crash."
+   },
+   {
+    "word": "tidy",
+    "ipa": "/ˈtaɪdi/",
+    "vi": "gọn gàng",
+    "emoji": null,
+    "definition": "with everything in the right place",
+    "example": "Keep your desk tidy."
+   },
+   {
+    "word": "valuable",
+    "ipa": "/ˈvæljuəbl/",
+    "vi": "có giá trị",
+    "emoji": null,
+    "definition": "worth a lot of money or very useful",
+    "example": "This ring is very valuable."
+   },
+   {
+    "word": "variety",
+    "ipa": "/vəˈraɪəti/",
+    "vi": "sự đa dạng",
+    "emoji": null,
+    "definition": "many different types of things",
+    "example": "The market sells a variety of fruit."
+   },
+   {
+    "word": "violent",
+    "ipa": "/ˈvaɪələnt/",
+    "vi": "bạo lực",
+    "emoji": null,
+    "definition": "using force to hurt people",
+    "example": "I don't like violent films."
+   }
+  ],
+  "speakingQuestions": [
+   {
+    "question": "Tell us about the place where you live.",
+    "sample": "I live in a busy city. It's noisy, but there are lots of things to do."
+   },
+   {
+    "question": "What do you enjoy doing with your friends?",
+    "sample": "We often go to coffee shops, chat for hours and sometimes play football."
+   },
+   {
+    "question": "How important is it for you to learn English?",
+    "sample": "It's very important because I'd like to study abroad and travel."
+   },
+   {
+    "question": "Tell us about a teacher who has helped you.",
+    "sample": "My English teacher encouraged me a lot. She made lessons interesting."
+   },
+   {
+    "question": "What would you like to do in the future?",
+    "sample": "I'd like to become an engineer and work for an international company."
+   },
+   {
+    "question": "Do you think it's better to travel alone or with friends?",
+    "sample": "I think travelling with friends is more fun, but travelling alone teaches you independence."
+   },
+   {
+    "question": "What's the best way to stay healthy?",
+    "sample": "In my opinion, eating well, sleeping enough and doing exercise regularly is the best way."
+   },
+   {
+    "question": "How do you usually spend your holidays?",
+    "sample": "I usually spend time with my family, and we often go to the beach."
+   },
+   {
+    "question": "Tell us about a film you enjoyed recently.",
+    "sample": "I recently watched an animated film. The story was moving and the music was beautiful."
+   },
+   {
+    "question": "Do you prefer reading books or watching films? Why?",
+    "sample": "I prefer reading books because I can imagine the characters myself."
+   },
+   {
+    "question": "What are the advantages of living in a big city?",
+    "sample": "There are more jobs, better hospitals and lots of entertainment."
+   },
+   {
+    "question": "How has technology changed the way people study?",
+    "sample": "Students can find information online quickly and take courses from home."
+   },
+   {
+    "question": "Tell us about a special celebration in your country.",
+    "sample": "Tet is the most important celebration. Families get together and eat traditional food."
+   },
+   {
+    "question": "What would you do if you had a free day tomorrow?",
+    "sample": "If I had a free day, I would sleep late and then go hiking with my friends."
+   },
+   {
+    "question": "Do you think young people spend too much time on their phones?",
+    "sample": "Yes, I think so. They should spend more time outdoors and talking face to face."
+   }
+  ],
+  "reading": [
+   {
+    "text": "📢 The school trip to the science museum has been moved from Friday to next Monday. Students should bring a packed lunch as the museum café will be closed.",
+    "question": "What should students do?",
+    "options": [
+     "Take their own food on Monday.",
+     "Buy lunch at the museum café on Friday.",
+     "Go to the museum on both days."
+    ],
+    "answer": 0,
+    "explain": "moved to next Monday + bring a packed lunch (mang đồ ăn trưa)."
+   },
+   {
+    "text": "💬 Hi Maria, I've booked the tennis court for 6 pm, but I might be a bit late as my train often gets delayed. Start warming up without me! – Leo",
+    "question": "What does Leo suggest?",
+    "options": [
+     "Maria should begin before he arrives.",
+     "They should play tennis another day.",
+     "Maria should take the train with him."
+    ],
+    "answer": 0,
+    "explain": "Start warming up without me = cứ khởi động trước."
+   },
+   {
+    "text": "🏨 Guests are reminded that breakfast is served until 10 am. Late check-out is available on request for a small extra charge.",
+    "question": "What can guests do?",
+    "options": [
+     "Pay a little more to leave later.",
+     "Have breakfast at any time.",
+     "Check out late for free."
+    ],
+    "answer": 0,
+    "explain": "Late check-out ... for a small extra charge = trả thêm chút phí."
+   },
+   {
+    "text": "📧 Thank you for applying for the summer job. Unfortunately, all positions have now been filled, but we will keep your details for future opportunities.",
+    "question": "What does the email say?",
+    "options": [
+     "The applicant didn't get the job this time.",
+     "The applicant must apply again now.",
+     "The job starts in summer."
+    ],
+    "answer": 0,
+    "explain": "all positions have been filled = đã tuyển đủ người."
+   },
+   {
+    "text": "🚲 Bike hire: helmets are free with every rental. Bikes must be returned before the shop closes or a late fee will be charged.",
+    "question": "What is true about hiring a bike?",
+    "options": [
+     "You pay extra if you return it late.",
+     "Helmets cost extra.",
+     "You can return the bike any time."
+    ],
+    "answer": 0,
+    "explain": "late fee = phí trả muộn."
+   },
+   {
+    "text": "📌 Photography club: no meeting this week. Instead, members are invited to visit the city photo exhibition, where entry is free with your membership card.",
+    "question": "What should club members do this week?",
+    "options": [
+     "Go to an exhibition using their card.",
+     "Meet as usual.",
+     "Pay to see the exhibition."
+    ],
+    "answer": 0,
+    "explain": "no meeting this week; entry free with membership card."
+   },
+   {
+    "text": "💬 Grandma, thanks so much for the birthday money! I'm saving it towards a new laptop, which I need for my studies. – Kim",
+    "question": "What is Kim going to do with the money?",
+    "options": [
+     "Keep it to help buy a laptop.",
+     "Spend it on a birthday party.",
+     "Give it back to her grandma."
+    ],
+    "answer": 0,
+    "explain": "saving it towards = để dành góp vào."
+   },
+   {
+    "text": "🎭 Due to the actor's illness, tonight's performance is cancelled. Ticket holders can get a full refund or choose another date.",
+    "question": "What can people with tickets do?",
+    "options": [
+     "Get their money back or change the date.",
+     "Watch the show with a different actor tonight.",
+     "Only change the date."
+    ],
+    "answer": 0,
+    "explain": "full refund or choose another date."
+   }
+  ]
+ }
+]

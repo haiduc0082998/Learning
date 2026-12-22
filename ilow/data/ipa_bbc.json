@@ -1,0 +1,3475 @@
+{
+  "name": "Bảng phiên âm IPA tiếng Anh (giọng Anh – BBC)",
+  "total_sounds": 44,
+  "source": "BBC Learning English – English Pronunciation Tips",
+  "playlist_url": "https://www.youtube.com/playlist?list=PLD6B222E02447DC07",
+  "intro_video_url": "https://www.youtube.com/watch?v=fdRmGvmeY1U",
+  "sounds": [
+    {
+      "id": 1,
+      "symbol": "/ɪ/",
+      "group": "Short Vowel",
+      "group_vi": "Nguyên âm ngắn",
+      "how_to_read_vi": "'i' ngắn, nhanh, hơi lai 'ê'. Miệng thả lỏng, không bẹt môi, không kéo dài.",
+      "bbc_example_words": [
+        "kit",
+        "bid",
+        "him"
+      ],
+      "practice_words": [
+        {
+          "word": "kit",
+          "ipa": "/kɪt/"
+        },
+        {
+          "word": "bid",
+          "ipa": "/bɪd/"
+        },
+        {
+          "word": "him",
+          "ipa": "/hɪm/"
+        },
+        {
+          "word": "sit",
+          "ipa": "/sɪt/"
+        },
+        {
+          "word": "fish",
+          "ipa": "/fɪʃ/"
+        }
+      ],
+      "confusable_with": "/iː/",
+      "minimal_pairs": [
+        [
+          "ship",
+          "sheep"
+        ],
+        [
+          "sit",
+          "seat"
+        ],
+        [
+          "live",
+          "leave"
+        ],
+        [
+          "fill",
+          "feel"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Bill will sit in the big ship.",
+          "vi": "Bill sẽ ngồi trong con tàu lớn.",
+          "words_with_sound": [
+            "bill",
+            "will",
+            "sit",
+            "in",
+            "big",
+            "ship"
+          ]
+        },
+        {
+          "en": "This fish is quick in this river.",
+          "vi": "Con cá này bơi nhanh ở dòng sông này.",
+          "words_with_sound": [
+            "this",
+            "fish",
+            "is",
+            "quick",
+            "in",
+            "this",
+            "river"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Short Vowel - /ɪ/ - 'kit', 'bid', 'him'",
+        "url": "https://www.youtube.com/watch?v=TNFKG0yvDx4"
+      }
+    },
+    {
+      "id": 2,
+      "symbol": "/e/",
+      "group": "Short Vowel",
+      "group_vi": "Nguyên âm ngắn",
+      "how_to_read_vi": "Như 'e' tiếng Việt nhưng ngắn. Miệng mở vừa, lưỡi ở giữa.",
+      "bbc_example_words": [
+        "dress",
+        "head",
+        "bed"
+      ],
+      "practice_words": [
+        {
+          "word": "dress",
+          "ipa": "/dres/"
+        },
+        {
+          "word": "head",
+          "ipa": "/hed/"
+        },
+        {
+          "word": "bed",
+          "ipa": "/bed/"
+        },
+        {
+          "word": "pen",
+          "ipa": "/pen/"
+        },
+        {
+          "word": "red",
+          "ipa": "/red/"
+        }
+      ],
+      "confusable_with": "/æ/",
+      "minimal_pairs": [
+        [
+          "bed",
+          "bad"
+        ],
+        [
+          "pen",
+          "pan"
+        ],
+        [
+          "men",
+          "man"
+        ],
+        [
+          "said",
+          "sad"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Ted said the red pen is on the bed.",
+          "vi": "Ted nói cây bút đỏ ở trên giường.",
+          "words_with_sound": [
+            "ted",
+            "said",
+            "red",
+            "pen",
+            "bed"
+          ]
+        },
+        {
+          "en": "Ben sent ten letters yesterday.",
+          "vi": "Hôm qua Ben đã gửi mười lá thư.",
+          "words_with_sound": [
+            "ben",
+            "sent",
+            "ten",
+            "letters",
+            "yesterday"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Short Vowel - /e/ - 'dress', 'head', 'bed'",
+        "url": "https://www.youtube.com/watch?v=hLN1cdSTDo8"
+      }
+    },
+    {
+      "id": 3,
+      "symbol": "/æ/",
+      "group": "Short Vowel",
+      "group_vi": "Nguyên âm ngắn",
+      "how_to_read_vi": "Giữa 'a' và 'e'. Há miệng rộng, kéo môi sang hai bên, hạ hàm dưới.",
+      "bbc_example_words": [
+        "trap",
+        "stamp",
+        "back"
+      ],
+      "practice_words": [
+        {
+          "word": "trap",
+          "ipa": "/træp/"
+        },
+        {
+          "word": "stamp",
+          "ipa": "/stæmp/"
+        },
+        {
+          "word": "back",
+          "ipa": "/bæk/"
+        },
+        {
+          "word": "cat",
+          "ipa": "/kæt/"
+        },
+        {
+          "word": "hand",
+          "ipa": "/hænd/"
+        }
+      ],
+      "confusable_with": "/ʌ/",
+      "minimal_pairs": [
+        [
+          "cat",
+          "cut"
+        ],
+        [
+          "bag",
+          "bug"
+        ],
+        [
+          "cap",
+          "cup"
+        ],
+        [
+          "hat",
+          "hut"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "The black cat sat on the mat.",
+          "vi": "Con mèo đen ngồi trên tấm thảm.",
+          "words_with_sound": [
+            "black",
+            "cat",
+            "sat",
+            "mat"
+          ]
+        },
+        {
+          "en": "Sam has a bag in his hand.",
+          "vi": "Sam cầm một cái túi trong tay.",
+          "words_with_sound": [
+            "sam",
+            "has",
+            "bag",
+            "hand"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Short Vowel - /æ/ - 'trap', 'stamp', 'back'",
+        "url": "https://www.youtube.com/watch?v=qVhaIHk88a8"
+      }
+    },
+    {
+      "id": 4,
+      "symbol": "/ʌ/",
+      "group": "Short Vowel",
+      "group_vi": "Nguyên âm ngắn",
+      "how_to_read_vi": "Như 'ă' tiếng Việt, ngắn và dứt khoát. Miệng mở vừa, thả lỏng.",
+      "bbc_example_words": [
+        "strut",
+        "mud",
+        "love"
+      ],
+      "practice_words": [
+        {
+          "word": "strut",
+          "ipa": "/strʌt/"
+        },
+        {
+          "word": "mud",
+          "ipa": "/mʌd/"
+        },
+        {
+          "word": "love",
+          "ipa": "/lʌv/"
+        },
+        {
+          "word": "cup",
+          "ipa": "/kʌp/"
+        },
+        {
+          "word": "sun",
+          "ipa": "/sʌn/"
+        }
+      ],
+      "confusable_with": "/ɑː/",
+      "minimal_pairs": [
+        [
+          "cut",
+          "cart"
+        ],
+        [
+          "hut",
+          "heart"
+        ],
+        [
+          "much",
+          "march"
+        ],
+        [
+          "bun",
+          "barn"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "My mother loves sunny Sundays.",
+          "vi": "Mẹ tôi thích những ngày Chủ nhật đầy nắng.",
+          "words_with_sound": [
+            "mother",
+            "loves",
+            "sunny",
+            "sundays"
+          ]
+        },
+        {
+          "en": "Come and run with us in the mud.",
+          "vi": "Đến chạy cùng chúng tôi trong bùn nào.",
+          "words_with_sound": [
+            "come",
+            "run",
+            "us",
+            "mud"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Short Vowel - /ʌ/ - 'strut', 'mud', 'love'",
+        "url": "https://www.youtube.com/watch?v=PZwKFFp7V50"
+      }
+    },
+    {
+      "id": 5,
+      "symbol": "/ɒ/",
+      "group": "Short Vowel",
+      "group_vi": "Nguyên âm ngắn",
+      "how_to_read_vi": "'o' ngắn, môi hơi tròn, miệng mở khá rộng (giọng Anh).",
+      "bbc_example_words": [
+        "lot",
+        "odd",
+        "wash"
+      ],
+      "practice_words": [
+        {
+          "word": "lot",
+          "ipa": "/lɒt/"
+        },
+        {
+          "word": "odd",
+          "ipa": "/ɒd/"
+        },
+        {
+          "word": "wash",
+          "ipa": "/wɒʃ/"
+        },
+        {
+          "word": "hot",
+          "ipa": "/hɒt/"
+        },
+        {
+          "word": "dog",
+          "ipa": "/dɒɡ/"
+        }
+      ],
+      "confusable_with": "/ɔː/",
+      "minimal_pairs": [
+        [
+          "cot",
+          "caught"
+        ],
+        [
+          "pot",
+          "port"
+        ],
+        [
+          "spot",
+          "sport"
+        ],
+        [
+          "shot",
+          "short"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "The hot dog is on the top box.",
+          "vi": "Cái bánh mì xúc xích ở trên hộp trên cùng.",
+          "words_with_sound": [
+            "hot",
+            "dog",
+            "on",
+            "top",
+            "box"
+          ]
+        },
+        {
+          "en": "Tom got a lot of socks.",
+          "vi": "Tom có rất nhiều tất.",
+          "words_with_sound": [
+            "tom",
+            "got",
+            "lot",
+            "socks"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Short Vowel - /ɒ/ - 'lot', 'odd', 'wash'",
+        "url": "https://www.youtube.com/watch?v=MAk-XtHsyzM"
+      }
+    },
+    {
+      "id": 6,
+      "symbol": "/ʊ/",
+      "group": "Short Vowel",
+      "group_vi": "Nguyên âm ngắn",
+      "how_to_read_vi": "'u' ngắn, môi hơi tròn nhưng thả lỏng, không chu mạnh.",
+      "bbc_example_words": [
+        "foot",
+        "put",
+        "good"
+      ],
+      "practice_words": [
+        {
+          "word": "foot",
+          "ipa": "/fʊt/"
+        },
+        {
+          "word": "put",
+          "ipa": "/pʊt/"
+        },
+        {
+          "word": "good",
+          "ipa": "/ɡʊd/"
+        },
+        {
+          "word": "book",
+          "ipa": "/bʊk/"
+        },
+        {
+          "word": "look",
+          "ipa": "/lʊk/"
+        }
+      ],
+      "confusable_with": "/uː/",
+      "minimal_pairs": [
+        [
+          "full",
+          "fool"
+        ],
+        [
+          "pull",
+          "pool"
+        ],
+        [
+          "look",
+          "Luke"
+        ],
+        [
+          "soot",
+          "suit"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Look at this good book.",
+          "vi": "Hãy nhìn cuốn sách hay này.",
+          "words_with_sound": [
+            "look",
+            "good",
+            "book"
+          ]
+        },
+        {
+          "en": "You should put the cookies here.",
+          "vi": "Bạn nên để bánh quy ở đây.",
+          "words_with_sound": [
+            "should",
+            "put",
+            "cookies"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Short Vowel - /ʊ/ - 'foot', 'put', 'good'",
+        "url": "https://www.youtube.com/watch?v=eJ7dM_LU9t4"
+      }
+    },
+    {
+      "id": 7,
+      "symbol": "/ə/",
+      "group": "The Schwa",
+      "group_vi": "Âm schwa",
+      "how_to_read_vi": "Âm 'ơ' rất nhẹ, lướt nhanh, không nhấn. Đây là âm hay gặp nhất trong tiếng Anh, luôn nằm ở âm tiết không trọng âm.",
+      "bbc_example_words": [
+        "the",
+        "of",
+        "butter"
+      ],
+      "practice_words": [
+        {
+          "word": "butter",
+          "ipa": "/ˈbʌtə/"
+        },
+        {
+          "word": "about",
+          "ipa": "/əˈbaʊt/"
+        },
+        {
+          "word": "banana",
+          "ipa": "/bəˈnɑːnə/"
+        },
+        {
+          "word": "teacher",
+          "ipa": "/ˈtiːtʃə/"
+        },
+        {
+          "word": "sofa",
+          "ipa": "/ˈsəʊfə/"
+        }
+      ],
+      "confusable_with": null,
+      "minimal_pairs": [],
+      "sentences": [
+        {
+          "en": "The banana is about a dollar.",
+          "vi": "Quả chuối giá khoảng một đô la.",
+          "words_with_sound": [
+            "the",
+            "banana",
+            "about",
+            "a",
+            "dollar"
+          ]
+        },
+        {
+          "en": "A teacher bought a pizza for supper.",
+          "vi": "Một giáo viên mua bánh pizza cho bữa tối.",
+          "words_with_sound": [
+            "a",
+            "teacher",
+            "a",
+            "pizza",
+            "for",
+            "supper"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – The Schwa - /ə/ - 'the', 'of', 'butter'",
+        "url": "https://www.youtube.com/watch?v=wg0P0oYkniE"
+      }
+    },
+    {
+      "id": 8,
+      "symbol": "/iː/",
+      "group": "Long Vowel",
+      "group_vi": "Nguyên âm dài",
+      "how_to_read_vi": "'i' kéo dài. Kéo môi sang hai bên như đang cười, lưỡi đẩy cao.",
+      "bbc_example_words": [
+        "fleece",
+        "sea",
+        "machine"
+      ],
+      "practice_words": [
+        {
+          "word": "fleece",
+          "ipa": "/fliːs/"
+        },
+        {
+          "word": "sea",
+          "ipa": "/siː/"
+        },
+        {
+          "word": "machine",
+          "ipa": "/məˈʃiːn/"
+        },
+        {
+          "word": "green",
+          "ipa": "/ɡriːn/"
+        },
+        {
+          "word": "eat",
+          "ipa": "/iːt/"
+        }
+      ],
+      "confusable_with": "/ɪ/",
+      "minimal_pairs": [
+        [
+          "sheep",
+          "ship"
+        ],
+        [
+          "seat",
+          "sit"
+        ],
+        [
+          "leave",
+          "live"
+        ],
+        [
+          "feel",
+          "fill"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Please eat the green beans.",
+          "vi": "Làm ơn ăn đậu xanh đi.",
+          "words_with_sound": [
+            "please",
+            "eat",
+            "green",
+            "beans"
+          ]
+        },
+        {
+          "en": "We need three sheep each week.",
+          "vi": "Chúng tôi cần ba con cừu mỗi tuần.",
+          "words_with_sound": [
+            "we",
+            "need",
+            "three",
+            "sheep",
+            "each",
+            "week"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Long Vowel - /iː/ - 'fleece', 'sea', 'machine'",
+        "url": "https://www.youtube.com/watch?v=RZmGzSb-6OM"
+      }
+    },
+    {
+      "id": 9,
+      "symbol": "/ɑː/",
+      "group": "Long Vowel",
+      "group_vi": "Nguyên âm dài",
+      "how_to_read_vi": "'a' kéo dài, há miệng to, lưỡi hạ thấp ra sau. Giọng Anh không đọc chữ r.",
+      "bbc_example_words": [
+        "father",
+        "start",
+        "hard"
+      ],
+      "practice_words": [
+        {
+          "word": "father",
+          "ipa": "/ˈfɑːðə/"
+        },
+        {
+          "word": "start",
+          "ipa": "/stɑːt/"
+        },
+        {
+          "word": "hard",
+          "ipa": "/hɑːd/"
+        },
+        {
+          "word": "car",
+          "ipa": "/kɑː/"
+        },
+        {
+          "word": "park",
+          "ipa": "/pɑːk/"
+        }
+      ],
+      "confusable_with": "/ʌ/",
+      "minimal_pairs": [
+        [
+          "cart",
+          "cut"
+        ],
+        [
+          "heart",
+          "hut"
+        ],
+        [
+          "march",
+          "much"
+        ],
+        [
+          "barn",
+          "bun"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "My father parked the car in the dark.",
+          "vi": "Bố tôi đỗ xe trong bóng tối.",
+          "words_with_sound": [
+            "father",
+            "parked",
+            "car",
+            "dark"
+          ]
+        },
+        {
+          "en": "Start the party in the garden.",
+          "vi": "Bắt đầu bữa tiệc trong vườn nhé.",
+          "words_with_sound": [
+            "start",
+            "party",
+            "garden"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Long Vowel - /ɑː/ - 'father', 'start', 'hard'",
+        "url": "https://www.youtube.com/watch?v=uDHMuMQdBNw"
+      }
+    },
+    {
+      "id": 10,
+      "symbol": "/ɜː/",
+      "group": "Long Vowel",
+      "group_vi": "Nguyên âm dài",
+      "how_to_read_vi": "'ơ' kéo dài, môi thả lỏng. Giọng Anh không cong lưỡi đọc r.",
+      "bbc_example_words": [
+        "nurse",
+        "stir",
+        "learn"
+      ],
+      "practice_words": [
+        {
+          "word": "nurse",
+          "ipa": "/nɜːs/"
+        },
+        {
+          "word": "stir",
+          "ipa": "/stɜː/"
+        },
+        {
+          "word": "learn",
+          "ipa": "/lɜːn/"
+        },
+        {
+          "word": "bird",
+          "ipa": "/bɜːd/"
+        },
+        {
+          "word": "work",
+          "ipa": "/wɜːk/"
+        }
+      ],
+      "confusable_with": "/ɔː/",
+      "minimal_pairs": [
+        [
+          "work",
+          "walk"
+        ],
+        [
+          "bird",
+          "board"
+        ],
+        [
+          "firm",
+          "form"
+        ],
+        [
+          "shirt",
+          "short"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "The nurse heard the birds at work.",
+          "vi": "Cô y tá nghe tiếng chim ở chỗ làm.",
+          "words_with_sound": [
+            "nurse",
+            "heard",
+            "birds",
+            "work"
+          ]
+        },
+        {
+          "en": "Her first word was early.",
+          "vi": "Từ đầu tiên của cô ấy là \"sớm\".",
+          "words_with_sound": [
+            "her",
+            "first",
+            "word",
+            "early"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Long Vowel - /ɜː/ - 'nurse', 'stir', 'learn'",
+        "url": "https://www.youtube.com/watch?v=zSJJWHymEPw"
+      }
+    },
+    {
+      "id": 11,
+      "symbol": "/uː/",
+      "group": "Long Vowel",
+      "group_vi": "Nguyên âm dài",
+      "how_to_read_vi": "'u' kéo dài, chu môi tròn ra trước, lưỡi lùi về sau.",
+      "bbc_example_words": [
+        "blue",
+        "two",
+        "goose"
+      ],
+      "practice_words": [
+        {
+          "word": "blue",
+          "ipa": "/bluː/"
+        },
+        {
+          "word": "two",
+          "ipa": "/tuː/"
+        },
+        {
+          "word": "goose",
+          "ipa": "/ɡuːs/"
+        },
+        {
+          "word": "food",
+          "ipa": "/fuːd/"
+        },
+        {
+          "word": "moon",
+          "ipa": "/muːn/"
+        }
+      ],
+      "confusable_with": "/ʊ/",
+      "minimal_pairs": [
+        [
+          "fool",
+          "full"
+        ],
+        [
+          "pool",
+          "pull"
+        ],
+        [
+          "Luke",
+          "look"
+        ],
+        [
+          "suit",
+          "soot"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Sue threw the blue shoe into the pool.",
+          "vi": "Sue ném chiếc giày xanh xuống hồ bơi.",
+          "words_with_sound": [
+            "sue",
+            "threw",
+            "blue",
+            "shoe",
+            "pool"
+          ]
+        },
+        {
+          "en": "Two students ate food at noon.",
+          "vi": "Hai sinh viên ăn trưa lúc giữa trưa.",
+          "words_with_sound": [
+            "two",
+            "students",
+            "food",
+            "noon"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Long Vowel - /uː/ - 'blue', 'two', 'goose'",
+        "url": "https://www.youtube.com/watch?v=mnKEGLuEzV4"
+      }
+    },
+    {
+      "id": 12,
+      "symbol": "/ɔː/",
+      "group": "Long Vowel",
+      "group_vi": "Nguyên âm dài",
+      "how_to_read_vi": "'o' kéo dài, môi tròn, miệng mở vừa.",
+      "bbc_example_words": [
+        "law",
+        "north",
+        "war"
+      ],
+      "practice_words": [
+        {
+          "word": "law",
+          "ipa": "/lɔː/"
+        },
+        {
+          "word": "north",
+          "ipa": "/nɔːθ/"
+        },
+        {
+          "word": "war",
+          "ipa": "/wɔː/"
+        },
+        {
+          "word": "door",
+          "ipa": "/dɔː/"
+        },
+        {
+          "word": "talk",
+          "ipa": "/tɔːk/"
+        }
+      ],
+      "confusable_with": "/ɒ/",
+      "minimal_pairs": [
+        [
+          "caught",
+          "cot"
+        ],
+        [
+          "port",
+          "pot"
+        ],
+        [
+          "sport",
+          "spot"
+        ],
+        [
+          "short",
+          "shot"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Paul saw four horses by the door.",
+          "vi": "Paul thấy bốn con ngựa cạnh cửa.",
+          "words_with_sound": [
+            "paul",
+            "saw",
+            "four",
+            "horses",
+            "door"
+          ]
+        },
+        {
+          "en": "Walk or talk, it's your call.",
+          "vi": "Đi bộ hay nói chuyện, tùy bạn quyết định.",
+          "words_with_sound": [
+            "walk",
+            "or",
+            "talk",
+            "call"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Long Vowel - /ɔː/ - 'law', 'north', 'war'",
+        "url": "https://www.youtube.com/watch?v=KHllC40_u1Q"
+      }
+    },
+    {
+      "id": 13,
+      "symbol": "/eɪ/",
+      "group": "Diphthong",
+      "group_vi": "Nguyên âm đôi",
+      "how_to_read_vi": "Bắt đầu từ 'ê' rồi trượt nhẹ sang 'i', như 'ây'.",
+      "bbc_example_words": [
+        "face",
+        "day",
+        "break"
+      ],
+      "practice_words": [
+        {
+          "word": "face",
+          "ipa": "/feɪs/"
+        },
+        {
+          "word": "day",
+          "ipa": "/deɪ/"
+        },
+        {
+          "word": "break",
+          "ipa": "/breɪk/"
+        },
+        {
+          "word": "name",
+          "ipa": "/neɪm/"
+        },
+        {
+          "word": "rain",
+          "ipa": "/reɪn/"
+        }
+      ],
+      "confusable_with": "/e/",
+      "minimal_pairs": [
+        [
+          "late",
+          "let"
+        ],
+        [
+          "wait",
+          "wet"
+        ],
+        [
+          "pain",
+          "pen"
+        ],
+        [
+          "sale",
+          "sell"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Kate came late today.",
+          "vi": "Hôm nay Kate đến muộn.",
+          "words_with_sound": [
+            "kate",
+            "came",
+            "late",
+            "today"
+          ]
+        },
+        {
+          "en": "They play in the rain every day.",
+          "vi": "Ngày nào họ cũng chơi dưới mưa.",
+          "words_with_sound": [
+            "they",
+            "play",
+            "rain",
+            "day"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Diphthong - /eɪ/ - 'face', 'day', 'break'",
+        "url": "https://www.youtube.com/watch?v=5FMPlqlFt9g"
+      }
+    },
+    {
+      "id": 14,
+      "symbol": "/aɪ/",
+      "group": "Diphthong",
+      "group_vi": "Nguyên âm đôi",
+      "how_to_read_vi": "Bắt đầu từ 'a' rồi trượt sang 'i', như 'ai'.",
+      "bbc_example_words": [
+        "price",
+        "high",
+        "try"
+      ],
+      "practice_words": [
+        {
+          "word": "price",
+          "ipa": "/praɪs/"
+        },
+        {
+          "word": "high",
+          "ipa": "/haɪ/"
+        },
+        {
+          "word": "try",
+          "ipa": "/traɪ/"
+        },
+        {
+          "word": "time",
+          "ipa": "/taɪm/"
+        },
+        {
+          "word": "light",
+          "ipa": "/laɪt/"
+        }
+      ],
+      "confusable_with": "/eɪ/",
+      "minimal_pairs": [
+        [
+          "buy",
+          "bay"
+        ],
+        [
+          "line",
+          "lane"
+        ],
+        [
+          "like",
+          "lake"
+        ],
+        [
+          "white",
+          "wait"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "I like to ride my bike at night.",
+          "vi": "Tôi thích đạp xe vào ban đêm.",
+          "words_with_sound": [
+            "i",
+            "like",
+            "ride",
+            "bike",
+            "night"
+          ]
+        },
+        {
+          "en": "Mike's white kite flies high.",
+          "vi": "Con diều trắng của Mike bay cao.",
+          "words_with_sound": [
+            "mikes",
+            "white",
+            "kite",
+            "flies",
+            "high"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Diphthong - /aɪ/ - 'price', 'high', 'try'",
+        "url": "https://www.youtube.com/watch?v=Hb8COxAtl14"
+      }
+    },
+    {
+      "id": 15,
+      "symbol": "/ɔɪ/",
+      "group": "Diphthong",
+      "group_vi": "Nguyên âm đôi",
+      "how_to_read_vi": "Bắt đầu từ 'o' rồi trượt sang 'i', như 'oi'.",
+      "bbc_example_words": [
+        "choice",
+        "noise",
+        "boy"
+      ],
+      "practice_words": [
+        {
+          "word": "choice",
+          "ipa": "/tʃɔɪs/"
+        },
+        {
+          "word": "noise",
+          "ipa": "/nɔɪz/"
+        },
+        {
+          "word": "boy",
+          "ipa": "/bɔɪ/"
+        },
+        {
+          "word": "coin",
+          "ipa": "/kɔɪn/"
+        },
+        {
+          "word": "oil",
+          "ipa": "/ɔɪl/"
+        }
+      ],
+      "confusable_with": "/aɪ/",
+      "minimal_pairs": [
+        [
+          "boy",
+          "buy"
+        ],
+        [
+          "toy",
+          "tie"
+        ],
+        [
+          "foil",
+          "file"
+        ],
+        [
+          "toil",
+          "tile"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "The boy enjoys his toy.",
+          "vi": "Cậu bé thích món đồ chơi của mình.",
+          "words_with_sound": [
+            "boy",
+            "enjoys",
+            "toy"
+          ]
+        },
+        {
+          "en": "Roy avoids noise and oil.",
+          "vi": "Roy tránh tiếng ồn và dầu mỡ.",
+          "words_with_sound": [
+            "roy",
+            "avoids",
+            "noise",
+            "oil"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Diphthong - /ɔɪ/ - 'choice', 'noise', 'boy'",
+        "url": "https://www.youtube.com/watch?v=lFRrEI85IcM"
+      }
+    },
+    {
+      "id": 16,
+      "symbol": "/aʊ/",
+      "group": "Diphthong",
+      "group_vi": "Nguyên âm đôi",
+      "how_to_read_vi": "Bắt đầu từ 'a' rồi trượt sang 'u', như 'ao'.",
+      "bbc_example_words": [
+        "mouth",
+        "now",
+        "fowl"
+      ],
+      "practice_words": [
+        {
+          "word": "mouth",
+          "ipa": "/maʊθ/"
+        },
+        {
+          "word": "now",
+          "ipa": "/naʊ/"
+        },
+        {
+          "word": "fowl",
+          "ipa": "/faʊl/"
+        },
+        {
+          "word": "house",
+          "ipa": "/haʊs/"
+        },
+        {
+          "word": "town",
+          "ipa": "/taʊn/"
+        }
+      ],
+      "confusable_with": "/əʊ/",
+      "minimal_pairs": [
+        [
+          "now",
+          "know"
+        ],
+        [
+          "town",
+          "tone"
+        ],
+        [
+          "loud",
+          "load"
+        ],
+        [
+          "found",
+          "phoned"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "How now, brown cow?",
+          "vi": "Thế nào rồi, con bò nâu?",
+          "words_with_sound": [
+            "how",
+            "now",
+            "brown",
+            "cow"
+          ]
+        },
+        {
+          "en": "There's a mouse in our house downtown.",
+          "vi": "Có một con chuột trong nhà chúng tôi ở trung tâm.",
+          "words_with_sound": [
+            "mouse",
+            "house",
+            "downtown"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Diphthong - /aʊ/ - 'mouth', 'now', 'fowl'",
+        "url": "https://www.youtube.com/watch?v=9WDnVMQIaTs"
+      }
+    },
+    {
+      "id": 17,
+      "symbol": "/əʊ/",
+      "group": "Diphthong",
+      "group_vi": "Nguyên âm đôi",
+      "how_to_read_vi": "Bắt đầu từ 'ơ' rồi trượt sang 'u', như 'âu'. Không đọc thành 'ô' đơn.",
+      "bbc_example_words": [
+        "boat",
+        "show",
+        "know"
+      ],
+      "practice_words": [
+        {
+          "word": "boat",
+          "ipa": "/bəʊt/"
+        },
+        {
+          "word": "show",
+          "ipa": "/ʃəʊ/"
+        },
+        {
+          "word": "know",
+          "ipa": "/nəʊ/"
+        },
+        {
+          "word": "home",
+          "ipa": "/həʊm/"
+        },
+        {
+          "word": "phone",
+          "ipa": "/fəʊn/"
+        }
+      ],
+      "confusable_with": "/ɔː/",
+      "minimal_pairs": [
+        [
+          "coat",
+          "caught"
+        ],
+        [
+          "boat",
+          "bought"
+        ],
+        [
+          "low",
+          "law"
+        ],
+        [
+          "so",
+          "saw"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Don't go home alone.",
+          "vi": "Đừng về nhà một mình.",
+          "words_with_sound": [
+            "dont",
+            "go",
+            "home",
+            "alone"
+          ]
+        },
+        {
+          "en": "Joe wrote a note on his phone.",
+          "vi": "Joe viết một ghi chú trên điện thoại.",
+          "words_with_sound": [
+            "joe",
+            "wrote",
+            "note",
+            "phone"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Diphthong - /əʊ/ - 'boat', 'show', 'know'",
+        "url": "https://www.youtube.com/watch?v=r1BRCG0P9C8"
+      }
+    },
+    {
+      "id": 18,
+      "symbol": "/ɪə/",
+      "group": "Diphthong",
+      "group_vi": "Nguyên âm đôi",
+      "how_to_read_vi": "Bắt đầu từ 'i' rồi trượt sang 'ơ', như 'ia'.",
+      "bbc_example_words": [
+        "near",
+        "hear",
+        "weary"
+      ],
+      "practice_words": [
+        {
+          "word": "near",
+          "ipa": "/nɪə/"
+        },
+        {
+          "word": "hear",
+          "ipa": "/hɪə/"
+        },
+        {
+          "word": "weary",
+          "ipa": "/ˈwɪəri/"
+        },
+        {
+          "word": "beer",
+          "ipa": "/bɪə/"
+        },
+        {
+          "word": "ear",
+          "ipa": "/ɪə/"
+        }
+      ],
+      "confusable_with": "/eə/",
+      "minimal_pairs": [
+        [
+          "beer",
+          "bear"
+        ],
+        [
+          "here",
+          "hair"
+        ],
+        [
+          "ear",
+          "air"
+        ],
+        [
+          "fear",
+          "fair"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Here is the beer, my dear.",
+          "vi": "Bia đây, bạn thân mến.",
+          "words_with_sound": [
+            "here",
+            "beer",
+            "dear"
+          ]
+        },
+        {
+          "en": "Clear tears appeared near her ears.",
+          "vi": "Những giọt nước mắt trong xuất hiện gần tai cô ấy.",
+          "words_with_sound": [
+            "clear",
+            "tears",
+            "appeared",
+            "near",
+            "ears"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Diphthong - /ɪə/ - 'near', 'hear', 'weary'",
+        "url": "https://www.youtube.com/watch?v=vC0h4S0YPJc"
+      }
+    },
+    {
+      "id": 19,
+      "symbol": "/eə/",
+      "group": "Diphthong",
+      "group_vi": "Nguyên âm đôi",
+      "how_to_read_vi": "Bắt đầu từ 'e' rồi trượt sang 'ơ', như 'e-ơ'.",
+      "bbc_example_words": [
+        "square",
+        "fair",
+        "pair"
+      ],
+      "practice_words": [
+        {
+          "word": "square",
+          "ipa": "/skweə/"
+        },
+        {
+          "word": "fair",
+          "ipa": "/feə/"
+        },
+        {
+          "word": "pair",
+          "ipa": "/peə/"
+        },
+        {
+          "word": "hair",
+          "ipa": "/heə/"
+        },
+        {
+          "word": "chair",
+          "ipa": "/tʃeə/"
+        }
+      ],
+      "confusable_with": "/ɪə/",
+      "minimal_pairs": [
+        [
+          "bear",
+          "beer"
+        ],
+        [
+          "hair",
+          "here"
+        ],
+        [
+          "air",
+          "ear"
+        ],
+        [
+          "fair",
+          "fear"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Where is the chair?",
+          "vi": "Cái ghế ở đâu?",
+          "words_with_sound": [
+            "where",
+            "chair"
+          ]
+        },
+        {
+          "en": "There's a bear on the stairs.",
+          "vi": "Có một con gấu trên cầu thang.",
+          "words_with_sound": [
+            "theres",
+            "bear",
+            "stairs"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Diphthong - /eə/ - 'square', 'fair', 'pair'",
+        "url": "https://www.youtube.com/watch?v=0J7-5maJJIk"
+      }
+    },
+    {
+      "id": 20,
+      "symbol": "/ʊə/",
+      "group": "Diphthong",
+      "group_vi": "Nguyên âm đôi",
+      "how_to_read_vi": "Bắt đầu từ 'u' rồi trượt sang 'ơ', như 'ua'. Nhiều người Anh trẻ đọc gần thành /ɔː/.",
+      "bbc_example_words": [
+        "tour",
+        "pure",
+        "cure"
+      ],
+      "practice_words": [
+        {
+          "word": "tour",
+          "ipa": "/tʊə/"
+        },
+        {
+          "word": "pure",
+          "ipa": "/pjʊə/"
+        },
+        {
+          "word": "cure",
+          "ipa": "/kjʊə/"
+        },
+        {
+          "word": "poor",
+          "ipa": "/pʊə/"
+        },
+        {
+          "word": "jury",
+          "ipa": "/ˈdʒʊəri/"
+        }
+      ],
+      "confusable_with": "/ɔː/",
+      "minimal_pairs": [
+        [
+          "tour",
+          "tore"
+        ],
+        [
+          "poor",
+          "pour"
+        ],
+        [
+          "moor",
+          "more"
+        ],
+        [
+          "lure",
+          "law"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "The tourist found a cure that is pure.",
+          "vi": "Du khách tìm được một phương thuốc tinh khiết.",
+          "words_with_sound": [
+            "tourist",
+            "cure",
+            "pure"
+          ]
+        },
+        {
+          "en": "The jury went on a tour.",
+          "vi": "Ban giám khảo đi tham quan.",
+          "words_with_sound": [
+            "jury",
+            "tour"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Diphthong - /ʊə/ - 'tour', 'pure', 'cure'",
+        "url": "https://www.youtube.com/watch?v=nHSqluHrD-U"
+      }
+    },
+    {
+      "id": 21,
+      "symbol": "/p/",
+      "group": "Voiceless Consonant",
+      "group_vi": "Phụ âm vô thanh",
+      "how_to_read_vi": "Mím chặt hai môi rồi bật mạnh ra, có luồng hơi phụt. Cổ không rung. Đặt tờ giấy trước miệng thì giấy phải bay.",
+      "bbc_example_words": [
+        "pack",
+        "pan",
+        "pop"
+      ],
+      "practice_words": [
+        {
+          "word": "pack",
+          "ipa": "/pæk/"
+        },
+        {
+          "word": "pan",
+          "ipa": "/pæn/"
+        },
+        {
+          "word": "pop",
+          "ipa": "/pɒp/"
+        },
+        {
+          "word": "pen",
+          "ipa": "/pen/"
+        },
+        {
+          "word": "happy",
+          "ipa": "/ˈhæpi/"
+        }
+      ],
+      "confusable_with": "/b/",
+      "minimal_pairs": [
+        [
+          "pack",
+          "back"
+        ],
+        [
+          "pen",
+          "Ben"
+        ],
+        [
+          "pea",
+          "bee"
+        ],
+        [
+          "cap",
+          "cab"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Peter Piper picked a peck of pickled peppers.",
+          "vi": "Peter Piper hái một đấu ớt ngâm. (câu nói lẹo lưỡi)",
+          "words_with_sound": [
+            "peter",
+            "piper",
+            "picked",
+            "peck",
+            "pickled",
+            "peppers"
+          ]
+        },
+        {
+          "en": "Please pass the paper, Paul.",
+          "vi": "Làm ơn đưa tờ giấy, Paul.",
+          "words_with_sound": [
+            "please",
+            "pass",
+            "paper",
+            "paul"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiceless Consonant - /p/ - 'pack', 'pan', 'pop'",
+        "url": "https://www.youtube.com/watch?v=AZRREr7DqqM"
+      }
+    },
+    {
+      "id": 22,
+      "symbol": "/b/",
+      "group": "Voiced Consonant",
+      "group_vi": "Phụ âm hữu thanh",
+      "how_to_read_vi": "Mím môi rồi bật ra như 'b' tiếng Việt, cổ rung. Ở cuối từ (job) vẫn phải bật nhẹ, đừng nuốt.",
+      "bbc_example_words": [
+        "back",
+        "baby",
+        "job"
+      ],
+      "practice_words": [
+        {
+          "word": "back",
+          "ipa": "/bæk/"
+        },
+        {
+          "word": "baby",
+          "ipa": "/ˈbeɪbi/"
+        },
+        {
+          "word": "job",
+          "ipa": "/dʒɒb/"
+        },
+        {
+          "word": "big",
+          "ipa": "/bɪɡ/"
+        },
+        {
+          "word": "bus",
+          "ipa": "/bʌs/"
+        }
+      ],
+      "confusable_with": "/p/",
+      "minimal_pairs": [
+        [
+          "back",
+          "pack"
+        ],
+        [
+          "bear",
+          "pear"
+        ],
+        [
+          "big",
+          "pig"
+        ],
+        [
+          "cab",
+          "cap"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Bob bought a big blue bag.",
+          "vi": "Bob mua một cái túi to màu xanh.",
+          "words_with_sound": [
+            "bob",
+            "bought",
+            "big",
+            "blue",
+            "bag"
+          ]
+        },
+        {
+          "en": "Ben's baby brother bites biscuits.",
+          "vi": "Em trai nhỏ của Ben cắn bánh quy.",
+          "words_with_sound": [
+            "bens",
+            "baby",
+            "brother",
+            "bites",
+            "biscuits"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiced Consonant - /b/ - 'back', 'baby', 'job'",
+        "url": "https://www.youtube.com/watch?v=yP7aCKO6bTE"
+      }
+    },
+    {
+      "id": 23,
+      "symbol": "/t/",
+      "group": "Voiceless Consonant",
+      "group_vi": "Phụ âm vô thanh",
+      "how_to_read_vi": "Đầu lưỡi chạm nướu sau răng trên rồi bật hơi, giống 'th' tiếng Việt. Cổ không rung. Cuối từ phải có âm /t/.",
+      "bbc_example_words": [
+        "tin",
+        "button",
+        "get"
+      ],
+      "practice_words": [
+        {
+          "word": "tin",
+          "ipa": "/tɪn/"
+        },
+        {
+          "word": "button",
+          "ipa": "/ˈbʌtn/"
+        },
+        {
+          "word": "get",
+          "ipa": "/ɡet/"
+        },
+        {
+          "word": "ten",
+          "ipa": "/ten/"
+        },
+        {
+          "word": "water",
+          "ipa": "/ˈwɔːtə/"
+        }
+      ],
+      "confusable_with": "/d/",
+      "minimal_pairs": [
+        [
+          "tin",
+          "din"
+        ],
+        [
+          "ten",
+          "den"
+        ],
+        [
+          "write",
+          "ride"
+        ],
+        [
+          "bat",
+          "bad"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Tom took two tickets to Italy.",
+          "vi": "Tom lấy hai vé đi Ý.",
+          "words_with_sound": [
+            "tom",
+            "took",
+            "two",
+            "tickets",
+            "italy"
+          ]
+        },
+        {
+          "en": "Tea time is at ten to eight.",
+          "vi": "Giờ uống trà là tám giờ kém mười.",
+          "words_with_sound": [
+            "tea",
+            "time",
+            "ten",
+            "to",
+            "eight"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiceless Consonant - /t/ - 'tin', 'button', 'get'",
+        "url": "https://www.youtube.com/watch?v=0T1QYByMxrs"
+      }
+    },
+    {
+      "id": 24,
+      "symbol": "/d/",
+      "group": "Voiced Consonant",
+      "group_vi": "Phụ âm hữu thanh",
+      "how_to_read_vi": "Đầu lưỡi chạm nướu sau răng trên, cổ rung, như 'đ'. Cuối từ đọc nhẹ nhưng không bỏ.",
+      "bbc_example_words": [
+        "odd",
+        "did",
+        "ladder"
+      ],
+      "practice_words": [
+        {
+          "word": "odd",
+          "ipa": "/ɒd/"
+        },
+        {
+          "word": "did",
+          "ipa": "/dɪd/"
+        },
+        {
+          "word": "ladder",
+          "ipa": "/ˈlædə/"
+        },
+        {
+          "word": "dog",
+          "ipa": "/dɒɡ/"
+        },
+        {
+          "word": "red",
+          "ipa": "/red/"
+        }
+      ],
+      "confusable_with": "/t/",
+      "minimal_pairs": [
+        [
+          "den",
+          "ten"
+        ],
+        [
+          "do",
+          "two"
+        ],
+        [
+          "ride",
+          "write"
+        ],
+        [
+          "bad",
+          "bat"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Dad did a good deed today.",
+          "vi": "Hôm nay bố đã làm một việc tốt.",
+          "words_with_sound": [
+            "dad",
+            "did",
+            "good",
+            "deed",
+            "today"
+          ]
+        },
+        {
+          "en": "David drove the red car downtown.",
+          "vi": "David lái chiếc xe đỏ vào trung tâm.",
+          "words_with_sound": [
+            "david",
+            "drove",
+            "red",
+            "downtown"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiced Consonant - /d/ - 'odd', 'did', 'ladder'",
+        "url": "https://www.youtube.com/watch?v=qA5ZYC89oso"
+      }
+    },
+    {
+      "id": 25,
+      "symbol": "/k/",
+      "group": "Voiceless Consonant",
+      "group_vi": "Phụ âm vô thanh",
+      "how_to_read_vi": "Cuống lưỡi chạm vòm mềm rồi bật hơi mạnh, cổ không rung. Cuối từ (sick) phải bật /k/ rõ.",
+      "bbc_example_words": [
+        "came",
+        "lucky",
+        "sick"
+      ],
+      "practice_words": [
+        {
+          "word": "came",
+          "ipa": "/keɪm/"
+        },
+        {
+          "word": "lucky",
+          "ipa": "/ˈlʌki/"
+        },
+        {
+          "word": "sick",
+          "ipa": "/sɪk/"
+        },
+        {
+          "word": "cat",
+          "ipa": "/kæt/"
+        },
+        {
+          "word": "book",
+          "ipa": "/bʊk/"
+        }
+      ],
+      "confusable_with": "/ɡ/",
+      "minimal_pairs": [
+        [
+          "coat",
+          "goat"
+        ],
+        [
+          "cold",
+          "gold"
+        ],
+        [
+          "back",
+          "bag"
+        ],
+        [
+          "came",
+          "game"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Kate keeps a black cat in the kitchen.",
+          "vi": "Kate nuôi một con mèo đen trong bếp.",
+          "words_with_sound": [
+            "kate",
+            "keeps",
+            "black",
+            "cat",
+            "kitchen"
+          ]
+        },
+        {
+          "en": "Can you cook cakes quickly?",
+          "vi": "Bạn có nấu bánh nhanh được không?",
+          "words_with_sound": [
+            "can",
+            "cook",
+            "cakes",
+            "quickly"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiceless Consonant - /k/ - 'came', 'lucky', 'sick'",
+        "url": "https://www.youtube.com/watch?v=d1jyIpAmLe8"
+      }
+    },
+    {
+      "id": 26,
+      "symbol": "/ɡ/",
+      "group": "Voiced Consonant",
+      "group_vi": "Phụ âm hữu thanh",
+      "how_to_read_vi": "Cuống lưỡi chạm vòm mềm như /k/ nhưng cổ rung, như 'g' tiếng Việt.",
+      "bbc_example_words": [
+        "get",
+        "giggle",
+        "ghost"
+      ],
+      "practice_words": [
+        {
+          "word": "get",
+          "ipa": "/ɡet/"
+        },
+        {
+          "word": "giggle",
+          "ipa": "/ˈɡɪɡl/"
+        },
+        {
+          "word": "ghost",
+          "ipa": "/ɡəʊst/"
+        },
+        {
+          "word": "go",
+          "ipa": "/ɡəʊ/"
+        },
+        {
+          "word": "bag",
+          "ipa": "/bæɡ/"
+        }
+      ],
+      "confusable_with": "/k/",
+      "minimal_pairs": [
+        [
+          "goat",
+          "coat"
+        ],
+        [
+          "gold",
+          "cold"
+        ],
+        [
+          "bag",
+          "back"
+        ],
+        [
+          "game",
+          "came"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Greg got a great gift.",
+          "vi": "Greg nhận được một món quà tuyệt vời.",
+          "words_with_sound": [
+            "greg",
+            "got",
+            "great",
+            "gift"
+          ]
+        },
+        {
+          "en": "The big dog dug in the garden.",
+          "vi": "Con chó to đào bới trong vườn.",
+          "words_with_sound": [
+            "big",
+            "dog",
+            "dug",
+            "garden"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiced Consonant - /ɡ/ - 'get', 'giggle', 'ghost'",
+        "url": "https://www.youtube.com/watch?v=9eAqj9EfeK0"
+      }
+    },
+    {
+      "id": 27,
+      "symbol": "/f/",
+      "group": "Voiceless Consonant",
+      "group_vi": "Phụ âm vô thanh",
+      "how_to_read_vi": "Răng trên chạm nhẹ môi dưới, thổi hơi ra, như 'ph'. Cổ không rung.",
+      "bbc_example_words": [
+        "fat",
+        "coffee",
+        "fluff"
+      ],
+      "practice_words": [
+        {
+          "word": "fat",
+          "ipa": "/fæt/"
+        },
+        {
+          "word": "coffee",
+          "ipa": "/ˈkɒfi/"
+        },
+        {
+          "word": "fluff",
+          "ipa": "/flʌf/"
+        },
+        {
+          "word": "fish",
+          "ipa": "/fɪʃ/"
+        },
+        {
+          "word": "phone",
+          "ipa": "/fəʊn/"
+        }
+      ],
+      "confusable_with": "/v/",
+      "minimal_pairs": [
+        [
+          "fan",
+          "van"
+        ],
+        [
+          "fine",
+          "vine"
+        ],
+        [
+          "few",
+          "view"
+        ],
+        [
+          "leaf",
+          "leave"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Five funny frogs found food.",
+          "vi": "Năm con ếch vui nhộn tìm thấy thức ăn.",
+          "words_with_sound": [
+            "five",
+            "funny",
+            "frogs",
+            "found",
+            "food"
+          ]
+        },
+        {
+          "en": "Phil fixed the fan before breakfast.",
+          "vi": "Phil sửa cái quạt trước bữa sáng.",
+          "words_with_sound": [
+            "phil",
+            "fixed",
+            "fan",
+            "before",
+            "breakfast"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiceless Consonant - /f/ - 'fat', 'coffee', 'fluff'",
+        "url": "https://www.youtube.com/watch?v=vE12RFyH-hY"
+      }
+    },
+    {
+      "id": 28,
+      "symbol": "/v/",
+      "group": "Voiced Consonant",
+      "group_vi": "Phụ âm hữu thanh",
+      "how_to_read_vi": "Răng trên chạm môi dưới như /f/ nhưng cổ rung, như 'v'. Không được tròn môi thành /w/.",
+      "bbc_example_words": [
+        "view",
+        "heavy",
+        "move"
+      ],
+      "practice_words": [
+        {
+          "word": "view",
+          "ipa": "/vjuː/"
+        },
+        {
+          "word": "heavy",
+          "ipa": "/ˈhevi/"
+        },
+        {
+          "word": "move",
+          "ipa": "/muːv/"
+        },
+        {
+          "word": "very",
+          "ipa": "/ˈveri/"
+        },
+        {
+          "word": "love",
+          "ipa": "/lʌv/"
+        }
+      ],
+      "confusable_with": "/w/",
+      "minimal_pairs": [
+        [
+          "vet",
+          "wet"
+        ],
+        [
+          "vine",
+          "wine"
+        ],
+        [
+          "vest",
+          "west"
+        ],
+        [
+          "veil",
+          "whale"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Vicky loves very vivid videos.",
+          "vi": "Vicky rất thích những video sống động.",
+          "words_with_sound": [
+            "vicky",
+            "loves",
+            "very",
+            "vivid",
+            "videos"
+          ]
+        },
+        {
+          "en": "Victor drove a van to the village.",
+          "vi": "Victor lái xe tải nhỏ về làng.",
+          "words_with_sound": [
+            "victor",
+            "drove",
+            "van",
+            "village"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiced Consonant - /v/ - 'view', 'heavy', 'move'",
+        "url": "https://www.youtube.com/watch?v=mO04G0v5a_c"
+      }
+    },
+    {
+      "id": 29,
+      "symbol": "/θ/",
+      "group": "Voiceless Consonant",
+      "group_vi": "Phụ âm vô thanh",
+      "how_to_read_vi": "Đặt đầu lưỡi giữa hai hàm răng, thổi hơi qua. Cổ không rung. Không đọc thành 'th' hay 's' tiếng Việt.",
+      "bbc_example_words": [
+        "thin",
+        "throw",
+        "thumb"
+      ],
+      "practice_words": [
+        {
+          "word": "thin",
+          "ipa": "/θɪn/"
+        },
+        {
+          "word": "throw",
+          "ipa": "/θrəʊ/"
+        },
+        {
+          "word": "thumb",
+          "ipa": "/θʌm/"
+        },
+        {
+          "word": "think",
+          "ipa": "/θɪŋk/"
+        },
+        {
+          "word": "mouth",
+          "ipa": "/maʊθ/"
+        }
+      ],
+      "confusable_with": "/s/",
+      "minimal_pairs": [
+        [
+          "think",
+          "sink"
+        ],
+        [
+          "thin",
+          "sin"
+        ],
+        [
+          "mouth",
+          "mouse"
+        ],
+        [
+          "thick",
+          "sick"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Thank you for three thick things.",
+          "vi": "Cảm ơn bạn vì ba thứ dày cộm này.",
+          "words_with_sound": [
+            "thank",
+            "three",
+            "thick",
+            "things"
+          ]
+        },
+        {
+          "en": "Think about both maths and health.",
+          "vi": "Hãy nghĩ về cả môn toán và sức khỏe.",
+          "words_with_sound": [
+            "think",
+            "both",
+            "maths",
+            "health"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiceless Consonant - /θ/ - 'thin', 'throw', 'thumb'",
+        "url": "https://www.youtube.com/watch?v=b4Aj3k65HSo"
+      }
+    },
+    {
+      "id": 30,
+      "symbol": "/ð/",
+      "group": "Voiced Consonant",
+      "group_vi": "Phụ âm hữu thanh",
+      "how_to_read_vi": "Đặt đầu lưỡi giữa hai hàm răng như /θ/ nhưng cổ rung. Không đọc thành 'đ' hay 'd'.",
+      "bbc_example_words": [
+        "this",
+        "other",
+        "smooth"
+      ],
+      "practice_words": [
+        {
+          "word": "this",
+          "ipa": "/ðɪs/"
+        },
+        {
+          "word": "other",
+          "ipa": "/ˈʌðə/"
+        },
+        {
+          "word": "smooth",
+          "ipa": "/smuːð/"
+        },
+        {
+          "word": "they",
+          "ipa": "/ðeɪ/"
+        },
+        {
+          "word": "mother",
+          "ipa": "/ˈmʌðə/"
+        }
+      ],
+      "confusable_with": "/d/",
+      "minimal_pairs": [
+        [
+          "they",
+          "day"
+        ],
+        [
+          "those",
+          "doze"
+        ],
+        [
+          "then",
+          "den"
+        ],
+        [
+          "breathe",
+          "breed"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "This is the mother of their brother.",
+          "vi": "Đây là mẹ của anh trai họ.",
+          "words_with_sound": [
+            "this",
+            "the",
+            "mother",
+            "their",
+            "brother"
+          ]
+        },
+        {
+          "en": "They gather together there.",
+          "vi": "Họ tụ tập cùng nhau ở đó.",
+          "words_with_sound": [
+            "they",
+            "gather",
+            "together",
+            "there"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiced Consonant - /ð/ - 'this', 'other', 'smooth'",
+        "url": "https://www.youtube.com/watch?v=tu1t3Fn5Lw8"
+      }
+    },
+    {
+      "id": 31,
+      "symbol": "/s/",
+      "group": "Voiceless Consonant",
+      "group_vi": "Phụ âm vô thanh",
+      "how_to_read_vi": "Như 'x' tiếng Việt: lưỡi gần nướu răng trên, xì hơi. Cuối từ (bus, hiss) phải có tiếng xì.",
+      "bbc_example_words": [
+        "soon",
+        "mister",
+        "hiss"
+      ],
+      "practice_words": [
+        {
+          "word": "soon",
+          "ipa": "/suːn/"
+        },
+        {
+          "word": "mister",
+          "ipa": "/ˈmɪstə/"
+        },
+        {
+          "word": "hiss",
+          "ipa": "/hɪs/"
+        },
+        {
+          "word": "sun",
+          "ipa": "/sʌn/"
+        },
+        {
+          "word": "bus",
+          "ipa": "/bʌs/"
+        }
+      ],
+      "confusable_with": "/ʃ/",
+      "minimal_pairs": [
+        [
+          "sea",
+          "she"
+        ],
+        [
+          "sip",
+          "ship"
+        ],
+        [
+          "save",
+          "shave"
+        ],
+        [
+          "mass",
+          "mash"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Sam sells seven sweet snacks.",
+          "vi": "Sam bán bảy món ăn vặt ngọt.",
+          "words_with_sound": [
+            "sam",
+            "sells",
+            "seven",
+            "sweet",
+            "snacks"
+          ]
+        },
+        {
+          "en": "Sit still and sing a simple song.",
+          "vi": "Ngồi yên và hát một bài hát đơn giản.",
+          "words_with_sound": [
+            "sit",
+            "still",
+            "sing",
+            "simple",
+            "song"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiceless Consonant - /s/ - 'soon', 'mister', 'hiss'",
+        "url": "https://www.youtube.com/watch?v=QtH3vRXmvvo"
+      }
+    },
+    {
+      "id": 32,
+      "symbol": "/z/",
+      "group": "Voiced Consonant",
+      "group_vi": "Phụ âm hữu thanh",
+      "how_to_read_vi": "Đặt lưỡi như /s/ nhưng cổ rung, như tiếng ong 'zzz'. Người Việt hay đọc thành /s/ ở cuối từ.",
+      "bbc_example_words": [
+        "zero",
+        "music",
+        "roses"
+      ],
+      "practice_words": [
+        {
+          "word": "zero",
+          "ipa": "/ˈzɪərəʊ/"
+        },
+        {
+          "word": "music",
+          "ipa": "/ˈmjuːzɪk/"
+        },
+        {
+          "word": "roses",
+          "ipa": "/ˈrəʊzɪz/"
+        },
+        {
+          "word": "zoo",
+          "ipa": "/zuː/"
+        },
+        {
+          "word": "easy",
+          "ipa": "/ˈiːzi/"
+        }
+      ],
+      "confusable_with": "/s/",
+      "minimal_pairs": [
+        [
+          "zoo",
+          "Sue"
+        ],
+        [
+          "eyes",
+          "ice"
+        ],
+        [
+          "prize",
+          "price"
+        ],
+        [
+          "rise",
+          "rice"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Zoe visits the zoo on Tuesdays.",
+          "vi": "Zoe đi sở thú vào các ngày thứ Ba.",
+          "words_with_sound": [
+            "zoe",
+            "visits",
+            "zoo",
+            "tuesdays"
+          ]
+        },
+        {
+          "en": "His dogs always lose their toys.",
+          "vi": "Mấy con chó của anh ấy luôn làm mất đồ chơi.",
+          "words_with_sound": [
+            "his",
+            "dogs",
+            "always",
+            "lose",
+            "toys"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiced Consonant - /z/ - 'zero', 'music', 'roses'",
+        "url": "https://www.youtube.com/watch?v=o1ZvmX80t7Q"
+      }
+    },
+    {
+      "id": 33,
+      "symbol": "/ʃ/",
+      "group": "Voiceless Consonant",
+      "group_vi": "Phụ âm vô thanh",
+      "how_to_read_vi": "Chu môi ra, lưỡi lùi hơn /s/, xì hơi như khi nói 'suỵt'. Cổ không rung.",
+      "bbc_example_words": [
+        "ship",
+        "sure",
+        "national"
+      ],
+      "practice_words": [
+        {
+          "word": "ship",
+          "ipa": "/ʃɪp/"
+        },
+        {
+          "word": "sure",
+          "ipa": "/ʃɔː/"
+        },
+        {
+          "word": "national",
+          "ipa": "/ˈnæʃnəl/"
+        },
+        {
+          "word": "shoe",
+          "ipa": "/ʃuː/"
+        },
+        {
+          "word": "fish",
+          "ipa": "/fɪʃ/"
+        }
+      ],
+      "confusable_with": "/s/",
+      "minimal_pairs": [
+        [
+          "she",
+          "sea"
+        ],
+        [
+          "ship",
+          "sip"
+        ],
+        [
+          "shave",
+          "save"
+        ],
+        [
+          "mash",
+          "mass"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Shut the shop and wash the dishes.",
+          "vi": "Đóng cửa hàng và rửa bát đĩa.",
+          "words_with_sound": [
+            "shut",
+            "shop",
+            "wash",
+            "dishes"
+          ]
+        },
+        {
+          "en": "She should share the fish.",
+          "vi": "Cô ấy nên chia sẻ con cá.",
+          "words_with_sound": [
+            "she",
+            "should",
+            "share",
+            "fish"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiceless Consonant - /ʃ/ - 'ship', 'sure', 'national'",
+        "url": "https://www.youtube.com/watch?v=NF92RdZC6wE"
+      }
+    },
+    {
+      "id": 34,
+      "symbol": "/ʒ/",
+      "group": "Voiced Consonant",
+      "group_vi": "Phụ âm hữu thanh",
+      "how_to_read_vi": "Chu môi như /ʃ/ nhưng cổ rung. Âm này ít gặp, thường ở giữa từ.",
+      "bbc_example_words": [
+        "pleasure",
+        "leisure",
+        "vision"
+      ],
+      "practice_words": [
+        {
+          "word": "pleasure",
+          "ipa": "/ˈpleʒə/"
+        },
+        {
+          "word": "leisure",
+          "ipa": "/ˈleʒə/"
+        },
+        {
+          "word": "vision",
+          "ipa": "/ˈvɪʒn/"
+        },
+        {
+          "word": "usual",
+          "ipa": "/ˈjuːʒuəl/"
+        },
+        {
+          "word": "television",
+          "ipa": "/ˈtelɪvɪʒn/"
+        }
+      ],
+      "confusable_with": null,
+      "minimal_pairs": [],
+      "sentences": [
+        {
+          "en": "Usually I measure the treasure at leisure.",
+          "vi": "Tôi thường đo kho báu lúc rảnh rỗi.",
+          "words_with_sound": [
+            "usually",
+            "measure",
+            "treasure",
+            "leisure"
+          ]
+        },
+        {
+          "en": "Television is usually my pleasure.",
+          "vi": "Xem tivi thường là niềm vui của tôi.",
+          "words_with_sound": [
+            "television",
+            "usually",
+            "pleasure"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiced Consonant - /ʒ/ - 'pleasure', 'leisure', 'vision'",
+        "url": "https://www.youtube.com/watch?v=bTxeAiBF61I"
+      }
+    },
+    {
+      "id": 35,
+      "symbol": "/tʃ/",
+      "group": "Voiceless Consonant",
+      "group_vi": "Phụ âm vô thanh",
+      "how_to_read_vi": "Bắt đầu như /t/ rồi bật thành /ʃ/, môi chu ra, như 'ch' bật mạnh. Cổ không rung.",
+      "bbc_example_words": [
+        "teacher",
+        "match",
+        "church"
+      ],
+      "practice_words": [
+        {
+          "word": "teacher",
+          "ipa": "/ˈtiːtʃə/"
+        },
+        {
+          "word": "match",
+          "ipa": "/mætʃ/"
+        },
+        {
+          "word": "church",
+          "ipa": "/tʃɜːtʃ/"
+        },
+        {
+          "word": "chair",
+          "ipa": "/tʃeə/"
+        },
+        {
+          "word": "cheese",
+          "ipa": "/tʃiːz/"
+        }
+      ],
+      "confusable_with": "/ʃ/",
+      "minimal_pairs": [
+        [
+          "chip",
+          "ship"
+        ],
+        [
+          "cheap",
+          "sheep"
+        ],
+        [
+          "watch",
+          "wash"
+        ],
+        [
+          "chair",
+          "share"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Charles chose a cheap chair.",
+          "vi": "Charles chọn một cái ghế rẻ.",
+          "words_with_sound": [
+            "charles",
+            "chose",
+            "cheap",
+            "chair"
+          ]
+        },
+        {
+          "en": "Watch the children catch the chicken.",
+          "vi": "Xem bọn trẻ bắt con gà kìa.",
+          "words_with_sound": [
+            "watch",
+            "children",
+            "catch",
+            "chicken"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiceless Consonant - /tʃ/ - 'teacher', 'match', 'church'",
+        "url": "https://www.youtube.com/watch?v=PykxZ5kkrjs"
+      }
+    },
+    {
+      "id": 36,
+      "symbol": "/dʒ/",
+      "group": "Voiced Consonant",
+      "group_vi": "Phụ âm hữu thanh",
+      "how_to_read_vi": "Như /tʃ/ nhưng cổ rung, gần 'giơ' bật mạnh. Ở cuối từ (age) đừng bỏ âm.",
+      "bbc_example_words": [
+        "judge",
+        "age",
+        "soldier"
+      ],
+      "practice_words": [
+        {
+          "word": "judge",
+          "ipa": "/dʒʌdʒ/"
+        },
+        {
+          "word": "age",
+          "ipa": "/eɪdʒ/"
+        },
+        {
+          "word": "soldier",
+          "ipa": "/ˈsəʊldʒə/"
+        },
+        {
+          "word": "job",
+          "ipa": "/dʒɒb/"
+        },
+        {
+          "word": "juice",
+          "ipa": "/dʒuːs/"
+        }
+      ],
+      "confusable_with": "/tʃ/",
+      "minimal_pairs": [
+        [
+          "jeep",
+          "cheap"
+        ],
+        [
+          "joke",
+          "choke"
+        ],
+        [
+          "ridge",
+          "rich"
+        ],
+        [
+          "badge",
+          "batch"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "John enjoys orange juice.",
+          "vi": "John thích nước cam.",
+          "words_with_sound": [
+            "john",
+            "enjoys",
+            "orange",
+            "juice"
+          ]
+        },
+        {
+          "en": "The judge changed the large page.",
+          "vi": "Thẩm phán thay trang giấy lớn.",
+          "words_with_sound": [
+            "judge",
+            "changed",
+            "large",
+            "page"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiced Consonant - /dʒ/ - 'judge', 'age', 'soldier'",
+        "url": "https://www.youtube.com/watch?v=0IeQmGdo7gQ"
+      }
+    },
+    {
+      "id": 37,
+      "symbol": "/m/",
+      "group": "Consonant",
+      "group_vi": "Phụ âm khác",
+      "how_to_read_vi": "Mím hai môi, hơi ra đằng mũi, như 'm'.",
+      "bbc_example_words": [
+        "hammer",
+        "mime",
+        "more"
+      ],
+      "practice_words": [
+        {
+          "word": "hammer",
+          "ipa": "/ˈhæmə/"
+        },
+        {
+          "word": "mime",
+          "ipa": "/maɪm/"
+        },
+        {
+          "word": "more",
+          "ipa": "/mɔː/"
+        },
+        {
+          "word": "man",
+          "ipa": "/mæn/"
+        },
+        {
+          "word": "home",
+          "ipa": "/həʊm/"
+        }
+      ],
+      "confusable_with": "/n/",
+      "minimal_pairs": [
+        [
+          "map",
+          "nap"
+        ],
+        [
+          "mice",
+          "nice"
+        ],
+        [
+          "me",
+          "knee"
+        ],
+        [
+          "some",
+          "sun"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "My mum makes milk tea in the morning.",
+          "vi": "Mẹ tôi pha trà sữa vào buổi sáng.",
+          "words_with_sound": [
+            "my",
+            "mum",
+            "makes",
+            "milk",
+            "morning"
+          ]
+        },
+        {
+          "en": "Mike meets Mary most Mondays.",
+          "vi": "Mike gặp Mary hầu hết các thứ Hai.",
+          "words_with_sound": [
+            "mike",
+            "meets",
+            "mary",
+            "most",
+            "mondays"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Consonant - /m/ - 'hammer', 'mime', 'more'",
+        "url": "https://www.youtube.com/watch?v=0Te4Us8Tsv8"
+      }
+    },
+    {
+      "id": 38,
+      "symbol": "/n/",
+      "group": "Consonant",
+      "group_vi": "Phụ âm khác",
+      "how_to_read_vi": "Đầu lưỡi chạm nướu răng trên, hơi ra đằng mũi, như 'n'.",
+      "bbc_example_words": [
+        "nice",
+        "funny",
+        "son"
+      ],
+      "practice_words": [
+        {
+          "word": "nice",
+          "ipa": "/naɪs/"
+        },
+        {
+          "word": "funny",
+          "ipa": "/ˈfʌni/"
+        },
+        {
+          "word": "son",
+          "ipa": "/sʌn/"
+        },
+        {
+          "word": "no",
+          "ipa": "/nəʊ/"
+        },
+        {
+          "word": "ten",
+          "ipa": "/ten/"
+        }
+      ],
+      "confusable_with": "/ŋ/",
+      "minimal_pairs": [
+        [
+          "sin",
+          "sing"
+        ],
+        [
+          "thin",
+          "thing"
+        ],
+        [
+          "win",
+          "wing"
+        ],
+        [
+          "ran",
+          "rang"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Nine nice nurses need new notebooks.",
+          "vi": "Chín cô y tá dễ thương cần sổ tay mới.",
+          "words_with_sound": [
+            "nine",
+            "nice",
+            "nurses",
+            "need",
+            "new",
+            "notebooks"
+          ]
+        },
+        {
+          "en": "Nancy knows nothing new.",
+          "vi": "Nancy không biết điều gì mới.",
+          "words_with_sound": [
+            "nancy",
+            "knows",
+            "nothing",
+            "new"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Consonant - /n/ - 'nice', 'funny', 'son'",
+        "url": "https://www.youtube.com/watch?v=qkgucMjv4T0"
+      }
+    },
+    {
+      "id": 39,
+      "symbol": "/ŋ/",
+      "group": "Consonant",
+      "group_vi": "Phụ âm khác",
+      "how_to_read_vi": "Cuống lưỡi chạm vòm mềm, hơi ra đằng mũi, như 'ng'. Giọng Anh chuẩn không bật thêm /ɡ/ ở cuối (sing).",
+      "bbc_example_words": [
+        "rung",
+        "anger",
+        "thanks"
+      ],
+      "practice_words": [
+        {
+          "word": "rung",
+          "ipa": "/rʌŋ/"
+        },
+        {
+          "word": "anger",
+          "ipa": "/ˈæŋɡə/"
+        },
+        {
+          "word": "thanks",
+          "ipa": "/θæŋks/"
+        },
+        {
+          "word": "sing",
+          "ipa": "/sɪŋ/"
+        },
+        {
+          "word": "long",
+          "ipa": "/lɒŋ/"
+        }
+      ],
+      "confusable_with": "/n/",
+      "minimal_pairs": [
+        [
+          "sing",
+          "sin"
+        ],
+        [
+          "thing",
+          "thin"
+        ],
+        [
+          "wing",
+          "win"
+        ],
+        [
+          "rang",
+          "ran"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "The king is singing a long song.",
+          "vi": "Nhà vua đang hát một bài hát dài.",
+          "words_with_sound": [
+            "king",
+            "singing",
+            "long",
+            "song"
+          ]
+        },
+        {
+          "en": "Bring the ring in the morning.",
+          "vi": "Mang chiếc nhẫn đến vào buổi sáng.",
+          "words_with_sound": [
+            "bring",
+            "ring",
+            "morning"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Consonant - /ŋ/ - 'rung', 'anger', 'thanks'",
+        "url": "https://www.youtube.com/watch?v=rgWse3tloTw"
+      }
+    },
+    {
+      "id": 40,
+      "symbol": "/h/",
+      "group": "Voiceless Consonant",
+      "group_vi": "Phụ âm vô thanh",
+      "how_to_read_vi": "Chỉ là hơi thở nhẹ từ cổ họng, như 'h'. Không đọc thành 'kh'.",
+      "bbc_example_words": [
+        "hot",
+        "whole",
+        "ahead"
+      ],
+      "practice_words": [
+        {
+          "word": "hot",
+          "ipa": "/hɒt/"
+        },
+        {
+          "word": "whole",
+          "ipa": "/həʊl/"
+        },
+        {
+          "word": "ahead",
+          "ipa": "/əˈhed/"
+        },
+        {
+          "word": "house",
+          "ipa": "/haʊs/"
+        },
+        {
+          "word": "happy",
+          "ipa": "/ˈhæpi/"
+        }
+      ],
+      "confusable_with": null,
+      "minimal_pairs": [
+        [
+          "hat",
+          "at"
+        ],
+        [
+          "heat",
+          "eat"
+        ],
+        [
+          "hair",
+          "air"
+        ],
+        [
+          "hold",
+          "old"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Harry has a house on the hill.",
+          "vi": "Harry có một ngôi nhà trên đồi.",
+          "words_with_sound": [
+            "harry",
+            "has",
+            "house",
+            "hill"
+          ]
+        },
+        {
+          "en": "Hello, how are you, Helen?",
+          "vi": "Xin chào, bạn khỏe không, Helen?",
+          "words_with_sound": [
+            "hello",
+            "how",
+            "helen"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Voiceless Consonant - /h/ - 'hot', 'whole', 'ahead'",
+        "url": "https://www.youtube.com/watch?v=DM_gN6imoC8"
+      }
+    },
+    {
+      "id": 41,
+      "symbol": "/l/",
+      "group": "Consonant",
+      "group_vi": "Phụ âm khác",
+      "how_to_read_vi": "Đầu lưỡi chạm nướu răng trên, như 'l'. Ở cuối từ (feel) lưỡi vẫn chạm nướu, đọc tối và dày hơn.",
+      "bbc_example_words": [
+        "light",
+        "valley",
+        "feel"
+      ],
+      "practice_words": [
+        {
+          "word": "light",
+          "ipa": "/laɪt/"
+        },
+        {
+          "word": "valley",
+          "ipa": "/ˈvæli/"
+        },
+        {
+          "word": "feel",
+          "ipa": "/fiːl/"
+        },
+        {
+          "word": "love",
+          "ipa": "/lʌv/"
+        },
+        {
+          "word": "ball",
+          "ipa": "/bɔːl/"
+        }
+      ],
+      "confusable_with": "/r/",
+      "minimal_pairs": [
+        [
+          "light",
+          "right"
+        ],
+        [
+          "long",
+          "wrong"
+        ],
+        [
+          "lead",
+          "read"
+        ],
+        [
+          "glass",
+          "grass"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Lucy likes lemon jelly.",
+          "vi": "Lucy thích thạch chanh.",
+          "words_with_sound": [
+            "lucy",
+            "likes",
+            "lemon",
+            "jelly"
+          ]
+        },
+        {
+          "en": "Look at the little yellow ball.",
+          "vi": "Nhìn quả bóng nhỏ màu vàng kìa.",
+          "words_with_sound": [
+            "look",
+            "little",
+            "yellow",
+            "ball"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Consonant - /l/ - 'light', 'valley', 'feel'",
+        "url": "https://www.youtube.com/watch?v=CwWLgmMk0Z0"
+      }
+    },
+    {
+      "id": 42,
+      "symbol": "/r/",
+      "group": "Consonant",
+      "group_vi": "Phụ âm khác",
+      "how_to_read_vi": "Cong nhẹ đầu lưỡi lên nhưng không chạm vòm miệng, môi hơi tròn. Không rung lưỡi như 'r' tiếng Việt.",
+      "bbc_example_words": [
+        "right",
+        "wrong",
+        "sorry"
+      ],
+      "practice_words": [
+        {
+          "word": "right",
+          "ipa": "/raɪt/"
+        },
+        {
+          "word": "wrong",
+          "ipa": "/rɒŋ/"
+        },
+        {
+          "word": "sorry",
+          "ipa": "/ˈsɒri/"
+        },
+        {
+          "word": "red",
+          "ipa": "/red/"
+        },
+        {
+          "word": "very",
+          "ipa": "/ˈveri/"
+        }
+      ],
+      "confusable_with": "/l/",
+      "minimal_pairs": [
+        [
+          "right",
+          "light"
+        ],
+        [
+          "wrong",
+          "long"
+        ],
+        [
+          "read",
+          "lead"
+        ],
+        [
+          "grass",
+          "glass"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Red roses grow really fast.",
+          "vi": "Hoa hồng đỏ mọc rất nhanh.",
+          "words_with_sound": [
+            "red",
+            "roses",
+            "grow",
+            "really"
+          ]
+        },
+        {
+          "en": "Ryan ran around the rock very quickly.",
+          "vi": "Ryan chạy vòng quanh tảng đá rất nhanh.",
+          "words_with_sound": [
+            "ryan",
+            "ran",
+            "around",
+            "rock",
+            "very"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Consonant - /r/ - 'right', 'wrong', 'sorry'",
+        "url": "https://www.youtube.com/watch?v=Lxuo14hjP_8"
+      }
+    },
+    {
+      "id": 43,
+      "symbol": "/w/",
+      "group": "Consonant",
+      "group_vi": "Phụ âm khác",
+      "how_to_read_vi": "Chu tròn môi như sắp nói 'u' rồi mở nhanh ra, như 'qu' / 'oa'. Răng không chạm môi.",
+      "bbc_example_words": [
+        "wet",
+        "one",
+        "when"
+      ],
+      "practice_words": [
+        {
+          "word": "wet",
+          "ipa": "/wet/"
+        },
+        {
+          "word": "one",
+          "ipa": "/wʌn/"
+        },
+        {
+          "word": "when",
+          "ipa": "/wen/"
+        },
+        {
+          "word": "water",
+          "ipa": "/ˈwɔːtə/"
+        },
+        {
+          "word": "window",
+          "ipa": "/ˈwɪndəʊ/"
+        }
+      ],
+      "confusable_with": "/v/",
+      "minimal_pairs": [
+        [
+          "wet",
+          "vet"
+        ],
+        [
+          "wine",
+          "vine"
+        ],
+        [
+          "west",
+          "vest"
+        ],
+        [
+          "whale",
+          "veil"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "We went for a walk in the woods.",
+          "vi": "Chúng tôi đi dạo trong rừng.",
+          "words_with_sound": [
+            "we",
+            "went",
+            "walk",
+            "woods"
+          ]
+        },
+        {
+          "en": "What will the weather be on Wednesday?",
+          "vi": "Thời tiết thứ Tư sẽ thế nào?",
+          "words_with_sound": [
+            "what",
+            "will",
+            "weather",
+            "wednesday"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Consonant - /w/ - 'wet', 'one', 'when'",
+        "url": "https://www.youtube.com/watch?v=HzhPB1hXG-o"
+      }
+    },
+    {
+      "id": 44,
+      "symbol": "/j/",
+      "group": "Consonant",
+      "group_vi": "Phụ âm khác",
+      "how_to_read_vi": "Lưỡi nâng cao về phía vòm cứng như 'i' rồi lướt sang nguyên âm sau, như 'd' giọng Nam / 'y'.",
+      "bbc_example_words": [
+        "yet",
+        "use",
+        "beauty"
+      ],
+      "practice_words": [
+        {
+          "word": "yet",
+          "ipa": "/jet/"
+        },
+        {
+          "word": "use",
+          "ipa": "/juːz/"
+        },
+        {
+          "word": "beauty",
+          "ipa": "/ˈbjuːti/"
+        },
+        {
+          "word": "yes",
+          "ipa": "/jes/"
+        },
+        {
+          "word": "you",
+          "ipa": "/juː/"
+        }
+      ],
+      "confusable_with": "/dʒ/",
+      "minimal_pairs": [
+        [
+          "yet",
+          "jet"
+        ],
+        [
+          "yes",
+          "Jess"
+        ],
+        [
+          "year",
+          "jeer"
+        ],
+        [
+          "yam",
+          "jam"
+        ]
+      ],
+      "sentences": [
+        {
+          "en": "Yes, you can use your computer.",
+          "vi": "Vâng, bạn có thể dùng máy tính của bạn.",
+          "words_with_sound": [
+            "yes",
+            "you",
+            "use",
+            "your",
+            "computer"
+          ]
+        },
+        {
+          "en": "Young Yuki yawns every year.",
+          "vi": "Bé Yuki năm nào cũng ngáp.",
+          "words_with_sound": [
+            "young",
+            "yuki",
+            "yawns",
+            "year"
+          ]
+        }
+      ],
+      "bbc_video": {
+        "title": "English Pronunciation – Consonant - /j/ - 'yet', 'use', 'beauty'",
+        "url": "https://www.youtube.com/watch?v=_Fi9E6Yw-qg"
+      }
+    }
+  ]
+}

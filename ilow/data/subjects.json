@@ -1,0 +1,6451 @@
+{
+ "ja": {
+  "lang": "ja-JP",
+  "units": [
+   {
+    "id": "hira",
+    "title": "Hiragana",
+    "icon": "あ",
+    "lessons": [
+     {
+      "id": "hira-intro",
+      "type": "read",
+      "title": "Giới thiệu Hiragana",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "hira-1",
+      "type": "cards",
+      "title": "Hàng あ – か – さ",
+      "cards": [
+       {
+        "f": "あ",
+        "b": "a",
+        "n": ""
+       },
+       {
+        "f": "い",
+        "b": "i",
+        "n": ""
+       },
+       {
+        "f": "う",
+        "b": "u",
+        "n": ""
+       },
+       {
+        "f": "え",
+        "b": "e",
+        "n": ""
+       },
+       {
+        "f": "お",
+        "b": "o",
+        "n": ""
+       },
+       {
+        "f": "か",
+        "b": "ka",
+        "n": ""
+       },
+       {
+        "f": "き",
+        "b": "ki",
+        "n": ""
+       },
+       {
+        "f": "く",
+        "b": "ku",
+        "n": ""
+       },
+       {
+        "f": "け",
+        "b": "ke",
+        "n": ""
+       },
+       {
+        "f": "こ",
+        "b": "ko",
+        "n": ""
+       },
+       {
+        "f": "さ",
+        "b": "sa",
+        "n": ""
+       },
+       {
+        "f": "し",
+        "b": "shi",
+        "n": "không đọc “si”"
+       },
+       {
+        "f": "す",
+        "b": "su",
+        "n": ""
+       },
+       {
+        "f": "せ",
+        "b": "se",
+        "n": ""
+       },
+       {
+        "f": "そ",
+        "b": "so",
+        "n": ""
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "hira-2",
+      "type": "cards",
+      "title": "Hàng た – な – は",
+      "cards": [
+       {
+        "f": "た",
+        "b": "ta",
+        "n": ""
+       },
+       {
+        "f": "ち",
+        "b": "chi",
+        "n": "không đọc “ti”"
+       },
+       {
+        "f": "つ",
+        "b": "tsu",
+        "n": ""
+       },
+       {
+        "f": "て",
+        "b": "te",
+        "n": ""
+       },
+       {
+        "f": "と",
+        "b": "to",
+        "n": ""
+       },
+       {
+        "f": "な",
+        "b": "na",
+        "n": ""
+       },
+       {
+        "f": "に",
+        "b": "ni",
+        "n": ""
+       },
+       {
+        "f": "ぬ",
+        "b": "nu",
+        "n": ""
+       },
+       {
+        "f": "ね",
+        "b": "ne",
+        "n": ""
+       },
+       {
+        "f": "の",
+        "b": "no",
+        "n": ""
+       },
+       {
+        "f": "は",
+        "b": "ha",
+        "n": "làm trợ từ thì đọc “wa”"
+       },
+       {
+        "f": "ひ",
+        "b": "hi",
+        "n": ""
+       },
+       {
+        "f": "ふ",
+        "b": "fu",
+        "n": ""
+       },
+       {
+        "f": "へ",
+        "b": "he",
+        "n": "làm trợ từ thì đọc “e”"
+       },
+       {
+        "f": "ほ",
+        "b": "ho",
+        "n": ""
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "hira-3",
+      "type": "cards",
+      "title": "Hàng ま – や – ら – わ – ん",
+      "cards": [
+       {
+        "f": "ま",
+        "b": "ma",
+        "n": ""
+       },
+       {
+        "f": "み",
+        "b": "mi",
+        "n": ""
+       },
+       {
+        "f": "む",
+        "b": "mu",
+        "n": ""
+       },
+       {
+        "f": "め",
+        "b": "me",
+        "n": ""
+       },
+       {
+        "f": "も",
+        "b": "mo",
+        "n": ""
+       },
+       {
+        "f": "や",
+        "b": "ya",
+        "n": ""
+       },
+       {
+        "f": "ゆ",
+        "b": "yu",
+        "n": ""
+       },
+       {
+        "f": "よ",
+        "b": "yo",
+        "n": ""
+       },
+       {
+        "f": "ら",
+        "b": "ra",
+        "n": ""
+       },
+       {
+        "f": "り",
+        "b": "ri",
+        "n": ""
+       },
+       {
+        "f": "る",
+        "b": "ru",
+        "n": ""
+       },
+       {
+        "f": "れ",
+        "b": "re",
+        "n": ""
+       },
+       {
+        "f": "ろ",
+        "b": "ro",
+        "n": ""
+       },
+       {
+        "f": "わ",
+        "b": "wa",
+        "n": ""
+       },
+       {
+        "f": "を",
+        "b": "o",
+        "n": "chỉ dùng làm trợ từ tân ngữ"
+       },
+       {
+        "f": "ん",
+        "b": "n",
+        "n": ""
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "hira-q",
+      "type": "quiz",
+      "title": "Kiểm tra Hiragana",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "hira-1",
+       "hira-2",
+       "hira-3"
+      ]
+     },
+     {
+      "id": "hira-dk",
+      "type": "read",
+      "title": "Âm đục, âm ghép, âm ngắt",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "hira-4",
+      "type": "cards",
+      "title": "Âm đục & âm ghép thường gặp",
+      "cards": [
+       {
+        "f": "が",
+        "b": "ga",
+        "n": ""
+       },
+       {
+        "f": "ぎ",
+        "b": "gi",
+        "n": ""
+       },
+       {
+        "f": "ぐ",
+        "b": "gu",
+        "n": ""
+       },
+       {
+        "f": "ざ",
+        "b": "za",
+        "n": ""
+       },
+       {
+        "f": "じ",
+        "b": "ji",
+        "n": ""
+       },
+       {
+        "f": "だ",
+        "b": "da",
+        "n": ""
+       },
+       {
+        "f": "で",
+        "b": "de",
+        "n": ""
+       },
+       {
+        "f": "ど",
+        "b": "do",
+        "n": ""
+       },
+       {
+        "f": "ば",
+        "b": "ba",
+        "n": ""
+       },
+       {
+        "f": "ぶ",
+        "b": "bu",
+        "n": ""
+       },
+       {
+        "f": "ぱ",
+        "b": "pa",
+        "n": ""
+       },
+       {
+        "f": "ぽ",
+        "b": "po",
+        "n": ""
+       },
+       {
+        "f": "きゃ",
+        "b": "kya",
+        "n": ""
+       },
+       {
+        "f": "しゃ",
+        "b": "sha",
+        "n": ""
+       },
+       {
+        "f": "ちゅ",
+        "b": "chu",
+        "n": ""
+       },
+       {
+        "f": "りょ",
+        "b": "ryo",
+        "n": ""
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "hira-q2",
+      "type": "quiz",
+      "title": "Kiểm tra âm đục & âm ghép",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "hira-4"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kata",
+    "title": "Katakana",
+    "icon": "ア",
+    "lessons": [
+     {
+      "id": "kata-intro",
+      "type": "read",
+      "title": "Giới thiệu Katakana",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kata-1",
+      "type": "cards",
+      "title": "Hàng ア – カ – サ – タ",
+      "cards": [
+       {
+        "f": "ア",
+        "b": "a",
+        "n": ""
+       },
+       {
+        "f": "イ",
+        "b": "i",
+        "n": ""
+       },
+       {
+        "f": "ウ",
+        "b": "u",
+        "n": ""
+       },
+       {
+        "f": "エ",
+        "b": "e",
+        "n": ""
+       },
+       {
+        "f": "オ",
+        "b": "o",
+        "n": ""
+       },
+       {
+        "f": "カ",
+        "b": "ka",
+        "n": ""
+       },
+       {
+        "f": "キ",
+        "b": "ki",
+        "n": ""
+       },
+       {
+        "f": "ク",
+        "b": "ku",
+        "n": ""
+       },
+       {
+        "f": "ケ",
+        "b": "ke",
+        "n": ""
+       },
+       {
+        "f": "コ",
+        "b": "ko",
+        "n": ""
+       },
+       {
+        "f": "サ",
+        "b": "sa",
+        "n": ""
+       },
+       {
+        "f": "シ",
+        "b": "shi",
+        "n": ""
+       },
+       {
+        "f": "ス",
+        "b": "su",
+        "n": ""
+       },
+       {
+        "f": "セ",
+        "b": "se",
+        "n": ""
+       },
+       {
+        "f": "ソ",
+        "b": "so",
+        "n": ""
+       },
+       {
+        "f": "タ",
+        "b": "ta",
+        "n": ""
+       },
+       {
+        "f": "チ",
+        "b": "chi",
+        "n": ""
+       },
+       {
+        "f": "ツ",
+        "b": "tsu",
+        "n": ""
+       },
+       {
+        "f": "テ",
+        "b": "te",
+        "n": ""
+       },
+       {
+        "f": "ト",
+        "b": "to",
+        "n": ""
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kata-2",
+      "type": "cards",
+      "title": "Hàng ナ – ハ – マ – ヤ – ラ – ワ – ン",
+      "cards": [
+       {
+        "f": "ナ",
+        "b": "na",
+        "n": ""
+       },
+       {
+        "f": "ニ",
+        "b": "ni",
+        "n": ""
+       },
+       {
+        "f": "ヌ",
+        "b": "nu",
+        "n": ""
+       },
+       {
+        "f": "ネ",
+        "b": "ne",
+        "n": ""
+       },
+       {
+        "f": "ノ",
+        "b": "no",
+        "n": ""
+       },
+       {
+        "f": "ハ",
+        "b": "ha",
+        "n": ""
+       },
+       {
+        "f": "ヒ",
+        "b": "hi",
+        "n": ""
+       },
+       {
+        "f": "フ",
+        "b": "fu",
+        "n": ""
+       },
+       {
+        "f": "ヘ",
+        "b": "he",
+        "n": ""
+       },
+       {
+        "f": "ホ",
+        "b": "ho",
+        "n": ""
+       },
+       {
+        "f": "マ",
+        "b": "ma",
+        "n": ""
+       },
+       {
+        "f": "ミ",
+        "b": "mi",
+        "n": ""
+       },
+       {
+        "f": "ム",
+        "b": "mu",
+        "n": ""
+       },
+       {
+        "f": "メ",
+        "b": "me",
+        "n": ""
+       },
+       {
+        "f": "モ",
+        "b": "mo",
+        "n": ""
+       },
+       {
+        "f": "ヤ",
+        "b": "ya",
+        "n": ""
+       },
+       {
+        "f": "ユ",
+        "b": "yu",
+        "n": ""
+       },
+       {
+        "f": "ヨ",
+        "b": "yo",
+        "n": ""
+       },
+       {
+        "f": "ラ",
+        "b": "ra",
+        "n": ""
+       },
+       {
+        "f": "リ",
+        "b": "ri",
+        "n": ""
+       },
+       {
+        "f": "ル",
+        "b": "ru",
+        "n": ""
+       },
+       {
+        "f": "レ",
+        "b": "re",
+        "n": ""
+       },
+       {
+        "f": "ロ",
+        "b": "ro",
+        "n": ""
+       },
+       {
+        "f": "ワ",
+        "b": "wa",
+        "n": ""
+       },
+       {
+        "f": "ン",
+        "b": "n",
+        "n": ""
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kata-3",
+      "type": "cards",
+      "title": "Từ mượn bằng Katakana",
+      "cards": [
+       {
+        "f": "コーヒー",
+        "b": "cà phê",
+        "n": "koohii"
+       },
+       {
+        "f": "テレビ",
+        "b": "tivi",
+        "n": "terebi"
+       },
+       {
+        "f": "パン",
+        "b": "bánh mì",
+        "n": "pan"
+       },
+       {
+        "f": "バス",
+        "b": "xe buýt",
+        "n": "basu"
+       },
+       {
+        "f": "ホテル",
+        "b": "khách sạn",
+        "n": "hoteru"
+       },
+       {
+        "f": "カメラ",
+        "b": "máy ảnh",
+        "n": "kamera"
+       },
+       {
+        "f": "アイスクリーム",
+        "b": "kem",
+        "n": "aisukuriimu"
+       },
+       {
+        "f": "ベトナム",
+        "b": "Việt Nam",
+        "n": "betonamu"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kata-q",
+      "type": "quiz",
+      "title": "Kiểm tra Katakana",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "kata-1",
+       "kata-2",
+       "kata-3"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "greet",
+    "title": "Chào hỏi & số đếm",
+    "icon": "👋",
+    "lessons": [
+     {
+      "id": "greet-1",
+      "type": "cards",
+      "title": "Câu chào hỏi",
+      "cards": [
+       {
+        "f": "おはようございます",
+        "b": "Chào buổi sáng (lịch sự)",
+        "n": "ohayou gozaimasu"
+       },
+       {
+        "f": "こんにちは",
+        "b": "Xin chào (ban ngày)",
+        "n": "konnichiwa"
+       },
+       {
+        "f": "こんばんは",
+        "b": "Chào buổi tối",
+        "n": "konbanwa"
+       },
+       {
+        "f": "さようなら",
+        "b": "Tạm biệt",
+        "n": "sayounara"
+       },
+       {
+        "f": "ありがとうございます",
+        "b": "Cảm ơn (lịch sự)",
+        "n": "arigatou gozaimasu"
+       },
+       {
+        "f": "すみません",
+        "b": "Xin lỗi / Làm phiền",
+        "n": "sumimasen"
+       },
+       {
+        "f": "はじめまして",
+        "b": "Rất vui được gặp lần đầu",
+        "n": "hajimemashite"
+       },
+       {
+        "f": "よろしくおねがいします",
+        "b": "Mong được giúp đỡ",
+        "n": "yoroshiku onegaishimasu"
+       },
+       {
+        "f": "おやすみなさい",
+        "b": "Chúc ngủ ngon",
+        "n": "oyasuminasai"
+       },
+       {
+        "f": "いただきます",
+        "b": "(nói trước khi ăn)",
+        "n": "itadakimasu"
+       },
+       {
+        "f": "ごちそうさまでした",
+        "b": "(nói sau khi ăn)",
+        "n": "gochisousama deshita"
+       },
+       {
+        "f": "はい",
+        "b": "Vâng",
+        "n": "hai"
+       },
+       {
+        "f": "いいえ",
+        "b": "Không",
+        "n": "iie"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "num-1",
+      "type": "cards",
+      "title": "Số đếm 1 – 10, 100, 1000",
+      "cards": [
+       {
+        "f": "いち",
+        "b": "1",
+        "n": "ichi · 一"
+       },
+       {
+        "f": "に",
+        "b": "2",
+        "n": "ni · 二"
+       },
+       {
+        "f": "さん",
+        "b": "3",
+        "n": "san · 三"
+       },
+       {
+        "f": "よん",
+        "b": "4",
+        "n": "yon (shi) · 四"
+       },
+       {
+        "f": "ご",
+        "b": "5",
+        "n": "go · 五"
+       },
+       {
+        "f": "ろく",
+        "b": "6",
+        "n": "roku · 六"
+       },
+       {
+        "f": "なな",
+        "b": "7",
+        "n": "nana (shichi) · 七"
+       },
+       {
+        "f": "はち",
+        "b": "8",
+        "n": "hachi · 八"
+       },
+       {
+        "f": "きゅう",
+        "b": "9",
+        "n": "kyuu · 九"
+       },
+       {
+        "f": "じゅう",
+        "b": "10",
+        "n": "juu · 十"
+       },
+       {
+        "f": "ひゃく",
+        "b": "100",
+        "n": "hyaku · 百"
+       },
+       {
+        "f": "せん",
+        "b": "1000",
+        "n": "sen · 千"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "num-read",
+      "type": "read",
+      "title": "Ghép số lớn",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "greet-q",
+      "type": "quiz",
+      "title": "Kiểm tra chào hỏi & số",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "greet-1",
+       "num-1"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "n5g",
+    "title": "Ngữ pháp N5 đầu tiên",
+    "icon": "📘",
+    "lessons": [
+     {
+      "id": "n5-desu",
+      "type": "read",
+      "title": "A は B です – A là B",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "n5-kore",
+      "type": "read",
+      "title": "これ・それ・あれ – Cái này, cái đó",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "n5-masu",
+      "type": "read",
+      "title": "Động từ đuôi ます",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "n5-q",
+      "type": "quiz",
+      "title": "Kiểm tra ngữ pháp",
+      "cards": null,
+      "questions": [
+       [
+        "“Tôi là học sinh” là câu nào?",
+        [
+         "わたしは がくせいです。",
+         "わたしを がくせいです。",
+         "わたしの がくせいです。"
+        ],
+        0,
+        "は đánh dấu chủ đề, です = là."
+       ],
+       [
+        "Trợ từ は trong câu đọc là gì?",
+        [
+         "ha",
+         "wa",
+         "o"
+        ],
+        1,
+        "Khi làm trợ từ, は đọc là “wa”."
+       ],
+       [
+        "Thêm gì để biến câu thành câu hỏi?",
+        [
+         "か",
+         "の",
+         "も"
+        ],
+        0,
+        "か ở cuối câu = câu hỏi."
+       ],
+       [
+        "“Sách của tôi”:",
+        [
+         "わたしの ほん",
+         "わたしは ほん",
+         "ほんの わたし"
+        ],
+        0,
+        "の = của (sở hữu)."
+       ],
+       [
+        "“Cái kia” (xa cả hai người):",
+        [
+         "これ",
+         "それ",
+         "あれ"
+        ],
+        2,
+        "あれ = cái kia."
+       ],
+       [
+        "“Nhà vệ sinh ở đâu?”",
+        [
+         "トイレは どこですか。",
+         "トイレは なんですか。",
+         "トイレは だれですか。"
+        ],
+        0,
+        "どこ = ở đâu."
+       ],
+       [
+        "Phủ định của たべます:",
+        [
+         "たべません",
+         "たべました",
+         "たべましょう"
+        ],
+        0,
+        "～ません = không làm."
+       ],
+       [
+        "“Ăn bánh mì”: パン__ たべます",
+        [
+         "を",
+         "に",
+         "で"
+        ],
+        0,
+        "を đánh dấu tân ngữ."
+       ],
+       [
+        "“Đi bằng xe buýt”: バス__ いきます",
+        [
+         "で",
+         "を",
+         "は"
+        ],
+        0,
+        "で = bằng (phương tiện)."
+       ],
+       [
+        "Quá khứ của いきます:",
+        [
+         "いきました",
+         "いきません",
+         "いきます"
+        ],
+        0,
+        "～ました = đã làm."
+       ]
+      ],
+      "generator": null,
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "kanji",
+    "title": "Kanji N5 đầu tiên",
+    "icon": "漢",
+    "lessons": [
+     {
+      "id": "kj-read",
+      "type": "read",
+      "title": "Học Kanji thế nào?",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kj-1",
+      "type": "cards",
+      "title": "Số đếm & tiền",
+      "cards": [
+       {
+        "f": "一",
+        "b": "NHẤT – một",
+        "n": "いち · ひと(つ)"
+       },
+       {
+        "f": "二",
+        "b": "NHỊ – hai",
+        "n": "に · ふた(つ)"
+       },
+       {
+        "f": "三",
+        "b": "TAM – ba",
+        "n": "さん · みっ(つ)"
+       },
+       {
+        "f": "四",
+        "b": "TỨ – bốn",
+        "n": "し · よん · よっ(つ)"
+       },
+       {
+        "f": "五",
+        "b": "NGŨ – năm",
+        "n": "ご · いつ(つ)"
+       },
+       {
+        "f": "六",
+        "b": "LỤC – sáu",
+        "n": "ろく · むっ(つ)"
+       },
+       {
+        "f": "七",
+        "b": "THẤT – bảy",
+        "n": "しち · なな"
+       },
+       {
+        "f": "八",
+        "b": "BÁT – tám",
+        "n": "はち · やっ(つ)"
+       },
+       {
+        "f": "九",
+        "b": "CỬU – chín",
+        "n": "きゅう · く"
+       },
+       {
+        "f": "十",
+        "b": "THẬP – mười",
+        "n": "じゅう · とお"
+       },
+       {
+        "f": "百",
+        "b": "BÁCH – trăm",
+        "n": "ひゃく"
+       },
+       {
+        "f": "千",
+        "b": "THIÊN – nghìn",
+        "n": "せん"
+       },
+       {
+        "f": "万",
+        "b": "VẠN – mười nghìn",
+        "n": "まん"
+       },
+       {
+        "f": "円",
+        "b": "VIÊN – đồng yên",
+        "n": "えん"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kj-2",
+      "type": "cards",
+      "title": "Ngày tháng & thời gian",
+      "cards": [
+       {
+        "f": "日",
+        "b": "NHẬT – ngày, mặt trời",
+        "n": "にち · ひ"
+       },
+       {
+        "f": "月",
+        "b": "NGUYỆT – tháng, mặt trăng",
+        "n": "げつ · がつ · つき"
+       },
+       {
+        "f": "火",
+        "b": "HỎA – lửa (thứ Ba)",
+        "n": "か · ひ"
+       },
+       {
+        "f": "水",
+        "b": "THỦY – nước (thứ Tư)",
+        "n": "すい · みず"
+       },
+       {
+        "f": "木",
+        "b": "MỘC – cây (thứ Năm)",
+        "n": "もく · き"
+       },
+       {
+        "f": "金",
+        "b": "KIM – vàng, tiền (thứ Sáu)",
+        "n": "きん · かね"
+       },
+       {
+        "f": "土",
+        "b": "THỔ – đất (thứ Bảy)",
+        "n": "ど · つち"
+       },
+       {
+        "f": "年",
+        "b": "NIÊN – năm",
+        "n": "ねん · とし"
+       },
+       {
+        "f": "時",
+        "b": "THỜI – giờ",
+        "n": "じ · とき"
+       },
+       {
+        "f": "分",
+        "b": "PHÂN – phút; chia",
+        "n": "ふん · わ(かる)"
+       },
+       {
+        "f": "今",
+        "b": "KIM – bây giờ",
+        "n": "こん · いま"
+       },
+       {
+        "f": "週",
+        "b": "CHU – tuần",
+        "n": "しゅう"
+       },
+       {
+        "f": "午",
+        "b": "NGỌ – trưa",
+        "n": "ご"
+       },
+       {
+        "f": "前",
+        "b": "TIỀN – trước",
+        "n": "ぜん · まえ"
+       },
+       {
+        "f": "後",
+        "b": "HẬU – sau",
+        "n": "ご · あと"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kj-3",
+      "type": "cards",
+      "title": "Con người & cơ thể",
+      "cards": [
+       {
+        "f": "人",
+        "b": "NHÂN – người",
+        "n": "じん · にん · ひと"
+       },
+       {
+        "f": "子",
+        "b": "TỬ – con",
+        "n": "し · こ"
+       },
+       {
+        "f": "女",
+        "b": "NỮ – phụ nữ",
+        "n": "じょ · おんな"
+       },
+       {
+        "f": "男",
+        "b": "NAM – đàn ông",
+        "n": "だん · おとこ"
+       },
+       {
+        "f": "父",
+        "b": "PHỤ – bố",
+        "n": "ふ · ちち"
+       },
+       {
+        "f": "母",
+        "b": "MẪU – mẹ",
+        "n": "ぼ · はは"
+       },
+       {
+        "f": "友",
+        "b": "HỮU – bạn",
+        "n": "ゆう · とも"
+       },
+       {
+        "f": "名",
+        "b": "DANH – tên",
+        "n": "めい · な"
+       },
+       {
+        "f": "口",
+        "b": "KHẨU – miệng",
+        "n": "こう · くち"
+       },
+       {
+        "f": "目",
+        "b": "MỤC – mắt",
+        "n": "もく · め"
+       },
+       {
+        "f": "耳",
+        "b": "NHĨ – tai",
+        "n": "じ · みみ"
+       },
+       {
+        "f": "手",
+        "b": "THỦ – tay",
+        "n": "しゅ · て"
+       },
+       {
+        "f": "足",
+        "b": "TÚC – chân",
+        "n": "そく · あし"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kj-4",
+      "type": "cards",
+      "title": "Thiên nhiên, trường lớp, hành động",
+      "cards": [
+       {
+        "f": "山",
+        "b": "SƠN – núi",
+        "n": "さん · やま"
+       },
+       {
+        "f": "川",
+        "b": "XUYÊN – sông",
+        "n": "せん · かわ"
+       },
+       {
+        "f": "天",
+        "b": "THIÊN – trời",
+        "n": "てん"
+       },
+       {
+        "f": "気",
+        "b": "KHÍ – khí, tinh thần",
+        "n": "き"
+       },
+       {
+        "f": "雨",
+        "b": "VŨ – mưa",
+        "n": "う · あめ"
+       },
+       {
+        "f": "学",
+        "b": "HỌC – học",
+        "n": "がく · まな(ぶ)"
+       },
+       {
+        "f": "校",
+        "b": "HIỆU – trường",
+        "n": "こう"
+       },
+       {
+        "f": "先",
+        "b": "TIÊN – trước",
+        "n": "せん · さき"
+       },
+       {
+        "f": "生",
+        "b": "SINH – sống, sinh ra",
+        "n": "せい · い(きる)"
+       },
+       {
+        "f": "大",
+        "b": "ĐẠI – to",
+        "n": "だい · おお(きい)"
+       },
+       {
+        "f": "小",
+        "b": "TIỂU – nhỏ",
+        "n": "しょう · ちい(さい)"
+       },
+       {
+        "f": "上",
+        "b": "THƯỢNG – trên",
+        "n": "じょう · うえ"
+       },
+       {
+        "f": "下",
+        "b": "HẠ – dưới",
+        "n": "か · した"
+       },
+       {
+        "f": "中",
+        "b": "TRUNG – giữa, trong",
+        "n": "ちゅう · なか"
+       },
+       {
+        "f": "本",
+        "b": "BẢN – sách, gốc",
+        "n": "ほん · もと"
+       },
+       {
+        "f": "食",
+        "b": "THỰC – ăn",
+        "n": "しょく · た(べる)"
+       },
+       {
+        "f": "飲",
+        "b": "ẨM – uống",
+        "n": "いん · の(む)"
+       },
+       {
+        "f": "見",
+        "b": "KIẾN – nhìn",
+        "n": "けん · み(る)"
+       },
+       {
+        "f": "行",
+        "b": "HÀNH – đi",
+        "n": "こう · い(く)"
+       },
+       {
+        "f": "来",
+        "b": "LAI – đến",
+        "n": "らい · く(る)"
+       },
+       {
+        "f": "語",
+        "b": "NGỮ – ngôn ngữ",
+        "n": "ご"
+       },
+       {
+        "f": "話",
+        "b": "THOẠI – nói chuyện",
+        "n": "わ · はな(す)"
+       },
+       {
+        "f": "何",
+        "b": "HÀ – cái gì",
+        "n": "なに · なん"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kj-words",
+      "type": "read",
+      "title": "Ghép Kanji thành từ",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kj-q",
+      "type": "quiz",
+      "title": "Kiểm tra Kanji N5",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "kj-1",
+       "kj-2",
+       "kj-3",
+       "kj-4"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "n5v",
+    "title": "Từ vựng N5 cơ bản",
+    "icon": "🃏",
+    "lessons": [
+     {
+      "id": "n5v-1",
+      "type": "cards",
+      "title": "Người & gia đình",
+      "cards": [
+       {
+        "f": "わたし",
+        "b": "tôi",
+        "n": "watashi"
+       },
+       {
+        "f": "あなた",
+        "b": "bạn",
+        "n": "anata"
+       },
+       {
+        "f": "せんせい",
+        "b": "giáo viên",
+        "n": "sensei · 先生"
+       },
+       {
+        "f": "がくせい",
+        "b": "học sinh",
+        "n": "gakusei · 学生"
+       },
+       {
+        "f": "ともだち",
+        "b": "bạn bè",
+        "n": "tomodachi"
+       },
+       {
+        "f": "かぞく",
+        "b": "gia đình",
+        "n": "kazoku"
+       },
+       {
+        "f": "ちち",
+        "b": "bố (mình)",
+        "n": "chichi"
+       },
+       {
+        "f": "はは",
+        "b": "mẹ (mình)",
+        "n": "haha"
+       },
+       {
+        "f": "あに",
+        "b": "anh trai (mình)",
+        "n": "ani"
+       },
+       {
+        "f": "あね",
+        "b": "chị gái (mình)",
+        "n": "ane"
+       },
+       {
+        "f": "ひと",
+        "b": "người",
+        "n": "hito · 人"
+       },
+       {
+        "f": "なまえ",
+        "b": "tên",
+        "n": "namae"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "n5v-2",
+      "type": "cards",
+      "title": "Đồ vật & nơi chốn",
+      "cards": [
+       {
+        "f": "ほん",
+        "b": "sách",
+        "n": "hon · 本"
+       },
+       {
+        "f": "ペン",
+        "b": "bút",
+        "n": "pen"
+       },
+       {
+        "f": "かばん",
+        "b": "cặp, túi",
+        "n": "kaban"
+       },
+       {
+        "f": "みず",
+        "b": "nước",
+        "n": "mizu · 水"
+       },
+       {
+        "f": "ごはん",
+        "b": "cơm, bữa ăn",
+        "n": "gohan"
+       },
+       {
+        "f": "いえ",
+        "b": "nhà",
+        "n": "ie · 家"
+       },
+       {
+        "f": "がっこう",
+        "b": "trường học",
+        "n": "gakkou · 学校"
+       },
+       {
+        "f": "えき",
+        "b": "nhà ga",
+        "n": "eki · 駅"
+       },
+       {
+        "f": "みせ",
+        "b": "cửa hàng",
+        "n": "mise · 店"
+       },
+       {
+        "f": "くるま",
+        "b": "xe ô tô",
+        "n": "kuruma · 車"
+       },
+       {
+        "f": "でんしゃ",
+        "b": "tàu điện",
+        "n": "densha"
+       },
+       {
+        "f": "とけい",
+        "b": "đồng hồ",
+        "n": "tokei"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "n5v-3",
+      "type": "cards",
+      "title": "Thời gian & tính từ",
+      "cards": [
+       {
+        "f": "きょう",
+        "b": "hôm nay",
+        "n": "kyou"
+       },
+       {
+        "f": "あした",
+        "b": "ngày mai",
+        "n": "ashita"
+       },
+       {
+        "f": "きのう",
+        "b": "hôm qua",
+        "n": "kinou"
+       },
+       {
+        "f": "いま",
+        "b": "bây giờ",
+        "n": "ima"
+       },
+       {
+        "f": "あさ",
+        "b": "buổi sáng",
+        "n": "asa"
+       },
+       {
+        "f": "よる",
+        "b": "buổi tối",
+        "n": "yoru"
+       },
+       {
+        "f": "おおきい",
+        "b": "to, lớn",
+        "n": "ookii"
+       },
+       {
+        "f": "ちいさい",
+        "b": "nhỏ",
+        "n": "chiisai"
+       },
+       {
+        "f": "たかい",
+        "b": "cao, đắt",
+        "n": "takai"
+       },
+       {
+        "f": "やすい",
+        "b": "rẻ",
+        "n": "yasui"
+       },
+       {
+        "f": "おいしい",
+        "b": "ngon",
+        "n": "oishii"
+       },
+       {
+        "f": "たのしい",
+        "b": "vui",
+        "n": "tanoshii"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "n5v-q",
+      "type": "quiz",
+      "title": "Kiểm tra từ vựng N5",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "n5v-1",
+       "n5v-2",
+       "n5v-3"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ko": {
+  "lang": "ko-KR",
+  "units": [
+   {
+    "id": "vow",
+    "title": "Nguyên âm Hangul",
+    "icon": "ㅏ",
+    "lessons": [
+     {
+      "id": "hg-intro",
+      "type": "read",
+      "title": "Hangul hoạt động thế nào?",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "vow-1",
+      "type": "cards",
+      "title": "10 nguyên âm cơ bản",
+      "cards": [
+       {
+        "f": "아",
+        "b": "a",
+        "n": "ㅏ"
+       },
+       {
+        "f": "야",
+        "b": "ya",
+        "n": "ㅑ"
+       },
+       {
+        "f": "어",
+        "b": "eo (ơ)",
+        "n": "ㅓ"
+       },
+       {
+        "f": "여",
+        "b": "yeo (yơ)",
+        "n": "ㅕ"
+       },
+       {
+        "f": "오",
+        "b": "o",
+        "n": "ㅗ"
+       },
+       {
+        "f": "요",
+        "b": "yo",
+        "n": "ㅛ"
+       },
+       {
+        "f": "우",
+        "b": "u",
+        "n": "ㅜ"
+       },
+       {
+        "f": "유",
+        "b": "yu",
+        "n": "ㅠ"
+       },
+       {
+        "f": "으",
+        "b": "eu (ư)",
+        "n": "ㅡ"
+       },
+       {
+        "f": "이",
+        "b": "i",
+        "n": "ㅣ"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "vow-2",
+      "type": "cards",
+      "title": "Nguyên âm ghép",
+      "cards": [
+       {
+        "f": "애",
+        "b": "ae (e)",
+        "n": "ㅐ"
+       },
+       {
+        "f": "에",
+        "b": "e (ê)",
+        "n": "ㅔ"
+       },
+       {
+        "f": "와",
+        "b": "wa",
+        "n": "ㅘ"
+       },
+       {
+        "f": "워",
+        "b": "wo (uơ)",
+        "n": "ㅝ"
+       },
+       {
+        "f": "위",
+        "b": "wi (uy)",
+        "n": "ㅟ"
+       },
+       {
+        "f": "의",
+        "b": "ui (ưi)",
+        "n": "ㅢ"
+       },
+       {
+        "f": "외",
+        "b": "oe (uê)",
+        "n": "ㅚ"
+       },
+       {
+        "f": "왜",
+        "b": "wae (oe)",
+        "n": "ㅙ"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "vow-q",
+      "type": "quiz",
+      "title": "Kiểm tra nguyên âm",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "vow-1",
+       "vow-2"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "con",
+    "title": "Phụ âm Hangul",
+    "icon": "ㄱ",
+    "lessons": [
+     {
+      "id": "con-1",
+      "type": "cards",
+      "title": "14 phụ âm cơ bản (ghép với ㅏ)",
+      "cards": [
+       {
+        "f": "가",
+        "b": "ga",
+        "n": "ㄱ (g/k)"
+       },
+       {
+        "f": "나",
+        "b": "na",
+        "n": "ㄴ (n)"
+       },
+       {
+        "f": "다",
+        "b": "da",
+        "n": "ㄷ (d/t)"
+       },
+       {
+        "f": "라",
+        "b": "ra",
+        "n": "ㄹ (r/l)"
+       },
+       {
+        "f": "마",
+        "b": "ma",
+        "n": "ㅁ (m)"
+       },
+       {
+        "f": "바",
+        "b": "ba",
+        "n": "ㅂ (b/p)"
+       },
+       {
+        "f": "사",
+        "b": "sa",
+        "n": "ㅅ (s)"
+       },
+       {
+        "f": "아",
+        "b": "a",
+        "n": "ㅇ (câm ở đầu, “ng” ở cuối)"
+       },
+       {
+        "f": "자",
+        "b": "ja",
+        "n": "ㅈ (j)"
+       },
+       {
+        "f": "차",
+        "b": "cha",
+        "n": "ㅊ (ch bật hơi)"
+       },
+       {
+        "f": "카",
+        "b": "ka",
+        "n": "ㅋ (k bật hơi)"
+       },
+       {
+        "f": "타",
+        "b": "ta",
+        "n": "ㅌ (t bật hơi)"
+       },
+       {
+        "f": "파",
+        "b": "pa",
+        "n": "ㅍ (p bật hơi)"
+       },
+       {
+        "f": "하",
+        "b": "ha",
+        "n": "ㅎ (h)"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "con-2",
+      "type": "cards",
+      "title": "5 phụ âm căng (đôi)",
+      "cards": [
+       {
+        "f": "까",
+        "b": "kka",
+        "n": "ㄲ (k căng)"
+       },
+       {
+        "f": "따",
+        "b": "tta",
+        "n": "ㄸ (t căng)"
+       },
+       {
+        "f": "빠",
+        "b": "ppa",
+        "n": "ㅃ (p căng)"
+       },
+       {
+        "f": "싸",
+        "b": "ssa",
+        "n": "ㅆ (s căng)"
+       },
+       {
+        "f": "짜",
+        "b": "jja",
+        "n": "ㅉ (ch căng)"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "batchim",
+      "type": "read",
+      "title": "Phụ âm cuối (batchim)",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "con-q",
+      "type": "quiz",
+      "title": "Kiểm tra phụ âm",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "con-1",
+       "con-2"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kgreet",
+    "title": "Chào hỏi & số đếm",
+    "icon": "👋",
+    "lessons": [
+     {
+      "id": "kg-1",
+      "type": "cards",
+      "title": "Câu chào hỏi",
+      "cards": [
+       {
+        "f": "안녕하세요",
+        "b": "Xin chào",
+        "n": "annyeonghaseyo"
+       },
+       {
+        "f": "안녕히 가세요",
+        "b": "Tạm biệt (người ở lại nói)",
+        "n": "annyeonghi gaseyo"
+       },
+       {
+        "f": "안녕히 계세요",
+        "b": "Tạm biệt (người đi nói)",
+        "n": "annyeonghi gyeseyo"
+       },
+       {
+        "f": "감사합니다",
+        "b": "Cảm ơn (trang trọng)",
+        "n": "gamsahamnida"
+       },
+       {
+        "f": "고마워요",
+        "b": "Cảm ơn (thân mật lịch sự)",
+        "n": "gomawoyo"
+       },
+       {
+        "f": "죄송합니다",
+        "b": "Xin lỗi (trang trọng)",
+        "n": "joesonghamnida"
+       },
+       {
+        "f": "괜찮아요",
+        "b": "Không sao",
+        "n": "gwaenchanayo"
+       },
+       {
+        "f": "네",
+        "b": "Vâng",
+        "n": "ne"
+       },
+       {
+        "f": "아니요",
+        "b": "Không",
+        "n": "aniyo"
+       },
+       {
+        "f": "처음 뵙겠습니다",
+        "b": "Rất hân hạnh được gặp",
+        "n": "cheoeum boepgetseumnida"
+       },
+       {
+        "f": "잘 먹겠습니다",
+        "b": "(nói trước khi ăn)",
+        "n": "jal meokgetseumnida"
+       },
+       {
+        "f": "사랑해요",
+        "b": "Tôi yêu bạn",
+        "n": "saranghaeyo"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kn-read",
+      "type": "read",
+      "title": "Hai hệ số đếm",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kn-1",
+      "type": "cards",
+      "title": "Số Hán Hàn",
+      "cards": [
+       {
+        "f": "일",
+        "b": "1",
+        "n": "il"
+       },
+       {
+        "f": "이",
+        "b": "2",
+        "n": "i"
+       },
+       {
+        "f": "삼",
+        "b": "3",
+        "n": "sam"
+       },
+       {
+        "f": "사",
+        "b": "4",
+        "n": "sa"
+       },
+       {
+        "f": "오",
+        "b": "5",
+        "n": "o"
+       },
+       {
+        "f": "육",
+        "b": "6",
+        "n": "yuk"
+       },
+       {
+        "f": "칠",
+        "b": "7",
+        "n": "chil"
+       },
+       {
+        "f": "팔",
+        "b": "8",
+        "n": "pal"
+       },
+       {
+        "f": "구",
+        "b": "9",
+        "n": "gu"
+       },
+       {
+        "f": "십",
+        "b": "10",
+        "n": "sip"
+       },
+       {
+        "f": "백",
+        "b": "100",
+        "n": "baek"
+       },
+       {
+        "f": "천",
+        "b": "1000",
+        "n": "cheon"
+       },
+       {
+        "f": "만",
+        "b": "10.000",
+        "n": "man"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kn-2",
+      "type": "cards",
+      "title": "Số thuần Hàn",
+      "cards": [
+       {
+        "f": "하나",
+        "b": "1",
+        "n": "hana (한 khi đứng trước danh từ)"
+       },
+       {
+        "f": "둘",
+        "b": "2",
+        "n": "dul (두)"
+       },
+       {
+        "f": "셋",
+        "b": "3",
+        "n": "set (세)"
+       },
+       {
+        "f": "넷",
+        "b": "4",
+        "n": "net (네)"
+       },
+       {
+        "f": "다섯",
+        "b": "5",
+        "n": "daseot"
+       },
+       {
+        "f": "여섯",
+        "b": "6",
+        "n": "yeoseot"
+       },
+       {
+        "f": "일곱",
+        "b": "7",
+        "n": "ilgop"
+       },
+       {
+        "f": "여덟",
+        "b": "8",
+        "n": "yeodeol"
+       },
+       {
+        "f": "아홉",
+        "b": "9",
+        "n": "ahop"
+       },
+       {
+        "f": "열",
+        "b": "10",
+        "n": "yeol"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kg-q",
+      "type": "quiz",
+      "title": "Kiểm tra chào hỏi & số",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "kg-1",
+       "kn-1",
+       "kn-2"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kgram",
+    "title": "Ngữ pháp sơ cấp",
+    "icon": "📘",
+    "lessons": [
+     {
+      "id": "kgr-1",
+      "type": "read",
+      "title": "N입니다 / N이에요·예요 – là N",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kgr-2",
+      "type": "read",
+      "title": "Tiểu từ 은/는, 이/가, 을/를",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kgr-3",
+      "type": "read",
+      "title": "Đuôi động từ -아요/어요",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kgr-q",
+      "type": "quiz",
+      "title": "Kiểm tra ngữ pháp",
+      "cards": null,
+      "questions": [
+       [
+        "“Tôi là học sinh” (trang trọng):",
+        [
+         "저는 학생입니다.",
+         "저를 학생입니다.",
+         "저가 학생입니다."
+        ],
+        0,
+        "은/는 chủ đề + 입니다."
+       ],
+       [
+        "학생 + __ (là):",
+        [
+         "이에요",
+         "예요",
+         "을요"
+        ],
+        0,
+        "학생 có batchim (ㅇ) → 이에요."
+       ],
+       [
+        "의사 + __ (là):",
+        [
+         "예요",
+         "이에요",
+         "입니까요"
+        ],
+        0,
+        "의사 không batchim → 예요."
+       ],
+       [
+        "밥__ 먹어요 (ăn cơm):",
+        [
+         "을",
+         "를",
+         "는"
+        ],
+        0,
+        "밥 có batchim → 을."
+       ],
+       [
+        "커피__ 마셔요:",
+        [
+         "를",
+         "을",
+         "이"
+        ],
+        0,
+        "커피 không batchim → 를."
+       ],
+       [
+        "저__ 베트남 사람이에요 (chủ đề):",
+        [
+         "는",
+         "은",
+         "를"
+        ],
+        0,
+        "저 không batchim → 는."
+       ],
+       [
+        "가다 → đuôi -아요/어요:",
+        [
+         "가요",
+         "가어요",
+         "갑요"
+        ],
+        0,
+        "가 + 아요 → 가요 (rút gọn)."
+       ],
+       [
+        "공부하다 →",
+        [
+         "공부해요",
+         "공부하어요",
+         "공부하아요"
+        ],
+        0,
+        "하다 → 해요."
+       ],
+       [
+        "“Không đi”:",
+        [
+         "안 가요",
+         "가 안요",
+         "가요 안"
+        ],
+        0,
+        "안 đứng trước động từ."
+       ],
+       [
+        "Phụ âm cuối ㅂ trong 밥 đọc là:",
+        [
+         "p",
+         "b",
+         "m"
+        ],
+        0,
+        "ㅂ ở cuối đọc thành p."
+       ]
+      ],
+      "generator": null,
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "kvoc",
+    "title": "Từ vựng sơ cấp",
+    "icon": "🃏",
+    "lessons": [
+     {
+      "id": "kv-1",
+      "type": "cards",
+      "title": "Người, nơi chốn, đồ vật",
+      "cards": [
+       {
+        "f": "저",
+        "b": "tôi (khiêm tốn)",
+        "n": "jeo"
+       },
+       {
+        "f": "친구",
+        "b": "bạn bè",
+        "n": "chingu"
+       },
+       {
+        "f": "선생님",
+        "b": "giáo viên",
+        "n": "seonsaengnim"
+       },
+       {
+        "f": "학생",
+        "b": "học sinh",
+        "n": "haksaeng"
+       },
+       {
+        "f": "가족",
+        "b": "gia đình",
+        "n": "gajok"
+       },
+       {
+        "f": "학교",
+        "b": "trường học",
+        "n": "hakgyo"
+       },
+       {
+        "f": "집",
+        "b": "nhà",
+        "n": "jip"
+       },
+       {
+        "f": "회사",
+        "b": "công ty",
+        "n": "hoesa"
+       },
+       {
+        "f": "식당",
+        "b": "nhà hàng",
+        "n": "sikdang"
+       },
+       {
+        "f": "물",
+        "b": "nước",
+        "n": "mul"
+       },
+       {
+        "f": "밥",
+        "b": "cơm",
+        "n": "bap"
+       },
+       {
+        "f": "책",
+        "b": "sách",
+        "n": "chaek"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kv-2",
+      "type": "cards",
+      "title": "Động từ & tính từ",
+      "cards": [
+       {
+        "f": "가다",
+        "b": "đi",
+        "n": "gada"
+       },
+       {
+        "f": "오다",
+        "b": "đến",
+        "n": "oda"
+       },
+       {
+        "f": "먹다",
+        "b": "ăn",
+        "n": "meokda"
+       },
+       {
+        "f": "마시다",
+        "b": "uống",
+        "n": "masida"
+       },
+       {
+        "f": "보다",
+        "b": "xem, nhìn",
+        "n": "boda"
+       },
+       {
+        "f": "하다",
+        "b": "làm",
+        "n": "hada"
+       },
+       {
+        "f": "공부하다",
+        "b": "học",
+        "n": "gongbuhada"
+       },
+       {
+        "f": "좋다",
+        "b": "tốt, thích",
+        "n": "jota"
+       },
+       {
+        "f": "크다",
+        "b": "to",
+        "n": "keuda"
+       },
+       {
+        "f": "작다",
+        "b": "nhỏ",
+        "n": "jakda"
+       },
+       {
+        "f": "맛있다",
+        "b": "ngon",
+        "n": "masitda"
+       },
+       {
+        "f": "예쁘다",
+        "b": "đẹp",
+        "n": "yeppeuda"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "kv-q",
+      "type": "quiz",
+      "title": "Kiểm tra từ vựng",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "kv-1",
+       "kv-2"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "zh": {
+  "lang": "zh-CN",
+  "units": [
+   {
+    "id": "pinyin",
+    "title": "Pinyin & thanh điệu",
+    "icon": "ā",
+    "lessons": [
+     {
+      "id": "py-intro",
+      "type": "read",
+      "title": "4 thanh điệu",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "py-sound",
+      "type": "read",
+      "title": "Âm khó với người Việt",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "py-q",
+      "type": "quiz",
+      "title": "Kiểm tra thanh điệu",
+      "cards": null,
+      "questions": [
+       [
+        "mā mang thanh mấy?",
+        [
+         "Thanh 1",
+         "Thanh 2",
+         "Thanh 3",
+         "Thanh 4"
+        ],
+        0,
+        "Dấu ngang ¯ = thanh 1."
+       ],
+       [
+        "mǎ mang thanh mấy?",
+        [
+         "Thanh 3",
+         "Thanh 2",
+         "Thanh 4",
+         "Thanh 1"
+        ],
+        0,
+        "Dấu ˇ = thanh 3."
+       ],
+       [
+        "Thanh 4 đọc thế nào?",
+        [
+         "Rơi mạnh từ cao xuống",
+         "Đi lên",
+         "Cao đều",
+         "Xuống rồi lên"
+        ],
+        0,
+        "Thanh 4 = rơi mạnh."
+       ],
+       [
+        "你好 nǐ hǎo thực tế đọc là:",
+        [
+         "ní hǎo",
+         "nǐ hāo",
+         "nì hào"
+        ],
+        0,
+        "3 + 3 → 2 + 3."
+       ],
+       [
+        "Chữ nào nghĩa là “mẹ”?",
+        [
+         "妈 mā",
+         "马 mǎ",
+         "骂 mà"
+        ],
+        0,
+        "妈 mā = mẹ."
+       ],
+       [
+        "Âm uốn lưỡi là nhóm nào?",
+        [
+         "zh ch sh r",
+         "z c s",
+         "j q x"
+        ],
+        0,
+        "zh ch sh r là âm uốn lưỡi."
+       ],
+       [
+        "“q” trong 去 qù gần với:",
+        [
+         "ch bật hơi",
+         "k",
+         "g"
+        ],
+        0,
+        "q ≈ “ch” bật hơi."
+       ],
+       [
+        "吗 ma mang thanh gì?",
+        [
+         "Thanh nhẹ",
+         "Thanh 1",
+         "Thanh 3"
+        ],
+        0,
+        "Không dấu = thanh nhẹ."
+       ]
+      ],
+      "generator": null,
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "zgreet",
+    "title": "Chào hỏi & số đếm",
+    "icon": "👋",
+    "lessons": [
+     {
+      "id": "zg-1",
+      "type": "cards",
+      "title": "Câu chào hỏi",
+      "cards": [
+       {
+        "f": "你好",
+        "b": "Xin chào",
+        "n": "nǐ hǎo"
+       },
+       {
+        "f": "您好",
+        "b": "Xin chào (kính trọng)",
+        "n": "nín hǎo"
+       },
+       {
+        "f": "谢谢",
+        "b": "Cảm ơn",
+        "n": "xièxie"
+       },
+       {
+        "f": "不客气",
+        "b": "Không có gì",
+        "n": "bú kèqi"
+       },
+       {
+        "f": "对不起",
+        "b": "Xin lỗi",
+        "n": "duìbuqǐ"
+       },
+       {
+        "f": "没关系",
+        "b": "Không sao",
+        "n": "méi guānxi"
+       },
+       {
+        "f": "再见",
+        "b": "Tạm biệt",
+        "n": "zàijiàn"
+       },
+       {
+        "f": "早上好",
+        "b": "Chào buổi sáng",
+        "n": "zǎoshang hǎo"
+       },
+       {
+        "f": "请问",
+        "b": "Xin hỏi",
+        "n": "qǐngwèn"
+       },
+       {
+        "f": "你叫什么名字？",
+        "b": "Bạn tên là gì?",
+        "n": "nǐ jiào shénme míngzi"
+       },
+       {
+        "f": "我叫…",
+        "b": "Tôi tên là…",
+        "n": "wǒ jiào…"
+       },
+       {
+        "f": "很高兴认识你",
+        "b": "Rất vui được biết bạn",
+        "n": "hěn gāoxìng rènshi nǐ"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "zn-1",
+      "type": "cards",
+      "title": "Số đếm",
+      "cards": [
+       {
+        "f": "一",
+        "b": "1",
+        "n": "yī"
+       },
+       {
+        "f": "二",
+        "b": "2",
+        "n": "èr"
+       },
+       {
+        "f": "三",
+        "b": "3",
+        "n": "sān"
+       },
+       {
+        "f": "四",
+        "b": "4",
+        "n": "sì"
+       },
+       {
+        "f": "五",
+        "b": "5",
+        "n": "wǔ"
+       },
+       {
+        "f": "六",
+        "b": "6",
+        "n": "liù"
+       },
+       {
+        "f": "七",
+        "b": "7",
+        "n": "qī"
+       },
+       {
+        "f": "八",
+        "b": "8",
+        "n": "bā"
+       },
+       {
+        "f": "九",
+        "b": "9",
+        "n": "jiǔ"
+       },
+       {
+        "f": "十",
+        "b": "10",
+        "n": "shí"
+       },
+       {
+        "f": "百",
+        "b": "100",
+        "n": "bǎi"
+       },
+       {
+        "f": "千",
+        "b": "1000",
+        "n": "qiān"
+       },
+       {
+        "f": "两",
+        "b": "2 (khi đếm vật: 两个)",
+        "n": "liǎng"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "zn-read",
+      "type": "read",
+      "title": "Ghép số & hỏi giá",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "zg-q",
+      "type": "quiz",
+      "title": "Kiểm tra chào hỏi & số",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "zg-1",
+       "zn-1"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "zgram",
+    "title": "Ngữ pháp HSK 1",
+    "icon": "📘",
+    "lessons": [
+     {
+      "id": "zgr-1",
+      "type": "read",
+      "title": "是, 吗, 不 – là, câu hỏi, phủ định",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "zgr-2",
+      "type": "read",
+      "title": "Tính từ với 很, sở hữu 的",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "zgr-q",
+      "type": "quiz",
+      "title": "Kiểm tra ngữ pháp",
+      "cards": null,
+      "questions": [
+       [
+        "“Tôi là học sinh”:",
+        [
+         "我是学生。",
+         "我很学生。",
+         "我学生是。"
+        ],
+        0,
+        "Chủ ngữ + 是 + danh từ."
+       ],
+       [
+        "Thêm gì để tạo câu hỏi có/không?",
+        [
+         "吗",
+         "的",
+         "很"
+        ],
+        0,
+        "吗 ở cuối câu."
+       ],
+       [
+        "“Tôi không phải giáo viên”:",
+        [
+         "我不是老师。",
+         "我没是老师。",
+         "我是不老师。"
+        ],
+        0,
+        "不 + 是."
+       ],
+       [
+        "不是 đọc là:",
+        [
+         "bú shì",
+         "bù shì",
+         "bū shì"
+        ],
+        0,
+        "不 trước thanh 4 → bú."
+       ],
+       [
+        "“Cô ấy rất đẹp”:",
+        [
+         "她很漂亮。",
+         "她是漂亮。",
+         "她漂亮是。"
+        ],
+        0,
+        "Tính từ dùng 很, không dùng 是."
+       ],
+       [
+        "“Sách của tôi”:",
+        [
+         "我的书",
+         "书的我",
+         "我书的"
+        ],
+        0,
+        "的 = của."
+       ],
+       [
+        "“Tôi không có tiền”:",
+        [
+         "我没有钱。",
+         "我不有钱。",
+         "我有没钱。"
+        ],
+        0,
+        "有 phủ định bằng 没."
+       ],
+       [
+        "Trật tự đúng:",
+        [
+         "我明天在家看书。",
+         "我看书明天在家。",
+         "明天看书我在家。"
+        ],
+        0,
+        "Chủ ngữ + thời gian + nơi chốn + động từ + tân ngữ."
+       ]
+      ],
+      "generator": null,
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "hsk1",
+    "title": "Từ vựng HSK 1",
+    "icon": "🃏",
+    "lessons": [
+     {
+      "id": "h1-1",
+      "type": "cards",
+      "title": "Người & gia đình",
+      "cards": [
+       {
+        "f": "我",
+        "b": "tôi",
+        "n": "wǒ"
+       },
+       {
+        "f": "你",
+        "b": "bạn",
+        "n": "nǐ"
+       },
+       {
+        "f": "他",
+        "b": "anh ấy",
+        "n": "tā"
+       },
+       {
+        "f": "她",
+        "b": "cô ấy",
+        "n": "tā"
+       },
+       {
+        "f": "我们",
+        "b": "chúng tôi",
+        "n": "wǒmen"
+       },
+       {
+        "f": "爸爸",
+        "b": "bố",
+        "n": "bàba"
+       },
+       {
+        "f": "妈妈",
+        "b": "mẹ",
+        "n": "māma"
+       },
+       {
+        "f": "儿子",
+        "b": "con trai",
+        "n": "érzi"
+       },
+       {
+        "f": "女儿",
+        "b": "con gái",
+        "n": "nǚ'ér"
+       },
+       {
+        "f": "朋友",
+        "b": "bạn bè",
+        "n": "péngyou"
+       },
+       {
+        "f": "老师",
+        "b": "giáo viên",
+        "n": "lǎoshī"
+       },
+       {
+        "f": "学生",
+        "b": "học sinh",
+        "n": "xuéshēng"
+       },
+       {
+        "f": "医生",
+        "b": "bác sĩ",
+        "n": "yīshēng"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "h1-2",
+      "type": "cards",
+      "title": "Động từ thường dùng",
+      "cards": [
+       {
+        "f": "吃",
+        "b": "ăn",
+        "n": "chī"
+       },
+       {
+        "f": "喝",
+        "b": "uống",
+        "n": "hē"
+       },
+       {
+        "f": "去",
+        "b": "đi",
+        "n": "qù"
+       },
+       {
+        "f": "来",
+        "b": "đến",
+        "n": "lái"
+       },
+       {
+        "f": "看",
+        "b": "xem, nhìn",
+        "n": "kàn"
+       },
+       {
+        "f": "听",
+        "b": "nghe",
+        "n": "tīng"
+       },
+       {
+        "f": "说",
+        "b": "nói",
+        "n": "shuō"
+       },
+       {
+        "f": "读",
+        "b": "đọc",
+        "n": "dú"
+       },
+       {
+        "f": "写",
+        "b": "viết",
+        "n": "xiě"
+       },
+       {
+        "f": "买",
+        "b": "mua",
+        "n": "mǎi"
+       },
+       {
+        "f": "做",
+        "b": "làm",
+        "n": "zuò"
+       },
+       {
+        "f": "住",
+        "b": "ở, sống",
+        "n": "zhù"
+       },
+       {
+        "f": "喜欢",
+        "b": "thích",
+        "n": "xǐhuan"
+       },
+       {
+        "f": "认识",
+        "b": "quen biết",
+        "n": "rènshi"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "h1-3",
+      "type": "cards",
+      "title": "Đồ vật, nơi chốn, thời gian",
+      "cards": [
+       {
+        "f": "书",
+        "b": "sách",
+        "n": "shū"
+       },
+       {
+        "f": "水",
+        "b": "nước",
+        "n": "shuǐ"
+       },
+       {
+        "f": "米饭",
+        "b": "cơm",
+        "n": "mǐfàn"
+       },
+       {
+        "f": "茶",
+        "b": "trà",
+        "n": "chá"
+       },
+       {
+        "f": "家",
+        "b": "nhà",
+        "n": "jiā"
+       },
+       {
+        "f": "学校",
+        "b": "trường học",
+        "n": "xuéxiào"
+       },
+       {
+        "f": "商店",
+        "b": "cửa hàng",
+        "n": "shāngdiàn"
+       },
+       {
+        "f": "医院",
+        "b": "bệnh viện",
+        "n": "yīyuàn"
+       },
+       {
+        "f": "今天",
+        "b": "hôm nay",
+        "n": "jīntiān"
+       },
+       {
+        "f": "明天",
+        "b": "ngày mai",
+        "n": "míngtiān"
+       },
+       {
+        "f": "昨天",
+        "b": "hôm qua",
+        "n": "zuótiān"
+       },
+       {
+        "f": "现在",
+        "b": "bây giờ",
+        "n": "xiànzài"
+       },
+       {
+        "f": "大",
+        "b": "to",
+        "n": "dà"
+       },
+       {
+        "f": "小",
+        "b": "nhỏ",
+        "n": "xiǎo"
+       },
+       {
+        "f": "好",
+        "b": "tốt",
+        "n": "hǎo"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "h1-q",
+      "type": "quiz",
+      "title": "Kiểm tra từ vựng HSK 1",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "h1-1",
+       "h1-2",
+       "h1-3"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hsk2g",
+    "title": "Ngữ pháp HSK 2",
+    "icon": "🧩",
+    "lessons": [
+     {
+      "id": "h2-gr",
+      "type": "read",
+      "title": "了, 过, 比, 得, 正在",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "h2-gq",
+      "type": "quiz",
+      "title": "Kiểm tra ngữ pháp HSK 2",
+      "cards": null,
+      "questions": [
+       [
+        "“Tôi từng đến Bắc Kinh” là:",
+        [
+         "我去过北京。",
+         "我去了北京过。",
+         "我过去北京。"
+        ],
+        0,
+        "过 đứng sau động từ: 去过."
+       ],
+       [
+        "“Anh ấy cao hơn tôi”:",
+        [
+         "他比我高。",
+         "他高比我。",
+         "我比他高。"
+        ],
+        0,
+        "A 比 B + tính từ."
+       ],
+       [
+        "Điền: 她跑___很快。",
+        [
+         "得",
+         "的",
+         "地"
+        ],
+        0,
+        "Động từ + 得 + bổ ngữ mức độ."
+       ],
+       [
+        "“Tôi đang đọc sách”:",
+        [
+         "我正在看书呢。",
+         "我看书了。",
+         "我看过书。"
+        ],
+        0,
+        "正在…呢 = đang."
+       ],
+       [
+        "要下雨了 nghĩa là:",
+        [
+         "Sắp mưa rồi",
+         "Đã mưa rồi",
+         "Từng mưa"
+        ],
+        0,
+        "要…了 = sắp."
+       ],
+       [
+        "Phủ định của 我吃了饭 là:",
+        [
+         "我没吃饭。",
+         "我不吃了饭。",
+         "我没吃了饭。"
+        ],
+        0,
+        "Phủ định quá khứ dùng 没, bỏ 了."
+       ],
+       [
+        "因为…所以… nghĩa là:",
+        [
+         "Vì… nên…",
+         "Tuy… nhưng…",
+         "Nếu… thì…"
+        ],
+        0,
+        "因为 = vì, 所以 = nên."
+       ],
+       [
+        "“Hôm nay lạnh hơn hôm qua”:",
+        [
+         "今天比昨天冷。",
+         "昨天比今天冷。",
+         "今天冷比昨天。"
+        ],
+        0,
+        "今天 比 昨天 冷."
+       ]
+      ],
+      "generator": null,
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "hsk2",
+    "title": "Từ vựng HSK 2",
+    "icon": "🃏",
+    "lessons": [
+     {
+      "id": "h2-1",
+      "type": "cards",
+      "title": "Thời gian & hoạt động",
+      "cards": [
+       {
+        "f": "早上",
+        "b": "buổi sáng",
+        "n": "zǎoshang"
+       },
+       {
+        "f": "晚上",
+        "b": "buổi tối",
+        "n": "wǎnshang"
+       },
+       {
+        "f": "时间",
+        "b": "thời gian",
+        "n": "shíjiān"
+       },
+       {
+        "f": "已经",
+        "b": "đã",
+        "n": "yǐjīng"
+       },
+       {
+        "f": "起床",
+        "b": "thức dậy",
+        "n": "qǐchuáng"
+       },
+       {
+        "f": "睡觉",
+        "b": "ngủ",
+        "n": "shuìjiào"
+       },
+       {
+        "f": "上班",
+        "b": "đi làm",
+        "n": "shàngbān"
+       },
+       {
+        "f": "旅游",
+        "b": "du lịch",
+        "n": "lǚyóu"
+       },
+       {
+        "f": "跑步",
+        "b": "chạy bộ",
+        "n": "pǎobù"
+       },
+       {
+        "f": "游泳",
+        "b": "bơi",
+        "n": "yóuyǒng"
+       },
+       {
+        "f": "唱歌",
+        "b": "hát",
+        "n": "chànggē"
+       },
+       {
+        "f": "跳舞",
+        "b": "nhảy múa",
+        "n": "tiàowǔ"
+       },
+       {
+        "f": "准备",
+        "b": "chuẩn bị",
+        "n": "zhǔnbèi"
+       },
+       {
+        "f": "开始",
+        "b": "bắt đầu",
+        "n": "kāishǐ"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "h2-2",
+      "type": "cards",
+      "title": "Tính từ & mô tả",
+      "cards": [
+       {
+        "f": "高",
+        "b": "cao",
+        "n": "gāo"
+       },
+       {
+        "f": "快",
+        "b": "nhanh",
+        "n": "kuài"
+       },
+       {
+        "f": "慢",
+        "b": "chậm",
+        "n": "màn"
+       },
+       {
+        "f": "新",
+        "b": "mới",
+        "n": "xīn"
+       },
+       {
+        "f": "贵",
+        "b": "đắt",
+        "n": "guì"
+       },
+       {
+        "f": "便宜",
+        "b": "rẻ",
+        "n": "piányi"
+       },
+       {
+        "f": "远",
+        "b": "xa",
+        "n": "yuǎn"
+       },
+       {
+        "f": "近",
+        "b": "gần",
+        "n": "jìn"
+       },
+       {
+        "f": "忙",
+        "b": "bận",
+        "n": "máng"
+       },
+       {
+        "f": "累",
+        "b": "mệt",
+        "n": "lèi"
+       },
+       {
+        "f": "快乐",
+        "b": "vui vẻ",
+        "n": "kuàilè"
+       },
+       {
+        "f": "漂亮",
+        "b": "đẹp",
+        "n": "piàoliang"
+       },
+       {
+        "f": "冷",
+        "b": "lạnh",
+        "n": "lěng"
+       },
+       {
+        "f": "热",
+        "b": "nóng",
+        "n": "rè"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "h2-3",
+      "type": "cards",
+      "title": "Đồ vật & nơi chốn",
+      "cards": [
+       {
+        "f": "手机",
+        "b": "điện thoại",
+        "n": "shǒujī"
+       },
+       {
+        "f": "电脑",
+        "b": "máy tính",
+        "n": "diànnǎo"
+       },
+       {
+        "f": "咖啡",
+        "b": "cà phê",
+        "n": "kāfēi"
+       },
+       {
+        "f": "牛奶",
+        "b": "sữa",
+        "n": "niúnǎi"
+       },
+       {
+        "f": "鸡蛋",
+        "b": "trứng gà",
+        "n": "jīdàn"
+       },
+       {
+        "f": "衣服",
+        "b": "quần áo",
+        "n": "yīfu"
+       },
+       {
+        "f": "公司",
+        "b": "công ty",
+        "n": "gōngsī"
+       },
+       {
+        "f": "机场",
+        "b": "sân bay",
+        "n": "jīchǎng"
+       },
+       {
+        "f": "宾馆",
+        "b": "khách sạn",
+        "n": "bīnguǎn"
+       },
+       {
+        "f": "教室",
+        "b": "phòng học",
+        "n": "jiàoshì"
+       },
+       {
+        "f": "房间",
+        "b": "phòng",
+        "n": "fángjiān"
+       },
+       {
+        "f": "公共汽车",
+        "b": "xe buýt",
+        "n": "gōnggòng qìchē"
+       },
+       {
+        "f": "报纸",
+        "b": "báo",
+        "n": "bàozhǐ"
+       },
+       {
+        "f": "生日",
+        "b": "sinh nhật",
+        "n": "shēngrì"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "h2-q",
+      "type": "quiz",
+      "title": "Kiểm tra từ vựng HSK 2",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "h2-1",
+       "h2-2",
+       "h2-3"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "math": {
+  "lang": null,
+  "units": [
+   {
+    "id": "t1a",
+    "title": "Các số đến 10",
+    "icon": "🔢",
+    "lessons": [
+     {
+      "id": "t1a-read",
+      "type": "read",
+      "title": "Bài học: Các số đến 10",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t1a-q1",
+      "type": "quiz",
+      "title": "Đếm hình",
+      "cards": null,
+      "questions": null,
+      "generator": "th1.count",
+      "fromCards": null
+     },
+     {
+      "id": "t1a-q2",
+      "type": "quiz",
+      "title": "So sánh các số",
+      "cards": null,
+      "questions": null,
+      "generator": "th1.cmp",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t1b",
+    "title": "Cộng, trừ trong phạm vi 10",
+    "icon": "➕",
+    "lessons": [
+     {
+      "id": "t1b-read",
+      "type": "read",
+      "title": "Bài học: Cộng, trừ trong phạm vi 10",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t1b-q1",
+      "type": "quiz",
+      "title": "Luyện cộng trừ phạm vi 10",
+      "cards": null,
+      "questions": null,
+      "generator": "th1.add10",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t1c",
+    "title": "Các số đến 100",
+    "icon": "💯",
+    "lessons": [
+     {
+      "id": "t1c-read",
+      "type": "read",
+      "title": "Bài học: Các số đến 100",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t1c-q1",
+      "type": "quiz",
+      "title": "Luyện các số đến 100",
+      "cards": null,
+      "questions": null,
+      "generator": "th1.num100",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t1d",
+    "title": "Cộng, trừ trong phạm vi 100 (không nhớ)",
+    "icon": "🧮",
+    "lessons": [
+     {
+      "id": "t1d-read",
+      "type": "read",
+      "title": "Bài học: Cộng, trừ trong phạm vi 100 (không nhớ)",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t1d-q1",
+      "type": "quiz",
+      "title": "Luyện cộng trừ phạm vi 100",
+      "cards": null,
+      "questions": null,
+      "generator": "th1.add100",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t1e",
+    "title": "Hình phẳng & xem đồng hồ",
+    "icon": "🕐",
+    "lessons": [
+     {
+      "id": "t1e-read",
+      "type": "read",
+      "title": "Bài học: Hình phẳng & xem đồng hồ",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t1e-q1",
+      "type": "quiz",
+      "title": "Nhận biết hình",
+      "cards": null,
+      "questions": null,
+      "generator": "th1.shape",
+      "fromCards": null
+     },
+     {
+      "id": "t1e-q2",
+      "type": "quiz",
+      "title": "Xem giờ đúng",
+      "cards": null,
+      "questions": null,
+      "generator": "th1.clock",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t2a",
+    "title": "Cộng, trừ có nhớ trong phạm vi 100",
+    "icon": "➕",
+    "lessons": [
+     {
+      "id": "t2a-read",
+      "type": "read",
+      "title": "Bài học: Cộng, trừ có nhớ trong phạm vi 100",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t2a-q1",
+      "type": "quiz",
+      "title": "Luyện cộng trừ có nhớ & bài toán",
+      "cards": null,
+      "questions": null,
+      "generator": "th2.add",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t2b",
+    "title": "Phép nhân & phép chia (bảng 2, bảng 5)",
+    "icon": "✖️",
+    "lessons": [
+     {
+      "id": "t2b-read",
+      "type": "read",
+      "title": "Bài học: Phép nhân & phép chia (bảng 2, bảng 5)",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t2b-q1",
+      "type": "quiz",
+      "title": "Luyện bảng nhân, chia 2 và 5",
+      "cards": null,
+      "questions": null,
+      "generator": "th2.mul",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t2c",
+    "title": "Các số đến 1000",
+    "icon": "🔢",
+    "lessons": [
+     {
+      "id": "t2c-read",
+      "type": "read",
+      "title": "Bài học: Các số đến 1000",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t2c-q1",
+      "type": "quiz",
+      "title": "Luyện các số đến 1000",
+      "cards": null,
+      "questions": null,
+      "generator": "th2.num1000",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t2d",
+    "title": "Đo lường, thời gian & tiền Việt Nam",
+    "icon": "📏",
+    "lessons": [
+     {
+      "id": "t2d-read",
+      "type": "read",
+      "title": "Bài học: Đo lường, thời gian & tiền Việt Nam",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t2d-q1",
+      "type": "quiz",
+      "title": "Luyện đo lường & thời gian",
+      "cards": null,
+      "questions": null,
+      "generator": "th2.measure",
+      "fromCards": null
+     },
+     {
+      "id": "t2d-q2",
+      "type": "quiz",
+      "title": "Luyện tính tiền",
+      "cards": null,
+      "questions": null,
+      "generator": "th2.money",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t3a",
+    "title": "Bảng nhân, bảng chia 2 – 9",
+    "icon": "✖️",
+    "lessons": [
+     {
+      "id": "t3a-read",
+      "type": "read",
+      "title": "Bài học: Bảng nhân, bảng chia 2 – 9",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t3a-q1",
+      "type": "quiz",
+      "title": "Luyện bảng nhân, chia",
+      "cards": null,
+      "questions": null,
+      "generator": "th3.table",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t3b",
+    "title": "Nhân, chia số có nhiều chữ số với số có một chữ số",
+    "icon": "🧮",
+    "lessons": [
+     {
+      "id": "t3b-read",
+      "type": "read",
+      "title": "Bài học: Nhân, chia số có nhiều chữ số với số có một chữ số",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t3b-q1",
+      "type": "quiz",
+      "title": "Luyện nhân, chia",
+      "cards": null,
+      "questions": null,
+      "generator": "th3.muldiv",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t3c",
+    "title": "Các số đến 100 000",
+    "icon": "🔢",
+    "lessons": [
+     {
+      "id": "t3c-read",
+      "type": "read",
+      "title": "Bài học: Các số đến 100 000",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t3c-q1",
+      "type": "quiz",
+      "title": "Luyện các số đến 100 000",
+      "cards": null,
+      "questions": null,
+      "generator": "th3.num",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t3d",
+    "title": "Chu vi & diện tích hình chữ nhật, hình vuông",
+    "icon": "⬛",
+    "lessons": [
+     {
+      "id": "t3d-read",
+      "type": "read",
+      "title": "Bài học: Chu vi & diện tích hình chữ nhật, hình vuông",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t3d-q1",
+      "type": "quiz",
+      "title": "Luyện chu vi, diện tích",
+      "cards": null,
+      "questions": null,
+      "generator": "th3.area",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t3e",
+    "title": "Biểu thức & tìm thành phần chưa biết",
+    "icon": "🧩",
+    "lessons": [
+     {
+      "id": "t3e-read",
+      "type": "read",
+      "title": "Bài học: Biểu thức & tìm thành phần chưa biết",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t3e-q1",
+      "type": "quiz",
+      "title": "Luyện biểu thức",
+      "cards": null,
+      "questions": null,
+      "generator": "th3.expr",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t4a",
+    "title": "Số có nhiều chữ số",
+    "icon": "🔢",
+    "lessons": [
+     {
+      "id": "t4a-read",
+      "type": "read",
+      "title": "Bài học: Số có nhiều chữ số",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t4a-q1",
+      "type": "quiz",
+      "title": "Luyện số có nhiều chữ số",
+      "cards": null,
+      "questions": null,
+      "generator": "th4.big",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t4b",
+    "title": "Cộng, trừ, nhân, chia số lớn",
+    "icon": "🧮",
+    "lessons": [
+     {
+      "id": "t4b-read",
+      "type": "read",
+      "title": "Bài học: Cộng, trừ, nhân, chia số lớn",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t4b-q1",
+      "type": "quiz",
+      "title": "Luyện tính với số lớn",
+      "cards": null,
+      "questions": null,
+      "generator": "th4.ops",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t4c",
+    "title": "Phân số",
+    "icon": "🍕",
+    "lessons": [
+     {
+      "id": "t4c-read",
+      "type": "read",
+      "title": "Bài học: Phân số",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t4c-q1",
+      "type": "quiz",
+      "title": "Luyện phân số",
+      "cards": null,
+      "questions": null,
+      "generator": "th4.frac",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t4d",
+    "title": "Trung bình cộng, tổng – hiệu",
+    "icon": "⚖️",
+    "lessons": [
+     {
+      "id": "t4d-read",
+      "type": "read",
+      "title": "Bài học: Trung bình cộng, tổng – hiệu",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t4d-q1",
+      "type": "quiz",
+      "title": "Luyện trung bình cộng, tổng – hiệu",
+      "cards": null,
+      "questions": null,
+      "generator": "th4.avg",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t4e",
+    "title": "Đơn vị đo, thời gian & góc",
+    "icon": "📐",
+    "lessons": [
+     {
+      "id": "t4e-read",
+      "type": "read",
+      "title": "Bài học: Đơn vị đo, thời gian & góc",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t4e-q1",
+      "type": "quiz",
+      "title": "Luyện đơn vị đo & góc",
+      "cards": null,
+      "questions": null,
+      "generator": "th4.units",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t5a",
+    "title": "Số thập phân",
+    "icon": "🔟",
+    "lessons": [
+     {
+      "id": "t5a-read",
+      "type": "read",
+      "title": "Bài học: Số thập phân",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t5a-q1",
+      "type": "quiz",
+      "title": "Luyện số thập phân",
+      "cards": null,
+      "questions": null,
+      "generator": "th5.dec",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t5b",
+    "title": "Tỉ số phần trăm",
+    "icon": "💯",
+    "lessons": [
+     {
+      "id": "t5b-read",
+      "type": "read",
+      "title": "Bài học: Tỉ số phần trăm",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t5b-q1",
+      "type": "quiz",
+      "title": "Luyện tỉ số phần trăm",
+      "cards": null,
+      "questions": null,
+      "generator": "th5.pct",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t5c",
+    "title": "Đơn vị đo độ dài, khối lượng, diện tích, thể tích",
+    "icon": "📏",
+    "lessons": [
+     {
+      "id": "t5c-read",
+      "type": "read",
+      "title": "Bài học: Đơn vị đo độ dài, khối lượng, diện tích, thể tích",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t5c-q1",
+      "type": "quiz",
+      "title": "Luyện đổi đơn vị",
+      "cards": null,
+      "questions": null,
+      "generator": "th5.units",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t5d",
+    "title": "Tam giác, hình thang, hình tròn",
+    "icon": "⭕",
+    "lessons": [
+     {
+      "id": "t5d-read",
+      "type": "read",
+      "title": "Bài học: Tam giác, hình thang, hình tròn",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t5d-q1",
+      "type": "quiz",
+      "title": "Luyện diện tích & hình tròn",
+      "cards": null,
+      "questions": null,
+      "generator": "th5.geo",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t5e",
+    "title": "Thể tích hình hộp chữ nhật, hình lập phương",
+    "icon": "🧊",
+    "lessons": [
+     {
+      "id": "t5e-read",
+      "type": "read",
+      "title": "Bài học: Thể tích hình hộp chữ nhật, hình lập phương",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t5e-q1",
+      "type": "quiz",
+      "title": "Luyện thể tích & diện tích",
+      "cards": null,
+      "questions": null,
+      "generator": "th5.vol",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "t5f",
+    "title": "Toán chuyển động đều",
+    "icon": "🚗",
+    "lessons": [
+     {
+      "id": "t5f-read",
+      "type": "read",
+      "title": "Bài học: Toán chuyển động đều",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "t5f-q1",
+      "type": "quiz",
+      "title": "Luyện chuyển động đều",
+      "cards": null,
+      "questions": null,
+      "generator": "th5.move",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "arith",
+    "title": "Số học & số nguyên",
+    "icon": "➕",
+    "lessons": [
+     {
+      "id": "ar-read",
+      "type": "read",
+      "title": "Thứ tự thực hiện phép tính",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "ar-q1",
+      "type": "quiz",
+      "title": "Luyện thứ tự phép tính",
+      "cards": null,
+      "questions": null,
+      "generator": "math.order",
+      "fromCards": null
+     },
+     {
+      "id": "ar-q2",
+      "type": "quiz",
+      "title": "Luyện số nguyên",
+      "cards": null,
+      "questions": null,
+      "generator": "math.int",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "frac",
+    "title": "Phân số",
+    "icon": "½",
+    "lessons": [
+     {
+      "id": "fr-read",
+      "type": "read",
+      "title": "Phân số: rút gọn, cộng trừ, nhân chia",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "fr-q1",
+      "type": "quiz",
+      "title": "Luyện rút gọn phân số",
+      "cards": null,
+      "questions": null,
+      "generator": "math.fracsimp",
+      "fromCards": null
+     },
+     {
+      "id": "fr-q2",
+      "type": "quiz",
+      "title": "Luyện cộng trừ nhân chia phân số",
+      "cards": null,
+      "questions": null,
+      "generator": "math.fracadd,math.fracmul",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "pct",
+    "title": "Số thập phân & phần trăm",
+    "icon": "%",
+    "lessons": [
+     {
+      "id": "pc-read",
+      "type": "read",
+      "title": "Phần trăm trong đời sống",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "pc-q",
+      "type": "quiz",
+      "title": "Luyện phần trăm & số thập phân",
+      "cards": null,
+      "questions": null,
+      "generator": "math.percent,math.dec",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "powr",
+    "title": "Lũy thừa & căn bậc hai",
+    "icon": "x²",
+    "lessons": [
+     {
+      "id": "pw-read",
+      "type": "read",
+      "title": "Lũy thừa & căn",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "pw-q",
+      "type": "quiz",
+      "title": "Luyện lũy thừa & căn",
+      "cards": null,
+      "questions": null,
+      "generator": "math.pow,math.sqrt",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "lin",
+    "title": "Phương trình bậc nhất",
+    "icon": "x",
+    "lessons": [
+     {
+      "id": "ln-read",
+      "type": "read",
+      "title": "Giải ax + b = c",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "ln-q",
+      "type": "quiz",
+      "title": "Luyện giải phương trình",
+      "cards": null,
+      "questions": null,
+      "generator": "math.lin,math.lin2",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "geo",
+    "title": "Hình học phẳng",
+    "icon": "📐",
+    "lessons": [
+     {
+      "id": "ge-read",
+      "type": "read",
+      "title": "Chu vi, diện tích, định lý Pytago",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "ge-q",
+      "type": "quiz",
+      "title": "Luyện hình học",
+      "cards": null,
+      "questions": null,
+      "generator": "math.area,math.pyth",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "func",
+    "title": "Hàm số bậc nhất",
+    "icon": "📈",
+    "lessons": [
+     {
+      "id": "fn-read",
+      "type": "read",
+      "title": "y = ax + b",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "fn-q",
+      "type": "quiz",
+      "title": "Luyện hàm số bậc nhất",
+      "cards": null,
+      "questions": null,
+      "generator": "math.linfn",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "quad",
+    "title": "Phương trình bậc hai",
+    "icon": "x²",
+    "lessons": [
+     {
+      "id": "qd-read",
+      "type": "read",
+      "title": "ax² + bx + c = 0 và hệ thức Viète",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "qd-q",
+      "type": "quiz",
+      "title": "Luyện phương trình bậc hai",
+      "cards": null,
+      "questions": null,
+      "generator": "math.quad",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "stat",
+    "title": "Thống kê & xác suất",
+    "icon": "🎲",
+    "lessons": [
+     {
+      "id": "st-read",
+      "type": "read",
+      "title": "Trung bình cộng & xác suất",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "st-q",
+      "type": "quiz",
+      "title": "Luyện thống kê & xác suất",
+      "cards": null,
+      "questions": null,
+      "generator": "math.mean,math.prob",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "trig",
+    "title": "THPT · Lượng giác cơ bản",
+    "icon": "📐",
+    "lessons": [
+     {
+      "id": "tr-read",
+      "type": "read",
+      "title": "Radian & giá trị lượng giác đặc biệt",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "tr-q",
+      "type": "quiz",
+      "title": "Luyện lượng giác",
+      "cards": null,
+      "questions": null,
+      "generator": "math.rad,math.trig",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "explog",
+    "title": "THPT · Mũ & logarit",
+    "icon": "🧮",
+    "lessons": [
+     {
+      "id": "el-read",
+      "type": "read",
+      "title": "Lũy thừa & logarit",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "el-q",
+      "type": "quiz",
+      "title": "Luyện mũ & logarit",
+      "cards": null,
+      "questions": null,
+      "generator": "math.log",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "seq",
+    "title": "THPT · Cấp số cộng & cấp số nhân",
+    "icon": "🔢",
+    "lessons": [
+     {
+      "id": "sq-read",
+      "type": "read",
+      "title": "Công thức cấp số",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "sq-q",
+      "type": "quiz",
+      "title": "Luyện cấp số",
+      "cards": null,
+      "questions": null,
+      "generator": "math.seq",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "deriv",
+    "title": "THPT · Đạo hàm",
+    "icon": "📉",
+    "lessons": [
+     {
+      "id": "dv-read",
+      "type": "read",
+      "title": "Quy tắc tính đạo hàm",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "dv-q",
+      "type": "quiz",
+      "title": "Luyện đạo hàm",
+      "cards": null,
+      "questions": null,
+      "generator": "math.deriv",
+      "fromCards": null
+     }
+    ]
+   }
+  ]
+ },
+ "phys": {
+  "lang": null,
+  "units": [
+   {
+    "id": "si",
+    "title": "Đại lượng & đơn vị",
+    "icon": "📏",
+    "lessons": [
+     {
+      "id": "si-read",
+      "type": "read",
+      "title": "Hệ đơn vị SI",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "si-q",
+      "type": "quiz",
+      "title": "Luyện đơn vị",
+      "cards": null,
+      "questions": null,
+      "generator": "phys.unit",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "motion",
+    "title": "Chuyển động",
+    "icon": "🚗",
+    "lessons": [
+     {
+      "id": "mo-read",
+      "type": "read",
+      "title": "Tốc độ, quãng đường, thời gian",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "mo-q",
+      "type": "quiz",
+      "title": "Luyện chuyển động",
+      "cards": null,
+      "questions": null,
+      "generator": "phys.speed",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "force",
+    "title": "Lực & định luật Newton",
+    "icon": "🍎",
+    "lessons": [
+     {
+      "id": "fo-read",
+      "type": "read",
+      "title": "Ba định luật Newton",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "fo-q",
+      "type": "quiz",
+      "title": "Luyện lực & Newton",
+      "cards": null,
+      "questions": null,
+      "generator": "phys.newton",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "press",
+    "title": "Khối lượng riêng & áp suất",
+    "icon": "💧",
+    "lessons": [
+     {
+      "id": "pr-read",
+      "type": "read",
+      "title": "D = m/V, p = F/S, p = d·h",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "pr-q",
+      "type": "quiz",
+      "title": "Luyện khối lượng riêng & áp suất",
+      "cards": null,
+      "questions": null,
+      "generator": "phys.density",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "energy",
+    "title": "Công, công suất, năng lượng",
+    "icon": "⚡",
+    "lessons": [
+     {
+      "id": "en-read",
+      "type": "read",
+      "title": "A = F·s, P = A/t, Wđ, Wt",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "en-q",
+      "type": "quiz",
+      "title": "Luyện công & năng lượng",
+      "cards": null,
+      "questions": null,
+      "generator": "phys.work",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "elec",
+    "title": "Điện học",
+    "icon": "🔌",
+    "lessons": [
+     {
+      "id": "el-read",
+      "type": "read",
+      "title": "Định luật Ôm & mạch điện",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "el-q",
+      "type": "quiz",
+      "title": "Luyện điện học",
+      "cards": null,
+      "questions": null,
+      "generator": "phys.elec",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "optic",
+    "title": "Quang học",
+    "icon": "🔦",
+    "lessons": [
+     {
+      "id": "op-read",
+      "type": "read",
+      "title": "Phản xạ ánh sáng & gương phẳng",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "op-q",
+      "type": "quiz",
+      "title": "Luyện quang học",
+      "cards": null,
+      "questions": null,
+      "generator": "phys.light",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "osc",
+    "title": "THPT · Dao động điều hòa",
+    "icon": "〰️",
+    "lessons": [
+     {
+      "id": "os-read",
+      "type": "read",
+      "title": "x = A·cos(ωt + φ)",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "os-q",
+      "type": "quiz",
+      "title": "Luyện dao động",
+      "cards": null,
+      "questions": null,
+      "generator": "phys.osc",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "wave",
+    "title": "THPT · Sóng cơ & sóng dừng",
+    "icon": "🌊",
+    "lessons": [
+     {
+      "id": "wv-read",
+      "type": "read",
+      "title": "λ = v·T = v/f",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "wv-q",
+      "type": "quiz",
+      "title": "Luyện sóng",
+      "cards": null,
+      "questions": null,
+      "generator": "phys.wave",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "ac",
+    "title": "THPT · Điện xoay chiều",
+    "icon": "🔋",
+    "lessons": [
+     {
+      "id": "ac-read",
+      "type": "read",
+      "title": "Giá trị hiệu dụng, công suất, máy biến áp",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "ac-q",
+      "type": "quiz",
+      "title": "Luyện điện xoay chiều",
+      "cards": null,
+      "questions": null,
+      "generator": "phys.ac",
+      "fromCards": null
+     }
+    ]
+   }
+  ]
+ },
+ "chem": {
+  "lang": null,
+  "units": [
+   {
+    "id": "atom",
+    "title": "Nguyên tử & nguyên tố",
+    "icon": "⚛️",
+    "lessons": [
+     {
+      "id": "at-read",
+      "type": "read",
+      "title": "Cấu tạo nguyên tử",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "at-cards",
+      "type": "cards",
+      "title": "20 nguyên tố đầu tiên",
+      "cards": [
+       {
+        "f": "H",
+        "b": "Hiđro",
+        "n": "Z = 1, nguyên tử khối ≈ 1"
+       },
+       {
+        "f": "He",
+        "b": "Heli",
+        "n": "Z = 2, nguyên tử khối ≈ 4"
+       },
+       {
+        "f": "Li",
+        "b": "Liti",
+        "n": "Z = 3, nguyên tử khối ≈ 7"
+       },
+       {
+        "f": "Be",
+        "b": "Beri",
+        "n": "Z = 4, nguyên tử khối ≈ 9"
+       },
+       {
+        "f": "B",
+        "b": "Bo",
+        "n": "Z = 5, nguyên tử khối ≈ 11"
+       },
+       {
+        "f": "C",
+        "b": "Cacbon",
+        "n": "Z = 6, nguyên tử khối ≈ 12"
+       },
+       {
+        "f": "N",
+        "b": "Nitơ",
+        "n": "Z = 7, nguyên tử khối ≈ 14"
+       },
+       {
+        "f": "O",
+        "b": "Oxi",
+        "n": "Z = 8, nguyên tử khối ≈ 16"
+       },
+       {
+        "f": "F",
+        "b": "Flo",
+        "n": "Z = 9, nguyên tử khối ≈ 19"
+       },
+       {
+        "f": "Ne",
+        "b": "Neon",
+        "n": "Z = 10, nguyên tử khối ≈ 20"
+       },
+       {
+        "f": "Na",
+        "b": "Natri",
+        "n": "Z = 11, nguyên tử khối ≈ 23"
+       },
+       {
+        "f": "Mg",
+        "b": "Magie",
+        "n": "Z = 12, nguyên tử khối ≈ 24"
+       },
+       {
+        "f": "Al",
+        "b": "Nhôm",
+        "n": "Z = 13, nguyên tử khối ≈ 27"
+       },
+       {
+        "f": "Si",
+        "b": "Silic",
+        "n": "Z = 14, nguyên tử khối ≈ 28"
+       },
+       {
+        "f": "P",
+        "b": "Photpho",
+        "n": "Z = 15, nguyên tử khối ≈ 31"
+       },
+       {
+        "f": "S",
+        "b": "Lưu huỳnh",
+        "n": "Z = 16, nguyên tử khối ≈ 32"
+       },
+       {
+        "f": "Cl",
+        "b": "Clo",
+        "n": "Z = 17, nguyên tử khối ≈ 35,5"
+       },
+       {
+        "f": "Ar",
+        "b": "Agon",
+        "n": "Z = 18, nguyên tử khối ≈ 40"
+       },
+       {
+        "f": "K",
+        "b": "Kali",
+        "n": "Z = 19, nguyên tử khối ≈ 39"
+       },
+       {
+        "f": "Ca",
+        "b": "Canxi",
+        "n": "Z = 20, nguyên tử khối ≈ 40"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "at-q1",
+      "type": "quiz",
+      "title": "Luyện kí hiệu nguyên tố",
+      "cards": null,
+      "questions": null,
+      "generator": "chem.symbol",
+      "fromCards": null
+     },
+     {
+      "id": "at-q2",
+      "type": "quiz",
+      "title": "Luyện p, n, e",
+      "cards": null,
+      "questions": null,
+      "generator": "chem.atom",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "formula",
+    "title": "Hóa trị & công thức hóa học",
+    "icon": "🧩",
+    "lessons": [
+     {
+      "id": "fm-read",
+      "type": "read",
+      "title": "Quy tắc hóa trị",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "fm-q",
+      "type": "quiz",
+      "title": "Luyện lập công thức",
+      "cards": null,
+      "questions": null,
+      "generator": "chem.valence",
+      "fromCards": null
+     },
+     {
+      "id": "fm-read2",
+      "type": "read",
+      "title": "Phân loại hợp chất vô cơ",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "fm-q2",
+      "type": "quiz",
+      "title": "Luyện phân loại hợp chất",
+      "cards": null,
+      "questions": null,
+      "generator": "chem.classify",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "mol",
+    "title": "Mol & tính theo công thức",
+    "icon": "⚖️",
+    "lessons": [
+     {
+      "id": "ml-read",
+      "type": "read",
+      "title": "Mol, khối lượng mol",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "ml-q1",
+      "type": "quiz",
+      "title": "Luyện tính khối lượng mol",
+      "cards": null,
+      "questions": null,
+      "generator": "chem.molar",
+      "fromCards": null
+     },
+     {
+      "id": "ml-q2",
+      "type": "quiz",
+      "title": "Luyện tính số mol & khối lượng",
+      "cards": null,
+      "questions": null,
+      "generator": "chem.mol",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "react",
+    "title": "Phản ứng & phương trình hóa học",
+    "icon": "🔥",
+    "lessons": [
+     {
+      "id": "rx-read",
+      "type": "read",
+      "title": "Cân bằng phương trình",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "rx-q",
+      "type": "quiz",
+      "title": "Luyện cân bằng phương trình",
+      "cards": null,
+      "questions": null,
+      "generator": "chem.balance",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "sol",
+    "title": "THPT · Dung dịch, pH & chất khí",
+    "icon": "🧫",
+    "lessons": [
+     {
+      "id": "so-read",
+      "type": "read",
+      "title": "Nồng độ mol, pH, thể tích khí",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "so-q1",
+      "type": "quiz",
+      "title": "Luyện nồng độ & pH",
+      "cards": null,
+      "questions": null,
+      "generator": "chem.conc",
+      "fromCards": null
+     },
+     {
+      "id": "so-q2",
+      "type": "quiz",
+      "title": "Luyện thể tích khí",
+      "cards": null,
+      "questions": null,
+      "generator": "chem.gas",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "org",
+    "title": "THPT · Hóa hữu cơ",
+    "icon": "🧴",
+    "lessons": [
+     {
+      "id": "og-read",
+      "type": "read",
+      "title": "Các loại hợp chất hữu cơ",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "og-q",
+      "type": "quiz",
+      "title": "Luyện tên & loại hợp chất",
+      "cards": null,
+      "questions": null,
+      "generator": "chem.organic",
+      "fromCards": null
+     }
+    ]
+   }
+  ]
+ },
+ "bio": {
+  "lang": null,
+  "units": [
+   {
+    "id": "cell",
+    "title": "Tế bào",
+    "icon": "🦠",
+    "lessons": [
+     {
+      "id": "ce-read",
+      "type": "read",
+      "title": "Tế bào – đơn vị của sự sống",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "ce-cards",
+      "type": "cards",
+      "title": "Các bào quan",
+      "cards": [
+       {
+        "f": "Nhân tế bào",
+        "b": "chứa ADN, điều khiển hoạt động sống",
+        "n": ""
+       },
+       {
+        "f": "Ti thể",
+        "b": "hô hấp tế bào, tạo năng lượng ATP",
+        "n": ""
+       },
+       {
+        "f": "Lục lạp",
+        "b": "quang hợp (tế bào thực vật)",
+        "n": ""
+       },
+       {
+        "f": "Màng tế bào",
+        "b": "kiểm soát chất ra vào",
+        "n": ""
+       },
+       {
+        "f": "Ribôxôm",
+        "b": "tổng hợp prôtêin",
+        "n": ""
+       },
+       {
+        "f": "Thành tế bào",
+        "b": "bảo vệ, tạo hình (thực vật, nấm, vi khuẩn)",
+        "n": ""
+       },
+       {
+        "f": "Không bào",
+        "b": "chứa nước, chất dự trữ",
+        "n": ""
+       },
+       {
+        "f": "Tế bào chất",
+        "b": "nơi diễn ra phần lớn hoạt động sống",
+        "n": ""
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "ce-q",
+      "type": "quiz",
+      "title": "Luyện tế bào",
+      "cards": null,
+      "questions": null,
+      "generator": "bio.cell",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "body",
+    "title": "Cơ thể người",
+    "icon": "🫀",
+    "lessons": [
+     {
+      "id": "bd-read",
+      "type": "read",
+      "title": "Các hệ cơ quan",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "bd-cards",
+      "type": "cards",
+      "title": "Hệ cơ quan & chức năng",
+      "cards": [
+       {
+        "f": "Hệ vận động",
+        "b": "xương, cơ: nâng đỡ, giúp cơ thể di chuyển",
+        "n": ""
+       },
+       {
+        "f": "Hệ tuần hoàn",
+        "b": "tim, mạch máu: vận chuyển máu, O₂, chất dinh dưỡng",
+        "n": ""
+       },
+       {
+        "f": "Hệ hô hấp",
+        "b": "mũi, khí quản, phổi: trao đổi khí O₂ và CO₂",
+        "n": ""
+       },
+       {
+        "f": "Hệ tiêu hóa",
+        "b": "miệng, dạ dày, ruột: biến đổi và hấp thụ thức ăn",
+        "n": ""
+       },
+       {
+        "f": "Hệ bài tiết",
+        "b": "thận, bóng đái: lọc máu, thải nước tiểu",
+        "n": ""
+       },
+       {
+        "f": "Hệ thần kinh",
+        "b": "não, tủy sống, dây thần kinh: điều khiển, điều hòa",
+        "n": ""
+       },
+       {
+        "f": "Hệ nội tiết",
+        "b": "tuyến nội tiết: tiết hoocmôn điều hòa cơ thể",
+        "n": ""
+       },
+       {
+        "f": "Hệ sinh dục",
+        "b": "duy trì nòi giống",
+        "n": ""
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "bd-q",
+      "type": "quiz",
+      "title": "Kiểm tra hệ cơ quan",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "bd-cards"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "energy",
+    "title": "Quang hợp & hô hấp",
+    "icon": "🌿",
+    "lessons": [
+     {
+      "id": "qh-read",
+      "type": "read",
+      "title": "Quang hợp và hô hấp tế bào",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "qh-q",
+      "type": "quiz",
+      "title": "Kiểm tra quang hợp & hô hấp",
+      "cards": null,
+      "questions": [
+       [
+        "Quang hợp diễn ra ở bào quan nào?",
+        [
+         "Lục lạp",
+         "Ti thể",
+         "Nhân"
+        ],
+        0,
+        "Lục lạp chứa diệp lục."
+       ],
+       [
+        "Sản phẩm của quang hợp gồm:",
+        [
+         "Glucôzơ và O₂",
+         "CO₂ và nước",
+         "ATP và CO₂"
+        ],
+        0,
+        "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂."
+       ],
+       [
+        "Hô hấp tế bào diễn ra chủ yếu ở:",
+        [
+         "Ti thể",
+         "Lục lạp",
+         "Không bào"
+        ],
+        0,
+        "Ti thể là “nhà máy năng lượng”."
+       ],
+       [
+        "Hô hấp tế bào thải ra khí nào?",
+        [
+         "CO₂",
+         "O₂",
+         "N₂"
+        ],
+        0,
+        "Hô hấp dùng O₂, thải CO₂."
+       ],
+       [
+        "Điều kiện bắt buộc của quang hợp:",
+        [
+         "Ánh sáng",
+         "Bóng tối",
+         "Nhiệt độ âm"
+        ],
+        0,
+        "Cần ánh sáng và diệp lục."
+       ],
+       [
+        "Cây hô hấp vào lúc nào?",
+        [
+         "Cả ngày lẫn đêm",
+         "Chỉ ban ngày",
+         "Chỉ ban đêm"
+        ],
+        0,
+        "Hô hấp diễn ra liên tục."
+       ],
+       [
+        "Nguyên liệu của quang hợp:",
+        [
+         "CO₂ và nước",
+         "O₂ và glucôzơ",
+         "Đất và phân bón"
+        ],
+        0,
+        "Lấy CO₂ từ không khí, nước từ rễ."
+       ],
+       [
+        "Năng lượng ATP được tạo ra chủ yếu nhờ:",
+        [
+         "Hô hấp tế bào",
+         "Quang hợp ở rễ",
+         "Thoát hơi nước"
+        ],
+        0,
+        "Hô hấp giải phóng năng lượng."
+       ]
+      ],
+      "generator": null,
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "gen",
+    "title": "Di truyền Mendel",
+    "icon": "🫛",
+    "lessons": [
+     {
+      "id": "gn-read",
+      "type": "read",
+      "title": "Lai một cặp tính trạng",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "gn-q",
+      "type": "quiz",
+      "title": "Luyện lai Mendel",
+      "cards": null,
+      "questions": null,
+      "generator": "bio.punnett",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "dna",
+    "title": "ADN & ARN",
+    "icon": "🧬",
+    "lessons": [
+     {
+      "id": "dn-read",
+      "type": "read",
+      "title": "Nguyên tắc bổ sung",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "dn-q",
+      "type": "quiz",
+      "title": "Luyện ADN & ARN",
+      "cards": null,
+      "questions": null,
+      "generator": "bio.dna",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "eco",
+    "title": "Sinh thái",
+    "icon": "🌍",
+    "lessons": [
+     {
+      "id": "ec-read",
+      "type": "read",
+      "title": "Chuỗi & lưới thức ăn",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "ec-q",
+      "type": "quiz",
+      "title": "Kiểm tra sinh thái",
+      "cards": null,
+      "questions": [
+       [
+        "Trong chuỗi Cỏ → Châu chấu → Ếch, sinh vật sản xuất là:",
+        [
+         "Cỏ",
+         "Châu chấu",
+         "Ếch"
+        ],
+        0,
+        "Cây xanh là sinh vật sản xuất."
+       ],
+       [
+        "Châu chấu ăn cỏ là sinh vật tiêu thụ bậc mấy?",
+        [
+         "Bậc 1",
+         "Bậc 2",
+         "Bậc 3"
+        ],
+        0,
+        "Ăn thực vật → bậc 1."
+       ],
+       [
+        "Vi khuẩn và nấm trong hệ sinh thái là:",
+        [
+         "Sinh vật phân giải",
+         "Sinh vật sản xuất",
+         "Tiêu thụ bậc 3"
+        ],
+        0,
+        "Chúng phân hủy xác hữu cơ."
+       ],
+       [
+        "Năng lượng chuyển lên bậc dinh dưỡng sau khoảng:",
+        [
+         "10%",
+         "50%",
+         "100%"
+        ],
+        0,
+        "Phần lớn mất qua hô hấp, nhiệt."
+       ],
+       [
+        "Tập hợp nhiều chuỗi thức ăn có chung mắt xích gọi là:",
+        [
+         "Lưới thức ăn",
+         "Quần thể",
+         "Hệ cơ quan"
+        ],
+        0,
+        "Lưới thức ăn."
+       ],
+       [
+        "Quần thể là:",
+        [
+         "Các cá thể cùng loài sống cùng nơi",
+         "Nhiều loài khác nhau",
+         "Một cá thể"
+        ],
+        0,
+        "Quần thể = cùng loài, cùng khu vực, cùng thời điểm."
+       ],
+       [
+        "Hành động bảo vệ môi trường:",
+        [
+         "Trồng cây, giảm rác nhựa",
+         "Đốt rừng làm nương",
+         "Săn bắt động vật hoang dã"
+        ],
+        0,
+        "Bảo vệ đa dạng sinh học."
+       ]
+      ],
+      "generator": null,
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "div",
+    "title": "THPT · Nguyên phân & giảm phân",
+    "icon": "🔬",
+    "lessons": [
+     {
+      "id": "dv-read",
+      "type": "read",
+      "title": "Phân bào",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "dv-q",
+      "type": "quiz",
+      "title": "Luyện phân bào",
+      "cards": null,
+      "questions": null,
+      "generator": "bio.division",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "pop",
+    "title": "THPT · Di truyền quần thể",
+    "icon": "👥",
+    "lessons": [
+     {
+      "id": "pp-read",
+      "type": "read",
+      "title": "Định luật Hardy – Weinberg",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "pp-q",
+      "type": "quiz",
+      "title": "Luyện Hardy – Weinberg",
+      "cards": null,
+      "questions": null,
+      "generator": "bio.hw",
+      "fromCards": null
+     }
+    ]
+   }
+  ]
+ },
+ "van": {
+  "lang": null,
+  "units": [
+   {
+    "id": "tu",
+    "title": "Từ & cấu tạo từ",
+    "icon": "🔤",
+    "lessons": [
+     {
+      "id": "tu-read",
+      "type": "read",
+      "title": "Từ đơn, từ ghép, từ láy",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "tu-q",
+      "type": "quiz",
+      "title": "Luyện phân loại từ",
+      "cards": null,
+      "questions": null,
+      "generator": "van.wordtype",
+      "fromCards": null
+     },
+     {
+      "id": "tl-read",
+      "type": "read",
+      "title": "Từ loại",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "tl-q",
+      "type": "quiz",
+      "title": "Luyện nhận biết từ loại",
+      "cards": null,
+      "questions": null,
+      "generator": "van.pos",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "tutu",
+    "title": "Biện pháp tu từ",
+    "icon": "🎨",
+    "lessons": [
+     {
+      "id": "tt-read",
+      "type": "read",
+      "title": "Các biện pháp tu từ thường gặp",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "tt-cards",
+      "type": "cards",
+      "title": "Thẻ biện pháp tu từ",
+      "cards": [
+       {
+        "f": "So sánh",
+        "b": "đối chiếu A với B có nét giống nhau",
+        "n": "thường có từ: như, là, tựa, bằng"
+       },
+       {
+        "f": "Nhân hóa",
+        "b": "dùng từ ngữ của người cho vật",
+        "n": "ông mặt trời, chị gió"
+       },
+       {
+        "f": "Ẩn dụ",
+        "b": "gọi tên A bằng tên B dựa trên nét tương đồng",
+        "n": "“thuyền” – “bến” trong ca dao"
+       },
+       {
+        "f": "Hoán dụ",
+        "b": "gọi tên A bằng tên B có quan hệ gần gũi",
+        "n": "“cả lớp” chỉ các bạn học sinh"
+       },
+       {
+        "f": "Điệp ngữ",
+        "b": "lặp lại từ ngữ để nhấn mạnh",
+        "n": "nhớ sao… nhớ sao…"
+       },
+       {
+        "f": "Nói quá",
+        "b": "phóng đại mức độ, quy mô",
+        "n": "đẹp nghiêng nước nghiêng thành"
+       },
+       {
+        "f": "Nói giảm nói tránh",
+        "b": "nói tế nhị, uyển chuyển",
+        "n": "yên nghỉ, chưa được hay lắm"
+       },
+       {
+        "f": "Liệt kê",
+        "b": "kể liên tiếp nhiều sự vật, hành động",
+        "n": "cam, bưởi, xoài, nhãn"
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "tt-q",
+      "type": "quiz",
+      "title": "Luyện nhận biết biện pháp tu từ",
+      "cards": null,
+      "questions": null,
+      "generator": "van.rhetoric",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "ct",
+    "title": "Chính tả",
+    "icon": "✍️",
+    "lessons": [
+     {
+      "id": "ct-read",
+      "type": "read",
+      "title": "Các lỗi chính tả hay gặp",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "ct-q",
+      "type": "quiz",
+      "title": "Luyện chính tả",
+      "cards": null,
+      "questions": null,
+      "generator": "van.spell",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "cau",
+    "title": "Câu & dấu câu",
+    "icon": "📝",
+    "lessons": [
+     {
+      "id": "cau-read",
+      "type": "read",
+      "title": "Thành phần câu & các kiểu câu",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "cau-q",
+      "type": "quiz",
+      "title": "Kiểm tra về câu",
+      "cards": null,
+      "questions": [
+       [
+        "Trong câu “Đàn chim bay về phía chân trời.”, chủ ngữ là:",
+        [
+         "Đàn chim",
+         "bay về",
+         "phía chân trời"
+        ],
+        0,
+        "Đàn chim trả lời câu hỏi “con gì?”."
+       ],
+       [
+        "“Trời mưa to, đường ngập nước.” là câu:",
+        [
+         "Câu ghép",
+         "Câu đơn",
+         "Câu đặc biệt"
+        ],
+        0,
+        "Có hai cụm C–V."
+       ],
+       [
+        "“Bạn đã làm bài tập chưa?” là câu:",
+        [
+         "Câu hỏi",
+         "Câu kể",
+         "Câu cảm thán"
+        ],
+        0,
+        "Dùng để hỏi, kết thúc bằng dấu chấm hỏi."
+       ],
+       [
+        "“Ôi, cảnh đẹp quá!” là câu:",
+        [
+         "Câu cảm thán",
+         "Câu cầu khiến",
+         "Câu kể"
+        ],
+        0,
+        "Bộc lộ cảm xúc."
+       ],
+       [
+        "“Hãy giữ gìn vệ sinh chung.” là câu:",
+        [
+         "Câu cầu khiến",
+         "Câu hỏi",
+         "Câu ghép"
+        ],
+        0,
+        "Yêu cầu, đề nghị (hãy…)."
+       ],
+       [
+        "Vị ngữ trả lời cho câu hỏi:",
+        [
+         "Làm gì? Thế nào? Là gì?",
+         "Ai? Cái gì?",
+         "Ở đâu? Khi nào?"
+        ],
+        0,
+        "Ở đâu/khi nào là trạng ngữ."
+       ],
+       [
+        "Dấu phẩy trong “Sáng nay, em đi học sớm.” ngăn cách:",
+        [
+         "Trạng ngữ với nòng cốt câu",
+         "Hai vế câu ghép",
+         "Các từ cùng loại"
+        ],
+        0,
+        "“Sáng nay” là trạng ngữ."
+       ]
+      ],
+      "generator": null,
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "dg",
+    "title": "Văn học dân gian",
+    "icon": "🏮",
+    "lessons": [
+     {
+      "id": "dg-read",
+      "type": "read",
+      "title": "Các thể loại văn học dân gian",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "dg-cards",
+      "type": "cards",
+      "title": "Tục ngữ, ca dao & ý nghĩa",
+      "cards": [
+       {
+        "f": "Uống nước nhớ nguồn",
+        "b": "biết ơn người đã tạo thành quả cho mình",
+        "n": ""
+       },
+       {
+        "f": "Ăn quả nhớ kẻ trồng cây",
+        "b": "biết ơn công lao của người đi trước",
+        "n": ""
+       },
+       {
+        "f": "Có công mài sắt, có ngày nên kim",
+        "b": "kiên trì thì sẽ thành công",
+        "n": ""
+       },
+       {
+        "f": "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao",
+        "b": "đoàn kết tạo nên sức mạnh",
+        "n": ""
+       },
+       {
+        "f": "Tốt gỗ hơn tốt nước sơn",
+        "b": "phẩm chất bên trong quan trọng hơn vẻ ngoài",
+        "n": ""
+       },
+       {
+        "f": "Gần mực thì đen, gần đèn thì sáng",
+        "b": "môi trường, bạn bè ảnh hưởng đến con người",
+        "n": ""
+       },
+       {
+        "f": "Lá lành đùm lá rách",
+        "b": "người may mắn giúp đỡ người khó khăn",
+        "n": ""
+       },
+       {
+        "f": "Học thầy không tày học bạn",
+        "b": "học hỏi bạn bè cũng rất quan trọng",
+        "n": ""
+       },
+       {
+        "f": "Chuồn chuồn bay thấp thì mưa, bay cao thì nắng, bay vừa thì râm",
+        "b": "kinh nghiệm dự báo thời tiết",
+        "n": ""
+       },
+       {
+        "f": "Đi một ngày đàng, học một sàng khôn",
+        "b": "đi nhiều nơi thì hiểu biết rộng",
+        "n": ""
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "dg-q",
+      "type": "quiz",
+      "title": "Kiểm tra văn học dân gian",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "dg-cards"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tg",
+    "title": "Tác giả & tác phẩm",
+    "icon": "📜",
+    "lessons": [
+     {
+      "id": "tg-read",
+      "type": "read",
+      "title": "Một số tác giả tiêu biểu",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "tg-cards",
+      "type": "cards",
+      "title": "Tác phẩm ↔ tác giả",
+      "cards": [
+       {
+        "f": "Truyện Kiều",
+        "b": "Nguyễn Du",
+        "n": ""
+       },
+       {
+        "f": "Bình Ngô đại cáo",
+        "b": "Nguyễn Trãi",
+        "n": ""
+       },
+       {
+        "f": "Hịch tướng sĩ",
+        "b": "Trần Quốc Tuấn",
+        "n": ""
+       },
+       {
+        "f": "Lục Vân Tiên",
+        "b": "Nguyễn Đình Chiểu",
+        "n": ""
+       },
+       {
+        "f": "Bánh trôi nước",
+        "b": "Hồ Xuân Hương",
+        "n": ""
+       },
+       {
+        "f": "Qua Đèo Ngang",
+        "b": "Bà Huyện Thanh Quan",
+        "n": ""
+       },
+       {
+        "f": "Thu điếu",
+        "b": "Nguyễn Khuyến",
+        "n": ""
+       },
+       {
+        "f": "Lão Hạc",
+        "b": "Nam Cao",
+        "n": ""
+       },
+       {
+        "f": "Tắt đèn",
+        "b": "Ngô Tất Tố",
+        "n": ""
+       },
+       {
+        "f": "Số đỏ",
+        "b": "Vũ Trọng Phụng",
+        "n": ""
+       }
+      ],
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "tg-q",
+      "type": "quiz",
+      "title": "Kiểm tra tác giả – tác phẩm",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": [
+       "tg-cards"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lv",
+    "title": "Làm văn",
+    "icon": "🖊️",
+    "lessons": [
+     {
+      "id": "lv-read",
+      "type": "read",
+      "title": "Kiểu văn bản & bố cục",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "lv-q",
+      "type": "quiz",
+      "title": "Nhận biết kiểu văn bản",
+      "cards": null,
+      "questions": [
+       [
+        "“Sáng hôm ấy, em dậy thật sớm để cùng bố đi chợ Tết. Trên đường, bố kể cho em nghe…”",
+        [
+         "Tự sự",
+         "Thuyết minh",
+         "Nghị luận"
+        ],
+        0,
+        "Kể lại sự việc theo trình tự."
+       ],
+       [
+        "“Cây phượng già đứng sừng sững giữa sân trường, tán lá xòe rộng như chiếc ô xanh khổng lồ…”",
+        [
+         "Miêu tả",
+         "Nghị luận",
+         "Thuyết minh"
+        ],
+        0,
+        "Tái hiện đặc điểm của cây phượng."
+       ],
+       [
+        "“Bánh chưng được làm từ gạo nếp, đỗ xanh, thịt lợn, gói bằng lá dong…”",
+        [
+         "Thuyết minh",
+         "Biểu cảm",
+         "Tự sự"
+        ],
+        0,
+        "Cung cấp tri thức khách quan."
+       ],
+       [
+        "“Trung thực là đức tính quý giá, bởi vì người trung thực luôn được tin tưởng…”",
+        [
+         "Nghị luận",
+         "Miêu tả",
+         "Tự sự"
+        ],
+        0,
+        "Nêu ý kiến kèm lí lẽ."
+       ],
+       [
+        "“Mỗi lần nhìn đôi bàn tay chai sạn của mẹ, lòng em lại trào dâng niềm thương yêu…”",
+        [
+         "Biểu cảm",
+         "Thuyết minh",
+         "Nghị luận"
+        ],
+        0,
+        "Bày tỏ cảm xúc."
+       ],
+       [
+        "Phần nào giới thiệu đối tượng của bài văn?",
+        [
+         "Mở bài",
+         "Thân bài",
+         "Kết bài"
+        ],
+        0,
+        "Mở bài giới thiệu đối tượng."
+       ]
+      ],
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "lv-write",
+      "type": "read",
+      "title": "Luyện viết đoạn văn",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     }
+    ]
+   }
+  ]
+ },
+ "soroban": {
+  "lang": null,
+  "units": [
+   {
+    "id": "sb1",
+    "title": "Làm quen bàn tính",
+    "icon": "🧮",
+    "lessons": [
+     {
+      "id": "sb-intro",
+      "type": "read",
+      "title": "Cấu tạo & cách gạt hạt",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "sb-set",
+      "type": "read",
+      "title": "Luyện đặt số",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "sb-read-q",
+      "type": "quiz",
+      "title": "Đọc số trên bàn tính",
+      "cards": null,
+      "questions": null,
+      "generator": "soro.read",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "sb2",
+    "title": "Cộng trừ trực tiếp",
+    "icon": "➕",
+    "lessons": [
+     {
+      "id": "sb-direct",
+      "type": "read",
+      "title": "Cộng trừ không cần công thức",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "sb-q1",
+      "type": "quiz",
+      "title": "Luyện cộng trừ 1 chữ số",
+      "cards": null,
+      "questions": null,
+      "generator": "soro.add1",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "sb3",
+    "title": "Công thức bạn nhỏ (bù 5)",
+    "icon": "5️⃣",
+    "lessons": [
+     {
+      "id": "sb-f5",
+      "type": "read",
+      "title": "Bạn nhỏ: hai số cộng lại bằng 5",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "sb-q5",
+      "type": "quiz",
+      "title": "Luyện công thức bạn nhỏ",
+      "cards": null,
+      "questions": null,
+      "generator": "soro.f5,soro.f5m",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "sb4",
+    "title": "Công thức bạn lớn (bù 10)",
+    "icon": "🔟",
+    "lessons": [
+     {
+      "id": "sb-f10",
+      "type": "read",
+      "title": "Bạn lớn: hai số cộng lại bằng 10",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "sb-q10",
+      "type": "quiz",
+      "title": "Luyện công thức bạn lớn",
+      "cards": null,
+      "questions": null,
+      "generator": "soro.f10,soro.f10m",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "sb6",
+    "title": "Nhân & chia",
+    "icon": "✖️",
+    "lessons": [
+     {
+      "id": "sb-mul",
+      "type": "read",
+      "title": "Nhân chia trên bàn tính",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "sb-qmul",
+      "type": "quiz",
+      "title": "Luyện nhân nhẩm",
+      "cards": null,
+      "questions": null,
+      "generator": "soro.mul,soro.mul2",
+      "fromCards": null
+     },
+     {
+      "id": "sb-qdiv",
+      "type": "quiz",
+      "title": "Luyện chia nhẩm",
+      "cards": null,
+      "questions": null,
+      "generator": "soro.div",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "sb5",
+    "title": "Tính nhẩm Anzan",
+    "icon": "🧠",
+    "lessons": [
+     {
+      "id": "sb-anzan-read",
+      "type": "read",
+      "title": "Tính nhẩm bằng bàn tính tưởng tượng",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "sb-qm1",
+      "type": "quiz",
+      "title": "Nhẩm dãy số 2 chữ số",
+      "cards": null,
+      "questions": null,
+      "generator": "soro.add2",
+      "fromCards": null
+     },
+     {
+      "id": "sb-qm2",
+      "type": "quiz",
+      "title": "Nhẩm cộng trừ hỗn hợp",
+      "cards": null,
+      "questions": null,
+      "generator": "soro.mixed",
+      "fromCards": null
+     }
+    ]
+   }
+  ]
+ },
+ "piano": {
+  "lang": null,
+  "units": [
+   {
+    "id": "keys",
+    "title": "Làm quen bàn phím",
+    "icon": "🎹",
+    "lessons": [
+     {
+      "id": "pk-read",
+      "type": "read",
+      "title": "Phím trắng, phím đen & 7 nốt nhạc",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "pk-find",
+      "type": "read",
+      "title": "Luyện tìm phím",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "pk-q",
+      "type": "quiz",
+      "title": "Kiểm tra bàn phím & nhạc lý",
+      "cards": null,
+      "questions": null,
+      "generator": "piano.theory",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "treble",
+    "title": "Đọc nốt khóa Sol",
+    "icon": "𝄞",
+    "lessons": [
+     {
+      "id": "tr-read",
+      "type": "read",
+      "title": "Khuông nhạc & khóa Sol",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "tr-q",
+      "type": "quiz",
+      "title": "Đọc nốt khóa Sol",
+      "cards": null,
+      "questions": null,
+      "generator": "piano.treble",
+      "fromCards": null
+     },
+     {
+      "id": "tr-sight",
+      "type": "read",
+      "title": "Đọc nốt nhanh – bấm phím",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "bass",
+    "title": "Đọc nốt khóa Fa",
+    "icon": "𝄢",
+    "lessons": [
+     {
+      "id": "bs-read",
+      "type": "read",
+      "title": "Khóa Fa (tay trái)",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "bs-q",
+      "type": "quiz",
+      "title": "Đọc nốt khóa Fa",
+      "cards": null,
+      "questions": null,
+      "generator": "piano.bass",
+      "fromCards": null
+     },
+     {
+      "id": "bs-sight",
+      "type": "read",
+      "title": "Đọc nốt nhanh – khóa Fa",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "bs-mix",
+      "type": "quiz",
+      "title": "Trộn khóa Sol & khóa Fa",
+      "cards": null,
+      "questions": null,
+      "generator": "piano.mixed",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "rhythm",
+    "title": "Trường độ & nhịp",
+    "icon": "🥁",
+    "lessons": [
+     {
+      "id": "rh-read",
+      "type": "read",
+      "title": "Nốt tròn, trắng, đen, móc",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "rh-q",
+      "type": "quiz",
+      "title": "Luyện trường độ & nhịp",
+      "cards": null,
+      "questions": null,
+      "generator": "piano.rhythm",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "ear",
+    "title": "Luyện tai",
+    "icon": "🎧",
+    "lessons": [
+     {
+      "id": "ea-read",
+      "type": "read",
+      "title": "Nghe cao – thấp, nhận nốt",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": "C4"
+     },
+     {
+      "id": "ea-q",
+      "type": "quiz",
+      "title": "Luyện tai",
+      "cards": null,
+      "questions": null,
+      "generator": "piano.ear",
+      "fromCards": null
+     }
+    ]
+   },
+   {
+    "id": "songs",
+    "title": "Tập đàn bài hát",
+    "icon": "🎵",
+    "lessons": [
+     {
+      "id": "sg-read",
+      "type": "read",
+      "title": "Tư thế & ngón tay",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     },
+     {
+      "id": "sg-play",
+      "type": "read",
+      "title": "Tập theo bản nhạc",
+      "cards": null,
+      "questions": null,
+      "generator": null,
+      "fromCards": null
+     }
+    ]
+   }
+  ]
+ }
+}
