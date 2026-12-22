@@ -49,14 +49,14 @@ var PROFILE_METHODS = {
     this.progress.profile = p; saveProgress(this.progress); this.applyProfile();
   },
   applyProfile(){
-    const p = this.profile(), root = document.documentElement;
-    AGE_MODES.forEach(m => document.body.classList.toggle("mode-" + m.id, !!p && p.mode === m.id));
+    const p = this.profile(), root = ILOW_ROOT();
+    AGE_MODES.forEach(m => ILOW_HOST().classList.toggle("mode-" + m.id, !!p && p.mode === m.id));
     // Trẻ em: bật giao diện vui (chữ tròn, màu sáng) của Góc trẻ em; các kiểu khác: theo lựa chọn nút 🧸
     if (p) { const wantKids = p.mode === "kid"; if ((root.getAttribute("data-kids") === "1") !== wantKids && (wantKids || this._kidsByProfile)) {
         root.setAttribute("data-kids", wantKids ? "1" : "0"); this._kidsByProfile = wantKids;
         const b = document.getElementById("kids-btn"); if (b) b.classList.toggle("on", wantKids);
         if (wantKids) root.setAttribute("data-theme", "light"); } }
-    const z = p && p.size ? p.size : 1; document.body.style.zoom = z === 1 ? "" : String(z);
+    const z = p && p.size ? p.size : 1; ILOW_HOST().style.zoom = z === 1 ? "" : String(z);
     const chip = document.getElementById("profile-chip");
     if (chip) { const m = this.modeInfo(); chip.innerHTML = m ? `${m.icon} <span>${p.grade ? gradeLabel(p.grade) : esc(m.name)}</span>` : `👤 <span>Bạn là ai?</span>`; }
   },
@@ -118,7 +118,7 @@ var PROFILE_METHODS = {
     if (!document.getElementById("profile-chip")) { const k = document.getElementById("kids-btn");
       if (k) k.insertAdjacentHTML("beforebegin", `<button class="icon-btn profile-chip" id="profile-chip" onclick="app.showProfilePicker()" title="Cấp học & cỡ chữ"></button>`); }
     this.applyProfile();
-    const h = (location.hash || "").slice(1);
+    const h = ILOW_HASH();
     if (!this.profile() && (!h || h === "portal")) setTimeout(() => { if (!this.profile() && document.getElementById("quiz-modal").classList.contains("hidden")) this.showProfilePicker(); }, 500);
   }
 };

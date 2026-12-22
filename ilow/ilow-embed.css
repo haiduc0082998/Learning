@@ -1,0 +1,928 @@
+/* TỰ SINH bởi tools/ilow_embed.py từ ilow/assets/css/style.css – đừng sửa tay. */
+#ilow-root{display:block;position:relative;isolation:isolate;background:var(--bg-body);color:var(--text);font-family:"Be Vietnam Pro","Noto Sans",system-ui,sans-serif;border-radius:16px;overflow:hidden;min-height:70vh}
+#ilow-root{
+  --bg-body: #f8fafc; --bg: #ffffff; --text: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+  --primary: #6366f1; --primary-hover: #4f46e5; --primary-light: #eef2ff;
+  --success: #16a34a; --success-bg: #ecfdf5; --danger: #dc2626; --danger-bg: #fef2f2;
+  --warn: #b45309; --warn-bg: #fffbeb;
+  --soft: #f1f5f9; --soft2: #f8fafc; --hl-bg: #fce7f3; --hl: #be185d; --card-shadow: 0 1px 2px rgba(15,23,42,.04);
+  --shadow: 0 10px 25px -5px rgba(0,0,0,0.08); --radius: 12px;
+  --ipa-font: "Noto Sans", "Segoe UI", "Lucida Sans Unicode", sans-serif;
+}
+#ilow-root *{ box-sizing: border-box; margin: 0; padding: 0 }
+#ilow-root{ font-family: "Be Vietnam Pro", "Segoe UI", Roboto, sans-serif; background: var(--bg-body); color: var(--text); min-height: 100vh }
+#ilow-root a{ color: inherit; text-decoration: none }
+#ilow-root button{ font-family: inherit }
+#ilow-root header{ background: var(--bg); border-bottom: 1px solid var(--border); padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; gap: 16px; flex-wrap: wrap }
+#ilow-root .logo{ font-size: 22px; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; color: var(--primary); cursor: pointer }
+#ilow-root .logo span{ font-size: 13px; color: var(--text-muted); font-weight: 500; letter-spacing: 0 }
+#ilow-root .nav{ display: flex; gap: 20px; align-items: center; flex-wrap: wrap }
+#ilow-root .nav a{ font-weight: 500; color: var(--text-muted); font-size: 14px; cursor: pointer; padding: 4px 0; border-bottom: 2px solid transparent }
+#ilow-root .nav a:hover,#ilow-root .nav a.active{ color: var(--primary); border-color: var(--primary) }
+#ilow-root .ai-pill{ display: flex; align-items: center; gap: 8px; background: var(--primary-light); padding: 6px 12px; border-radius: 20px; font-size: 12px; border: 1px solid var(--border); color: var(--text-muted) }
+#ilow-root .dot{ width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1 }
+#ilow-root .dot.on{ background: var(--success) }
+#ilow-root .hero{ text-align: center; padding: 60px 20px 30px }
+#ilow-root .hero h1{ font-size: 40px; margin-bottom: 12px; letter-spacing: -0.5px }
+#ilow-root .hero p{ font-size: 17px; color: var(--text-muted); max-width: 680px; margin: 0 auto 24px; line-height: 1.6 }
+#ilow-root .feature-row{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 1000px; margin: 30px auto 0; text-align: left }
+#ilow-root .feature{ background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px }
+#ilow-root .feature b{ display: block; margin-bottom: 6px }
+#ilow-root .feature p{ font-size: 14px; color: var(--text-muted); margin: 0; line-height: 1.5 }
+#ilow-root .btn{ display: inline-flex; align-items: center; gap: 6px; padding: 11px 24px; border-radius: 8px; background: var(--primary); color: #fff; font-weight: 600; margin: 4px; font-size: 14px; border: 2px solid var(--primary); cursor: pointer }
+#ilow-root .btn.secondary{ background: transparent; color: var(--primary) }
+#ilow-root .btn.outline{ background: transparent; border-color: var(--border); color: var(--text) }
+#ilow-root .btn.small{ padding: 6px 12px; font-size: 13px; margin: 2px }
+#ilow-root .btn:hover{ filter: brightness(1.06) }
+#ilow-root .btn:disabled{ opacity: 0.45; cursor: not-allowed }
+#ilow-root .btn.rec{ background: var(--danger); border-color: var(--danger) }
+#ilow-root .container{ max-width: 1200px; margin: 0 auto; padding: 0 20px 60px }
+#ilow-root .section-title{ font-size: 24px; margin: 36px 0 18px; border-left: 4px solid var(--primary); padding-left: 14px }
+#ilow-root .grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px }
+#ilow-root .grid.ipa{ grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px }
+#ilow-root .card{ background: var(--bg); border-radius: var(--radius); padding: 22px; transition: transform 0.2s, box-shadow 0.2s; border: 1px solid var(--border); cursor: pointer }
+#ilow-root .card:hover{ transform: translateY(-3px); box-shadow: var(--shadow); border-color: #c7d2fe }
+#ilow-root .card h3{ margin-bottom: 8px; font-size: 18px }
+#ilow-root .card p{ color: var(--text-muted); font-size: 14px; margin-bottom: 12px; line-height: 1.5 }
+#ilow-root .ipa-card{ padding: 16px; text-align: center }
+#ilow-root .ipa-card .sym{ font-family: var(--ipa-font); font-size: 34px; font-weight: 600; color: var(--primary); margin: 4px 0 }
+#ilow-root .ipa-card .ex{ font-size: 13px; color: var(--text-muted) }
+#ilow-root .ipa-card.done .sym::after{ content: " ✓"; font-size: 16px; color: var(--success) }
+#ilow-root .tag{ display: inline-block; background: var(--primary-light); padding: 3px 9px; border-radius: 6px; font-size: 11px; margin: 0 4px 4px 0; color: var(--primary); font-weight: 500 }
+#ilow-root .filters{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px }
+#ilow-root .chip{ padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg); font-size: 13px; cursor: pointer; color: var(--text-muted) }
+#ilow-root .chip.active{ background: var(--primary); color: #fff; border-color: var(--primary) }
+#ilow-root .progress-bar{ height: 6px; background: var(--border); border-radius: 3px; margin-top: 10px; overflow: hidden }
+#ilow-root .progress-fill{ height: 100%; background: var(--primary); width: 0%; transition: width 0.5s }
+#ilow-root .progress-text{ font-size: 12px; color: var(--text-muted); margin-top: 4px }
+#ilow-root .sidebar{ width: 270px; background: var(--bg); border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); height: fit-content; position: sticky; top: 80px }
+#ilow-root .sidebar h3{ font-size: 17px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px }
+#ilow-root .sidebar h3 .ipa{ font-family: var(--ipa-font); color: var(--primary); font-size: 26px; margin-right: 6px }
+#ilow-root .lesson-list{ display: flex; flex-direction: column; gap: 8px }
+#ilow-root .lesson-item{ padding: 10px 12px; border-radius: 8px; background: var(--bg); cursor: pointer; border: 1px solid var(--border); font-size: 14px; transition: all 0.2s }
+#ilow-root .lesson-item:hover{ background: var(--primary-light); border-color: var(--primary) }
+#ilow-root .lesson-item.active{ background: var(--primary); color: #fff; border-color: var(--primary) }
+#ilow-root .lesson-item.done::after{ content: " ✓"; color: var(--success); font-weight: 700 }
+#ilow-root .lesson-item.active.done::after{ color: #fff }
+#ilow-root .content-area{ flex: 1; min-width: 0; background: var(--bg); border-radius: var(--radius); padding: 26px; min-height: 560px; border: 1px solid var(--border) }
+#ilow-root .lesson-header h2{ font-size: 26px; margin-bottom: 6px }
+#ilow-root .lesson-meta{ display: flex; gap: 14px; font-size: 13px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap }
+#ilow-root .lesson-content{ line-height: 1.75; font-size: 15px }
+#ilow-root .lesson-content h4{ margin: 20px 0 10px; color: var(--primary); font-size: 16px }
+#ilow-root .lesson-content ul{ padding-left: 20px }
+#ilow-root .code-block{ background: var(--soft); border-radius: 8px; padding: 16px; margin: 16px 0; overflow-x: auto; position: relative; border: 1px solid var(--border) }
+#ilow-root .code-block pre{ margin: 0; font-size: 13px; line-height: 1.5; font-family: var(--ipa-font) }
+#ilow-root .copy-btn{ position: absolute; top: 10px; right: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 4px 10px; font-size: 12px; cursor: pointer }
+#ilow-root .big-sym{ display: flex; align-items: center; gap: 22px; background: var(--primary-light); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; flex-wrap: wrap }
+#ilow-root .big-sym .s{ font-family: var(--ipa-font); font-size: 64px; font-weight: 600; color: var(--primary); line-height: 1 }
+#ilow-root .big-sym .how{ font-size: 16px; line-height: 1.6; flex: 1; min-width: 220px }
+#ilow-root .word-row{ display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; flex-wrap: wrap }
+#ilow-root .word-row .w{ font-weight: 600; font-size: 17px; min-width: 90px }
+#ilow-root .word-row .i{ font-family: var(--ipa-font); color: var(--text-muted); min-width: 90px }
+#ilow-root .word-row .i mark{ background: #fde68a; color: var(--text); border-radius: 3px; padding: 0 1px }
+#ilow-root .word-row .actions{ display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap }
+#ilow-root .result{ width: 100%; font-size: 14px; border-radius: 8px; padding: 10px 12px; line-height: 1.55; display: none }
+#ilow-root .result.show{ display: block }
+#ilow-root .result.ok{ background: var(--success-bg); color: #065f46; border: 1px solid #a7f3d0 }
+#ilow-root .result.bad{ background: var(--danger-bg); color: #7f1d1d; border: 1px solid #fecaca }
+#ilow-root .result.wait{ background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a }
+#ilow-root .result .score{ font-weight: 700 }
+#ilow-root .pair-row{ display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 10px }
+#ilow-root .pair-box{ border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px }
+#ilow-root .pair-box.target{ border-color: #c7d2fe; background: var(--primary-light) }
+#ilow-root .vs{ color: var(--text-muted); font-size: 12px }
+#ilow-root .notice{ background: var(--warn-bg); border: 1px solid #fde68a; color: var(--warn); padding: 12px 14px; border-radius: 10px; font-size: 14px; margin: 14px 0; line-height: 1.55 }
+#ilow-root .info{ background: var(--primary-light); border: 1px solid #c7d2fe; padding: 12px 14px; border-radius: 10px; font-size: 14px; margin: 14px 0; line-height: 1.55 }
+#ilow-root .video-card{ border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-bottom: 16px }
+#ilow-root .video-thumb{ width: 160px; height: 90px; border-radius: 8px; background: linear-gradient(135deg, #1e1b4b, #6366f1); display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--ipa-font); font-size: 32px; position: relative }
+#ilow-root .video-thumb::after{ content: "▶"; position: absolute; right: 8px; bottom: 6px; font-size: 14px; opacity: 0.85 }
+#ilow-root .quiz-card{ background: var(--bg); border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); margin-bottom: 14px }
+#ilow-root .quiz-question{ font-size: 16px; margin-bottom: 14px; line-height: 1.5 }
+#ilow-root .options{ display: grid; gap: 10px }
+#ilow-root .option{ padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); cursor: pointer; font-size: 15px; text-align: left; transition: all 0.2s }
+#ilow-root .option:hover{ border-color: var(--primary); background: var(--primary-light) }
+#ilow-root .option.correct{ border-color: var(--success); background: var(--success-bg); color: var(--success) }
+#ilow-root .option.wrong{ border-color: var(--danger); background: var(--danger-bg); color: var(--danger) }
+#ilow-root .option.locked{ pointer-events: none }
+#ilow-root .quiz-feedback{ margin-top: 12px; font-size: 14px; min-height: 20px }
+#ilow-root .quiz-feedback.correct{ color: var(--success) }
+#ilow-root .quiz-feedback.wrong{ color: var(--danger) }
+#ilow-root .dashboard{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 26px }
+#ilow-root .stat-card{ background: var(--bg); border-radius: var(--radius); padding: 22px; border: 1px solid var(--border) }
+#ilow-root .stat-card .big{ font-size: 30px; font-weight: 700; color: var(--primary) }
+#ilow-root .stat-card .label{ font-size: 14px; color: var(--text-muted); margin-top: 6px }
+#ilow-root .hidden{ display: none !important }
+#ilow-root .row{ display: flex; gap: 20px; align-items: flex-start }
+@media (max-width: 900px){#ilow-root .row{ flex-direction: column }
+#ilow-root .sidebar{ width: 100%; position: static }}
+@media (max-width: 600px){#ilow-root .hero h1{ font-size: 28px }
+#ilow-root header{ padding: 12px 16px }
+#ilow-root .pair-row{ grid-template-columns: 1fr }
+#ilow-root .vs{ text-align: center }}
+#ilow-root .modal{ position: fixed; inset: 0; background: rgba(15,23,42,0.4); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px }
+#ilow-root .modal-content{ background: var(--bg); border-radius: var(--radius); padding: 28px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; border: 1px solid var(--border); position: relative }
+#ilow-root .modal h3{ margin-bottom: 14px; padding-right: 30px }
+#ilow-root .close-modal{ position: absolute; top: 12px; right: 18px; font-size: 24px; cursor: pointer; color: var(--text-muted); background: none; border: none }
+#ilow-root .toast{ position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--text); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 14px; z-index: 200; opacity: 0; transition: opacity 0.3s; pointer-events: none }
+#ilow-root .toast.show{ opacity: 1 }
+#ilow-root .live{ font-style: italic; color: var(--text-muted); font-size: 13px; width: 100% }
+#ilow-root footer{ text-align: center; padding: 30px; color: var(--text-muted); font-size: 13px }
+#ilow-root .ipa-inline{ font-family: var(--ipa-font) }
+#ilow-root .chart-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px }
+#ilow-root .chart-cell{ background: var(--bg); border: 1px solid var(--border); border-left: 5px solid var(--g, var(--primary)); border-radius: 10px; padding: 10px; text-align: center }
+#ilow-root .chart-cell.done{ border-color: var(--success); box-shadow: 0 0 0 1px var(--success) inset }
+#ilow-root .chart-sym{ font-family: var(--ipa-font); font-size: 26px; font-weight: 600; color: var(--text); background: none; border: none; cursor: pointer; padding: 2px 6px; border-radius: 6px }
+#ilow-root .chart-sym:hover{ background: var(--primary-light); color: var(--primary) }
+#ilow-root .chart-word{ font-size: 12px; color: var(--text-muted); margin: 2px 0 6px }
+#ilow-root .chart-open{ font-size: 12px; border: 1px solid var(--border); background: var(--bg); border-radius: 6px; padding: 3px 10px; cursor: pointer; color: var(--primary) }
+#ilow-root .chart-open:hover{ background: var(--primary-light) }
+#ilow-root .g-sv{ --g: #6366f1 }
+#ilow-root .g-lv{ --g: #0ea5e9 }
+#ilow-root .g-sc{ --g: #a855f7 }
+#ilow-root .g-di{ --g: #f59e0b }
+#ilow-root .g-vl{ --g: #ef4444 }
+#ilow-root .g-vd{ --g: #16a34a }
+#ilow-root .g-co{ --g: #64748b }
+#ilow-root .chart-legend{ display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; font-size: 13px; color: var(--text-muted) }
+#ilow-root .chart-legend i{ display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--g); margin-right: 6px; vertical-align: -1px }
+#ilow-root textarea{ border: 1px solid var(--border); border-radius: 8px; padding: 8px }
+#ilow-root .sent-row{ align-items: flex-start }
+#ilow-root .sent-text{ font-size: 18px; font-weight: 500; width: 100%; line-height: 1.5 }
+#ilow-root .sent-text u{ text-decoration-color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 3px; color: var(--primary) }
+#ilow-root .sent-vi{ font-size: 14px; color: var(--text-muted); width: 100% }
+#ilow-root .sent-check{ font-size: 16px; line-height: 1.9; margin-bottom: 4px }
+#ilow-root .sw{ padding: 1px 4px; border-radius: 4px }
+#ilow-root .sw.hit{ background: #bbf7d0; color: #065f46 }
+#ilow-root .sw.miss{ background: #fecaca; color: #7f1d1d }
+#ilow-root .sw.key{ text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px }
+#ilow-root .env-banner{ background: var(--warn-bg); color: var(--warn); border-bottom: 1px solid #fde68a; padding: 10px 20px; font-size: 14px; text-align: center; line-height: 1.5 }
+#ilow-root .env-banner button{ margin-left: 8px; border: 1px solid #fcd34d; background: var(--bg); border-radius: 6px; padding: 2px 10px; cursor: pointer; color: var(--warn) }
+#ilow-root .social-card{ flex-direction: column; align-items: stretch; gap: 6px }
+#ilow-root .sc-head{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+#ilow-root .sc-en{ font-size: 20px; font-weight: 600 }
+#ilow-root .sc-ipa{ color: var(--text-muted); font-size: 15px }
+#ilow-root .lv{ font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px }
+#ilow-root .lv-tt{ background: #fef3c7; color: #92400e }
+#ilow-root .lv-tn{ background: #e0f2fe; color: #075985 }
+#ilow-root .lv-ls{ background: #ede9fe; color: #5b21b6 }
+#ilow-root .sc-replies{ font-size: 14px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px }
+#ilow-root .sc-reply{ display: flex; align-items: center; gap: 8px }
+#ilow-root .sc-reply .btn{ padding: 2px 8px; margin: 0 }
+#ilow-root .muted{ color: var(--text-muted); font-weight: 400 }
+#ilow-root .sc-note{ font-size: 13px; background: var(--soft2); border-radius: 8px; padding: 8px 10px; color: var(--text-muted) }
+#ilow-root .social-card .actions{ margin-left: 0 }
+#ilow-root #social-chat{ background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px }
+#ilow-root #social-chat:empty{ display: none }
+#ilow-root .chat-log{ max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px 2px; margin-bottom: 12px }
+#ilow-root .msg{ max-width: 80%; padding: 9px 13px; border-radius: 14px; font-size: 15px; line-height: 1.45 }
+#ilow-root .msg.ai{ background: var(--soft); align-self: flex-start; border-bottom-left-radius: 4px }
+#ilow-root .msg.me{ background: var(--primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px }
+#ilow-root .msg .tip{ margin-top: 6px; font-size: 13px; background: #fffbeb; color: var(--warn); border-radius: 8px; padding: 6px 8px }
+#ilow-root .msg .mini{ border: none; background: none; cursor: pointer; font-size: 13px }
+#ilow-root .chat-form{ display: flex; gap: 6px; flex-wrap: wrap }
+#ilow-root .chat-form input{ flex: 1; min-width: 180px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 15px }
+#ilow-root .g-done{ border-color: var(--success) }
+#ilow-root .formula div{ font-family: var(--ipa-font); font-size: 15px; padding: 3px 0 }
+#ilow-root .mistake{ border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; font-size: 15px }
+#ilow-root .m-wrong{ color: var(--danger); text-decoration: line-through; text-decoration-color: rgba(220,38,38,.5) }
+#ilow-root .m-right{ color: var(--success); font-weight: 600; margin: 2px 0 }
+#ilow-root .m-why{ color: var(--text-muted); font-size: 13px }
+#ilow-root .g-label{ font-size: 12px; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 6px }
+#ilow-root .g-input{ display: flex; gap: 8px; flex-wrap: wrap }
+#ilow-root .g-input input,#ilow-root .g-text{ flex: 1; min-width: 200px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 15px }
+#ilow-root .g-text{ width: 100%; min-height: 110px; resize: vertical; line-height: 1.5 }
+#ilow-root .order-line{ min-height: 44px; border: 2px dashed var(--border); border-radius: 10px; padding: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px }
+#ilow-root .order-pool{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px }
+#ilow-root .order-pool .chip,#ilow-root .order-line .chip{ font-size: 15px; padding: 7px 14px }
+#ilow-root .nav{ gap: 14px }
+#ilow-root .nav a{ font-size: 13.5px; white-space: nowrap }
+#ilow-root #rate-btn{ white-space: nowrap }
+@media (max-width: 1320px){#ilow-root .nav{ order: 3; width: 100%; justify-content: flex-start; border-top: 1px solid var(--border); padding-top: 8px }}
+#ilow-root .ai-pill{ white-space: nowrap }
+#ilow-root .fast-card{ flex-direction: column; align-items: stretch; gap: 6px }
+#ilow-root .fc-row{ display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
+#ilow-root .fc-label{ font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; color: var(--text-muted); background: var(--soft); padding: 2px 8px; border-radius: 6px; min-width: 86px; text-align: center }
+#ilow-root .fc-label.fast{ background: #fef3c7; color: #92400e }
+#ilow-root .fc-full{ font-size: 17px; font-weight: 500 }
+#ilow-root .fc-fast{ font-size: 20px; font-weight: 700; color: var(--primary) }
+#ilow-root .fc-ipa{ color: var(--text-muted); font-size: 15px }
+#ilow-root .fast-card .actions{ margin-left: 0 }
+#ilow-root .dd{ position: relative; cursor: pointer; outline: none }
+#ilow-root .dd-top{ font-weight: 500; color: var(--text-muted); font-size: 13.5px; padding: 4px 0; border-bottom: 2px solid transparent; white-space: nowrap; display: inline-block }
+#ilow-root .dd.active .dd-top,#ilow-root .dd:hover .dd-top{ color: var(--primary); border-color: var(--primary) }
+#ilow-root .dd-menu{ display: none; position: absolute; top: 100%; left: -10px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 6px; min-width: 200px; z-index: 60 }
+#ilow-root .dd:hover .dd-menu,#ilow-root .dd:focus-within .dd-menu{ display: block }
+#ilow-root .dd-menu a{ display: block; padding: 8px 10px; border-radius: 6px; border: none !important; font-size: 14px }
+#ilow-root .dd-menu a:hover,#ilow-root .dd-menu a.active{ background: var(--primary-light) }
+#ilow-root .xp-badge{ border: 1px solid #fed7aa; background: #fff7ed; color: #9a3412; border-radius: 20px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: inherit }
+#ilow-root .xp-badge.met{ background: var(--success-bg); border-color: #a7f3d0; color: #065f46 }
+#ilow-root #home-section .hero{ padding: 40px 10px 10px }
+#ilow-root .today-grid{ display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px }
+@media (max-width: 900px){#ilow-root .today-grid{ grid-template-columns: 1fr }}
+#ilow-root .today-card{ background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 6px }
+#ilow-root .goal-card{ flex-direction: row; align-items: center; gap: 16px; position: relative; flex-wrap: wrap }
+#ilow-root .ring{ width: 96px; height: 96px; transform: rotate(-90deg); flex-shrink: 0 }
+#ilow-root .ring-bg{ fill: none; stroke: var(--border); stroke-width: 8 }
+#ilow-root .ring-fg{ fill: none; stroke: #f97316; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset .6s }
+#ilow-root .ring-text{ position: absolute; left: 18px; width: 96px; text-align: center; display: flex; flex-direction: column; line-height: 1.1 }
+#ilow-root .ring-text b{ font-size: 22px }
+#ilow-root .ring-text span{ font-size: 11px; color: var(--text-muted) }
+#ilow-root .goal-info{ flex: 1; min-width: 180px }
+#ilow-root .big-line{ font-size: 16px; margin-bottom: 2px }
+#ilow-root .goal-info .chip{ padding: 2px 10px; font-size: 12px }
+#ilow-root .streak-num{ font-size: 32px; font-weight: 700; color: #ea580c }
+#ilow-root .bars{ display: flex; align-items: flex-end; gap: 6px; height: 80px; margin-top: 6px }
+#ilow-root .bar-col{ flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: var(--text-muted) }
+#ilow-root .bar{ width: 100%; max-width: 26px; background: #fdba74; border-radius: 4px 4px 0 0 }
+#ilow-root .bar.met{ background: #f97316 }
+#ilow-root .next-card .btn{ margin: 2px 0; justify-content: flex-start }
+#ilow-root .mod-ico{ font-size: 30px; margin-bottom: 6px }
+#ilow-root .flash{ text-align: center; border: 1px solid var(--border); border-radius: 14px; padding: 26px 16px; background: linear-gradient(180deg, var(--bg), var(--soft2)) }
+#ilow-root .flash-word{ font-size: 34px; font-weight: 700; margin-bottom: 4px }
+#ilow-root .flash-back{ border-top: 1px dashed var(--border); margin-top: 14px; padding-top: 14px; line-height: 1.6 }
+#ilow-root .flash-vi{ font-size: 22px; font-weight: 600; color: var(--primary); margin-bottom: 6px }
+#ilow-root .flash-actions{ display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap }
+#ilow-root .mini{ border: none; background: none; cursor: pointer; font-size: 14px }
+#ilow-root .dl-tools{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 16px }
+#ilow-root .dl-chat{ display: flex; flex-direction: column; gap: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px }
+#ilow-root .dl-line{ max-width: 78%; padding: 10px 14px; border-radius: 14px; background: var(--soft); transition: box-shadow .2s }
+#ilow-root .dl-line.side1{ align-self: flex-end; background: var(--primary-light) }
+#ilow-root .dl-line.mine{ border: 2px solid var(--primary) }
+#ilow-root .dl-line.playing,#ilow-root .dl-line.current{ box-shadow: 0 0 0 3px #fde68a }
+#ilow-root .dl-who{ font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: .3px }
+#ilow-root .dl-en{ font-size: 16px; margin: 2px 0 }
+#ilow-root .dl-vi{ font-size: 13px; color: var(--text-muted) }
+@media (max-width: 600px){#ilow-root .dl-line{ max-width: 95% }}
+#ilow-root .st-on{ font-weight: 800; color: var(--primary) }
+#ilow-root .st-list{ display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px }
+#ilow-root .st-word{ border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: var(--bg); cursor: pointer; font-size: 17px }
+#ilow-root .st-word:hover{ border-color: var(--primary) }
+#ilow-root .st-pick{ display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 }
+#ilow-root .st-btn{ font-size: 22px; padding: 12px 18px; border: 2px solid var(--border); border-radius: 10px; background: var(--bg); cursor: pointer; font-family: inherit }
+#ilow-root .st-btn:hover{ border-color: var(--primary) }
+#ilow-root .st-btn.correct{ border-color: var(--success); background: var(--success-bg) }
+#ilow-root .st-btn.wrong{ border-color: var(--danger); background: var(--danger-bg) }
+#ilow-root .ss{ font-size: 18px; line-height: 1.7 }
+#ilow-root .ss-weak{ color: var(--text-muted); font-size: 15px }
+#ilow-root .into-ico{ font-size: 26px; width: 50px; text-align: center; font-weight: 700 }
+#ilow-root .into-ico.up{ color: #16a34a }
+#ilow-root .into-ico.down{ color: #dc2626 }
+#ilow-root .into-ico.mix{ color: #f59e0b; font-size: 20px }
+#ilow-root .ph-card{ background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px }
+#ilow-root .ph-head{ display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap }
+#ilow-root .ph-pat{ font-size: 30px; font-weight: 800; color: #db2777; letter-spacing: 1px }
+#ilow-root .ph-ipa{ font-size: 20px; color: var(--primary) }
+#ilow-root .ph-tip{ color: var(--text-muted); font-size: 14px; margin: 2px 0 10px }
+#ilow-root .ph-words{ display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px }
+#ilow-root .ph-word{ border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center }
+#ilow-root .ph-vi{ font-size: 13px; margin: 2px 0 4px }
+#ilow-root .ph-tiles{ display: inline-flex; gap: 3px; cursor: pointer; font-size: 22px; font-weight: 600; margin-bottom: 2px }
+#ilow-root .ph-tiles span{ background: var(--soft); border-radius: 6px; padding: 2px 6px; min-width: 22px }
+#ilow-root .ph-tiles span.hl,#ilow-root .blend-tiles span.hl{ background: #fce7f3; color: #be185d }
+#ilow-root .ph-tiles.inline{ font-size: 17px; vertical-align: middle }
+#ilow-root .ph-letters{ display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px }
+#ilow-root .ph-letters .ph-card{ margin: 0 }
+#ilow-root .ph-letters .ph-words{ grid-template-columns: 1fr }
+#ilow-root .ph-pairs{ display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px }
+#ilow-root .ph-pair{ display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 14px; color: var(--text-muted) }
+#ilow-root .ph-w{ font-size: 20px; font-weight: 700; border: none; background: var(--soft); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-family: inherit }
+#ilow-root .ph-w.long{ background: #fce7f3; color: #be185d }
+#ilow-root .ph-e{ color: #94a3b8; text-decoration: line-through }
+#ilow-root .blend{ text-align: center; padding: 10px 0 }
+#ilow-root .blend-tiles{ display: inline-flex; gap: 12px; transition: gap .5s }
+#ilow-root .blend-tiles span{ font-size: 42px; font-weight: 800; padding: 6px 14px; border-radius: 12px; background: var(--soft); opacity: .35; transition: all .3s }
+#ilow-root .blend-tiles span.on{ opacity: 1; transform: translateY(-4px); box-shadow: 0 4px 0 #cbd5e1 }
+#ilow-root .blend-tiles.merged{ gap: 0 }
+#ilow-root .blend-tiles.merged span{ border-radius: 0; transform: none; box-shadow: none }
+#ilow-root .blend-arrow{ font-size: 22px; color: var(--text-muted); margin: 6px 0 }
+#ilow-root .blend-word{ font-size: 46px; font-weight: 800; color: var(--primary); opacity: 0; transition: opacity .4s; min-height: 56px }
+#ilow-root .blend-word.show{ opacity: 1 }
+#ilow-root .chip.found{ border-color: var(--success); color: var(--success) }
+#ilow-root .fam-result{ margin-top: 16px; border: 2px dashed var(--border); border-radius: var(--radius); padding: 18px; text-align: center; font-size: 16px }
+#ilow-root .fam-result.ok{ border-color: var(--success); background: var(--success-bg) }
+#ilow-root .fam-result.bad{ border-color: #fecaca; background: var(--danger-bg) }
+#ilow-root .fam-word{ font-size: 44px; font-weight: 800; margin-bottom: 6px }
+#ilow-root .fam-word .on{ color: var(--primary) }
+#ilow-root .fam-word .hl{ color: #db2777 }
+#ilow-root .chip.active.found{ color: #fff; border-color: var(--success); background: var(--success) }
+#ilow-root[data-theme="dark"]{
+  --bg-body: #0b1120; --bg: #111827; --text: #e5e7eb; --text-muted: #94a3b8; --border: #263244;
+  --primary: #818cf8; --primary-hover: #a5b4fc; --primary-light: #1e1b4b;
+  --success: #4ade80; --success-bg: #052e1a; --danger: #f87171; --danger-bg: #3b0d0d;
+  --warn: #fbbf24; --warn-bg: #2d2105; --soft: #1a2333; --soft2: #151d2b; --hl-bg: #4a1430; --hl: #f9a8d4;
+  --shadow: 0 10px 25px -5px rgba(0,0,0,0.5); color-scheme: dark;
+}
+#ilow-root[data-theme="dark"] .result.ok{ color: #bbf7d0; border-color: #14532d }
+#ilow-root[data-theme="dark"] .result.bad{ color: #fecaca; border-color: #7f1d1d }
+#ilow-root[data-theme="dark"] .result.wait,#ilow-root[data-theme="dark"] .notice,#ilow-root[data-theme="dark"] .env-banner{ border-color: #713f12 }
+#ilow-root[data-theme="dark"] .info{ border-color: #3730a3 }
+#ilow-root[data-theme="dark"] .ph-tiles span.hl,#ilow-root[data-theme="dark"] .blend-tiles span.hl,#ilow-root[data-theme="dark"] .ph-w.long{ background: var(--hl-bg); color: var(--hl) }
+#ilow-root[data-theme="dark"] .word-row .i mark{ background: #a16207; color: #fff }
+#ilow-root[data-theme="dark"] .sw.hit{ background: #14532d; color: #bbf7d0 }
+#ilow-root[data-theme="dark"] .sw.miss{ background: #7f1d1d; color: #fecaca }
+#ilow-root[data-theme="dark"] .lv-tt,#ilow-root[data-theme="dark"] .fc-label.fast{ background: #422006; color: #fcd34d }
+#ilow-root[data-theme="dark"] .lv-tn{ background: #082f49; color: #7dd3fc }
+#ilow-root[data-theme="dark"] .lv-ls{ background: #2e1065; color: #c4b5fd }
+#ilow-root[data-theme="dark"] .xp-badge{ background: #431407; border-color: #9a3412; color: #fdba74 }
+#ilow-root[data-theme="dark"] .xp-badge.met{ background: #052e1a; border-color: #166534; color: #86efac }
+#ilow-root[data-theme="dark"] .msg .tip{ background: #2d2105 }
+#ilow-root[data-theme="dark"] .msg.me{ color: #0b1120 }
+#ilow-root[data-theme="dark"] .video-thumb{ background: linear-gradient(135deg, #312e81, #6366f1) }
+#ilow-root[data-theme="dark"] .btn{ color: #0b1120 }
+#ilow-root[data-theme="dark"] .btn.secondary,#ilow-root[data-theme="dark"] .btn.outline{ color: var(--text) }
+#ilow-root[data-theme="dark"] .btn.secondary{ color: var(--primary) }
+#ilow-root[data-theme="dark"] .chip.active,#ilow-root[data-theme="dark"] .lesson-item.active{ color: #0b1120 }
+#ilow-root[data-theme="dark"] .modal{ background: rgba(0,0,0,.6) }
+#ilow-root[data-theme="dark"] .ring-bg{ stroke: #263244 }
+#ilow-root[data-theme="dark"] .ph-pat{ color: #f472b6 }
+#ilow-root[data-theme="dark"] .fam-word .hl{ color: #f472b6 }
+#ilow-root{ -webkit-font-smoothing: antialiased }
+#ilow-root header{ backdrop-filter: saturate(1.4) blur(8px); background: color-mix(in srgb, var(--bg) 88%, transparent) }
+#ilow-root .card,#ilow-root .quiz-card,#ilow-root .stat-card,#ilow-root .today-card,#ilow-root .ph-card,#ilow-root .word-row{ box-shadow: var(--card-shadow) }
+#ilow-root .card{ transition: transform .2s, box-shadow .2s, border-color .2s }
+#ilow-root section:not(.hidden){ animation: ilow-fadeUp .35s ease both }
+@keyframes ilow-fadeUp{ from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+#ilow-root #home-section .hero{ background: radial-gradient(1200px 300px at 50% -40px, color-mix(in srgb, var(--primary) 22%, transparent), transparent 70%); border-radius: 0 0 28px 28px }
+#ilow-root #home-section .hero h1{ background: linear-gradient(90deg, var(--primary), #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent }
+#ilow-root .btn{ transition: transform .1s, filter .2s }
+#ilow-root .btn:active{ transform: scale(.97) }
+#ilow-root .icon-btn{ border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 20px; padding: 6px 10px; cursor: pointer; font-size: 14px; font-family: inherit; white-space: nowrap }
+#ilow-root .icon-btn:hover{ border-color: var(--primary) }
+#ilow-root .tabbar{ display: none }
+@media (max-width: 700px){#ilow-root .tabbar{ display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) }
+#ilow-root .tabbar a{ flex: 1; text-align: center; font-size: 11px; color: var(--text-muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none }
+#ilow-root .tabbar a span{ font-size: 20px; line-height: 1.1 }
+#ilow-root .tabbar a.active{ color: var(--primary); font-weight: 600 }
+#ilow-root{ padding-bottom: 70px }
+#ilow-root .nav{ display: none }
+#ilow-root header{ padding: 10px 14px; gap: 8px }
+#ilow-root .logo span{ display: none }
+#ilow-root .ai-pill{ display: none }
+#ilow-root .toast{ bottom: 84px }}
+#ilow-root .place-cta{ display: flex; align-items: center; gap: 14px; background: linear-gradient(90deg, var(--primary-light), transparent); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin: 6px 0 26px; cursor: pointer }
+#ilow-root .place-cta > span{ font-size: 32px }
+#ilow-root .place-cta > div{ flex: 1 }
+#ilow-root .place-hero{ display: flex; gap: 20px; align-items: center; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; flex-wrap: wrap }
+#ilow-root .place-hero > div:first-child{ flex: 1; min-width: 240px }
+#ilow-root .place-hero p{ color: var(--text-muted); margin: 6px 0 12px }
+#ilow-root .lv-badge{ width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #ec4899); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 42px; font-weight: 800; margin: 6px auto }
+#ilow-root .lv-badge span{ font-size: 11px; font-weight: 500; opacity: .85 }
+#ilow-root .lv-badge small{ font-size: 16px }
+#ilow-root .lv-badge.big{ width: 140px; height: 140px; font-size: 52px }
+#ilow-root .path{ display: flex; flex-direction: column; gap: 10px; margin-top: 10px }
+#ilow-root .path-item{ display: flex; align-items: center; gap: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px }
+#ilow-root .path-item.ok{ border-color: var(--success) }
+#ilow-root .path-dot{ width: 34px; height: 34px; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0 }
+#ilow-root .path-item.ok .path-dot{ background: var(--success); color: #fff }
+#ilow-root .menu-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px }
+#ilow-root .menu-item{ display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text); cursor: pointer; font-family: inherit; font-size: 13px }
+#ilow-root .menu-item span{ font-size: 26px }
+#ilow-root .menu-item:hover{ border-color: var(--primary) }
+#ilow-root .auth-tabs{ display: flex; gap: 6px; margin-bottom: 12px }
+#ilow-root .auth-form{ display: flex; flex-direction: column; gap: 8px }
+#ilow-root .auth-form input{ padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; background: var(--bg); color: var(--text); font-family: inherit }
+#ilow-root .board{ display: flex; flex-direction: column; gap: 6px }
+#ilow-root .board-row{ display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px }
+#ilow-root .board-row .rank{ width: 28px; text-align: center; font-weight: 700 }
+#ilow-root .board-row .nm{ flex: 1 }
+#ilow-root .board-row.me{ border-color: var(--primary); background: var(--primary-light) }
+#ilow-root input,#ilow-root textarea{ background: var(--bg); color: var(--text) }
+#ilow-root[data-theme="dark"] .toast{ background: #e5e7eb; color: #0b1120 }
+@media (max-width: 700px){#ilow-root header{ flex-wrap: nowrap }
+#ilow-root header > div:last-child{ gap: 6px !important }
+#ilow-root #rate-btn{ font-size: 0; padding: 6px 9px; margin: 0 }
+#ilow-root #rate-btn::before{ content: "🔊"; font-size: 15px }
+#ilow-root[data-rate="slow"] #rate-btn::before{ content: "🐢" }
+#ilow-root .xp-badge{ padding: 5px 9px; font-size: 12px }
+#ilow-root .icon-btn{ padding: 5px 8px }
+#ilow-root .dashboard{ grid-template-columns: repeat(2, 1fr); gap: 10px }
+#ilow-root .stat-card{ padding: 14px }
+#ilow-root .stat-card .big{ font-size: 22px }
+#ilow-root .section-title{ font-size: 20px; margin: 22px 0 12px }
+#ilow-root .container{ padding: 0 14px 40px }}
+#ilow-root .kids-link{ color: #db2777 !important; font-weight: 700 !important }
+#ilow-root #kids-btn.on{ background: linear-gradient(90deg,#f43f5e,#f59e0b,#22c55e,#3b82f6,#a855f7); color: #fff; border-color: transparent }
+#ilow-root .kids-cta{ display: flex; align-items: center; gap: 14px; border-radius: 22px; padding: 16px 20px; margin: 6px 0 14px; cursor: pointer; color: #fff; flex-wrap: wrap;
+  background: linear-gradient(110deg, #f43f5e, #f59e0b 35%, #22c55e 65%, #3b82f6); box-shadow: 0 6px 0 rgba(0,0,0,.08) }
+#ilow-root .kids-cta > span{ font-size: 34px }
+#ilow-root .kids-cta > div{ flex: 1; min-width: 200px }
+#ilow-root .kids-cta .btn{ background: #fff; color: #db2777; border-color: #fff }
+#ilow-root .kids-head{ display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 26px 0 12px }
+#ilow-root .kids-head h2{ font-family: "Baloo 2", sans-serif; font-size: 34px; background: linear-gradient(90deg,#f43f5e,#f59e0b,#22c55e,#3b82f6,#a855f7); -webkit-background-clip: text; background-clip: text; color: transparent }
+#ilow-root .kids-stars{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #fffbeb; border: 3px solid #fde68a; border-radius: 999px; padding: 6px 16px; font-family: "Baloo 2", sans-serif }
+#ilow-root .star-count{ font-size: 22px; font-weight: 800; color: #b45309 }
+#ilow-root .kids-stars .muted{ font-size: 14px }
+#ilow-root .star-track i{ font-style: normal; filter: grayscale(1) opacity(.35); font-size: 18px }
+#ilow-root .star-track i.on{ filter: none }
+#ilow-root .kid-tabs{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px }
+#ilow-root .kid-tab{ font-family: "Baloo 2", sans-serif; font-size: 17px; font-weight: 700; border: 3px solid #e2e8f0; background: #fff; border-radius: 18px; padding: 6px 16px; cursor: pointer; display: flex; align-items: center; gap: 6px; color: #334155; box-shadow: 0 4px 0 #e2e8f0; transition: transform .1s }
+#ilow-root .kid-tab span{ font-size: 22px }
+#ilow-root .kid-tab:active{ transform: translateY(3px); box-shadow: 0 1px 0 #e2e8f0 }
+#ilow-root .kid-tab.active{ background: #7c3aed; color: #fff; border-color: #6d28d9; box-shadow: 0 4px 0 #5b21b6 }
+#ilow-root .owl{ display: flex; align-items: flex-start; gap: 12px; margin: 6px 0 18px }
+#ilow-root .owl-face{ font-size: 54px; animation: ilow-bob 2.4s ease-in-out infinite; line-height: 1 }
+#ilow-root .owl-bubble{ background: #fff; border: 3px solid #c4b5fd; border-radius: 22px 22px 22px 6px; padding: 12px 18px; font-family: "Baloo 2", sans-serif; font-size: 19px; color: #334155; box-shadow: 0 4px 0 #ddd6fe }
+@keyframes ilow-bob{ 0%,100% { transform: translateY(0) rotate(-3deg) } 50% { transform: translateY(-6px) rotate(3deg) } }
+#ilow-root .kid-topics{ display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px }
+#ilow-root .kid-topic,#ilow-root .kid-game{ --c: #7c3aed; border: none; cursor: pointer; border-radius: 24px; padding: 18px 10px; color: #fff; font-family: "Baloo 2", sans-serif; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: var(--c); box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 70%, #000); transition: transform .12s }
+#ilow-root .kid-topic:hover,#ilow-root .kid-game:hover{ transform: translateY(-3px) rotate(-1deg) }
+#ilow-root .kid-topic:active,#ilow-root .kid-game:active{ transform: translateY(4px); box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 70%, #000) }
+#ilow-root .kt-ico{ font-size: 46px }
+#ilow-root .kid-topic b{ font-size: 21px }
+#ilow-root .kid-topic small{ font-size: 18px; opacity: .95 }
+#ilow-root .kid-games{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 18px }
+#ilow-root .kid-game{ flex-direction: row; justify-content: center; font-size: 34px; gap: 10px }
+#ilow-root .kid-game b{ font-size: 20px }
+#ilow-root .kid-chips{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px }
+#ilow-root .kid-chip{ --c: #7c3aed; font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 16px; border: 3px solid var(--c); color: var(--c); background: #fff; border-radius: 999px; padding: 3px 14px; cursor: pointer }
+#ilow-root .kid-chip.active{ background: var(--c); color: #fff }
+#ilow-root .kid-cards{ display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px }
+#ilow-root .kid-card{ --c: #7c3aed; background: #fff; border: 4px solid color-mix(in srgb, var(--c) 35%, #fff); border-radius: 26px; padding: 14px 10px; text-align: center; font-family: "Baloo 2", sans-serif; box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 25%, #fff) }
+#ilow-root .kc-pic{ font-size: 70px; background: color-mix(in srgb, var(--c) 12%, #fff); border: none; border-radius: 22px; width: 100%; padding: 8px 0; cursor: pointer; line-height: 1.2 }
+#ilow-root .kc-word{ font-size: 28px; font-weight: 800; color: var(--c); margin-top: 6px }
+#ilow-root .kc-ipa{ color: #64748b; font-family: var(--ipa-font); font-size: 14px }
+#ilow-root .kc-vi{ font-size: 17px; color: #334155 }
+#ilow-root .kid-mini{ font-size: 22px; border: none; background: #f1f5f9; border-radius: 14px; padding: 4px 12px; margin: 6px 3px 0; cursor: pointer }
+#ilow-root .kid-card .result{ font-size: 13px; text-align: left; margin-top: 6px }
+#ilow-root .kid-card .live{ font-size: 12px }
+#ilow-root .pop{ animation: ilow-pop .45s }
+@keyframes ilow-pop{ 0% { transform: scale(1) } 40% { transform: scale(1.18) rotate(-4deg) } 100% { transform: scale(1) } }
+#ilow-root .abc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px }
+#ilow-root .abc{ --c: #7c3aed; border: none; border-radius: 22px; padding: 10px 4px; background: var(--c); color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; font-family: "Baloo 2", sans-serif; box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 70%, #000) }
+#ilow-root .abc-L{ font-size: 40px; font-weight: 800; line-height: 1 }
+#ilow-root .abc-L small{ font-size: 26px; margin-left: 4px; opacity: .85 }
+#ilow-root .abc-e{ font-size: 34px }
+#ilow-root .abc-w{ font-size: 16px }
+#ilow-root .pick-grid{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 520px; margin: 0 auto }
+#ilow-root .pick{ font-size: 80px; background: #fff; border: 4px solid #e2e8f0; border-radius: 28px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; box-shadow: 0 6px 0 #e2e8f0; transition: transform .1s }
+#ilow-root .pick small{ font-size: 15px; font-family: "Baloo 2", sans-serif; color: #64748b }
+#ilow-root .pick:active{ transform: translateY(4px) }
+#ilow-root .pick.right{ border-color: #22c55e; background: #dcfce7; animation: ilow-pop .5s }
+#ilow-root .pick.wrong{ border-color: #f43f5e; background: #ffe4e6; animation: ilow-shake .4s }
+@keyframes ilow-shake{ 0%,100% { transform: translateX(0) } 25% { transform: translateX(-8px) } 75% { transform: translateX(8px) } }
+#ilow-root .kid-fb{ text-align: center; font-family: "Baloo 2", sans-serif; font-size: 24px; font-weight: 700; color: #7c3aed; min-height: 40px; margin-top: 14px }
+#ilow-root .btn.kid-btn{ font-family: "Baloo 2", sans-serif; font-size: 19px; border-radius: 999px; padding: 10px 26px; background: #f43f5e; border-color: #f43f5e; box-shadow: 0 5px 0 #be123c; color: #fff }
+#ilow-root .btn.kid-btn.big{ font-size: 24px; padding: 12px 34px }
+#ilow-root .mem-grid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 620px; margin: 0 auto }
+@media (max-width: 600px){#ilow-root .mem-grid{ grid-template-columns: repeat(3, 1fr) }
+#ilow-root .pick{ font-size: 64px }}
+#ilow-root .mem{ aspect-ratio: 1; border: none; border-radius: 20px; cursor: pointer; font-family: "Baloo 2", sans-serif; position: relative; background: linear-gradient(135deg,#a855f7,#ec4899); color: #fff; box-shadow: 0 5px 0 #9d174d; transition: transform .25s }
+#ilow-root .mem .front{ display: none }
+#ilow-root .mem .back{ font-size: 34px }
+#ilow-root .mem.up{ background: #fff; color: #334155; border: 4px solid #c4b5fd; box-shadow: 0 5px 0 #ddd6fe; transform: rotateY(360deg) }
+#ilow-root .mem.up .front{ display: block }
+#ilow-root .mem.up .back{ display: none }
+#ilow-root .mem.pic .front{ font-size: 44px }
+#ilow-root .mem.word .front{ font-size: 20px; font-weight: 800; color: #7c3aed; padding: 4px; word-break: break-word }
+#ilow-root .mem.done{ border-color: #22c55e; background: #dcfce7; opacity: .85 }
+#ilow-root .sticker-book{ display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 12px }
+#ilow-root .sticker{ font-size: 46px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border: 3px dashed #cbd5e1; border-radius: 20px; background: #fff; filter: grayscale(1); opacity: .5 }
+#ilow-root .sticker.got{ border: 3px solid #fde68a; background: #fffbeb; filter: none; opacity: 1; animation: ilow-pop .5s }
+#ilow-root .sticker-big{ font-size: 110px; animation: ilow-pop .6s }
+#ilow-root .balloons{ display: flex; flex-wrap: wrap; justify-content: center; gap: 14px }
+#ilow-root .balloon{ --c: #f43f5e; width: 76px; height: 92px; border: none; border-radius: 50% 50% 46% 46%; background: var(--c); color: #fff; font-size: 38px; font-weight: 800; font-family: "Baloo 2", sans-serif; cursor: pointer; position: relative; animation: ilow-floaty 3s ease-in-out infinite; box-shadow: inset -8px -10px 0 rgba(0,0,0,.12) }
+#ilow-root .balloon::after{ content: ""; position: absolute; left: 50%; bottom: -26px; width: 2px; height: 26px; background: #94a3b8 }
+#ilow-root .balloon:nth-child(2n){ animation-delay: .5s }
+#ilow-root .balloon:nth-child(3n){ animation-delay: 1s }
+#ilow-root .balloon.popped{ animation: ilow-popped .5s forwards }
+#ilow-root .balloon.wobble{ animation: ilow-shake .4s }
+@keyframes ilow-floaty{ 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes ilow-popped{ to { transform: scale(1.6); opacity: 0 } }
+#ilow-root .confetti{ position: fixed; inset: 0; pointer-events: none; z-index: 300; overflow: hidden }
+#ilow-root .confetti span{ position: absolute; top: -40px; font-size: 26px; animation: ilow-fall linear forwards }
+#ilow-root .confetti span.dot{ width: 10px; height: 14px; border-radius: 3px }
+@keyframes ilow-fall{ to { transform: translate(var(--dx), 110vh) rotate(var(--rot)) } }
+#ilow-root[data-kids="1"] body{ font-family: "Baloo 2", "Be Vietnam Pro", sans-serif; font-size: 17px; background: #fff7ed;
+  background-image: radial-gradient(#fde68a 1.2px, transparent 1.2px); background-size: 22px 22px }
+#ilow-root[data-kids="1"]{ --primary: #7c3aed; --primary-light: #f3e8ff; --radius: 22px; --border: #e9d5ff }
+#ilow-root[data-kids="1"] header{ background: linear-gradient(90deg, #fff1f2, #fef9c3, #dcfce7, #dbeafe, #f3e8ff) }
+#ilow-root[data-kids="1"] .logo{ font-family: "Baloo 2", sans-serif; font-size: 30px; background: linear-gradient(90deg,#f43f5e,#f59e0b,#22c55e,#3b82f6,#a855f7); -webkit-background-clip: text; background-clip: text; color: transparent }
+#ilow-root[data-kids="1"] .section-title{ font-family: "Baloo 2", sans-serif; font-size: 28px; border-left: 8px solid #f43f5e; border-radius: 4px }
+#ilow-root[data-kids="1"] .btn{ border-radius: 999px; font-weight: 700; box-shadow: 0 4px 0 color-mix(in srgb, var(--primary) 70%, #000) }
+#ilow-root[data-kids="1"] .btn.outline,#ilow-root[data-kids="1"] .btn.secondary{ box-shadow: 0 4px 0 #e9d5ff }
+#ilow-root[data-kids="1"] .card,#ilow-root[data-kids="1"] .quiz-card,#ilow-root[data-kids="1"] .word-row,#ilow-root[data-kids="1"] .stat-card,#ilow-root[data-kids="1"] .today-card{ border-width: 3px; border-radius: 24px }
+#ilow-root[data-kids="1"] .grid > .card:nth-child(6n+1){ background: #fff1f2; border-color: #fecdd3 }
+#ilow-root[data-kids="1"] .grid > .card:nth-child(6n+2){ background: #fff7ed; border-color: #fed7aa }
+#ilow-root[data-kids="1"] .grid > .card:nth-child(6n+3){ background: #f0fdf4; border-color: #bbf7d0 }
+#ilow-root[data-kids="1"] .grid > .card:nth-child(6n+4){ background: #eff6ff; border-color: #bfdbfe }
+#ilow-root[data-kids="1"] .grid > .card:nth-child(6n+5){ background: #faf5ff; border-color: #e9d5ff }
+#ilow-root[data-kids="1"] .grid > .card:nth-child(6n+6){ background: #fdf2f8; border-color: #fbcfe8 }
+#ilow-root[data-kids="1"] .card:hover{ transform: translateY(-4px) rotate(-.6deg) }
+#ilow-root[data-kids="1"] .option{ border-width: 3px; border-radius: 18px; font-size: 18px }
+#ilow-root[data-kids="1"] .modal-content{ border-radius: 28px; border: 4px solid #e9d5ff }
+#ilow-root[data-kids="1"] .chip{ border-width: 2px; font-weight: 600 }
+#ilow-root[data-kids="1"] .chip.active{ background: #f43f5e; border-color: #f43f5e }
+#ilow-root[data-kids="1"] .progress-bar{ height: 10px; border-radius: 10px }
+#ilow-root[data-kids="1"] .progress-fill{ background: linear-gradient(90deg,#f43f5e,#f59e0b,#22c55e,#3b82f6,#a855f7) }
+#ilow-root[data-kids="1"] .tabbar{ background: linear-gradient(90deg, #fff1f2, #fef9c3, #dcfce7, #dbeafe) }
+#ilow-root .road-link{ color: var(--primary) !important; font-weight: 700 !important }
+#ilow-root .road-levels{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 14px }
+@media (max-width: 700px){#ilow-root .road-levels{ grid-template-columns: repeat(3, 1fr) }}
+#ilow-root .road-lv{ border: 2px solid var(--border); background: var(--bg); color: var(--text); border-radius: 14px; padding: 10px 4px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px }
+#ilow-root .road-lv b{ font-size: 22px }
+#ilow-root .road-lv span{ font-size: 12px; color: var(--text-muted) }
+#ilow-root .road-lv.active{ border-color: var(--primary); background: var(--primary-light) }
+#ilow-root .road-lv.done{ border-color: var(--success) }
+#ilow-root .road-lv.done b{ color: var(--success) }
+#ilow-root .road-lv.locked{ opacity: .55 }
+#ilow-root .road-stages{ display: flex; flex-direction: column; gap: 12px; position: relative }
+#ilow-root .stage{ background: var(--bg); border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden }
+#ilow-root .stage.current{ border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 15%, transparent) }
+#ilow-root .stage.done{ border-color: var(--success) }
+#ilow-root .stage.locked{ opacity: .6 }
+#ilow-root .stage-head{ display: flex; align-items: center; gap: 14px; padding: 14px 16px; cursor: pointer }
+#ilow-root .stage-num{ width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; flex-shrink: 0 }
+#ilow-root .stage.done .stage-num{ background: var(--success) }
+#ilow-root .stage.locked .stage-num{ background: var(--soft); color: var(--text-muted) }
+#ilow-root .stage-lessons{ border-top: 1px solid var(--border); padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 6px }
+#ilow-root .road-lesson{ display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--soft2) }
+#ilow-root .road-lesson.ok{ background: var(--success-bg) }
+#ilow-root .rl-ico{ font-size: 22px; width: 30px; text-align: center }
+#ilow-root .continue-card{ display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--bg); border: 2px solid var(--primary); border-radius: var(--radius); padding: 16px 18px; margin: 6px 0 14px; box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--primary) 40%, transparent) }
+#ilow-root .cc-lv{ width: 74px; height: 74px; border-radius: 18px; background: linear-gradient(135deg, var(--primary), #ec4899); color: #fff; font-size: 28px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1 }
+#ilow-root .cc-lv small{ font-size: 10px; font-weight: 500; margin-top: 4px; opacity: .9 }
+#ilow-root .road-back{ position: fixed; right: 18px; bottom: 22px; z-index: 80; border: none; background: var(--primary); color: #fff; border-radius: 999px; padding: 10px 16px; font-family: inherit; font-weight: 600; cursor: pointer; box-shadow: var(--shadow) }
+@media (max-width: 700px){#ilow-root .road-back{ bottom: 84px }}
+#ilow-root .listen-card .lc-ico,#ilow-root .ls-head .lc-ico{ font-size: 34px }
+#ilow-root .lc-stat{ display: flex; gap: 10px; font-size: 13px; color: var(--text-muted) }
+#ilow-root .lc-stat .ok{ color: var(--success); font-weight: 600 }
+#ilow-root .ls-head{ display: flex; align-items: center; gap: 14px; margin: 14px 0 6px }
+#ilow-root .ls-head h2{ font-size: 24px }
+#ilow-root .player{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; position: sticky; top: 70px; z-index: 20 }
+#ilow-root .ls-progress{ display: flex; gap: 4px; width: 100%; margin-top: 6px }
+#ilow-root .ls-progress i{ flex: 1; height: 6px; border-radius: 3px; background: var(--soft) }
+#ilow-root .ls-progress i.on{ background: var(--primary) }
+#ilow-root .ls-progress i.done{ background: color-mix(in srgb, var(--primary) 45%, transparent) }
+#ilow-root .blurred{ filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s }
+#ilow-root .blurred:hover{ filter: blur(3px) }
+#ilow-root .daily-card{ background: var(--bg); border: 2px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin: 0 0 14px }
+#ilow-root .daily-head{ display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px }
+#ilow-root .daily-n{ display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted) }
+#ilow-root .daily-n select,#ilow-root .daily-n input{ font-family: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text) }
+#ilow-root .daily-n input{ width: 64px }
+#ilow-root .daily-steps{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px }
+@media (max-width: 700px){#ilow-root .daily-steps{ grid-template-columns: repeat(2, 1fr) }}
+#ilow-root .daily-step{ display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; border: 1px solid var(--border); background: var(--soft2); color: var(--text); border-radius: 12px; padding: 10px 12px; cursor: pointer; font-family: inherit }
+#ilow-root .daily-step .ds-ico{ font-size: 22px }
+#ilow-root .daily-step small{ color: var(--text-muted); font-size: 12px }
+#ilow-root .daily-step.ok{ background: var(--success-bg); border-color: var(--success) }
+#ilow-root .daily-step.next{ border: 2px solid var(--primary) }
+#ilow-root .type-answer{ display: flex; gap: 8px; margin-top: 12px }
+#ilow-root .type-answer input{ flex: 1; font-family: inherit; font-size: 18px; padding: 10px 14px; border: 2px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text) }
+#ilow-root .type-answer input:focus{ outline: none; border-color: var(--primary) }
+#ilow-root .type-answer input.ok{ border-color: var(--success); background: var(--success-bg) }
+#ilow-root .type-answer input.bad{ border-color: #ef4444; background: color-mix(in srgb, #ef4444 10%, var(--bg)) }
+#ilow-root .vocab-search{ margin-bottom: 14px }
+#ilow-root .vocab-search input{ width: 100%; font-family: inherit; font-size: 15px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text) }
+#ilow-root #vocab-search-res{ margin-top: 6px }
+#ilow-root .cal-wrap{ margin: 14px 0 }
+#ilow-root .cal{ display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; margin-top: 8px }
+#ilow-root .cal-d{ aspect-ratio: 1; border-radius: 6px; background: var(--soft); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted) }
+#ilow-root .cal-d.some{ background: #fde68a; color: #78350f }
+#ilow-root .cal-d.full{ background: var(--success); color: #fff }
+#ilow-root .road-mini{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px }
+@media (max-width: 600px){#ilow-root .road-mini{ grid-template-columns: repeat(3, 1fr) }}
+#ilow-root .road-mini div{ display: flex; align-items: center; gap: 4px; background: var(--soft2); border-radius: 10px; padding: 6px 8px }
+#ilow-root .road-mini b{ margin-right: 4px }
+#ilow-root .road-mini i{ width: 14px; height: 14px; border-radius: 50%; background: var(--soft); border: 1px solid var(--border) }
+#ilow-root .road-mini i.d{ background: var(--success); border-color: var(--success) }
+#ilow-root .road-mini i.s{ background: color-mix(in srgb, var(--success) 40%, transparent) }
+#ilow-root .road-mini i.c{ background: var(--primary); border-color: var(--primary) }
+#ilow-root .rl-btns{ display: flex; flex-direction: column; gap: 4px; align-items: flex-end }
+#ilow-root .cw{ cursor: pointer; border-bottom: 1px dotted transparent }
+#ilow-root .cw:hover{ color: var(--primary); border-bottom-color: var(--primary) }
+#ilow-root .dict-head{ display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap }
+#ilow-root .dict-word{ font-size: 28px; font-weight: 800 }
+#ilow-root .dict-vi{ background: var(--primary-light); border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-weight: 600 }
+#ilow-root .dict-vi .sent-vi{ font-weight: 400 }
+#ilow-root .dict-ph{ display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 8px 0 }
+#ilow-root .dict-pos{ margin: 10px 0 }
+#ilow-root .dict-pos ol{ margin: 6px 0 4px 20px; line-height: 1.55 }
+#ilow-root .dict-pos li{ margin-bottom: 4px }
+#ilow-root .dict-foot{ display: flex; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 10px }
+#ilow-root .mw-in{ width: 100%; font-family: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); margin: 4px 0 10px }
+#ilow-root .hub-search{ display: flex; gap: 8px; margin-bottom: 10px }
+#ilow-root .hub-search input{ flex: 1; font-family: inherit; font-size: 16px; padding: 11px 14px; border: 2px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text) }
+#ilow-root .hub-search input:focus{ outline: none; border-color: var(--primary) }
+#ilow-root .hub-stats{ display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; margin-bottom: 10px }
+#ilow-root .hub-filters{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px }
+@media (max-width: 700px){#ilow-root .hub-filters{ grid-template-columns: repeat(2, 1fr) }}
+#ilow-root .hub-filters label{ display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--text-muted) }
+#ilow-root .hub-filters select{ font-family: inherit; font-size: 14px; padding: 7px 8px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text) }
+#ilow-root .hub-letters{ display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px }
+#ilow-root .hub-letters button{ border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 8px; min-width: 30px; padding: 4px 7px; cursor: pointer; font-family: inherit; font-size: 13px }
+#ilow-root .hub-letters button.on{ background: var(--primary); border-color: var(--primary); color: #fff }
+#ilow-root .hub-list{ display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px }
+#ilow-root .hub-item{ background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; cursor: pointer; transition: transform .12s, border-color .12s }
+#ilow-root .hub-item:hover{ border-color: var(--primary); transform: translateY(-2px) }
+#ilow-root .hi-top{ display: flex; align-items: center; gap: 6px }
+#ilow-root .hi-top b{ font-size: 17px; flex: 1 }
+#ilow-root .hi-dot{ width: 10px; height: 10px; border-radius: 50%; background: var(--soft); border: 1px solid var(--border) }
+#ilow-root .hi-dot.learning{ background: #f59e0b; border-color: #f59e0b }
+#ilow-root .hi-dot.known{ background: var(--success); border-color: var(--success) }
+#ilow-root .hi-vi{ font-size: 14px; margin: 3px 0 }
+#ilow-root .hi-tags .tag{ font-size: 11px }
+#ilow-root .hub-pages{ display: flex; gap: 10px; justify-content: center; align-items: center; margin: 16px 0 }
+#ilow-root .word-hero{ display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; background: linear-gradient(135deg, var(--primary-light), transparent); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin: 12px 0 }
+#ilow-root .wh-word{ font-size: 40px; font-weight: 800; line-height: 1.1; word-break: break-word }
+#ilow-root .wh-ipa{ font-size: 18px; margin-top: 4px }
+#ilow-root .wh-actions{ display: flex; gap: 6px; flex-wrap: wrap; align-items: center }
+#ilow-root .wh-card{ background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px }
+#ilow-root .wh-card h4{ margin-bottom: 8px; font-size: 16px }
+#ilow-root .wh-vi{ font-size: 20px; font-weight: 700 }
+#ilow-root .wh-ex{ margin-top: 8px }
+#ilow-root .wh-syms{ display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px }
+#ilow-root .sym-chip{ font-family: var(--ipa-font); font-size: 20px; border: 2px solid var(--primary); background: var(--primary-light); color: var(--primary); border-radius: 10px; padding: 4px 12px; cursor: pointer }
+#ilow-root .wh-note{ width: 100%; min-height: 70px; font-family: inherit; font-size: 15px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text) }
+#ilow-root .wh-rel{ display: flex; flex-wrap: wrap; gap: 6px }
+#ilow-root .yg-bar{ display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px }
+#ilow-root #yg-box{ min-height: 60px; overflow: hidden }
+#ilow-root #yg-box iframe{ max-width: 100% }
+#ilow-root .tag.st-known{ background: var(--success-bg); color: var(--success) }
+#ilow-root .tag.st-learning{ background: #fef3c7; color: #92400e }
+#ilow-root .hub-filters{ grid-template-columns: repeat(4, minmax(0, 1fr)) }
+@media (max-width: 700px){#ilow-root .hub-filters{ grid-template-columns: repeat(2, minmax(0, 1fr)) }
+#ilow-root .hide-sm{ display: none }}
+#ilow-root .hub-filters select{ width: 100%; min-width: 0 }
+#ilow-root .hub-search input{ min-width: 0 }
+@media (max-width: 700px){#ilow-root .hub-list{ grid-template-columns: repeat(2, minmax(0, 1fr)) }
+#ilow-root .hi-top b{ font-size: 15px }}
+#ilow-root .pv-groups{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px }
+@media (max-width: 700px){#ilow-root .pv-groups{ grid-template-columns: 1fr }}
+#ilow-root .pv-card{ background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px }
+#ilow-root .pv-head{ display: flex; justify-content: space-between; align-items: center }
+#ilow-root .pv-part{ font-size: 22px; font-weight: 800; color: var(--primary) }
+#ilow-root .pv-mean{ font-size: 13px; color: var(--text-muted); margin: 4px 0 8px }
+#ilow-root .pv-chips{ display: flex; flex-wrap: wrap; gap: 5px }
+#ilow-root .pv-chip{ border: 1px solid var(--border); background: var(--soft2); color: var(--text); border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; font-family: inherit }
+#ilow-root .pv-chip:hover{ border-color: var(--primary); color: var(--primary) }
+#ilow-root .pv-chip.learning{ background: #fef3c7; border-color: #f59e0b; color: #78350f }
+#ilow-root .pv-chip.known{ background: var(--success-bg); border-color: var(--success); color: var(--success) }
+#ilow-root .pv-tabs{ display: flex; gap: 6px; margin: 4px 0 12px; border-bottom: 2px solid var(--border) }
+#ilow-root .pv-tabs button{ border: none; background: none; font-family: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; cursor: pointer; color: var(--text-muted); border-bottom: 3px solid transparent; margin-bottom: -2px }
+#ilow-root .pv-tabs button.on{ color: var(--primary); border-bottom-color: var(--primary) }
+#ilow-root .pv-v{ color: var(--primary); font-weight: 700 }
+#ilow-root .pv-p{ color: #ea580c; font-weight: 700 }
+#ilow-root .pv-r{ color: #059669; font-weight: 700 }
+#ilow-root .pv-formula{ font-size: 20px; margin: 4px 0 }
+#ilow-root .pv-ex{ margin: 6px 0 10px; font-size: 16px }
+#ilow-root .pv-rules ol{ margin: 6px 0 0 20px; line-height: 1.7 }
+#ilow-root .pv-table{ display: flex; flex-direction: column; gap: 6px }
+#ilow-root .pv-row{ display: grid; grid-template-columns: 1.1fr 1fr 1.6fr; gap: 10px; align-items: center; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer }
+#ilow-root .pv-row:hover{ border-color: var(--primary) }
+#ilow-root .pv-row.learning{ border-left: 4px solid #f59e0b }
+#ilow-root .pv-row.known{ border-left: 4px solid var(--success) }
+#ilow-root .pv-build{ font-size: 16px }
+#ilow-root .pv-exs{ font-size: 13px; color: var(--text-muted) }
+@media (max-width: 700px){#ilow-root .pv-row{ grid-template-columns: 1fr }}
+#ilow-root .pv-chip.three{ border-width: 2px; font-weight: 600 }
+#ilow-root .exam-tabs{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px }
+@media (max-width: 700px){#ilow-root .exam-tabs{ grid-template-columns: repeat(3, 1fr) }}
+#ilow-root .exam-tab{ border: 2px solid var(--border); background: var(--bg); color: var(--text); border-radius: 14px; padding: 10px 6px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px }
+#ilow-root .exam-tab .et-ico{ font-size: 28px }
+#ilow-root .exam-tab small{ font-size: 11px; color: var(--text-muted) }
+#ilow-root .exam-tab.on{ border-color: var(--ec); background: color-mix(in srgb, var(--ec) 12%, var(--bg)) }
+#ilow-root .exam-hero{ display: flex; gap: 14px; flex-wrap: wrap; align-items: center; border: 2px solid var(--ec); background: linear-gradient(135deg, color-mix(in srgb, var(--ec) 14%, transparent), transparent); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px }
+#ilow-root .eh-name{ font-size: 24px; font-weight: 800 }
+#ilow-root .exam-papers{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px }
+#ilow-root .ep{ background: var(--soft2); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column }
+#ilow-root .ep span{ font-weight: 600 }
+#ilow-root .ep small{ color: var(--text-muted) }
+#ilow-root .exam-acts{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
+@media (max-width: 700px){#ilow-root .exam-acts{ grid-template-columns: repeat(2, 1fr) }}
+#ilow-root .exam-act{ position: relative; text-align: left; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 14px; padding: 12px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; gap: 2px }
+#ilow-root .exam-act:hover{ border-color: var(--primary); transform: translateY(-2px) }
+#ilow-root .exam-act .ea-ico{ font-size: 26px }
+#ilow-root .exam-act small{ color: var(--text-muted); font-size: 12px }
+#ilow-root .ea-best{ position: absolute; top: 8px; right: 10px; background: var(--success-bg); color: var(--success); font-weight: 700; font-size: 12px; border-radius: 999px; padding: 2px 8px }
+#ilow-root .exam-kgrid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px }
+#ilow-root .ek{ border: 2px solid var(--border); background: var(--bg); color: var(--text); border-radius: 14px; padding: 8px 4px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 1px }
+#ilow-root .ek span{ font-size: 34px }
+#ilow-root .ek b{ font-size: 14px }
+#ilow-root .ek small{ font-size: 11px; color: var(--text-muted); text-align: center }
+#ilow-root .ek.learning{ border-color: #f59e0b }
+#ilow-root .ek.known{ border-color: var(--success); background: var(--success-bg) }
+#ilow-root .exam-list{ display: flex; flex-direction: column; gap: 6px }
+#ilow-root .el-row{ display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 10px; align-items: center; border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 8px 12px; cursor: pointer }
+#ilow-root .el-row.learning{ border-left: 4px solid #f59e0b }
+#ilow-root .el-row.known{ border-left: 4px solid var(--success) }
+@media (max-width: 700px){#ilow-root .el-row{ grid-template-columns: 1fr auto }
+#ilow-root .el-row > div:nth-child(2){ grid-column: 1 / -1; grid-row: 2 }}
+#ilow-root .exam-emoji{ font-size: 72px; text-align: center; line-height: 1.1; margin-bottom: 6px }
+#ilow-root .exam-def{ font-size: 18px; margin: 8px 0; padding: 10px 12px; background: var(--soft2); border-radius: 10px }
+#ilow-root .scramble{ letter-spacing: 2px; font-size: 20px; color: var(--primary) }
+#ilow-root .option.big-opt{ font-size: 40px; text-align: center; padding: 10px }
+#ilow-root .xs-ask{ font-size: 20px; margin: 6px 0 }
+#ilow-root .xs-hint{ margin: 8px 0; padding: 10px 12px; background: var(--soft2); border-radius: 10px }
+#ilow-root .badge-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px }
+#ilow-root .badge{ background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; opacity: .75 }
+#ilow-root .badge.on{ opacity: 1; border-color: #f59e0b; background: linear-gradient(160deg, #fef3c7, var(--bg) 60%) }
+#ilow-root[data-theme="dark"] .badge.on{ background: linear-gradient(160deg, #78350f55, var(--bg) 60%) }
+#ilow-root .bd-ico{ font-size: 36px }
+#ilow-root .badge small{ font-size: 11px; color: var(--text-muted) }
+#ilow-root .badge .progress-bar{ width: 100% }
+#ilow-root .bd-date{ color: #b45309 !important }
+@media (max-width: 700px){#ilow-root .badge-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
+#ilow-root .badge{ padding: 8px 4px }
+#ilow-root .bd-ico{ font-size: 28px }
+#ilow-root .badge b{ font-size: 12px }}
+#ilow-root .portal-hero{ text-align: center; padding: 34px 16px 22px; background: radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 55%), radial-gradient(circle at 85% 30%, #ec489933, transparent 50%); border-radius: 0 0 28px 28px; margin-bottom: 16px }
+#ilow-root .ph-logo{ font-size: 64px; font-weight: 900; letter-spacing: 4px; background: linear-gradient(135deg, var(--primary), #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1 }
+#ilow-root .ph-sub{ font-size: 18px; color: var(--text-muted); margin: 6px 0 10px }
+#ilow-root .ph-sub b{ color: var(--primary) }
+#ilow-root .portal-hero p{ max-width: 640px; margin: 0 auto 12px; line-height: 1.6 }
+#ilow-root .ph-stats{ display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 14px }
+#ilow-root .ph-stats span{ background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px }
+#ilow-root .portal-h{ margin: 20px 0 10px }
+#ilow-root .subj-grid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px }
+@media (max-width: 800px){#ilow-root .subj-grid{ grid-template-columns: repeat(2, 1fr) }}
+#ilow-root .subj{ position: relative; text-align: left; border: 2px solid var(--border); background: var(--bg); color: var(--text); border-radius: 18px; padding: 16px 14px 34px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; gap: 4px; transition: transform .15s, border-color .15s }
+#ilow-root .subj:hover{ transform: translateY(-3px); border-color: var(--sc) }
+#ilow-root .subj.live{ border-color: var(--sc); background: linear-gradient(160deg, color-mix(in srgb, var(--sc) 14%, var(--bg)), var(--bg) 70%) }
+#ilow-root .subj.soon{ opacity: .85 }
+#ilow-root .sj-ico{ font-size: 38px }
+#ilow-root .subj b{ font-size: 18px }
+#ilow-root .subj small{ color: var(--text-muted); font-size: 12px; line-height: 1.4 }
+#ilow-root .sj-tag{ position: absolute; left: 14px; bottom: 10px; font-size: 11px; font-weight: 600; border-radius: 999px; padding: 2px 9px; background: var(--soft); color: var(--text-muted) }
+#ilow-root .sj-tag.live{ background: var(--sc); color: #fff }
+#ilow-root .sj-plan,#ilow-root .sj-feat{ margin-left: 20px; line-height: 1.7 }
+#ilow-root .advisor{ border: 2px solid var(--primary); border-radius: var(--radius); padding: 14px 16px; background: var(--bg); margin-bottom: 14px }
+#ilow-root .adv-head{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px }
+#ilow-root .adv-ico{ font-size: 34px }
+#ilow-root .adv-list{ display: flex; flex-direction: column; gap: 6px }
+#ilow-root .adv-item{ display: flex; align-items: center; gap: 10px; background: var(--soft2); border-radius: 12px; padding: 9px 12px }
+#ilow-root .adv-item .ai-ico{ font-size: 22px }
+#ilow-root .adv-tip{ margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: var(--primary-light) }
+#ilow-root .sj-tag{ max-width: calc(100% - 28px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#ilow-root .subj-read{ background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; line-height: 1.75; font-size: 16px }
+#ilow-root .subj-read p,#ilow-root .subj-read ul,#ilow-root .subj-read ol,#ilow-root .subj-read table{ margin-bottom: 10px }
+#ilow-root .subj-read ul,#ilow-root .subj-read ol{ padding-left: 22px }
+#ilow-root .say{ color: var(--primary); font-weight: 700; cursor: pointer; border-bottom: 1px dashed var(--primary); font-size: 1.08em }
+#ilow-root .say::after{ content: " 🔊"; font-size: .7em }
+#ilow-root table.kt{ border-collapse: collapse; width: 100%; font-size: 15px }
+#ilow-root .kt th,#ilow-root .kt td{ border: 1px solid var(--border); padding: 6px 8px; text-align: center }
+#ilow-root .kt th{ background: var(--soft2) }
+#ilow-root .kt td .say{ display: block; font-size: 24px; border: none }
+#ilow-root .sc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-top: 12px }
+#ilow-root .sc{ border: 2px solid var(--border); background: var(--bg); color: var(--text); border-radius: 12px; padding: 10px 6px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center }
+#ilow-root .sc b{ font-size: 18px }
+#ilow-root .sc span{ font-size: 13px }
+#ilow-root .sc small{ font-size: 11px; color: var(--text-muted) }
+#ilow-root .sc.seen{ border-color: var(--success) }
+#ilow-root .sc-big{ font-size: 30px !important; font-family: "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Hiragino Sans", "Malgun Gothic", "Microsoft YaHei", sans-serif }
+#ilow-root .flash-word.sc-big{ font-size: 64px !important }
+#ilow-root .frac{ display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 18px; line-height: 1.1; margin: 0 2px }
+#ilow-root .frac sup{ border-bottom: 2px solid currentColor; padding: 0 3px }
+#ilow-root .frac sup,#ilow-root .frac sub{ font-size: 1em; vertical-align: baseline }
+#ilow-root .soroban{ display: inline-flex; gap: 0; background: #7c2d12; padding: 10px 8px; border-radius: 14px; margin: 10px 0; box-shadow: inset 0 0 0 4px #92400e }
+#ilow-root .sb-col{ position: relative; width: 46px; display: flex; flex-direction: column; align-items: center }
+#ilow-root .sb-col::before{ content: ""; position: absolute; top: 0; bottom: 22px; left: 50%; width: 4px; margin-left: -2px; background: #d6d3d1; border-radius: 2px }
+#ilow-root .sb-top{ height: 64px; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 4px; position: relative }
+#ilow-root .sb-beam{ width: 100%; height: 10px; background: #fef3c7; position: relative; z-index: 1 }
+#ilow-root .sb-beam span{ position: absolute; left: 50%; top: -3px; transform: translateX(-50%); color: #7c2d12; font-weight: 900 }
+#ilow-root .sb-bot{ height: 132px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding-bottom: 4px; position: relative }
+#ilow-root .bead{ display: block; width: 40px; height: 24px; border-radius: 50% / 50%; background: linear-gradient(#fbbf24, #b45309); cursor: pointer; position: relative; z-index: 1; transition: transform .15s; box-shadow: 0 2px 0 #78350f }
+#ilow-root .sb-top .bead{ transform: translateY(0) }
+#ilow-root .sb-top .bead.on{ transform: translateY(34px) }
+#ilow-root .sb-bot .bead{ transform: translateY(0) }
+#ilow-root .sb-bot .bead.on{ transform: translateY(var(--up, -30px)) }
+#ilow-root .sb-bot .bead:nth-child(1){ --up: -30px }
+#ilow-root .sb-bot .bead:nth-child(2){ --up: -30px }
+#ilow-root .sb-bot .bead:nth-child(3){ --up: -30px }
+#ilow-root .sb-bot .bead:nth-child(4){ --up: -30px }
+#ilow-root .sb-bot .bead:not(.on){ --up: 0 }
+#ilow-root .sb-lbl{ color: #fef3c7; font-weight: 700; font-size: 14px; margin-top: 2px; height: 20px }
+#ilow-root .sb-value{ font-size: 18px; margin: 4px 0 }
+#ilow-root .sb-task{ margin: 8px 0; font-size: 18px; padding: 10px 12px; background: var(--primary-light); border-radius: 12px }
+#ilow-root .anzan-set{ display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px }
+#ilow-root .anzan-set label{ display: flex; flex-direction: column; font-size: 12px; color: var(--text-muted); gap: 3px }
+#ilow-root .anzan-set select{ font-family: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text) }
+#ilow-root .anzan-screen{ height: 150px; display: flex; align-items: center; justify-content: center; font-size: 72px; font-weight: 800; background: #111827; color: #fde68a; border-radius: 18px; margin-bottom: 10px; font-variant-numeric: tabular-nums }
+#ilow-root .anzan-seq{ font-size: 24px; font-weight: 700; margin: 8px 0; letter-spacing: 1px }
+#ilow-root .vw-check{ display: flex; flex-direction: column; gap: 4px; background: var(--soft2); padding: 10px 12px; border-radius: 10px; font-size: 14px }
+#ilow-root .tutor-fab{ position: fixed; left: 18px; bottom: 22px; z-index: 85; border: none; border-radius: 999px; padding: 10px 16px 10px 12px; background: linear-gradient(135deg, var(--primary), #ec4899); color: #fff; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 8px 24px -8px rgba(99,102,241,.6); display: flex; align-items: center; gap: 6px }
+#ilow-root .tutor-fab span{ font-size: 14px }
+@media (max-width: 700px){#ilow-root .tutor-fab{ bottom: 84px; left: 12px; padding: 10px 12px }
+#ilow-root .tutor-fab span{ display: none }}
+#ilow-root .tutor-panel{ position: fixed; left: 18px; bottom: 80px; z-index: 95; width: min(400px, calc(100vw - 24px)); height: min(560px, calc(100vh - 140px)); background: var(--bg); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 20px 60px -20px rgba(0,0,0,.4); display: flex; flex-direction: column; overflow: hidden }
+@media (max-width: 700px){#ilow-root .tutor-panel{ left: 12px; bottom: 140px; height: calc(100vh - 220px) }}
+#ilow-root .tp-head{ display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--primary-light) }
+#ilow-root .tp-head > span{ font-size: 26px }
+#ilow-root .tp-body{ flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px }
+#ilow-root .tp-msg{ max-width: 88%; padding: 9px 12px; border-radius: 14px; line-height: 1.5; font-size: 14px; word-wrap: break-word }
+#ilow-root .tp-msg.me{ align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px }
+#ilow-root .tp-msg.ai{ align-self: flex-start; background: var(--soft2); border-bottom-left-radius: 4px }
+#ilow-root .tp-msg ul{ margin: 4px 0 4px 18px }
+#ilow-root .tp-msg code{ background: var(--soft); padding: 0 4px; border-radius: 4px }
+#ilow-root .tp-msg.typing{ color: var(--text-muted); font-style: italic }
+#ilow-root .tp-sugg{ display: flex; gap: 6px; overflow-x: auto; padding: 6px 10px; border-top: 1px solid var(--border) }
+#ilow-root .tp-sugg button{ flex-shrink: 0; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 999px; padding: 4px 10px; font-family: inherit; font-size: 12px; cursor: pointer }
+#ilow-root .tp-form{ display: flex; gap: 6px; padding: 8px 10px 10px }
+#ilow-root .tp-form input{ flex: 1; min-width: 0; font-family: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text) }
+#ilow-root .tp-off{ padding: 12px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border) }
+#ilow-root .exam-notice{ white-space: normal; border: 2px dashed var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: var(--soft2); font-size: 16px; line-height: 1.55 }
+#ilow-root .staff-q{ display:flex; justify-content:center; overflow-x:auto; margin:8px 0 }
+#ilow-root .staff{ max-width:100%; height:auto; background:#fffdf7; border-radius:12px; border:1px solid #e7e2d3 }
+#ilow-root .staff .st-line{ stroke:#334155; stroke-width:1.3 }
+#ilow-root .staff .st-clef{ fill:#1e293b; font-family:"Noto Music","Bravura","Segoe UI Symbol","Apple Symbols","DejaVu Sans",serif }
+#ilow-root .staff .st-time{ fill:#1e293b; font:700 22px Georgia,serif }
+#ilow-root .staff .st-note ellipse{ fill:#0f172a }
+#ilow-root .staff .st-note line{ stroke:#0f172a; stroke-width:1.6 }
+#ilow-root .staff .st-note.hi ellipse{ fill:#6366f1 }
+#ilow-root .staff .st-note.hi line{ stroke:#6366f1 }
+#ilow-root .staff .st-note.done ellipse{ fill:#94a3b8 }
+#ilow-root .staff .st-note.done line{ stroke:#94a3b8 }
+#ilow-root .staff .st-note.bad ellipse{ fill:#ef4444 }
+#ilow-root .staff .st-note.bad line{ stroke:#ef4444 }
+#ilow-root .staff .st-acc{ fill:#0f172a; font-size:20px }
+#ilow-root .staff .st-lbl{ fill:#64748b; font-size:12px; font-weight:600 }
+#ilow-root .quiz-question .staff-q{ margin-top:10px }
+#ilow-root .piano-wrap{ overflow-x:auto; padding:4px 0 8px }
+#ilow-root .piano{ position:relative; display:flex; height:170px; min-width:420px; user-select:none; touch-action:manipulation; background:#111827; padding:6px 6px 0; border-radius:12px }
+#ilow-root .pk{ border:0; padding:0; cursor:pointer; font:inherit }
+#ilow-root .pk.w{ position:relative; height:100%; background:linear-gradient(#fff,#f1f5f9); border:1px solid #cbd5e1; border-radius:0 0 7px 7px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:8px; color:#475569 }
+#ilow-root .pk.b{ position:absolute; top:6px; height:58%; background:linear-gradient(#334155,#020617); border-radius:0 0 5px 5px; z-index:2; box-shadow:0 2px 3px rgba(0,0,0,.4) }
+#ilow-root .pk .pk-l{ font-size:11px; font-weight:700; opacity:0; transition:opacity .15s }
+#ilow-root .piano.labels .pk .pk-l{ opacity:1 }
+#ilow-root .pk .pk-c{ font-size:10px; color:#94a3b8 }
+#ilow-root .pk.w.down,#ilow-root .pk.w:active{ background:#c7d2fe }
+#ilow-root .pk.b.down,#ilow-root .pk.b:active{ background:#4f46e5 }
+#ilow-root .pk.w.next{ background:linear-gradient(#fff,#a5b4fc) }
+#ilow-root .pk.b.next{ background:#6366f1 }
+#ilow-root .pk.w.hint{ background:#fde68a }
+#ilow-root .pk.b.hint{ background:#d97706 }
+#ilow-root .sight-top{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin:6px 0 }
+#ilow-root .sight-top select{ padding:6px 8px; border-radius:8px; border:1px solid var(--border, #cbd5e1); background:var(--card, #fff); color:inherit }
+@media (max-width:600px){#ilow-root .piano{ height:140px }}
+#ilow-root #pn-staff .staff{ width:230px }
+#ilow-root #ps-staff .staff{ min-width:300px }
+#ilow-root figure.photo{ margin:14px auto; max-width:640px; text-align:center }
+#ilow-root figure.photo a{ display:block; text-decoration:none }
+#ilow-root figure.photo img{ width:100%; max-height:380px; object-fit:cover; border-radius:14px; display:block; background:#e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,.12) }
+#ilow-root figure.photo figcaption{ font-size:13px; margin-top:6px; line-height:1.4 }
+#ilow-root figure.photo .photo-off{ display:none }
+#ilow-root figure.photo.noimg img{ display:none }
+#ilow-root figure.photo.noimg .photo-off{ display:block; padding:16px; border:1px dashed #94a3b8; border-radius:12px; color:var(--primary, #6366f1); font-weight:600 }
+#ilow-root .wimg{ display:none }
+#ilow-root .wimg.ok{ display:block }
+#ilow-root .wimg img{ display:block; width:100%; height:100%; object-fit:cover; border-radius:12px; background:#e2e8f0 }
+#ilow-root .wimg-cr{ display:block; font-size:11px; color:var(--muted, #64748b); margin-top:3px; text-align:center }
+#ilow-root .wimg-cr a{ color:inherit; text-decoration:underline }
+#ilow-root .wimg-hero.ok{ width:200px; max-width:100% }
+#ilow-root .wimg-hero img{ height:150px }
+#ilow-root .wimg-flash.ok{ width:220px; max-width:80%; margin:0 auto 8px }
+#ilow-root .wimg-flash img{ height:160px }
+#ilow-root .wimg-thumb.ok{ width:64px; height:64px; flex:none; margin-right:10px }
+#ilow-root .wimg-thumb img{ border-radius:10px }
+#ilow-root .kc-pic{ position:relative; overflow:hidden }
+#ilow-root .wimg-kid.ok{ position:absolute; inset:0 }
+#ilow-root .wimg-kid img{ border-radius:inherit }
+#ilow-root .kc-pic:has(.wimg-kid.ok) .kc-emo{ position:absolute; right:4px; bottom:2px; font-size:22px; z-index:1; filter:drop-shadow(0 1px 2px rgba(0,0,0,.4)) }
+#ilow-root .kc-pic:has(.wimg-kid.ok){ height:100px }
+#ilow-root .profile-chip{ width:auto !important; padding:0 12px !important; gap:4px; display:inline-flex; align-items:center; font-weight:600; font-size:14px; white-space:nowrap }
+#ilow-root .who-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px }
+#ilow-root .who-card{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:18px 10px; border-radius:18px; border:2px solid color-mix(in srgb, var(--wc) 35%, transparent);
+  background:color-mix(in srgb, var(--wc) 8%, var(--card, #fff)); cursor:pointer; font:inherit; color:inherit; text-align:center; transition:transform .15s, box-shadow .15s }
+#ilow-root .who-card:hover,#ilow-root .who-card:focus-visible{ transform:translateY(-2px); box-shadow:0 6px 18px color-mix(in srgb, var(--wc) 25%, transparent) }
+#ilow-root .who-card.on{ border-color:var(--wc); box-shadow:0 0 0 3px color-mix(in srgb, var(--wc) 30%, transparent) }
+#ilow-root .who-ico{ font-size:44px; line-height:1.1 }
+#ilow-root .who-card b{ font-size:18px }
+#ilow-root .who-card small{ color:var(--text-muted, #64748b); font-size:13px }
+#ilow-root .grade-row{ display:flex; flex-wrap:wrap; gap:8px }
+#ilow-root .grade-btn{ min-width:52px; height:52px; border-radius:14px; border:2px solid var(--border, #e2e8f0); background:var(--card, #fff); color:inherit; font:700 20px/1 inherit; cursor:pointer;
+  display:inline-flex; flex-direction:column; align-items:center; justify-content:center; padding:0 12px }
+#ilow-root .grade-btn small{ font-size:11px; font-weight:500; color:var(--text-muted, #64748b) }
+#ilow-root .grade-btn.on{ border-color:var(--primary, #6366f1); background:var(--primary-light, #eef2ff); color:var(--primary, #6366f1) }
+#ilow-root .foryou{ border-radius:20px; padding:18px; margin:16px 0; background:var(--card, #fff); border:1px solid var(--border, #e2e8f0) }
+#ilow-root .foryou.empty{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:space-between }
+#ilow-root .fy-head{ display:flex; gap:12px; justify-content:space-between; align-items:flex-start; margin-bottom:14px }
+#ilow-root .fy-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:12px }
+#ilow-root .fy-card{ position:relative; display:flex; flex-direction:column; gap:6px; text-align:left; padding:14px; border-radius:16px; cursor:pointer; font:inherit; color:inherit; min-height:150px;
+  border:1px solid color-mix(in srgb, var(--sc) 30%, transparent); background:color-mix(in srgb, var(--sc) 7%, var(--card, #fff)) }
+#ilow-root .fy-card:hover{ box-shadow:0 6px 16px color-mix(in srgb, var(--sc) 22%, transparent) }
+#ilow-root .fy-card .fy-ico{ font-size:32px; line-height:1 }
+#ilow-root .fy-card b{ font-size:17px }
+#ilow-root .fy-card small{ color:var(--text-muted, #64748b); font-size:13px; line-height:1.4 }
+#ilow-root .fy-card .fy-go{ margin-top:auto; font-weight:700; color:var(--sc); font-size:14px }
+#ilow-root .fy-card.soon{ opacity:.85; border-style:dashed }
+#ilow-root .grade-filter{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:4px 0 12px }
+#ilow-root .grade-filter .chip{ padding:6px 12px; border-radius:999px; border:1px solid var(--border, #e2e8f0); background:var(--card, #fff); color:inherit; cursor:pointer; font:inherit; font-size:14px }
+#ilow-root .grade-filter .chip.on{ background:var(--primary, #6366f1); color:#fff; border-color:var(--primary, #6366f1) }
+#ilow-root .grade-tag{ font-size:11px; vertical-align:middle; background:var(--primary-light, #eef2ff); color:var(--primary, #6366f1) }
+#ilow-root.mode-kid .btn{ border-radius:16px; min-height:46px }
+#ilow-root.mode-kid .fy-card{ border-radius:22px; min-height:170px }
+#ilow-root.mode-kid .fy-card .fy-ico{ font-size:44px }
+#ilow-root.mode-kid .fy-card b{ font-size:20px }
+#ilow-root.mode-kid .option{ font-size:19px; padding:16px }
+#ilow-root.mode-adult .portal-hero p{ display:none }
+@media (max-width:600px){#ilow-root .profile-chip span{ display:none }
+#ilow-root .who-ico{ font-size:36px }
+#ilow-root .fy-grid{ grid-template-columns:repeat(2, minmax(0,1fr)) }
+#ilow-root .fy-card{ min-height:140px; padding:12px }}
+#ilow-root .count-box{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; font-size:34px; line-height:1.1; margin:10px auto; max-width:320px }
+#ilow-root .count-groups{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center }
+#ilow-root .count-groups .count-box{ font-size:24px; border:2px dashed #cbd5e1; border-radius:12px; padding:4px 8px; margin:0 }
+#ilow-root .clock,#ilow-root .th-shape{ display:inline-block; margin:6px auto }
+/* Trong Sổ ôn tập: thanh trên của ILOW không dính đầu màn hình (tránh chồng lên thanh menu Learning) */
+#ilow-root > header{position:relative!important;top:auto!important;z-index:2}

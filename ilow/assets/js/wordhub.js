@@ -292,7 +292,7 @@ var WORDHUB_METHODS = {
     if (!document.getElementById("yg-js")) {
       const tag = document.createElement("script"); tag.id = "yg-js"; tag.src = "https://youglish.com/public/emb/widget.js"; tag.async = true;
       tag.onerror = () => { const b = document.getElementById("yg-box"); if (b) b.innerHTML = `<div class="info">Không tải được video (mạng chặn YouTube/YouGlish?). ${link}</div>`; };
-      document.body.appendChild(tag);
+      ILOW_HOST().appendChild(tag);
     }
     setTimeout(() => { const b = document.getElementById("yg-box"); if (b && !(window.YG && YG.Widget)) b.innerHTML = `<div class="info">Video tải chậm. ${link}</div>`; }, 9000);
   }

@@ -71,5 +71,5 @@ async function wimgFill(el){
 }
 function wimgScan(root){ (root || document).querySelectorAll(".wimg[data-w]:not([data-done])").forEach(wimgFill); }
 if (typeof MutationObserver !== "undefined") {
-  let t = null; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => wimgScan(), 60); }).observe(document.documentElement, { childList: true, subtree: true });
+  let t = null; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => wimgScan(), 60); }).observe(ILOW_ROOT(), { childList: true, subtree: true });
 }

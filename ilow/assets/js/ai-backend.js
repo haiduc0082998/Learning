@@ -1,5 +1,5 @@
 /* ================= KẾT NỐI BACKEND AI (Supabase Edge Function "ai-tutor") =================
- Trên website (Netlify): mọi tính năng AI của ILOW (nhận xét phát âm, chấm câu, hội thoại, cố vấn học tập, chấm văn…)
+ Trên website (Sổ ôn tập trên GitHub Pages): mọi tính năng AI của ILOW (nhận xét phát âm, chấm câu, hội thoại, cố vấn học tập, chấm văn…)
  gọi về máy chủ ILOW → máy chủ gọi Claude bằng khóa bí mật. Khi mở trong Claude thì dùng AI của Claude như cũ.
  Kèm theo: tự động gửi lỗi trình duyệt về bảng client_errors để chủ website theo dõi.
 */

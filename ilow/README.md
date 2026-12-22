@@ -1,3 +1,5 @@
+> **Gộp vào Sổ ôn tập (22/12/2026):** ILOW nay là một phần của Learning, mở ở Khóa học › ILOW (`#ilow`, `#ilow/<mục>`) ngay trong trang, không còn dùng Netlify. Mã nằm ở thư mục `ilow/`; CSS khoanh vùng sinh bằng `python3 tools/ilow_embed.py`; trình tải: `ui/ilow-embed.js`. Mở riêng vẫn được: `ilow/index.html`.
+
 # ILOW – Learn English Online (bản IPA)
 
 Website học tiếng Anh, có 44 khóa phát âm IPA giọng Anh (BBC), mỗi âm là một khóa.
@@ -55,7 +57,7 @@ nút bấm kiểu kẹo, pháo giấy 🎉 khi trả lời đúng. Mục **🧸 
 
 ## Bản nâng cấp
 
-**📲 Cài như app:** trên Netlify, Chrome/Android hiện nút “📲 Cài app”; iPhone: Safari → Chia sẻ →
+**📲 Cài như app:** trên Sổ ôn tập (GitHub Pages), Chrome/Android hiện nút “📲 Cài app”; iPhone: Safari → Chia sẻ →
 Thêm vào MH chính. Mở toàn màn hình, có biểu tượng riêng, học được khi mất mạng (trừ video và chấm điểm).
 
 **🌗 Giao diện mới:** chế độ tối (nút 🌙/☀️, tự theo cài đặt máy), thanh tab dưới cho điện thoại.
@@ -72,7 +74,7 @@ một mức cũng nhận được chứng nhận.
 - Trong Claude: tự đồng bộ qua tài khoản Claude, không cần đăng nhập thêm.
 
 **Cài đặt Supabase cần làm 1 lần** (Dashboard → Authentication):
-- *URL Configuration* → **Site URL** = `https://ilow-ipa.netlify.app` (để link xác nhận email mở đúng trang).
+- *URL Configuration* → **Site URL** = `https://haiduc0082998.github.io/Learning/#ilow` (để link xác nhận email mở đúng trang).
 - Hoặc *Sign In / Providers → Email* → tắt **Confirm email** nếu muốn đăng ký xong dùng ngay.
 
 ## Ghép vần – Phonics (mục 🗣️ Phát âm ▸ Ghép vần)
@@ -164,7 +166,7 @@ Ngoài ra còn có bảng IPA tổng hợp, quiz theo nhóm âm, mục ôn lại
 
 ## Đưa lên website
 
-- Tải cả thư mục `ILOW/` lên hosting (GitHub Pages, Netlify, hosting thường…).
+- Tải cả thư mục `ILOW/` lên hosting (GitHub Pages, hosting thường…).
 - **Bắt buộc dùng HTTPS**, trình duyệt chỉ cho dùng micro trên trang HTTPS (hoặc `localhost`).
 - Thử trên máy: trong thư mục ILOW chạy `python -m http.server 8000` rồi mở `http://localhost:8000`.
   Mở trực tiếp bằng file (`file://`) thì micro có thể không chạy.
@@ -224,7 +226,7 @@ Video: BBC Learning English – English Pronunciation Tips (YouTube).
 - Nút **Cambridge Anh–Việt / Anh–Anh ↗** cho từng từ (mở trang dictionary.cambridge.org). Cambridge không có API miễn phí nên chỉ mở liên kết.
 - **⭐ Từ của tôi**: thêm từ tra được (tự ghi nghĩa tiếng Việt) vào ôn tập lặp lại ngắt quãng.
 - Nút 📖 ở thẻ học, danh sách từ, kết quả tra từ, từ vựng bài nghe; bấm vào từ bất kỳ trong lời thoại bài nghe để tra.
-- Lưu ý: trong bản xem trên Claude, kết nối ra ngoài có thể bị chặn → chỉ còn nút Cambridge; trên Netlify tra được bình thường.
+- Lưu ý: trong bản xem trên Claude, kết nối ra ngoài có thể bị chặn → chỉ còn nút Cambridge; trên Sổ ôn tập (GitHub Pages) tra được bình thường.
 
 ## Cập nhật: 📚 Kho từ điển (`assets/js/wordhub.js`, `data/dictionary.json`)
 - Duyệt ~1.700 từ (kho ILOW + từ bài nghe + Từ của tôi): tìm kiếm Anh/Việt, lọc theo cấp, từ loại, chủ đề, chữ cái A–Z, trạng thái (chưa học / đang học / đã thuộc).

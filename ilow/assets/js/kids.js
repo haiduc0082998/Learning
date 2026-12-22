@@ -95,7 +95,7 @@ function confetti(n){
     s.style.setProperty("--dx", (Math.random() * 160 - 80) + "px"); s.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
     box.appendChild(s);
   }
-  document.body.appendChild(box); setTimeout(() => box.remove(), 2600);
+  ILOW_HOST().appendChild(box); setTimeout(() => box.remove(), 2600);
 }
 
 var KIDS_METHODS = {
@@ -103,15 +103,15 @@ var KIDS_METHODS = {
     const _aq = this.answerQuiz; this.answerQuiz = function(sel){ const q = this.quiz.questions[this.quizIndex]; _aq.call(this, sel); if (this.kidsOn() && sel === q.answer) confetti(24); };
     const _rs = recordScore; recordScore = (t, score) => { _rs(t, score); if (t.kind === "kids" && score >= 70) { confetti(30); this.addStar(1); } else if (this.kidsOn() && score >= 70) confetti(20); };
     const b = document.getElementById("kids-btn"); if (b) b.classList.toggle("on", this.kidsOn());
-    if (this.kidsOn() && !(location.hash || "").slice(1)) this.show("kids");
+    if (this.kidsOn() && !ILOW_HASH()) this.show("kids");
   },
   /* ---------- Bật / tắt chế độ trẻ em ---------- */
-  kidsOn(){ return document.documentElement.getAttribute("data-kids") === "1"; },
+  kidsOn(){ return ILOW_ROOT().getAttribute("data-kids") === "1"; },
   toggleKids(on){
     on = on === undefined ? !this.kidsOn() : on;
-    document.documentElement.setAttribute("data-kids", on ? "1" : "0");
-    if (on) document.documentElement.setAttribute("data-theme", "light");
-    else { let t = null; try { t = localStorage.getItem("ilow_theme"); } catch(e) {} document.documentElement.setAttribute("data-theme", t || "light"); }
+    ILOW_ROOT().setAttribute("data-kids", on ? "1" : "0");
+    if (on) ILOW_ROOT().setAttribute("data-theme", "light");
+    else { let t = null; try { t = localStorage.getItem("ilow_theme"); } catch(e) {} ILOW_ROOT().setAttribute("data-theme", t || "light"); }
     try { localStorage.setItem("ilow_kids", on ? "1" : "0"); } catch(e) {}
     this.renderThemeBtn && this.renderThemeBtn();
     const b = document.getElementById("kids-btn"); if (b) b.classList.toggle("on", on);
@@ -266,4 +266,4 @@ var KIDS_METHODS = {
 };
 if (typeof FEATURES !== "undefined") Object.assign(FEATURES, KIDS_METHODS);
 // Áp dụng chế độ trẻ em sớm (trước khi vẽ trang)
-(function(){ let k = "0"; try { k = localStorage.getItem("ilow_kids") || "0"; } catch(e) {} document.documentElement.setAttribute("data-kids", k); if (k === "1") document.documentElement.setAttribute("data-theme", "light"); })();
+(function(){ let k = "0"; try { k = localStorage.getItem("ilow_kids") || "0"; } catch(e) {} ILOW_ROOT().setAttribute("data-kids", k); if (k === "1") ILOW_ROOT().setAttribute("data-theme", "light"); })();

@@ -58,7 +58,7 @@ ${hist ? "Trao đổi trước đó:\n" + hist + "\n" : ""}Câu hỏi mới củ
   },
   initTutor(){
     if (window.ILOW_AI_ENABLED === false || document.getElementById("tutor-fab")) return;
-    document.body.insertAdjacentHTML("beforeend", `<button id="tutor-fab" class="tutor-fab" title="Gia sư AI" onclick="app.toggleTutor()">🤖<span>Hỏi AI</span></button><div id="tutor-panel" class="tutor-panel hidden"></div>`);
+    ILOW_HOST().insertAdjacentHTML("beforeend", `<button id="tutor-fab" class="tutor-fab" title="Gia sư AI" onclick="app.toggleTutor()">🤖<span>Hỏi AI</span></button><div id="tutor-panel" class="tutor-panel hidden"></div>`);
   }
 };
 if (typeof FEATURES !== "undefined") Object.assign(FEATURES, TUTOR_METHODS);

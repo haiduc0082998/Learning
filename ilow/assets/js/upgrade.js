@@ -4,7 +4,7 @@
 (function(){
   let t = null; try { t = localStorage.getItem("ilow_theme"); } catch(e) {}
   if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", t);
+  ILOW_ROOT().setAttribute("data-theme", t);
 })();
 
 /* ---------- Bài kiểm tra xếp trình độ ---------- */
@@ -95,13 +95,13 @@ var UPGRADE = {
   /* ---------- Chế độ tối ---------- */
   toggleTheme(){
     if (this.kidsOn && this.kidsOn()) { this.toggleKids(false); }
-    const t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", t);
+    const t = ILOW_ROOT().getAttribute("data-theme") === "dark" ? "light" : "dark";
+    ILOW_ROOT().setAttribute("data-theme", t);
     try { localStorage.setItem("ilow_theme", t); } catch(e) {}
     this.renderThemeBtn();
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#111827" : "#6366f1";
   },
-  renderThemeBtn(){ const b = document.getElementById("theme-btn"); if (b) b.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀️" : "🌙"; },
+  renderThemeBtn(){ const b = document.getElementById("theme-btn"); if (b) b.textContent = ILOW_ROOT().getAttribute("data-theme") === "dark" ? "☀️" : "🌙"; },
 
   /* ---------- Menu đầy đủ (điện thoại) ---------- */
   openMenu(){
@@ -114,7 +114,7 @@ var UPGRADE = {
 
   /* ---------- Cài như app (PWA) ---------- */
   initPWA(){
-    if (!CAN_EMBED || !("serviceWorker" in navigator) || !/^https:|^http:\/\/localhost/.test(location.href)) return;
+    if (!CAN_EMBED || window.ILOW_EMBED || !("serviceWorker" in navigator) || !/^https:|^http:\/\/localhost/.test(location.href)) return;
     navigator.serviceWorker.register("sw.js").catch(() => {});
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); this.installEvt = e; this.renderInstallBtn(); });
     window.addEventListener("appinstalled", () => { this.installEvt = null; this.renderInstallBtn(); toast("Đã cài ILOW! Mở từ màn hình chính nhé."); });
@@ -288,7 +288,7 @@ var UPGRADE = {
       const remote = await this.cloud.pull();
       if (remote) { this.progress = mergeProgress(this.progress, remote); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.progress)); } catch(e) {} }
       await this.cloudPush();
-      this.renderXPBadge(); const cur = (location.hash || "").slice(1) || "home"; if (this["render_" + cur]) this["render_" + cur]();
+      this.renderXPBadge(); const cur = ILOW_HASH() || "home"; if (this["render_" + cur]) this["render_" + cur]();
     } catch(e) { this.syncState = "Lỗi đồng bộ, sẽ thử lại."; this.renderAccountBtn(); }
   },
   scheduleSync(){ if (!this.cloudReady()) return; clearTimeout(this.syncT); this.syncT = setTimeout(() => this.cloudPush(), 4000); },

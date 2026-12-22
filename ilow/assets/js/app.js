@@ -39,7 +39,7 @@ function toggleRate(){
   RATE = RATE > 0.7 ? 0.6 : 0.85;
   try { localStorage.setItem("ilow_rate", RATE); } catch(e) {}
   const b = document.getElementById("rate-btn"); if (b) b.textContent = RATE > 0.7 ? "🔊 Bình thường" : "🐢 Chậm";
-  document.documentElement.setAttribute("data-rate", RATE > 0.7 ? "normal" : "slow");
+  ILOW_ROOT().setAttribute("data-rate", RATE > 0.7 ? "normal" : "slow");
   toast(RATE > 0.7 ? "Giọng đọc: tốc độ thường" : "Giọng đọc: chậm");
 }
 // ---- Giọng đọc của trình duyệt (chạy được cả khi không ở trong Claude) ----
@@ -342,11 +342,11 @@ const app = {
     if (section === "fast") this.renderFast();
     if (this["render_" + section]) this["render_" + section]();
     this.setHash(section === "home" ? "" : section);
-    window.scrollTo(0, 0);
+    if (!window.ILOW_EMBED) window.scrollTo(0, 0); else { const r = ILOW_ROOT(); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ block: "start" }); }
   },
-  setHash(h){ try { if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch(e) {} },
+  setHash(h){ ILOW_SETHASH(h); },
   route(){
-    const h = (location.hash || "").slice(1);
+    const h = ILOW_HASH();
     const m = h.match(/^sound-(\d+)$/);
     if (m && IPA[+m[1]]) { this.openIPA(+m[1]); return; }
     const gm = h.match(/^grammar-([a-z-]+)$/); const gi = gm ? GRAMMAR.findIndex(g => g.id === gm[1]) : -1;
@@ -402,7 +402,7 @@ const app = {
       try {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([data], { type:"application/json" }));
-        a.download = "ilow-tien-do.json"; document.body.appendChild(a); a.click(); a.remove();
+        a.download = "ilow-tien-do.json"; ILOW_HOST().appendChild(a); a.click(); a.remove();
         toast("Đã tải file ilow-tien-do.json"); return;
       } catch(e) {}
     }
@@ -1015,7 +1015,7 @@ Chỉ trả về JSON:
     else if (ENV.inApp) why = `Bạn đang mở link trong <b>${ENV.name}</b>. Trình duyệt này chặn micro và giọng đọc. Bấm <b>⋯</b> ở góc màn hình → <b>Mở bằng trình duyệt</b>. ${ENV.advice}`;
     else if (ENV.chromeIOS) why = `Chrome trên iPhone/iPad không hỗ trợ nhận dạng giọng nói. Hãy mở link bằng <b>Safari</b>.`;
     else why = `<b>${ENV.name}</b> không hỗ trợ nhận dạng giọng nói. ${ENV.advice}`;
-    if (location.protocol === "file:") why += `<br><br>⚠️ Bạn đang mở file trực tiếp từ máy (file://). Hãy mở qua link https (ví dụ Netlify) hoặc chạy <code>python -m http.server</code>.`;
+    if (location.protocol === "file:") why += `<br><br>⚠️ Bạn đang mở file trực tiếp từ máy (file://). Hãy mở qua link https (Sổ ôn tập: haiduc0082998.github.io/Learning/#ilow) hoặc chạy <code>python -m http.server</code>.`;
     this.modal("Vì sao micro chưa chạy?", `<div class="notice" style="margin-top:0">${why}</div>
       <p style="font-size:14px;color:var(--text-muted)">Bạn vẫn học được: nghe mẫu, xem video, làm quiz và bấm “Đánh dấu hoàn thành” ở mỗi bài.</p>
       <button class="btn" onclick="app.deviceCheck()">🔧 Kiểm tra thiết bị</button><button class="btn outline" onclick="app.closeQuiz()">Đóng</button>`);
@@ -1220,8 +1220,8 @@ app.route();
   if (!msg) return;
   const b = document.createElement("div"); b.className = "env-banner";
   b.innerHTML = `⚠️ ${msg} <button onclick="app.deviceCheck()">Kiểm tra</button><button onclick="this.parentElement.remove()" aria-label="Đóng">×</button>`;
-  document.body.insertBefore(b, document.body.firstChild);
+  ILOW_HOST().insertBefore(b, ILOW_HOST().firstChild);
 })();
-window.addEventListener("hashchange", () => app.route());
+window.addEventListener("hashchange", () => { if (!window.ILOW_EMBED || /^#ilow(\/|$)/.test(location.hash)) app.route(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") app.closeQuiz(); });
 (function(){ const b = document.getElementById("rate-btn"); if (b) b.textContent = RATE > 0.7 ? "🔊 Bình thường" : "🐢 Chậm"; })();

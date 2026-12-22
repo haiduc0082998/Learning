@@ -2,7 +2,7 @@
 
 ```
  Người học (trình duyệt / điện thoại, cài như ứng dụng PWA)
-        │  HTML + JS tĩnh (Netlify: ilow-ipa.netlify.app)
+        │  HTML + JS tĩnh (GitHub Pages – Sổ ôn tập: haiduc0082998.github.io/Learning/#ilow)
         ▼
  ┌──────────────────────── Supabase (dự án "ilow", ref rjazmtqtnsogqfbclgpu) ────────────────────────┐
  │  Auth (email + mật khẩu)                                                                          │
@@ -43,7 +43,7 @@
 
 Có cả hai khóa thì mặc định dùng Gemini; muốn dùng Claude thì thêm secret `AI_PROVIDER` = `anthropic`.
 3. Kiểm tra: mở https://rjazmtqtnsogqfbclgpu.supabase.co/functions/v1/ai-tutor → thấy `"configured": true` là xong.
-   Website tự nhận, chấm xanh “AI chấm” sáng lên, mọi tính năng AI chạy trên Netlify.
+   Website tự nhận, chấm xanh “AI chấm” sáng lên, mọi tính năng AI chạy trên Sổ ôn tập (GitHub Pages).
 
 ## Tùy chỉnh (thêm secret cùng chỗ trên, không bắt buộc)
 | Secret | Mặc định | Ý nghĩa |
