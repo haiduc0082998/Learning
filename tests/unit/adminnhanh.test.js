@@ -45,7 +45,7 @@ describe('Admin phân nhánh nâng cao',()=>{
   }
  });
  it('bảng quản trị có nội dung, thành viên, xin quyền nhưng không có bộ chọn vai trò',async()=>{
-  const t=setup();await t.draw();assert.deepEqual(t.reads,['requests','xinquyen','users']);assert.match(t.el.innerHTML,/Admin phân nhánh/);assert.match(t.el.innerHTML,/data-cd="duyet" data-id="other"/);assert.doesNotMatch(t.el.innerHTML,/data-cd="duyet" data-id="self"/);assert.doesNotMatch(t.el.innerHTML,/data-cd="duyet" data-id="done"/);assert.match(t.el.innerHTML,/data-cd="q-duyet" data-id="ask-other"/);assert.doesNotMatch(t.el.innerHTML,/data-cd="q-duyet" data-id="ask-chief"/);assert.doesNotMatch(t.el.innerHTML,/data-cdrole/);assert.match(t.el.innerHTML,/data-cd="request-del"/);
+  const t=setup();await t.draw();assert.deepEqual(t.reads,['requests','xinquyen','users']);assert.match(t.el.innerHTML,/Tài khoản cấp 2/);assert.match(t.el.innerHTML,/data-cd="duyet" data-id="other"/);assert.doesNotMatch(t.el.innerHTML,/data-cd="duyet" data-id="self"/);assert.doesNotMatch(t.el.innerHTML,/data-cd="duyet" data-id="done"/);assert.match(t.el.innerHTML,/data-cd="q-duyet" data-id="ask-other"/);assert.doesNotMatch(t.el.innerHTML,/data-cd="q-duyet" data-id="ask-chief"/);assert.doesNotMatch(t.el.innerHTML,/data-cdrole/);assert.match(t.el.innerHTML,/data-cd="request-del"/);
  });
  it('duyệt/từ chối nội dung đúng danh tính và không tự duyệt hoặc sửa quyết định cũ',async()=>{
   const t=setup();await t.act('duyet');await t.act('tu-choi');await t.act('duyet','self');await t.act('tu-choi','done');
