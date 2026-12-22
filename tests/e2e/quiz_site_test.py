@@ -1,4 +1,4 @@
-"""Quiz v5: ôn tổng hợp bám sát nội dung các môn trên trang (NH_ITEMS + hướng dẫn ôn tập LSĐL 9), bỏ câu lặp chỉ đổi số."""
+"""Quiz v5.1: kiểm tra đếm giờ toàn bộ câu +  ôn tổng hợp bám sát nội dung các môn trên trang (NH_ITEMS + hướng dẫn ôn tập LSĐL 9), bỏ câu lặp chỉ đổi số."""
 import os,sys,subprocess,time,json
 from playwright.sync_api import sync_playwright
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'));U='http://localhost:8826/index.html';F=[]
@@ -28,7 +28,27 @@ try:
     pg.goto(U+'#lich-su-dia-li');pg.wait_for_timeout(1800)
     t=pg.locator('.view.on [data-l2quiz]').inner_text()
     ok('Ôn tập cuối kì I – Lịch sử 9' in t and 'Ôn tập cuối kì I – Địa lí 9' in t,'Sử – Địa có nhóm ôn tập cuối kì I')
-    ok('Cập nhật Quiz V5.0.0' in pg.content(),'nhãn phiên bản Quiz V5.0.0')
+    ok('Cập nhật Quiz V5.1.0' in pg.content(),'nhãn phiên bản Quiz V5.1.0')
+    q=pg.locator('.view.on [data-l2quiz]')
+    q.locator('button',has_text='⏱ Kiểm tra').first.click();pg.wait_for_timeout(200)
+    ok('Toàn bộ 42 câu' in q.inner_text() and 'Thời gian:' in q.inner_text(),'màn hình bắt đầu: toàn bộ 42 câu + thời gian')
+    q.locator('button',has_text='Bắt đầu làm bài').click();pg.wait_for_timeout(1200)
+    t1=q.locator('.l2q-timer').inner_text();ok(':' in t1,'đồng hồ đếm ngược chạy '+t1)
+    ok(q.locator('.l2q-pal button').count()==42,'bảng 42 ô câu hỏi')
+    right=pg.evaluate("()=>0")
+    for i in range(5):
+        q.locator('.l2q-opt').first.click();pg.wait_for_timeout(60)
+        q.locator('button',has_text='Câu sau').click();pg.wait_for_timeout(60)
+    ok('Đã làm 5/42' in q.locator('.l2q-exbar').inner_text(),'đếm số câu đã làm')
+    ok(q.locator('.l2q-pal .done').count()==5,'ô đã làm đổi màu')
+    q.locator('.l2q-exbar button',has_text='Nộp bài').click();pg.wait_for_timeout(150)
+    ok(q.locator('.l2q-confirm').count()==1 and 'Còn 37 câu chưa làm' in q.locator('.l2q-confirm').inner_text(),'nộp sớm hỏi xác nhận, báo số câu chưa làm')
+    q.locator('.l2q-confirm button',has_text='Nộp bài').click();pg.wait_for_timeout(300)
+    txt=q.inner_text();ok('Kết quả kiểm tra Lịch sử' in txt and '/ 10' in txt and 'Bỏ trống' in txt,'kết quả: điểm thang 10, đúng/sai/bỏ trống')
+    ok('37' in q.locator('.l2q-stats').inner_text(),'37 câu bỏ trống')
+    ok(q.locator('.l2q-rv').count()>=37,'xem lại câu sai và bỏ trống')
+    best=pg.evaluate("()=>JSON.parse(localStorage.getItem('tlht-qz-best')||'{}').history")
+    ok(best and best['n']==42,'lưu kỉ lục kiểm tra toàn bộ')
     ok(not errs,'không lỗi trang '+str(errs[:3]))
     b.close()
 finally:srv.terminate()
