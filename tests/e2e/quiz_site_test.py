@@ -35,7 +35,7 @@ try:
     t=pg.locator('.view.on [data-l2quiz]').inner_text()
     ok('Phần I – Trắc nghiệm Lịch sử' in t and 'Phần II – Đúng/Sai: Chiến tranh lạnh' in t and 'Phần III – Bảng số liệu' in t and 'Biểu đồ tròn GRDP' in t,'Sử – Địa chia đúng các phần của đề cương CKI')
     ok(pg.evaluate("()=>__QB.history.every(q=>/Hướng dẫn ôn tập/.test(q.source||''))&&__QB.geography.every(q=>/Hướng dẫn ôn tập/.test(q.source||''))"),'Sử – Địa chỉ còn câu từ hướng dẫn ôn tập CKI')
-    ok('Cập nhật Quiz V5.3.0' in pg.content(),'nhãn phiên bản Quiz V5.2.0')
+    ok('Cập nhật Quiz V5.4.0' in pg.content(),'nhãn phiên bản Quiz V5.2.0')
     q=pg.locator('.view.on [data-l2quiz]')
     q.locator('button',has_text='⏱ Kiểm tra').first.click();pg.wait_for_timeout(200)
     ok('Toàn bộ 20 câu' in q.inner_text() and 'Thời gian:' in q.inner_text(),'màn hình bắt đầu: toàn bộ 20 câu + thời gian')
@@ -64,6 +64,40 @@ try:
     q.locator('button',has_text='Bắt đầu làm bài').click();pg.wait_for_timeout(300)
     ok(q.locator('.l2q-pal button').count()==40,'bài kiểm tra 40 câu')
     ok('data:image' not in q.inner_text(),'không lộ chuỗi data:image')
+    # ➕ Làm thêm sau lượt ôn: lượt mới không lặp câu vừa làm
+    pg.goto(U+'#bai-tap');pg.reload();pg.wait_for_timeout(2200);q=pg.locator('.view.on [data-l2quiz]')
+    q.locator('button',has_text='Ôn tổng hợp theo nội dung').click();pg.wait_for_timeout(300)
+    def run10():
+        ps=[]
+        for i in range(10):
+            ps.append(q.locator('h3').first.inner_text());q.locator('button:has(.l2q-label)').first.click();pg.wait_for_timeout(800)
+            q.locator('button',has_text='Tiếp tục').click();pg.wait_for_timeout(80)
+        return ps
+    a1=run10()
+    ok(q.locator('button',has_text='➕ Làm thêm 10 câu mới').count()==1 and 'chưa gặp' in q.inner_text(),'cuối lượt có nút ➕ Làm thêm 10 câu mới')
+    q.locator('button',has_text='➕ Làm thêm').click();pg.wait_for_timeout(300)
+    a2=run10();ok(not (set(a1)&set(a2)),'lượt làm thêm toàn câu mới')
+    # ➕ Làm thêm sau kiểm tra
+    pg.goto(U+'#cong-nghe');pg.reload();pg.wait_for_timeout(2200);q=pg.locator('.view.on [data-l2quiz]')
+    q.locator('button',has_text='⏱ Kiểm tra').first.click();pg.wait_for_timeout(200);q.locator('button',has_text='Bắt đầu làm bài').click();pg.wait_for_timeout(300)
+    first=[]
+    for i in range(3):first.append(q.locator('.l2q-qcard h3').inner_text());q.locator('button',has_text='Câu sau').click();pg.wait_for_timeout(30)
+    q.locator('.l2q-exbar button',has_text='Nộp bài').click();pg.wait_for_timeout(150);q.locator('.l2q-confirm button',has_text='Nộp bài').click();pg.wait_for_timeout(300)
+    ok(q.locator('button',has_text='➕ Làm thêm 40 câu mới').count()==1,'kết quả kiểm tra có nút ➕ Làm thêm 40 câu mới')
+    q.locator('button',has_text='➕ Làm thêm').click();pg.wait_for_timeout(400)
+    ok(q.locator('.l2q-pal button').count()==40 and q.locator('.l2q-qcard h3').inner_text() not in first,'bài kiểm tra mới 40 câu khác')
+    # Tối ưu máy tính: phím tắt + bảng câu hỏi cột phải
+    ok(pg.evaluate("()=>{const p=document.querySelector('.view.on .l2q-exbody>.l2q-pal'),c=document.querySelector('.view.on .l2q-qcard');if(!p||!c)return false;const a=p.getBoundingClientRect(),b=c.getBoundingClientRect();return a.left>b.right-2&&getComputedStyle(p).position==='sticky'}"),'máy tính: bảng câu hỏi thành cột phải, luôn hiện')
+    ok('⌨️' in q.inner_text(),'có gợi ý phím tắt')
+    t0=q.locator('.l2q-qcard h3').inner_text();pg.keyboard.press('b');pg.wait_for_timeout(80)
+    ok(q.locator('.l2q-opt.on').count()==1 and q.locator('.l2q-opt').nth(1).get_attribute('class').find('on')>=0,'phím B chọn đáp án B')
+    pg.keyboard.press('ArrowRight');pg.wait_for_timeout(120);ok(q.locator('.l2q-qcard h3').inner_text()!=t0 and 'Câu 2' in q.locator('.l2q-qcard').inner_text(),'phím → sang câu sau')
+    pg.keyboard.press('f');pg.wait_for_timeout(80);ok(q.locator('.l2q-pal .flag').count()==1,'phím F đánh dấu')
+    pg.keyboard.press('ArrowLeft');pg.wait_for_timeout(120);ok('Câu 1' in q.locator('.l2q-qcard').inner_text(),'phím ← về câu trước')
+    pg.goto(U+'#bai-tap');pg.reload();pg.wait_for_timeout(2200);q=pg.locator('.view.on [data-l2quiz]')
+    q.locator('button',has_text='Ôn tổng hợp theo nội dung').click();pg.wait_for_timeout(300)
+    pg.keyboard.press('2');pg.wait_for_timeout(1300);ok(q.locator('.l2q-review').count()==1,'ôn luyện: phím 2 chọn đáp án')
+    h1=q.locator('h3').first.inner_text();pg.keyboard.press('Enter');pg.wait_for_timeout(200);ok(q.locator('h3').first.inner_text()!=h1 and q.locator('.l2q-review').count()==0,'Enter sang câu tiếp')
     ok(not errs,'không lỗi trang '+str(errs[:3]))
     b.close()
 finally:srv.terminate()
