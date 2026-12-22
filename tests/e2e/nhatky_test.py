@@ -10,7 +10,7 @@ U='http://localhost:8827/index.html';MOCK=os.path.join(os.path.dirname(__file__)
 def fb(route):
     n=route.request.url.rsplit('/',1)[-1];route.fulfill(status=200,content_type='text/javascript',headers={'Access-Control-Allow-Origin':'*'},body=open(os.path.join(MOCK,n)).read())
 def newctx(b):
-    c=b.new_context(viewport={'width':1280,'height':900});c.route('https://**',lambda r:r.abort());c.route('https://www.gstatic.com/firebasejs/**',fb);return c
+    c=b.new_context(viewport={'width':1280,'height':900});c.route('https://**',lambda r:r.abort());c.add_init_script("localStorage.setItem('tlht-ilow-ok','fc42129d5d00707d7042bfb61e7283427af4736cd7b8ae098ff112406a86d012')");c.route('https://www.gstatic.com/firebasejs/**',fb);return c
 def signup(pg,ten,email,pw):
     pg.goto(U+'#tai-khoan');pg.wait_for_timeout(800);pg.click('#tai-khoan button[data-mode="up"]')
     pg.fill('#tai-khoan [name=ten]',ten);pg.fill('#tai-khoan [name=email]',email);pg.fill('#tai-khoan [name=pw]',pw);pg.click('#tai-khoan [type=submit]');pg.wait_for_timeout(1500)
@@ -56,7 +56,7 @@ try:
     for h,sec,grp in [('il-grammar','grammar-section','Tiếng Anh'),('il-dict','dict-section','Tiếng Anh'),('il-sub-math','subject-section','Toán'),('il-sub-chem','subject-section','KHTN'),('il-sub-van','subject-section','Ngữ văn'),('il-sub-ja','subject-section','Tiếng Nhật'),('il-sub-piano','subject-section','Piano')]:
         pg.goto(U+'#'+h);pg.wait_for_timeout(900)
         ok(pg.evaluate("document.querySelector('.view.on').id")==h and vis()==sec and pg.evaluate("document.getElementById('ilow-root').closest('.view').id")==h,h+' → '+sec)
-        ok(pg.locator(f'a[href="#{h}"]').count()>=1 and grp in pg.locator('#tabs, nav').first.inner_text(),h+' nằm trong nhóm '+grp)
+        ok(grp in pg.inner_text('#khbtn'),h+' nằm trong nhóm '+grp)
     ok('Nhật' not in pg.locator('#ilow-root #subject-section').inner_text() and 'Piano' in pg.locator('#ilow-root #subject-section').inner_text(),'nội dung đổi đúng môn')
     pg.goto(U+'#ilow/sub-ja');pg.wait_for_timeout(1200);ok(pg.evaluate('location.hash')=='#il-sub-ja','địa chỉ cũ #ilow/… tự chuyển sang trang mới')
     ok(pg.locator('#ilow').count()==0,'không còn khối ILOW chung')
@@ -64,8 +64,8 @@ try:
     ok('Internet Learning Online Web' in pg2.inner_text('body') and not e2,'ilow/index.html vẫn mở riêng được '+str(e2[:2]));pg2.close()
     pg.goto(U+'#cong-nghe');pg.wait_for_timeout(600);ok(pg.evaluate("document.querySelector('.view.on').id")=='cong-nghe','quay lại các mục Learning bình thường')
     # images in quiz options
-    pg.goto(U+'#cong-nghe');pg.wait_for_timeout(1800);q=pg.locator('.view.on [data-l2quiz]')
-    q.locator('button',has_text='⏱ Kiểm tra').first.click();pg.wait_for_timeout(200);q.locator('button',has_text='Bắt đầu làm bài').click();pg.wait_for_timeout(300)
+    pg.goto(U+'#cong-nghe');pg.reload();pg.wait_for_timeout(2200);q=pg.locator('.view.on [data-l2quiz]')
+    q.locator('button',has_text='⏱ Kiểm tra').first.click();pg.wait_for_timeout(200);sel=q.locator('select').first;sel.select_option(sel.locator('option').last.get_attribute('value'));q.locator('button',has_text='Bắt đầu làm bài').click();pg.wait_for_timeout(300)
     found=False
     for i in range(1,400):
         if 'data:image' in q.inner_text():break

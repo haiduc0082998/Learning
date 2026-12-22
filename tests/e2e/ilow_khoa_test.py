@@ -1,0 +1,55 @@
+"""Tiếng Anh gộp 1 mục (các phần con thành hàng chip) + mã mở khóa tính năng ILOW."""
+import os,sys,subprocess,time
+sys.path.insert(0,os.path.dirname(__file__))
+from common import ROOT
+from playwright.sync_api import sync_playwright
+srv=subprocess.Popen(['python3','-m','http.server','8828','-d',ROOT],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+F=[];U='http://localhost:8828/index.html';MOCK=os.path.join(os.path.dirname(__file__),'mockfb')
+def ok(c,m):print(('PASS ' if c else 'FAIL ')+m);(None if c else F.append(m))
+def fb(route):
+    n=route.request.url.rsplit('/',1)[-1];route.fulfill(status=200,content_type='text/javascript',headers={'Access-Control-Allow-Origin':'*'},body=open(os.path.join(MOCK,n)).read())
+try:
+  with sync_playwright() as p:
+    b=p.chromium.launch();c=b.new_context(viewport={'width':1280,'height':900});c.route('https://**',lambda r:r.abort());c.route('https://www.gstatic.com/firebasejs/**',fb)
+    pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)+' @ '+(e.stack or '')[:300]));pg.on('dialog',lambda d:d.accept())
+    pg.goto(U+'#tong-quan');pg.wait_for_timeout(1200);pg.click('#khbtn');pg.wait_for_timeout(200)
+    g=pg.locator('#khmenu .khg',has=pg.locator('.khh',has_text='Tiếng Anh'))
+    ok(g.locator('a').count()==1 and g.locator('a').inner_text().startswith('Tiếng Anh'),'menu: Tiếng Anh chỉ còn 1 mục')
+    pg.keyboard.press('Escape');pg.goto(U+'#tieng-anh');pg.wait_for_timeout(1200)
+    nav=pg.locator('#tieng-anh > nav.ensub');ok(nav.count()==1 and nav.locator('a').count()==19,'trang Tiếng Anh có 19 mục con')
+    ok('🔒' in nav.inner_text(),'mục ILOW hiện khóa khi chưa có mã')
+    nav.locator('a[href="#il-ipa"]').click();pg.wait_for_timeout(900)
+    ok(pg.evaluate("document.querySelector('.view.on').id")=='il-ipa' and pg.locator('#il-ipa > nav.ensub a[aria-current=page]').inner_text().endswith('Phát âm IPA – 44 âm'),'bấm mục con sang trang IPA, hàng chip vẫn ở đầu trang')
+    ok('Tiếng Anh · Phát âm IPA' in pg.inner_text('#khbtn'),'nút Khóa học: Tiếng Anh · Phát âm IPA')
+    ok(pg.locator('#il-ipa .il-lock').count()==1 and pg.locator('#ilow-root').count()==0,'chưa có mã: hiện khung khóa, không tải ILOW')
+    pg.fill('#il-ipa .il-lock input','sai-ma');pg.click('#il-ipa .il-lock button');pg.wait_for_timeout(400)
+    ok('chưa đúng' in pg.inner_text('#il-ipa .il-lock'),'mã sai báo lỗi')
+    pg.fill('#il-ipa .il-lock input',' ilow2026 ');pg.click('#il-ipa .il-lock button');pg.wait_for_timeout(3000)
+    ok(pg.locator('#il-ipa .il-lock').count()==0 and pg.locator('#il-ipa #ilow-root #ipa-section').is_visible(),'mã đúng (không phân biệt hoa thường, khoảng trắng) → mở IPA')
+    ok('🔒' not in pg.locator('#il-ipa > nav.ensub').inner_text(),'mở khóa xong hết biểu tượng khóa')
+    pg.goto(U+'#il-sub-ja');pg.wait_for_timeout(1200);ok(pg.locator('#il-sub-ja #ilow-root #subject-section').is_visible(),'mở khóa 1 lần dùng cho mọi trang ILOW')
+    pg.reload();pg.wait_for_timeout(3000);ok(pg.locator('#il-sub-ja .il-lock').count()==0,'tải lại trang vẫn nhớ đã mở khóa')
+    ok(pg.evaluate("localStorage.getItem('tlht-ilow-ok')")!='ILOW2026','chỉ lưu mã băm, không lưu mã gốc')
+    # admin: đổi mã → người cũ phải nhập mã mới; admin không cần mã
+    pg.evaluate("localStorage.removeItem('tlht-ilow-ok')")
+    pg.goto(U+'#tai-khoan');pg.wait_for_timeout(800);pg.click('#tai-khoan button[data-mode="up"]')
+    pg.fill('#tai-khoan [name=ten]','Admin');pg.fill('#tai-khoan [name=email]','ad@x.vn');pg.fill('#tai-khoan [name=pw]','123456');pg.click('#tai-khoan [type=submit]');pg.wait_for_timeout(1500)
+    ok(pg.locator('#acc-ilowkey').count()==0,'tài khoản thường không thấy mục đổi mã')
+    pg.evaluate("const s=JSON.parse(localStorage.getItem('mockfs'));for(const k in s)if(k.startsWith('users/'))s[k].role='admin';localStorage.setItem('mockfs',JSON.stringify(s))");pg.reload();pg.wait_for_timeout(2200)
+    ok(pg.locator('#acc-ilowkey').count()==1,'Tài khoản cấp 1 thấy mục đổi mã ILOW')
+    pg.fill('#acc-ilowkey input','MAMOI99');pg.click('#acc-ilowkey button');pg.wait_for_timeout(800)
+    fs=pg.evaluate("JSON.parse(localStorage.getItem('mockfs'))");d=fs.get('cauhinh/ilow') or {}
+    ok(len(d.get('hash',''))==64 and 'MAMOI99' not in str(d),'lưu mã mới dạng băm vào cauhinh/ilow')
+    pg.goto(U+'#il-grammar');pg.wait_for_timeout(2500);ok(pg.locator('#il-grammar .il-lock').count()==0,'admin vào ILOW không cần nhập mã')
+    # người khác (chưa đăng nhập) với mã cũ
+    c2=b.new_context();c2.route('https://**',lambda r:r.abort());c2.route('https://www.gstatic.com/firebasejs/**',fb)
+    p2=c2.new_page();p2.goto(U+'#tong-quan');p2.wait_for_timeout(300)
+    p2.evaluate("v=>localStorage.setItem('mockfs',v)",pg.evaluate("localStorage.getItem('mockfs')"));p2.evaluate("localStorage.setItem('tlht-ilow-ok','fc42129d5d00707d7042bfb61e7283427af4736cd7b8ae098ff112406a86d012')")
+    p2.goto(U+'#il-dict');p2.reload();p2.wait_for_timeout(2500)
+    ok(p2.locator('#il-dict .il-lock').count()==1,'đổi mã: người mở bằng mã cũ phải nhập lại')
+    p2.fill('#il-dict .il-lock input','mamoi99');p2.click('#il-dict .il-lock button');p2.wait_for_timeout(2500)
+    ok(p2.locator('#il-dict .il-lock').count()==0,'nhập mã mới thì mở được')
+    ok(not errs,'không lỗi trang '+str(errs[:3]))
+    b.close()
+finally:srv.terminate()
+print('FAILS',F);sys.exit(1 if F else 0)
