@@ -1,0 +1,553 @@
+{
+ "from": "t28.json",
+ "lessons": [
+  {
+   "id": "bn-toan9-goc-o-tam-so-do-cung",
+   "mon": "Toán",
+   "t": "Kiến thức nền 1 – Góc ở tâm, cung và số đo cung",
+   "lop": "9",
+   "nguon": "Trình bày lại theo SGK Toán 9 Kết nối tri thức (tập 1, chương Đường tròn) – kiến thức dùng cho Bài 27",
+   "tom": "- Góc ở tâm: góc có đỉnh trùng tâm đường tròn\n- Số đo cung nhỏ = số đo góc ở tâm chắn cung đó\n- Số đo cung lớn = 360° − số đo cung nhỏ cùng hai mút; nửa đường tròn = 180°\n- Điểm C nằm trên cung AB thì sđ AB = sđ AC + sđ CB",
+   "c": "Đây là kiến thức phải nhớ trước khi học góc nội tiếp, vì góc nội tiếp được so sánh với góc ở tâm chắn cùng một cung.",
+   "sec": [
+    {
+     "h": "1. Góc ở tâm",
+     "c": "Góc có đỉnh trùng với tâm O của đường tròn gọi là góc ở tâm. Hai cạnh của góc ở tâm cắt đường tròn tại A và B, chia đường tròn thành hai cung.\n• Với góc ở tâm nhỏ hơn 180°: cung nằm bên trong góc là cung nhỏ, cung còn lại là cung lớn.\n• Khi ∠AOB = 180° (A, O, B thẳng hàng, AB là đường kính), mỗi cung là một nửa đường tròn.\n• Cung nằm bên trong góc ở tâm gọi là cung bị chắn bởi góc đó."
+    },
+    {
+     "h": "2. Số đo cung",
+     "c": "• Số đo của cung nhỏ bằng số đo góc ở tâm chắn cung đó: sđ AB (nhỏ) = ∠AOB.\n• Số đo cung lớn bằng 360° trừ số đo cung nhỏ có chung hai mút.\n• Số đo nửa đường tròn là 180°; cả đường tròn là 360°.\n• Hai cung trong một đường tròn (hoặc hai đường tròn bằng nhau) bằng nhau khi chúng có số đo bằng nhau.\n• Nếu điểm C nằm trên cung AB thì sđ AB = sđ AC + sđ CB (cộng cung)."
+    },
+    {
+     "h": "3. Ví dụ",
+     "c": "Cho (O), ∠AOB = 70°. Khi đó sđ cung nhỏ AB = 70°, sđ cung lớn AB = 360° − 70° = 290°.\nNếu C nằm trên cung nhỏ AB và ∠AOC = 30° thì sđ CB = sđ AB − sđ AC = 70° − 30° = 40°."
+    }
+   ],
+   "q": [
+    {
+     "de": "Góc ở tâm là góc như thế nào?",
+     "sol": "Định nghĩa: góc ở tâm có đỉnh là tâm O. Góc có đỉnh nằm trên đường tròn và hai cạnh là dây là góc nội tiếp.",
+     "kieu": "tn",
+     "opts": [
+      "Góc có đỉnh trùng tâm đường tròn",
+      "Góc có đỉnh nằm trên đường tròn",
+      "Góc có hai cạnh là hai dây cung",
+      "Góc có đỉnh nằm ngoài đường tròn"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-goc-o-tam-so-do-cung-1"
+    },
+    {
+     "de": "Cho ∠AOB = 110° là góc ở tâm của (O). Số đo cung lớn AB là bao nhiêu?",
+     "sol": "Cung nhỏ AB = 110° (bằng góc ở tâm), cung lớn AB = 360° − 110° = 250°.",
+     "kieu": "tn",
+     "opts": [
+      "250°",
+      "110°",
+      "220°",
+      "70°"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-goc-o-tam-so-do-cung-2"
+    },
+    {
+     "de": "C nằm trên cung nhỏ AB của (O), sđ AC = 45°, sđ CB = 35°. Tính ∠AOB.",
+     "sol": "Cộng cung: sđ AB = 45° + 35° = 80°, góc ở tâm ∠AOB bằng số đo cung nhỏ AB nên ∠AOB = 80°.",
+     "kieu": "tn",
+     "opts": [
+      "80°",
+      "10°",
+      "40°",
+      "160°"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-goc-o-tam-so-do-cung-3"
+    },
+    {
+     "de": "Khi AC là đường kính của (O), cung AC (mỗi nửa) có số đo bao nhiêu?",
+     "sol": "Đường kính chia đường tròn thành hai nửa đường tròn, mỗi nửa có số đo 180°.",
+     "kieu": "tn",
+     "opts": [
+      "180°",
+      "90°",
+      "360°",
+      "120°"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-goc-o-tam-so-do-cung-4"
+    }
+   ]
+  },
+  {
+   "id": "bn-toan-tam-giac-can-goc-ngoai",
+   "mon": "Toán",
+   "t": "Kiến thức nền 2 – Tam giác cân, tổng ba góc, góc ngoài, hai góc kề bù",
+   "lop": "7",
+   "nguon": "Trình bày lại theo SGK Toán 7 Kết nối tri thức (chương Tam giác) – các bước dùng trong chứng minh Bài 27",
+   "tom": "- Tổng ba góc của một tam giác bằng 180°\n- Hai góc kề bù có tổng 180°\n- Góc ngoài của tam giác bằng tổng hai góc trong không kề với nó\n- Tam giác cân: hai góc ở đáy bằng nhau; trong (O) mọi tam giác có hai cạnh là bán kính đều cân tại O",
+   "c": "Chứng minh góc nội tiếp trên bảng dùng đúng 3 kiến thức này: tam giác cân (OA = OB), tổng ba góc, hai góc kề bù (hoặc góc ngoài).",
+   "sec": [
+    {
+     "h": "1. Tổng ba góc và góc ngoài",
+     "c": "• Trong mọi tam giác ABC: ∠A + ∠B + ∠C = 180°.\n• Góc ngoài của tam giác là góc kề bù với một góc của tam giác. Góc ngoài tại C bằng tổng hai góc trong không kề với nó: ∠ngoài tại C = ∠A + ∠B.\n• Vì sao? Góc ngoài tại C + ∠C = 180° (kề bù) và ∠A + ∠B + ∠C = 180°, trừ hai đẳng thức là ra."
+    },
+    {
+     "h": "2. Tam giác cân",
+     "c": "• Tam giác cân là tam giác có hai cạnh bằng nhau. ΔABC cân tại A (AB = AC) thì ∠B = ∠C.\n• Ngược lại, tam giác có hai góc bằng nhau là tam giác cân.\n• Trong đường tròn (O): nếu A, B thuộc (O) thì OA = OB = R, nên ΔAOB cân tại O và ∠OAB = ∠OBA. Đây là bước đầu tiên của chứng minh góc nội tiếp."
+    },
+    {
+     "h": "3. Ví dụ",
+     "c": "ΔAOB cân tại O có ∠AOB = 100°. Khi đó ∠OAB = ∠OBA = (180° − 100°) : 2 = 40°. Góc ngoài tại O (kề bù với ∠AOB) bằng 80° = ∠OAB + ∠OBA."
+    }
+   ],
+   "q": [
+    {
+     "de": "ΔAOB có OA = OB (bán kính) và ∠AOB = 120°. Tính ∠OAB.",
+     "sol": "ΔAOB cân tại O nên ∠OAB = ∠OBA = (180° − 120°) : 2 = 30°.",
+     "kieu": "tn",
+     "opts": [
+      "30°",
+      "60°",
+      "120°",
+      "40°"
+     ],
+     "ans": 0,
+     "id": "nh-toan-tam-giac-can-goc-ngoai-1"
+    },
+    {
+     "de": "Góc ngoài tại C của ΔABC bằng gì?",
+     "sol": "Góc ngoài bằng tổng hai góc trong không kề với nó.",
+     "kieu": "tn",
+     "opts": [
+      "∠A + ∠B",
+      "∠A − ∠B",
+      "180° − ∠A",
+      "∠C"
+     ],
+     "ans": 0,
+     "id": "nh-toan-tam-giac-can-goc-ngoai-2"
+    },
+    {
+     "de": "Hai góc kề bù có tổng bằng bao nhiêu?",
+     "sol": "Hai góc kề bù có chung một cạnh, hai cạnh còn lại là hai tia đối nhau nên tổng bằng 180°.",
+     "kieu": "tn",
+     "opts": [
+      "180°",
+      "90°",
+      "360°",
+      "Bằng nhau"
+     ],
+     "ans": 0,
+     "id": "nh-toan-tam-giac-can-goc-ngoai-3"
+    }
+   ]
+  },
+  {
+   "id": "bn-toan9-bai27-goc-noi-tiep",
+   "mon": "Toán",
+   "t": "Bài 27 – Góc nội tiếp (Toán 9 HK2): định nghĩa, định lí, chứng minh 3 trường hợp, hệ quả",
+   "lop": "9",
+   "nguon": "Ảnh bảng lớp 28/12 + trình bày lại theo SGK Toán 9 Kết nối tri thức tập 2, Chương IX – Bài 27. Góc nội tiếp",
+   "tom": "- Góc nội tiếp: đỉnh nằm trên đường tròn, hai cạnh chứa hai dây cung\n- Định lí: góc nội tiếp bằng nửa số đo cung bị chắn: ∠BAC = [1|2] sđ BC\n- Chứng minh chia 3 trường hợp: tâm O nằm trên một cạnh, nằm trong góc, nằm ngoài góc\n- Hệ quả: cùng chắn một cung (hoặc cung bằng nhau) thì bằng nhau; chắn nửa đường tròn là góc vuông; góc nội tiếp (≤ 90°) bằng nửa góc ở tâm cùng chắn một cung",
+   "c": "Học trước 2 bài Kiến thức nền 1 (góc ở tâm, số đo cung) và Kiến thức nền 2 (tam giác cân, góc ngoài). Trường hợp 1 là phần thầy cô chứng minh trên bảng; trường hợp 2 và 3 đưa về trường hợp 1 bằng cách kẻ đường kính.",
+   "sec": [
+    {
+     "h": "1. Định nghĩa góc nội tiếp",
+     "c": "Góc nội tiếp là góc có đỉnh nằm trên đường tròn và hai cạnh chứa hai dây cung của đường tròn đó.\nVí dụ: A, B, C thuộc (O) thì ∠BAC là góc nội tiếp. Cung BC nằm bên trong góc (không chứa A) là cung bị chắn."
+    },
+    {
+     "h": "2. Định lí",
+     "c": "Trong một đường tròn, số đo của góc nội tiếp bằng nửa số đo của cung bị chắn:\n∠BAC = [1|2] sđ BC.\nĐể chứng minh, xét vị trí của tâm O so với góc ∠BAC: (1) O nằm trên một cạnh; (2) O nằm bên trong góc; (3) O nằm bên ngoài góc."
+    },
+    {
+     "h": "3. Trường hợp 1 – Tâm O nằm trên một cạnh (AC là đường kính) – như trên bảng",
+     "c": "Giả thiết: A, B, C thuộc (O), O nằm trên cạnh AC. Kết luận: ∠BAC = [1|2] sđ BC.\n\nBước 1: Chứng minh ∠BAC = [1|2] ∠BOC.\n• Ta có ΔAOB cân tại O (OA = OB = bán kính) ⇒ ∠OAB = ∠OBA. (1)\n• Ta có ∠BOC = 180° − ∠BOA (∠BOC kề bù với ∠BOA). (2)\n• Ta có ∠OAB + ∠OBA = 180° − ∠BOA (tổng ba góc của ΔAOB). (3)\n• Từ (2) và (3): ∠OAB + ∠OBA = ∠BOC. Mà ∠OAB = ∠OBA = ∠BAC (theo (1), và ∠OAB chính là ∠BAC vì O nằm trên AC) ⇒ 2∠BAC = ∠BOC ⇒ ∠BAC = [1|2] ∠BOC.\n\nCách nhanh hơn: ∠BOC là góc ngoài tại O của ΔAOB nên ∠BOC = ∠OAB + ∠OBA = 2∠BAC.\n\nBước 2: ∠BOC là góc ở tâm chắn cung BC nên ∠BOC = sđ BC.\nVậy ∠BAC = [1|2] sđ BC."
+    },
+    {
+     "h": "4. Trường hợp 2 – Tâm O nằm bên trong góc",
+     "c": "Kẻ đường kính AD. Khi O nằm trong ∠BAC thì tia AD nằm giữa AB và AC, D nằm trên cung BC.\n• ∠BAC = ∠BAD + ∠DAC.\n• Áp dụng trường hợp 1 cho hai góc có cạnh AD là đường kính: ∠BAD = [1|2] sđ BD, ∠DAC = [1|2] sđ DC.\n• Cộng lại: ∠BAC = [1|2] (sđ BD + sđ DC) = [1|2] sđ BC (cộng cung vì D nằm trên cung BC)."
+    },
+    {
+     "h": "5. Trường hợp 3 – Tâm O nằm bên ngoài góc",
+     "c": "Kẻ đường kính AD. Giả sử tia AC nằm giữa AB và AD (C nằm trên cung BD).\n• ∠BAC = ∠BAD − ∠CAD.\n• Theo trường hợp 1: ∠BAD = [1|2] sđ BD, ∠CAD = [1|2] sđ CD.\n• Trừ lại: ∠BAC = [1|2] (sđ BD − sđ CD) = [1|2] sđ BC."
+    },
+    {
+     "h": "6. Hệ quả",
+     "c": "Trong một đường tròn:\n• Các góc nội tiếp cùng chắn một cung (hoặc chắn các cung bằng nhau) thì bằng nhau.\n• Góc nội tiếp (nhỏ hơn hoặc bằng 90°) có số đo bằng nửa số đo góc ở tâm cùng chắn một cung.\n• Góc nội tiếp chắn nửa đường tròn là góc vuông. Ví dụ AC là đường kính, B thuộc (O) ⇒ ∠ABC = 90°."
+    },
+    {
+     "h": "7. Ví dụ vận dụng – dùng góc nội tiếp để chứng minh đồng dạng",
+     "c": "Hai dây AB và CD cắt nhau tại I nằm trong (O). Chứng minh IA·IB = IC·ID.\n• ∠IAD = ∠ICB (hai góc nội tiếp cùng chắn cung BD).\n• ∠AID = ∠CIB (đối đỉnh).\n• ⇒ ΔIAD ∽ ΔICB (g.g) ⇒ [IA|IC] = [ID|IB] ⇒ IA·IB = IC·ID.\n(Xem thêm bài Kiến thức nền – Tam giác đồng dạng.)"
+    }
+   ],
+   "q": [
+    {
+     "de": "Góc nội tiếp là góc như thế nào?",
+     "sol": "Định nghĩa góc nội tiếp. Góc có đỉnh trùng tâm là góc ở tâm.",
+     "kieu": "tn",
+     "opts": [
+      "Đỉnh nằm trên đường tròn, hai cạnh chứa hai dây cung",
+      "Đỉnh trùng tâm đường tròn",
+      "Đỉnh nằm trong đường tròn",
+      "Một cạnh là tiếp tuyến"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-goc-noi-tiep-1"
+    },
+    {
+     "de": "Cung bị chắn BC có số đo 140°. Góc nội tiếp ∠BAC chắn cung đó bằng bao nhiêu?",
+     "sol": "∠BAC = [1|2] sđ BC = 140° : 2 = 70°.",
+     "kieu": "tn",
+     "opts": [
+      "70°",
+      "140°",
+      "280°",
+      "40°"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-goc-noi-tiep-2"
+    },
+    {
+     "de": "Trong chứng minh trường hợp 1, vì sao ∠OAB = ∠OBA?",
+     "sol": "A, B cùng thuộc (O) nên OA = OB, tam giác cân tại O có hai góc ở đáy bằng nhau.",
+     "kieu": "tn",
+     "opts": [
+      "Vì ΔAOB cân tại O (OA = OB = bán kính)",
+      "Vì AB là đường kính",
+      "Vì hai góc đối đỉnh",
+      "Vì AB song song OC"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-goc-noi-tiep-3"
+    },
+    {
+     "de": "Trong trường hợp 1, vì sao ∠BOC = 180° − ∠BOA?",
+     "sol": "O nằm trên đoạn AC nên OA và OC là hai tia đối nhau ⇒ ∠BOA và ∠BOC kề bù.",
+     "kieu": "tn",
+     "opts": [
+      "∠BOC và ∠BOA là hai góc kề bù",
+      "Tổng ba góc tam giác",
+      "∠BOC là góc nội tiếp",
+      "Hai góc đối đỉnh"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-goc-noi-tiep-4"
+    },
+    {
+     "de": "AC là đường kính của (O), B thuộc (O), ∠BOC = 64°. Tính ∠BAC.",
+     "sol": "Theo trường hợp 1: ∠BAC = [1|2] ∠BOC = 32° (∠BOC là góc ngoài của ΔAOB cân).",
+     "kieu": "tn",
+     "opts": [
+      "32°",
+      "64°",
+      "128°",
+      "58°"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-goc-noi-tiep-5"
+    },
+    {
+     "de": "AC là đường kính, B thuộc (O). Góc ∠ABC bằng bao nhiêu?",
+     "sol": "Góc nội tiếp chắn nửa đường tròn là góc vuông (cung AC = 180°, ∠ABC = 90°).",
+     "kieu": "tn",
+     "opts": [
+      "90°",
+      "180°",
+      "45°",
+      "Không xác định"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-goc-noi-tiep-6"
+    },
+    {
+     "de": "Hai góc nội tiếp ∠ADB và ∠ACB cùng chắn cung AB, ∠ADB = 35°. Tính ∠ACB.",
+     "sol": "Các góc nội tiếp cùng chắn một cung thì bằng nhau.",
+     "kieu": "tn",
+     "opts": [
+      "35°",
+      "70°",
+      "17,5°",
+      "145°"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-goc-noi-tiep-7"
+    },
+    {
+     "de": "Trong trường hợp tâm O nằm trong góc ∠BAC, ta kẻ thêm đường nào để đưa về trường hợp 1?",
+     "sol": "Kẻ đường kính AD thì ∠BAD và ∠DAC đều có một cạnh là đường kính, áp dụng trường hợp 1 rồi cộng (hoặc trừ ở trường hợp 3).",
+     "kieu": "tn",
+     "opts": [
+      "Đường kính AD",
+      "Tiếp tuyến tại A",
+      "Đường cao từ B",
+      "Dây BC"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-goc-noi-tiep-8"
+    },
+    {
+     "de": "Viết đầy đủ chứng minh: ∠BAC = [1|2] sđ BC khi O nằm trên cạnh AC.",
+     "sol": "Xem mục 3. Có thể viết gọn: ∠BOC là góc ngoài của ΔAOB nên ∠BOC = ∠OAB + ∠OBA = 2∠BAC.",
+     "kieu": "tl",
+     "id": "nh-toan9-bai27-goc-noi-tiep-9"
+    }
+   ]
+  },
+  {
+   "id": "bn-toan-cm-tam-giac-bang-nhau",
+   "mon": "Toán",
+   "t": "Kiến thức nền 3 – Chứng minh hai tam giác bằng nhau",
+   "lop": "7",
+   "nguon": "Trình bày lại theo SGK Toán 7 Kết nối tri thức (chương Tam giác bằng nhau) – dùng nhiều trong hình học lớp 9",
+   "tom": "- Hai tam giác bằng nhau: các cạnh và các góc tương ứng bằng nhau\n- Ba trường hợp: cạnh–cạnh–cạnh (c.c.c), cạnh–góc–cạnh (c.g.c), góc–cạnh–góc (g.c.g)\n- Tam giác vuông: thêm trường hợp cạnh huyền – cạnh góc vuông, cạnh huyền – góc nhọn\n- Bằng nhau rồi suy ra cạnh / góc tương ứng bằng nhau",
+   "c": "Mẫu trình bày: “Xét ΔABC và ΔDEF có: … (vì …); … (vì …); … (vì …). Do đó ΔABC = ΔDEF (c.g.c). Suy ra … (hai cạnh/góc tương ứng).” Viết tên hai tam giác theo đúng thứ tự đỉnh tương ứng.",
+   "sec": [
+    {
+     "h": "1. Định nghĩa",
+     "c": "ΔABC = ΔA'B'C' khi AB = A'B', BC = B'C', CA = C'A' và ∠A = ∠A', ∠B = ∠B', ∠C = ∠C'. Các đỉnh viết theo đúng thứ tự tương ứng."
+    },
+    {
+     "h": "2. Ba trường hợp bằng nhau của tam giác",
+     "c": "• c.c.c: ba cạnh của tam giác này bằng ba cạnh của tam giác kia.\n• c.g.c: hai cạnh và góc xen giữa của tam giác này bằng hai cạnh và góc xen giữa của tam giác kia (góc phải nằm giữa hai cạnh).\n• g.c.g: một cạnh và hai góc kề cạnh đó của tam giác này bằng một cạnh và hai góc kề của tam giác kia."
+    },
+    {
+     "h": "3. Các trường hợp bằng nhau của tam giác vuông",
+     "c": "Hai tam giác vuông bằng nhau nếu có:\n• hai cạnh góc vuông tương ứng bằng nhau; hoặc\n• một cạnh góc vuông và một góc nhọn kề cạnh ấy bằng nhau; hoặc\n• cạnh huyền và một góc nhọn bằng nhau; hoặc\n• cạnh huyền và một cạnh góc vuông bằng nhau."
+    },
+    {
+     "h": "4. Ví dụ (bài đường tròn 21/12)",
+     "c": "F nằm trên trung trực của CD nên FC = FD. Xét ΔOCF và ΔODF có: OC = OD (bán kính); FC = FD; OF cạnh chung ⇒ ΔOCF = ΔODF (c.c.c) ⇒ ∠FDO = ∠FCO = 90° ⇒ FD là tiếp tuyến."
+    }
+   ],
+   "q": [
+    {
+     "de": "Xét ΔABC và ΔDEF có AB = DE, ∠B = ∠E, BC = EF. Hai tam giác bằng nhau theo trường hợp nào?",
+     "sol": "∠B xen giữa hai cạnh AB và BC (tương ứng ∠E xen giữa DE, EF) ⇒ c.g.c.",
+     "kieu": "tn",
+     "opts": [
+      "c.g.c",
+      "c.c.c",
+      "g.c.g",
+      "Không bằng nhau"
+     ],
+     "ans": 0,
+     "id": "nh-toan-cm-tam-giac-bang-nhau-1"
+    },
+    {
+     "de": "AB = DE, BC = EF, ∠A = ∠D (góc không xen giữa). Có chắc hai tam giác bằng nhau không?",
+     "sol": "Trường hợp c.g.c yêu cầu góc xen giữa hai cạnh. ∠A không xen giữa AB và BC nên chưa đủ điều kiện.",
+     "kieu": "tn",
+     "opts": [
+      "Không chắc chắn",
+      "Có, theo c.g.c",
+      "Có, theo g.c.g",
+      "Có, theo c.c.c"
+     ],
+     "ans": 0,
+     "id": "nh-toan-cm-tam-giac-bang-nhau-2"
+    },
+    {
+     "de": "Hai tam giác vuông có cạnh huyền bằng nhau và một cạnh góc vuông bằng nhau thì:",
+     "sol": "Trường hợp cạnh huyền – cạnh góc vuông của tam giác vuông.",
+     "kieu": "tn",
+     "opts": [
+      "Bằng nhau",
+      "Đồng dạng nhưng chưa chắc bằng nhau",
+      "Không đủ điều kiện",
+      "Chỉ bằng nhau nếu là tam giác cân"
+     ],
+     "ans": 0,
+     "id": "nh-toan-cm-tam-giac-bang-nhau-3"
+    },
+    {
+     "de": "Sau khi chứng minh ΔOCF = ΔODF, suy ra được điều gì?",
+     "sol": "Hai tam giác bằng nhau ⇒ các góc tương ứng bằng nhau (góc đối diện cạnh chung OF).",
+     "kieu": "tn",
+     "opts": [
+      "∠FCO = ∠FDO",
+      "OC = CF",
+      "∠COF = 90°",
+      "CD = OF"
+     ],
+     "ans": 0,
+     "id": "nh-toan-cm-tam-giac-bang-nhau-4"
+    }
+   ]
+  },
+  {
+   "id": "bn-toan-cm-tam-giac-dong-dang",
+   "mon": "Toán",
+   "t": "Kiến thức nền 4 – Chứng minh hai tam giác đồng dạng",
+   "lop": "8",
+   "nguon": "Trình bày lại theo SGK Toán 8 Kết nối tri thức (chương Tam giác đồng dạng) – dùng với góc nội tiếp ở lớp 9",
+   "tom": "- Đồng dạng: góc tương ứng bằng nhau, cạnh tương ứng tỉ lệ (tỉ số k)\n- Ba trường hợp: c.c.c (ba cạnh tỉ lệ), c.g.c (hai cạnh tỉ lệ + góc xen giữa bằng nhau), g.g (hai góc bằng nhau)\n- Tam giác vuông: một góc nhọn bằng nhau; hai cạnh góc vuông tỉ lệ; cạnh huyền và cạnh góc vuông tỉ lệ\n- Từ đồng dạng suy ra tỉ lệ cạnh ⇒ đẳng thức tích (IA·IB = IC·ID…)",
+   "c": "Mẫu trình bày: “Xét ΔABC và ΔDEF có: ∠A = ∠D (…); ∠B = ∠E (…). Do đó ΔABC ∽ ΔDEF (g.g). Suy ra [AB|DE] = [BC|EF] = [CA|FD].” Lớp 9 hay dùng: góc nội tiếp cùng chắn một cung để có hai góc bằng nhau.",
+   "sec": [
+    {
+     "h": "1. Định nghĩa",
+     "c": "ΔA'B'C' ∽ ΔABC nếu ∠A' = ∠A, ∠B' = ∠B, ∠C' = ∠C và [A'B'|AB] = [B'C'|BC] = [C'A'|CA] = k (tỉ số đồng dạng).\n• Tỉ số chu vi bằng k; tỉ số diện tích bằng k².\n• Đường thẳng song song với một cạnh của tam giác, cắt hai cạnh còn lại, tạo thành một tam giác đồng dạng với tam giác đã cho."
+    },
+    {
+     "h": "2. Ba trường hợp đồng dạng",
+     "c": "• c.c.c: ba cạnh của tam giác này tỉ lệ với ba cạnh của tam giác kia.\n• c.g.c: hai cạnh tỉ lệ và góc xen giữa bằng nhau.\n• g.g: hai góc của tam giác này bằng hai góc của tam giác kia (hay dùng nhất)."
+    },
+    {
+     "h": "3. Tam giác vuông đồng dạng",
+     "c": "Hai tam giác vuông đồng dạng nếu:\n• có một góc nhọn bằng nhau; hoặc\n• hai cạnh góc vuông tỉ lệ; hoặc\n• cạnh huyền và một cạnh góc vuông tỉ lệ."
+    },
+    {
+     "h": "4. Ví dụ với đường tròn",
+     "c": "• Hai dây AB, CD cắt nhau tại I: ΔIAD ∽ ΔICB (g.g, có ∠IAD = ∠ICB cùng chắn cung BD và hai góc đối đỉnh) ⇒ IA·IB = IC·ID.\n• Tiếp tuyến MA và cát tuyến MBC: ∠MAB = ∠MCA (góc tạo bởi tiếp tuyến và dây, cùng chắn cung AB), ∠M chung ⇒ ΔMAB ∽ ΔMCA (g.g) ⇒ MA² = MB·MC."
+    }
+   ],
+   "q": [
+    {
+     "de": "Hai tam giác có hai cặp góc bằng nhau thì:",
+     "sol": "Trường hợp góc – góc: hai góc bằng nhau thì góc còn lại cũng bằng nhau.",
+     "kieu": "tn",
+     "opts": [
+      "Đồng dạng (g.g)",
+      "Bằng nhau",
+      "Không kết luận được",
+      "Đồng dạng (c.c.c)"
+     ],
+     "ans": 0,
+     "id": "nh-toan-cm-tam-giac-dong-dang-1"
+    },
+    {
+     "de": "ΔABC ∽ ΔDEF với tỉ số k = 2. Tỉ số diện tích S(ABC) : S(DEF) bằng:",
+     "sol": "Tỉ số diện tích bằng bình phương tỉ số đồng dạng: k² = 4.",
+     "kieu": "tn",
+     "opts": [
+      "Bằng 4",
+      "Bằng 2",
+      "Bằng [1|2]",
+      "Bằng 8"
+     ],
+     "ans": 0,
+     "id": "nh-toan-cm-tam-giac-dong-dang-2"
+    },
+    {
+     "de": "Dây AB, CD cắt nhau tại I, IA = 4, IB = 6, IC = 3. Tính ID.",
+     "sol": "IA·IB = IC·ID ⇒ 4·6 = 3·ID ⇒ ID = 8.",
+     "kieu": "tn",
+     "opts": [
+      "ID = 8",
+      "ID = 4,5",
+      "ID = 2",
+      "ID = 12"
+     ],
+     "ans": 0,
+     "id": "nh-toan-cm-tam-giac-dong-dang-3"
+    },
+    {
+     "de": "Trong bài dây cắt nhau, vì sao ∠IAD = ∠ICB?",
+     "sol": "Hệ quả của Bài 27: các góc nội tiếp cùng chắn một cung thì bằng nhau.",
+     "kieu": "tn",
+     "opts": [
+      "Hai góc nội tiếp cùng chắn cung BD",
+      "Hai góc đối đỉnh",
+      "Hai góc so le trong",
+      "Hai góc kề bù"
+     ],
+     "ans": 0,
+     "id": "nh-toan-cm-tam-giac-dong-dang-4"
+    }
+   ]
+  },
+  {
+   "id": "bn-toan9-ham-so-y-ax2-parabol",
+   "mon": "Toán",
+   "t": "Hàm số y = ax² (a ≠ 0) – đồ thị parabol (Toán 9 HK2)",
+   "lop": "9",
+   "nguon": "Trình bày lại theo SGK Toán 9 Kết nối tri thức tập 2, chương Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn",
+   "tom": "- Đồ thị y = ax² (a ≠ 0) là parabol đỉnh O, nhận trục Oy làm trục đối xứng\n- a > 0: parabol nằm phía trên Ox, O là điểm thấp nhất; a < 0: nằm phía dưới, O là điểm cao nhất\n- Điểm M(x₀; y₀) thuộc đồ thị ⇔ y₀ = a·x₀²\n- Tìm a khi biết một điểm: a = [y₀|x₀²]; giao với đường thẳng y = mx + n: giải ax² = mx + n",
+   "c": "Vẽ parabol: lập bảng giá trị với 5 điểm x = −2, −1, 0, 1, 2 (đối xứng qua Oy), nối thành đường cong trơn, không nối thành đoạn thẳng.",
+   "sec": [
+    {
+     "h": "1. Hàm số y = ax² (a ≠ 0)",
+     "c": "• Xác định với mọi x. Với x và −x, giá trị y bằng nhau (vì (−x)² = x²).\n• a > 0: y ≥ 0 với mọi x; y = 0 khi x = 0. Khi x < 0 hàm số nghịch biến, khi x > 0 đồng biến.\n• a < 0: y ≤ 0 với mọi x; y = 0 khi x = 0. Khi x < 0 hàm số đồng biến, khi x > 0 nghịch biến."
+    },
+    {
+     "h": "2. Đồ thị – parabol",
+     "c": "• Đồ thị là một đường cong đi qua gốc O, đối xứng qua trục Oy, gọi là parabol với đỉnh O.\n• a > 0: parabol nằm phía trên trục hoành, O là điểm thấp nhất.\n• a < 0: parabol nằm phía dưới trục hoành, O là điểm cao nhất.\n• |a| càng lớn, parabol càng “hẹp” (càng gần trục Oy)."
+    },
+    {
+     "h": "3. Cách vẽ (ví dụ y = 2x²)",
+     "c": "Bảng giá trị:\nx: −2 | −1 | 0 | 1 | 2\ny: 8 | 2 | 0 | 2 | 8\nĐánh dấu các điểm (−2; 8), (−1; 2), (0; 0), (1; 2), (2; 8) rồi vẽ đường cong trơn qua các điểm."
+    },
+    {
+     "h": "4. Các dạng bài thường gặp",
+     "c": "• Kiểm tra điểm thuộc đồ thị: thay x₀ vào, xem a·x₀² có bằng y₀ không.\n• Tìm a: parabol đi qua M(2; −8) ⇒ −8 = a·4 ⇒ a = −2.\n• Tìm điểm trên parabol có tung độ cho trước: y = 2x², y = 18 ⇒ x² = 9 ⇒ x = ±3.\n• Giao của parabol y = x² và đường thẳng y = x + 2: x² = x + 2 ⇒ x = −1 hoặc x = 2 ⇒ giao điểm (−1; 1) và (2; 4)."
+    }
+   ],
+   "q": [
+    {
+     "de": "Đồ thị hàm số y = ax² (a ≠ 0) có trục đối xứng là:",
+     "sol": "Với x và −x, y bằng nhau nên đồ thị đối xứng qua Oy.",
+     "kieu": "tn",
+     "opts": [
+      "Trục Oy",
+      "Trục Ox",
+      "Đường y = x",
+      "Không có"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-ham-so-y-ax2-parabol-1"
+    },
+    {
+     "de": "Parabol y = ax² đi qua điểm (2; 12). Tìm a.",
+     "sol": "12 = a·2² ⇒ a = 12 : 4 = 3.",
+     "kieu": "tn",
+     "opts": [
+      "a = 3",
+      "a = 6",
+      "a = 24",
+      "a = [1|3]"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-ham-so-y-ax2-parabol-2"
+    },
+    {
+     "de": "Với y = −3x², khẳng định nào đúng?",
+     "sol": "a = −3 < 0 nên y ≤ 0, parabol nằm phía dưới Ox, đỉnh O là điểm cao nhất; hàm nghịch biến khi x > 0.",
+     "kieu": "tn",
+     "opts": [
+      "O là điểm cao nhất của đồ thị",
+      "O là điểm thấp nhất của đồ thị",
+      "Đồ thị nằm phía trên trục hoành",
+      "Hàm số đồng biến khi x > 0"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-ham-so-y-ax2-parabol-3"
+    },
+    {
+     "de": "Điểm nào thuộc đồ thị y = [1|2]x²?",
+     "sol": "[1|2]·4² = 8 ⇒ (4; 8) thuộc đồ thị. (2; 4) sai vì [1|2]·4 = 2.",
+     "kieu": "tn",
+     "opts": [
+      "(4; 8)",
+      "(4; 2)",
+      "(2; 4)",
+      "(−2; −2)"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-ham-so-y-ax2-parabol-4"
+    },
+    {
+     "de": "Tìm hoành độ giao điểm của y = x² và y = 3x − 2.",
+     "sol": "x² = 3x − 2 ⇔ x² − 3x + 2 = 0 ⇔ (x − 1)(x − 2) = 0.",
+     "kieu": "tn",
+     "opts": [
+      "x = 1 và x = 2",
+      "x = −1 và x = −2",
+      "x = 0 và x = 3",
+      "x = 2 và x = 3"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-ham-so-y-ax2-parabol-5"
+    }
+   ]
+  }
+ ]
+}
