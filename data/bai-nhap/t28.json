@@ -147,37 +147,41 @@
    "mon": "Toán",
    "t": "Bài 27 – Góc nội tiếp (Toán 9 HK2): định nghĩa, định lí, chứng minh 3 trường hợp, hệ quả",
    "lop": "9",
-   "nguon": "Ảnh bảng lớp 28/12 + trình bày lại theo SGK Toán 9 Kết nối tri thức tập 2, Chương IX – Bài 27. Góc nội tiếp",
-   "tom": "- Góc nội tiếp: đỉnh nằm trên đường tròn, hai cạnh chứa hai dây cung\n- Định lí: góc nội tiếp bằng nửa số đo cung bị chắn: ∠BAC = [1|2] sđ BC\n- Chứng minh chia 3 trường hợp: tâm O nằm trên một cạnh, nằm trong góc, nằm ngoài góc\n- Hệ quả: cùng chắn một cung (hoặc cung bằng nhau) thì bằng nhau; chắn nửa đường tròn là góc vuông; góc nội tiếp (≤ 90°) bằng nửa góc ở tâm cùng chắn một cung",
-   "c": "Học trước 2 bài Kiến thức nền 1 (góc ở tâm, số đo cung) và Kiến thức nền 2 (tam giác cân, góc ngoài). Trường hợp 1 là phần thầy cô chứng minh trên bảng; trường hợp 2 và 3 đưa về trường hợp 1 bằng cách kẻ đường kính.",
+   "nguon": "SGK Toán 9 Kết nối tri thức tập 2, Chương IX – Bài 27. Góc nội tiếp (trang 68–69, trình bày lại) + ảnh bảng lớp 28/12",
+   "tom": "- Góc nội tiếp: đỉnh nằm trên đường tròn, hai cạnh chứa hai dây cung; cung nằm bên trong góc là cung bị chắn\n- Định lí: số đo góc nội tiếp bằng nửa số đo cung bị chắn: ∠ACB = [1|2] sđ AB\n- Chứng minh 3 trường hợp: tâm O nằm trên một cạnh (O ∈ CB); nằm bên trong góc; nằm bên ngoài góc (vẽ đường kính CD)\n- Nhận xét (SGK): góc nội tiếp bằng nhau chắn cung bằng nhau; cùng chắn một cung / cung bằng nhau thì bằng nhau; chắn cung nhỏ thì bằng nửa góc ở tâm cùng chắn cung đó; chắn nửa đường tròn là góc vuông",
+   "c": "Phần chứng minh viết theo kí hiệu SGK: góc nội tiếp ∠ACB chắn cung AB, đường kính vẽ thêm là CD. Trên bảng thầy cô dùng kí hiệu ∠BAC chắn cung BC – cùng một cách làm, chỉ đổi tên điểm (xem mục 4). Nên học trước Kiến thức nền 1 (góc ở tâm, số đo cung) và Kiến thức nền 2 (tam giác cân, góc ngoài).",
    "sec": [
     {
      "h": "1. Định nghĩa góc nội tiếp",
-     "c": "Góc nội tiếp là góc có đỉnh nằm trên đường tròn và hai cạnh chứa hai dây cung của đường tròn đó.\nVí dụ: A, B, C thuộc (O) thì ∠BAC là góc nội tiếp. Cung BC nằm bên trong góc (không chứa A) là cung bị chắn."
+     "c": "Góc nội tiếp là góc có đỉnh nằm trên đường tròn và hai cạnh chứa hai dây cung của đường tròn đó. Cung nằm bên trong góc gọi là cung bị chắn.\nVí dụ: A, B, C thuộc (O) thì ∠ACB là góc nội tiếp, chắn cung AB (cung không chứa C).\nGóc KHÔNG phải góc nội tiếp nếu: đỉnh không nằm trên đường tròn (ví dụ đỉnh là tâm O – đó là góc ở tâm), hoặc một cạnh không chứa dây cung (ví dụ một cạnh là tiếp tuyến)."
     },
     {
      "h": "2. Định lí",
-     "c": "Trong một đường tròn, số đo của góc nội tiếp bằng nửa số đo của cung bị chắn:\n∠BAC = [1|2] sđ BC.\nĐể chứng minh, xét vị trí của tâm O so với góc ∠BAC: (1) O nằm trên một cạnh; (2) O nằm bên trong góc; (3) O nằm bên ngoài góc."
+     "c": "Trong một đường tròn, số đo của góc nội tiếp bằng nửa số đo của cung bị chắn:\n∠ACB = [1|2] sđ AB.\nChứng minh: xét ba trường hợp theo vị trí của tâm O đối với góc ACB."
     },
     {
-     "h": "3. Trường hợp 1 – Tâm O nằm trên một cạnh (AC là đường kính) – như trên bảng",
-     "c": "Giả thiết: A, B, C thuộc (O), O nằm trên cạnh AC. Kết luận: ∠BAC = [1|2] sđ BC.\n\nBước 1: Chứng minh ∠BAC = [1|2] ∠BOC.\n• Ta có ΔAOB cân tại O (OA = OB = bán kính) ⇒ ∠OAB = ∠OBA. (1)\n• Ta có ∠BOC = 180° − ∠BOA (∠BOC kề bù với ∠BOA). (2)\n• Ta có ∠OAB + ∠OBA = 180° − ∠BOA (tổng ba góc của ΔAOB). (3)\n• Từ (2) và (3): ∠OAB + ∠OBA = ∠BOC. Mà ∠OAB = ∠OBA = ∠BAC (theo (1), và ∠OAB chính là ∠BAC vì O nằm trên AC) ⇒ 2∠BAC = ∠BOC ⇒ ∠BAC = [1|2] ∠BOC.\n\nCách nhanh hơn: ∠BOC là góc ngoài tại O của ΔAOB nên ∠BOC = ∠OAB + ∠OBA = 2∠BAC.\n\nBước 2: ∠BOC là góc ở tâm chắn cung BC nên ∠BOC = sđ BC.\nVậy ∠BAC = [1|2] sđ BC."
+     "h": "3. Trường hợp 1 – Tâm O nằm trên một cạnh của góc (O ∈ CB)",
+     "c": "• Tam giác AOC có OA = OC (bán kính) nên cân tại O ⇒ ∠ACO = ∠CAO.\n• Tổng các góc của tam giác AOC bằng 180° nên ∠ACO + ∠CAO = 180° − ∠AOC.\n• ∠AOC và ∠AOB kề bù (vì O nằm trên đoạn CB) nên 180° − ∠AOC = ∠AOB.\n• Do đó 2∠ACB = ∠ACO + ∠CAO = ∠AOB (ở đây ∠ACO chính là ∠ACB vì O ∈ CB).\n• ∠AOB là góc ở tâm chắn cung AB nên ∠AOB = sđ AB.\n• Vậy ∠ACB = [1|2] ∠AOB = [1|2] sđ AB."
     },
     {
-     "h": "4. Trường hợp 2 – Tâm O nằm bên trong góc",
-     "c": "Kẻ đường kính AD. Khi O nằm trong ∠BAC thì tia AD nằm giữa AB và AC, D nằm trên cung BC.\n• ∠BAC = ∠BAD + ∠DAC.\n• Áp dụng trường hợp 1 cho hai góc có cạnh AD là đường kính: ∠BAD = [1|2] sđ BD, ∠DAC = [1|2] sđ DC.\n• Cộng lại: ∠BAC = [1|2] (sđ BD + sđ DC) = [1|2] sđ BC (cộng cung vì D nằm trên cung BC)."
+     "h": "4. Cách trình bày trên bảng lớp (cùng trường hợp 1, đổi tên điểm)",
+     "c": "Trên bảng: góc ∠BAC, tâm O nằm trên cạnh AC, cần chứng minh ∠BAC = [1|2] sđ BC.\n• ΔAOB cân tại O (OA = OB = bán kính) ⇒ ∠OAB = ∠OBA. (1)\n• ∠BOC = 180° − ∠BOA (∠BOC kề bù với ∠BOA). (2)\n• ∠OAB + ∠OBA = 180° − ∠BOA (tổng ba góc của ΔAOB). (3)\n• Từ (1), (2), (3): 2∠BAC = ∠BOC ⇒ ∠BAC = [1|2] ∠BOC = [1|2] sđ BC.\nViết gọn: ∠BOC là góc ngoài của ΔAOB nên ∠BOC = ∠OAB + ∠OBA = 2∠BAC.\nSo với SGK: A ở bảng ứng với C ở SGK; cung BC ở bảng ứng với cung AB ở SGK."
     },
     {
-     "h": "5. Trường hợp 3 – Tâm O nằm bên ngoài góc",
-     "c": "Kẻ đường kính AD. Giả sử tia AC nằm giữa AB và AD (C nằm trên cung BD).\n• ∠BAC = ∠BAD − ∠CAD.\n• Theo trường hợp 1: ∠BAD = [1|2] sđ BD, ∠CAD = [1|2] sđ CD.\n• Trừ lại: ∠BAC = [1|2] (sđ BD − sđ CD) = [1|2] sđ BC."
+     "h": "5. Trường hợp 2 – Tâm O nằm bên trong góc ACB",
+     "c": "Vẽ đường kính CD (D nằm trên cung AB). Áp dụng trường hợp 1 cho hai góc nội tiếp ACD và DCB (mỗi góc có cạnh CD đi qua O):\n∠ACD = [1|2] sđ AD và ∠DCB = [1|2] sđ DB.\nVì tia CD nằm giữa CA và CB nên:\n∠ACB = ∠ACD + ∠DCB = [1|2] sđ AD + [1|2] sđ DB = [1|2] sđ AB."
     },
     {
-     "h": "6. Hệ quả",
-     "c": "Trong một đường tròn:\n• Các góc nội tiếp cùng chắn một cung (hoặc chắn các cung bằng nhau) thì bằng nhau.\n• Góc nội tiếp (nhỏ hơn hoặc bằng 90°) có số đo bằng nửa số đo góc ở tâm cùng chắn một cung.\n• Góc nội tiếp chắn nửa đường tròn là góc vuông. Ví dụ AC là đường kính, B thuộc (O) ⇒ ∠ABC = 90°."
+     "h": "6. Trường hợp 3 – Tâm O nằm bên ngoài góc ACB",
+     "c": "Vẽ đường kính CD. Áp dụng trường hợp 1 cho các góc nội tiếp ACD và BCD (cạnh CD đi qua O), tương tự như trên (giả sử tia CB nằm giữa CA và CD):\n∠ACB = ∠ACD − ∠BCD = [1|2] sđ AD − [1|2] sđ BD = [1|2] sđ AB."
     },
     {
-     "h": "7. Ví dụ vận dụng – dùng góc nội tiếp để chứng minh đồng dạng",
-     "c": "Hai dây AB và CD cắt nhau tại I nằm trong (O). Chứng minh IA·IB = IC·ID.\n• ∠IAD = ∠ICB (hai góc nội tiếp cùng chắn cung BD).\n• ∠AID = ∠CIB (đối đỉnh).\n• ⇒ ΔIAD ∽ ΔICB (g.g) ⇒ [IA|IC] = [ID|IB] ⇒ IA·IB = IC·ID.\n(Xem thêm bài Kiến thức nền – Tam giác đồng dạng.)"
+     "h": "7. Nhận xét (các khẳng định rút ra từ định lí – theo SGK)",
+     "c": "Đối với các góc nội tiếp của một đường tròn hoặc của hai đường tròn bằng nhau:\n• Các góc nội tiếp bằng nhau chắn các cung bằng nhau.\n• Các góc nội tiếp cùng chắn một cung hoặc chắn các cung bằng nhau thì bằng nhau.\n• Các góc nội tiếp chắn cung nhỏ có số đo bằng nửa số đo góc ở tâm cùng chắn cung đó.\n• Góc nội tiếp chắn nửa đường tròn là góc vuông."
+    },
+    {
+     "h": "8. Ví dụ vận dụng – dùng góc nội tiếp để chứng minh đồng dạng",
+     "c": "Hai dây AB và CD cắt nhau tại I nằm trong (O). Chứng minh IA·IB = IC·ID.\n• ∠IAD = ∠ICB (hai góc nội tiếp cùng chắn cung BD).\n• ∠AID = ∠CIB (đối đỉnh).\n• ⇒ ΔIAD ∽ ΔICB (g.g) ⇒ [IA|IC] = [ID|IB] ⇒ IA·IB = IC·ID.\n(Xem thêm bài Kiến thức nền 4 – Tam giác đồng dạng.)"
     }
    ],
    "q": [
@@ -208,34 +212,34 @@
      "id": "nh-toan9-bai27-goc-noi-tiep-2"
     },
     {
-     "de": "Trong chứng minh trường hợp 1, vì sao ∠OAB = ∠OBA?",
-     "sol": "A, B cùng thuộc (O) nên OA = OB, tam giác cân tại O có hai góc ở đáy bằng nhau.",
+     "de": "Theo SGK (trường hợp 1, O ∈ CB), vì sao ∠ACO = ∠CAO?",
+     "sol": "A, C cùng thuộc (O) nên OA = OC; tam giác cân tại O có hai góc ở đáy bằng nhau.",
      "kieu": "tn",
      "opts": [
-      "Vì ΔAOB cân tại O (OA = OB = bán kính)",
+      "Vì tam giác AOC cân tại O (OA = OC = bán kính)",
       "Vì AB là đường kính",
       "Vì hai góc đối đỉnh",
-      "Vì AB song song OC"
+      "Vì AC song song OB"
      ],
      "ans": 0,
      "id": "nh-toan9-bai27-goc-noi-tiep-3"
     },
     {
-     "de": "Trong trường hợp 1, vì sao ∠BOC = 180° − ∠BOA?",
-     "sol": "O nằm trên đoạn AC nên OA và OC là hai tia đối nhau ⇒ ∠BOA và ∠BOC kề bù.",
+     "de": "Trong trường hợp 1 (SGK), vì sao 180° − ∠AOC = ∠AOB?",
+     "sol": "OC và OB là hai tia đối nhau nên ∠AOC + ∠AOB = 180°.",
      "kieu": "tn",
      "opts": [
-      "∠BOC và ∠BOA là hai góc kề bù",
+      "∠AOC và ∠AOB là hai góc kề bù (O nằm trên CB)",
       "Tổng ba góc tam giác",
-      "∠BOC là góc nội tiếp",
+      "∠AOB là góc nội tiếp",
       "Hai góc đối đỉnh"
      ],
      "ans": 0,
      "id": "nh-toan9-bai27-goc-noi-tiep-4"
     },
     {
-     "de": "AC là đường kính của (O), B thuộc (O), ∠BOC = 64°. Tính ∠BAC.",
-     "sol": "Theo trường hợp 1: ∠BAC = [1|2] ∠BOC = 32° (∠BOC là góc ngoài của ΔAOB cân).",
+     "de": "CB là đường kính của (O), A thuộc (O), ∠AOB = 64°. Tính ∠ACB.",
+     "sol": "Trường hợp 1: 2∠ACB = ∠AOB ⇒ ∠ACB = 32°.",
      "kieu": "tn",
      "opts": [
       "32°",
@@ -273,23 +277,49 @@
      "id": "nh-toan9-bai27-goc-noi-tiep-7"
     },
     {
-     "de": "Trong trường hợp tâm O nằm trong góc ∠BAC, ta kẻ thêm đường nào để đưa về trường hợp 1?",
-     "sol": "Kẻ đường kính AD thì ∠BAD và ∠DAC đều có một cạnh là đường kính, áp dụng trường hợp 1 rồi cộng (hoặc trừ ở trường hợp 3).",
+     "de": "Hai góc nội tiếp của cùng một đường tròn bằng nhau. Khẳng định nào đúng theo Nhận xét của SGK?",
+     "sol": "Nhận xét: các góc nội tiếp bằng nhau chắn các cung bằng nhau (và ngược lại, chắn cung bằng nhau thì bằng nhau).",
      "kieu": "tn",
      "opts": [
-      "Đường kính AD",
-      "Tiếp tuyến tại A",
-      "Đường cao từ B",
-      "Dây BC"
+      "Chúng chắn các cung bằng nhau",
+      "Chúng chắn nửa đường tròn",
+      "Chúng bằng góc ở tâm",
+      "Chúng luôn là góc vuông"
      ],
      "ans": 0,
      "id": "nh-toan9-bai27-goc-noi-tiep-8"
     },
     {
-     "de": "Viết đầy đủ chứng minh: ∠BAC = [1|2] sđ BC khi O nằm trên cạnh AC.",
-     "sol": "Xem mục 3. Có thể viết gọn: ∠BOC là góc ngoài của ΔAOB nên ∠BOC = ∠OAB + ∠OBA = 2∠BAC.",
-     "kieu": "tl",
+     "de": "Khi tâm O nằm bên trong góc ACB, SGK vẽ thêm đường nào để đưa về trường hợp 1?",
+     "sol": "Vẽ đường kính CD thì ∠ACD và ∠DCB đều có cạnh CD đi qua O; áp dụng trường hợp 1 rồi cộng (trường hợp 3 thì trừ).",
+     "kieu": "tn",
+     "opts": [
+      "Đường kính CD",
+      "Tiếp tuyến tại C",
+      "Đường cao từ A",
+      "Dây AB"
+     ],
+     "ans": 0,
      "id": "nh-toan9-bai27-goc-noi-tiep-9"
+    },
+    {
+     "de": "Viết đầy đủ chứng minh trường hợp 1 (SGK): O ∈ CB, chứng minh ∠ACB = [1|2] sđ AB.",
+     "sol": "Xem mục 3. Trên bảng trình bày tương tự với tên điểm khác (mục 4).",
+     "kieu": "tl",
+     "id": "nh-toan9-bai27-goc-noi-tiep-10"
+    },
+    {
+     "de": "Góc nội tiếp ∠ACB chắn cung nhỏ AB, góc ở tâm ∠AOB = 100°. Tính ∠ACB.",
+     "sol": "Góc nội tiếp chắn cung nhỏ bằng nửa góc ở tâm cùng chắn cung đó: 100° : 2 = 50°.",
+     "kieu": "tn",
+     "opts": [
+      "50°",
+      "100°",
+      "200°",
+      "130°"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-goc-noi-tiep-11"
     }
    ]
   },
