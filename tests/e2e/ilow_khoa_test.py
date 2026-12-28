@@ -16,7 +16,7 @@ try:
     g=pg.locator('#khmenu .khg',has=pg.locator('.khh',has_text='Tiếng Anh'))
     ok(g.locator('a').count()==1 and g.locator('a').inner_text().startswith('Tiếng Anh'),'menu: Tiếng Anh chỉ còn 1 mục')
     pg.keyboard.press('Escape');pg.goto(U+'#tieng-anh');pg.wait_for_timeout(1200)
-    nav=pg.locator('#tieng-anh > nav.ensub');ok(nav.count()==1 and nav.locator('a').count()==19,'trang Tiếng Anh có 19 mục con')
+    nav=pg.locator('#tieng-anh > nav.ensub');ok(nav.count()==1 and nav.locator('a').count()==20,'trang Tiếng Anh có 20 mục con (thêm LearnVerse)')
     ok('🔒' in nav.inner_text(),'mục ILOW hiện khóa khi chưa có mã')
     nav.locator('a[href="#il-ipa"]').click();pg.wait_for_timeout(900)
     ok(pg.evaluate("document.querySelector('.view.on').id")=='il-ipa' and pg.locator('#il-ipa > nav.ensub a[aria-current=page]').inner_text().endswith('Phát âm IPA – 44 âm'),'bấm mục con sang trang IPA, hàng chip vẫn ở đầu trang')

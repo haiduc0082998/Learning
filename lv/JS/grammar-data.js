@@ -1,0 +1,58 @@
+/* Ngân hàng ngữ pháp: mc = chọn đáp án; order = sắp xếp từ thành câu */
+window.LV_GRAMMAR = {
+  basic: { name: 'Cơ bản', items: [
+    { t: 'mc', topic: 'Động từ to be', q: 'She ___ my best friend.', o: ['is', 'am', 'are', 'be'], a: 0, ex: 'Chủ ngữ số ít (she) → is.' },
+    { t: 'mc', topic: 'Động từ to be', q: 'They ___ in the garden now.', o: ['are', 'is', 'am', 'be'], a: 0, ex: 'They → are.' },
+    { t: 'mc', topic: 'Hiện tại đơn', q: 'My brother ___ football every day.', o: ['plays', 'play', 'playing', 'is play'], a: 0, ex: 'Ngôi 3 số ít ở hiện tại đơn thêm -s.' },
+    { t: 'mc', topic: 'Hiện tại đơn', q: '___ you like apples?', o: ['Do', 'Does', 'Are', 'Is'], a: 0, ex: 'Câu hỏi với “you” dùng trợ động từ Do.' },
+    { t: 'mc', topic: 'Danh từ số nhiều', q: 'I have two ___.', o: ['cats', 'cat', 'cates', 'a cat'], a: 0, ex: 'Số nhiều: thêm -s → cats.' },
+    { t: 'mc', topic: 'Danh từ số nhiều', q: 'There are three ___ in the box.', o: ['boxes', 'boxs', 'box', 'boxen'], a: 0, ex: 'Danh từ tận cùng -x thêm -es.' },
+    { t: 'mc', topic: 'Mạo từ', q: 'I eat ___ apple every morning.', o: ['an', 'a', 'the', '—'], a: 0, ex: '“apple” bắt đầu bằng nguyên âm → an.' },
+    { t: 'mc', topic: 'Giới từ', q: 'The cat is ___ the table.', o: ['under', 'at', 'of', 'to'], a: 0, ex: 'under = ở dưới.' },
+    { t: 'mc', topic: 'Hiện tại tiếp diễn', q: 'Look! The baby ___.', o: ['is sleeping', 'sleeps', 'sleep', 'slept'], a: 0, ex: '“Look!” → hành động đang xảy ra → hiện tại tiếp diễn.' },
+    { t: 'mc', topic: 'Can', q: 'Birds ___ fly.', o: ['can', 'cans', 'can to', 'are can'], a: 0, ex: 'can + động từ nguyên mẫu.' },
+    { t: 'mc', topic: 'Đại từ sở hữu', q: 'This is Lan. ___ hair is long.', o: ['Her', 'She', 'His', 'Hers'], a: 0, ex: 'Tính từ sở hữu của she là her.' },
+    { t: 'order', topic: 'Trật tự câu', w: ['I', 'have', 'a', 'red', 'bike'], vi: 'Tôi có một chiếc xe đạp màu đỏ.' },
+    { t: 'order', topic: 'Câu hỏi', w: ['What', 'is', 'your', 'name', '?'], vi: 'Tên bạn là gì?' },
+    { t: 'order', topic: 'Hiện tại đơn', w: ['She', 'goes', 'to', 'school', 'by', 'bus'], vi: 'Cô ấy đi học bằng xe buýt.' },
+    { t: 'order', topic: 'There is/are', w: ['There', 'are', 'four', 'people', 'in', 'my', 'family'], vi: 'Gia đình tôi có bốn người.' }
+  ]},
+  mid: { name: 'Trung cấp', items: [
+    { t: 'mc', topic: 'Quá khứ đơn', q: 'We ___ to Da Lat last summer.', o: ['went', 'go', 'have gone', 'goes'], a: 0, ex: '“last summer” → quá khứ đơn; go → went.' },
+    { t: 'mc', topic: 'Quá khứ tiếp diễn', q: 'I ___ TV when the phone rang.', o: ['was watching', 'watched', 'am watching', 'watch'], a: 0, ex: 'Hành động đang xảy ra thì hành động khác xen vào.' },
+    { t: 'mc', topic: 'Hiện tại hoàn thành', q: 'I have never ___ sushi.', o: ['eaten', 'ate', 'eat', 'eating'], a: 0, ex: 'have + V3: eat → eaten.' },
+    { t: 'mc', topic: 'Hiện tại hoàn thành', q: 'She has worked here ___ ten years.', o: ['for', 'since', 'in', 'ago'], a: 0, ex: 'for + khoảng thời gian.' },
+    { t: 'mc', topic: 'Tương lai', q: 'Look at the clouds! It ___ rain.', o: ['is going to', 'will', 'shall', 'is'], a: 0, ex: 'Dự đoán có căn cứ → be going to.' },
+    { t: 'mc', topic: 'So sánh', q: 'An elephant is ___ than a horse.', o: ['heavier', 'heavy', 'heaviest', 'more heavy'], a: 0, ex: 'Tính từ ngắn tận cùng -y → -ier.' },
+    { t: 'mc', topic: 'So sánh', q: 'This is ___ book in the library.', o: ['the most interesting', 'more interesting', 'interestinger', 'the interestingest'], a: 0, ex: 'So sánh nhất tính từ dài: the most + adj.' },
+    { t: 'mc', topic: 'Động từ khuyết thiếu', q: 'You ___ wear a helmet when riding a motorbike.', o: ['must', 'mustn’t', 'can’t', 'needn’t to'], a: 0, ex: 'must: bắt buộc.' },
+    { t: 'mc', topic: 'Câu bị động', q: 'English ___ in many countries.', o: ['is spoken', 'speaks', 'is speaking', 'spoke'], a: 0, ex: 'Bị động hiện tại đơn: is/are + V3.' },
+    { t: 'mc', topic: 'Câu điều kiện loại 1', q: 'If it rains tomorrow, we ___ at home.', o: ['will stay', 'stay', 'stayed', 'would stay'], a: 0, ex: 'If + hiện tại đơn, S + will + V.' },
+    { t: 'mc', topic: 'Danh động từ', q: 'I enjoy ___ to music.', o: ['listening', 'to listen', 'listen', 'listened'], a: 0, ex: 'enjoy + V-ing.' },
+    { t: 'mc', topic: 'Mệnh đề quan hệ', q: 'The girl ___ is singing is my sister.', o: ['who', 'which', 'whose', 'where'], a: 0, ex: 'who thay cho người.' },
+    { t: 'mc', topic: 'Câu hỏi đuôi', q: 'You are a student, ___?', o: ['aren’t you', 'are you', 'don’t you', 'isn’t it'], a: 0, ex: 'Mệnh đề khẳng định → đuôi phủ định.' },
+    { t: 'order', topic: 'Hiện tại hoàn thành', w: ['I', 'have', 'lived', 'here', 'since', '2015'], vi: 'Tôi đã sống ở đây từ năm 2015.' },
+    { t: 'order', topic: 'Câu bị động', w: ['The', 'letter', 'was', 'written', 'by', 'Nam'], vi: 'Lá thư được viết bởi Nam.' },
+    { t: 'order', topic: 'Câu điều kiện', w: ['If', 'you', 'study', 'hard', ',', 'you', 'will', 'pass'], vi: 'Nếu bạn học chăm, bạn sẽ đỗ.' },
+    { t: 'order', topic: 'So sánh', w: ['Hanoi', 'is', 'bigger', 'than', 'Hue'], vi: 'Hà Nội lớn hơn Huế.' }
+  ]},
+  adv: { name: 'Nâng cao', items: [
+    { t: 'mc', topic: 'Câu điều kiện loại 2', q: 'If I ___ a bird, I would fly around the world.', o: ['were', 'am', 'will be', 'had been'], a: 0, ex: 'Loại 2: If + V2 (were), would + V.' },
+    { t: 'mc', topic: 'Câu điều kiện loại 3', q: 'If she had studied harder, she ___ the exam.', o: ['would have passed', 'would pass', 'will pass', 'passed'], a: 0, ex: 'Loại 3: If + had V3, would have V3.' },
+    { t: 'mc', topic: 'Câu điều kiện hỗn hợp', q: 'If I had taken the map, I ___ lost now.', o: ['wouldn’t be', 'wouldn’t have been', 'won’t be', 'am not'], a: 0, ex: 'Quá khứ ảnh hưởng hiện tại: If + had V3, would + V.' },
+    { t: 'mc', topic: 'Đảo ngữ', q: 'Never ___ such a beautiful sunset.', o: ['have I seen', 'I have seen', 'I saw', 'saw I'], a: 0, ex: 'Never đứng đầu câu → đảo trợ động từ.' },
+    { t: 'mc', topic: 'Đảo ngữ', q: 'No sooner had we arrived ___ it started to rain.', o: ['than', 'when', 'then', 'that'], a: 0, ex: 'No sooner … than ….' },
+    { t: 'mc', topic: 'Câu tường thuật', q: 'She said that she ___ tired.', o: ['was', 'is', 'were', 'has been'], a: 0, ex: 'Lùi thì: am/is → was.' },
+    { t: 'mc', topic: 'Câu tường thuật', q: 'He asked me whether I ___ the film the day before.', o: ['had seen', 'saw', 'have seen', 'see'], a: 0, ex: 'Quá khứ đơn → quá khứ hoàn thành; yesterday → the day before.' },
+    { t: 'mc', topic: 'Bị động nâng cao', q: 'The bridge is said ___ in 1902.', o: ['to have been built', 'to build', 'to be building', 'being built'], a: 0, ex: 'Hành động xảy ra trước thời điểm nói, dạng bị động → to have been V3.' },
+    { t: 'mc', topic: 'Giả định', q: 'I suggest that he ___ a doctor.', o: ['see', 'sees', 'saw', 'will see'], a: 0, ex: 'suggest that + S + V (nguyên mẫu).' },
+    { t: 'mc', topic: 'Câu ước', q: 'I wish I ___ to the party last night.', o: ['had gone', 'went', 'go', 'would go'], a: 0, ex: 'Ước ở quá khứ: wish + had V3.' },
+    { t: 'mc', topic: 'Mệnh đề rút gọn', q: 'The man ___ at the door is my uncle.', o: ['standing', 'stood', 'who standing', 'stands'], a: 0, ex: 'Rút gọn mệnh đề quan hệ chủ động → V-ing.' },
+    { t: 'mc', topic: 'Từ nối', q: '___ the heavy traffic, we arrived on time.', o: ['Despite', 'Although', 'Because', 'However'], a: 0, ex: 'Despite + cụm danh từ.' },
+    { t: 'mc', topic: 'Cấu trúc', q: 'It’s high time we ___ home.', o: ['went', 'go', 'going', 'will go'], a: 0, ex: 'It’s (high) time + S + V2.' },
+    { t: 'order', topic: 'Đảo ngữ', w: ['Not', 'only', 'is', 'she', 'clever', ',', 'but', 'she', 'is', 'also', 'kind'], vi: 'Cô ấy không chỉ thông minh mà còn tốt bụng.' },
+    { t: 'order', topic: 'Câu điều kiện loại 3', w: ['Had', 'I', 'known', ',', 'I', 'would', 'have', 'helped'], vi: 'Nếu tôi biết thì tôi đã giúp rồi.' },
+    { t: 'order', topic: 'Câu chẻ', w: ['It', 'was', 'Tom', 'who', 'broke', 'the', 'window'], vi: 'Chính Tom là người làm vỡ cửa sổ.' },
+    { t: 'order', topic: 'Bị động', w: ['The', 'results', 'will', 'be', 'announced', 'tomorrow'], vi: 'Kết quả sẽ được công bố vào ngày mai.' }
+  ]}
+};

@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnVerse — Trung tâm học tập</title>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('lv_theme')||'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body class="app">
+<header class="topbar">
+  <a class="brand" href="homepage.html"><span class="brand-mark"></span>LearnVerse</a>
+  <div class="topbar-right">
+    <div class="streak" title="Số ngày học liên tục">
+      <svg viewBox="0 0 24 24" fill="#f5a623"><path d="M12 2c1 4-3 5.5-3 9a3 3 0 0 0 6 .2C15 9.5 12.5 8 13 4.5 15 5.5 18 8 18 11.5A6 6 0 0 1 6 11c0-4 4-5.5 6-9z"/></svg>
+      <b id="streak-n">0</b><span>ngày liên tục</span>
+    </div>
+    <div class="xp-wrap" id="xp-wrap">
+      <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+      <span class="xp-text" id="xp-text">Cấp 1 · 0 XP</span>
+    </div>
+    <button class="search-btn" id="open-search" title="Tìm nhanh (Ctrl + K)"><span>🔍</span><b>Tìm nhanh…</b><kbd>Ctrl K</kbd></button>
+    <button class="theme-chip" id="theme-chip" title="Chủ đề yêu thích — AI cá nhân hóa bài học">🎨 Chọn chủ đề</button>
+    <button class="theme-toggle" id="theme-toggle" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <div class="user-chip"><span class="avatar" id="user-avatar">?</span><span class="uname" id="user-name">Học viên</span></div>
+    <button class="btn btn-ghost small" id="logout" title="Đăng xuất">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Đăng xuất</span>
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-label">Tổng quan</div>
+    <button class="nav-btn" data-mod="home">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>
+      <span>Hôm nay<small>Việc cần làm · mục tiêu</small></span>
+    </button>
+    <button class="nav-btn" data-mod="courses">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg></i>
+      <span>Khóa học<small>8 môn · miễn phí</small></span><em class="dot">MỚI</em>
+    </button>
+    <button class="nav-btn" data-mod="ai">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></i>
+      <span>Trợ lý AI<small>Phân tích thói quen học</small></span>
+    </button>
+    <button class="nav-btn" data-mod="sims">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 17l-5-9V3"/><circle cx="12" cy="15" r="1.5"/></svg></i>
+      <span>Phòng mô phỏng<small>27 thí nghiệm kiểu PhET</small></span><em class="dot">MỚI</em>
+    </button>
+    <div class="side-label">Khoa học tự nhiên</div>
+    <button class="nav-btn" data-mod="physics">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/></svg></i>
+      <span>Vật lý<small>Mô phỏng thời gian thực</small></span>
+    </button>
+    <button class="nav-btn" data-mod="circuit">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i>
+      <span>Mạch điện<small>Nhập đề → vẽ & giải</small></span><em class="dot">MỚI</em>
+    </button>
+    <button class="nav-btn" data-mod="chemistry">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 14h9"/></svg></i>
+      <span>Hóa học<small>Bảng tuần hoàn & Bohr</small></span>
+    </button>
+    <button class="nav-btn" data-mod="biology">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 6 10 6 10 12s-10 3-10 6M17 3c0 6-10 6-10 12s10 3 10 6M8 7h8M8 17h8"/></svg></i>
+      <span>Sinh học<small>Di truyền · tiến hóa · cơ thể</small></span><em class="dot">MỚI</em>
+    </button>
+    <div class="side-label">Lịch sử & Địa lý</div>
+    <button class="nav-btn" data-mod="war">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg></i>
+      <span>Chỉ huy lịch sử<small>Bạch Đằng · Stalingrad…</small></span><em class="dot">MỚI</em>
+    </button>
+    <div class="side-label">Toán</div>
+    <button class="nav-btn" data-mod="math">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M6 16c3-8 6-8 8-3s4 4 6-5"/></svg></i>
+      <span>Đồ thị hàm số<small>Vẽ nhiều hàm cùng lúc</small></span>
+    </button>
+    <button class="nav-btn" data-mod="geometry">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L3 20h18z"/><path d="M12 3v17"/></svg></i>
+      <span>Hình học<small>Vẽ hình từ đề bài</small></span>
+    </button>
+    <div class="side-label">Ngôn ngữ & Code</div>
+    <button class="nav-btn" data-mod="language">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/></svg></i>
+      <span>Từ vựng & Tiếng Anh<small>Khóa học · 9 dạng bài</small></span>
+    </button>
+    <button class="nav-btn" data-mod="code">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></i>
+      <span>Lập trình<small>Python · HTML · CSS · JS</small></span>
+    </button>
+    <div class="side-label">Ôn thi</div>
+    <button class="nav-btn" data-mod="exam">
+      <i class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></i>
+      <span>Luyện thi<small>Vào lớp 10 & THPT/ĐH</small></span><em class="dot">MỚI</em>
+    </button>
+  </aside>
+
+  <main class="content">
+
+    <!-- ================= HÔM NAY ================= -->
+    <section class="module" id="mod-home" hidden>
+      <div id="home-root"></div>
+    </section>
+
+    <!-- ================= KHÓA HỌC CÁC MÔN ================= -->
+    <section class="module" id="mod-courses" hidden>
+      <div class="mod-head">
+        <div><h2>Khóa học các môn</h2><p>Toán · Vật lý · Hóa · Sinh · Ngữ văn · Lịch sử · Địa lý · Tin học — lý thuyết minh họa, thực hành và kiểm tra.</p></div>
+        <span class="xp-hint">+20 XP mỗi bài hoàn thành</span>
+      </div>
+      <div id="sc-root"></div>
+    </section>
+
+    <!-- ================= CHỈ HUY LỊCH SỬ ================= -->
+    <section class="module" id="mod-war" hidden>
+      <div class="mod-head">
+        <div><h2>Chỉ huy chiến dịch lịch sử</h2><p>Vào vai vị chỉ huy, ra lệnh cho quân đội và đưa ra những quyết định đã làm thay đổi lịch sử Việt Nam và thế giới.</p></div>
+        <span class="xp-hint">+40 XP mỗi chiến thắng</span>
+      </div>
+      <div id="war-root"></div>
+    </section>
+
+    <!-- ================= TRỢ LÝ AI ================= -->
+    <section class="module" id="mod-ai" hidden>
+      <div class="ai-hero">
+        <div class="ai-orb"><span>✨</span></div>
+        <div style="flex:1;min-width:0">
+          <h3 id="ai-greet">Chào bạn!</h3>
+          <p id="ai-summary">Mình đang phân tích dữ liệu học tập của bạn…</p>
+        </div>
+        <div class="row"><button class="btn btn-soft small" id="ai-theme">🎨 Chủ đề yêu thích</button><button class="btn btn-ghost small" id="ai-settings">⚙️ Cài đặt AI</button></div>
+      </div>
+
+      <div class="stat-row" id="ai-stats"></div>
+
+      <div class="ai-grid">
+        <div>
+          <div class="panel">
+            <div class="panel-title">🧠 Nhận xét của AI <small>cập nhật theo thời gian thực</small></div>
+            <div class="insights" id="ai-insights"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">📋 Kế hoạch hôm nay <small id="ai-plan-sub"></small></div>
+            <div class="plan-list" id="ai-plan"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">🗓️ Lịch học 16 tuần qua <small id="ai-heat-sub"></small></div>
+            <div class="heat" id="ai-heat"></div>
+            <div class="heat-legend">Ít <i style="background:var(--surface3)"></i><i style="background:color-mix(in srgb,var(--c-ai) 30%,var(--surface3))"></i><i style="background:color-mix(in srgb,var(--c-ai) 55%,var(--surface3))"></i><i style="background:color-mix(in srgb,var(--c-ai) 80%,var(--surface3))"></i><i style="background:var(--c-ai)"></i> Nhiều</div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">⏰ Bạn hay học vào giờ nào? <small id="ai-hours-sub"></small></div>
+            <div class="hours" id="ai-hours"></div>
+            <div class="hours-axis"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="panel-title">💬 Hỏi trợ lý <small id="ai-mode">Chế độ ngoại tuyến</small></div>
+            <div class="chat">
+              <div class="chat-log" id="chat-log"></div>
+              <div class="chat-sugg" id="chat-sugg"></div>
+              <form class="chat-in" id="chat-form">
+                <input id="chat-input" placeholder="Hỏi: Hôm nay mình nên học gì?" autocomplete="off">
+                <button class="btn btn-primary" type="submit">Gửi</button>
+              </form>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">📊 Thời gian theo môn <small>7 ngày qua</small></div>
+            <div class="bars" id="ai-mods"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">🎯 Độ chính xác theo chủ đề</div>
+            <div class="bars" id="ai-acc"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">🔁 Từ vựng cần ôn lại <button class="btn btn-soft small" id="ai-review-go">Ôn ngay</button></div>
+            <div class="review-words" id="ai-words"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PHÒNG MÔ PHỎNG ================= -->
+    <section class="module" id="mod-sims" hidden>
+      <div class="mod-head">
+        <div><h2>Phòng mô phỏng tương tác</h2><p>27 thí nghiệm ảo kiểu PhET: kéo thả, chỉnh thông số và quan sát định luật vận hành. Vật lý · Hóa học · Toán · Địa lý.</p></div>
+        <span class="xp-hint">+5 XP mỗi mô phỏng mới</span>
+      </div>
+      <div id="sims-home">
+        <div class="pill-row" id="sims-filter" style="margin-bottom:14px"></div>
+        <div class="sims-gallery" id="sims-gallery"></div>
+      </div>
+      <div id="sims-view" hidden>
+        <div class="course-top"><button class="btn btn-ghost small" id="sims-back">← Tất cả mô phỏng</button><div style="flex:1"><h3 id="sims-title"></h3><p class="note" id="sims-desc"></p></div></div>
+        <div id="sim-host"></div>
+      </div>
+    </section>
+
+    <!-- ================= LẬP TRÌNH ================= -->
+    <section class="module" id="mod-code" hidden>
+      <div class="mod-head">
+        <div><h2>Lập trình</h2><p>Chạy Python thật ngay trong trình duyệt, hoặc làm trang web với HTML, CSS, JavaScript. Nhấn <code>Ctrl + Enter</code> để chạy.</p></div>
+        <span class="xp-hint">+5 XP mỗi lần chạy code mới</span>
+      </div>
+      <div class="code-banner">
+        <div><b>🎓 Muốn học bài bản?</b><span>4 khóa có bài tập chấm tự động: Python cơ bản · Thuật toán · JavaScript · HTML & CSS</span></div>
+        <button class="btn btn-primary small" onclick="LVCourses.home('it')">Vào khóa học lập trình →</button>
+      </div>
+      <div class="panel">
+        <div class="panel-title">🐍 Sân chơi Python <small>chạy bằng Pyodide — lần đầu cần Internet để tải (~10 MB)</small></div>
+        <div id="pypg"></div>
+      </div>
+      <div class="panel-title" style="margin:6px 0 10px">🌐 Sân chơi web (HTML · CSS · JavaScript)</div>
+      <div class="panel">
+        <div class="pg-bar">
+          <select id="pg-preset">
+            <option value="hello">Ví dụ: Xin chào thế giới</option>
+            <option value="clock">Ví dụ: Đồng hồ trực tiếp</option>
+            <option value="counter">Ví dụ: Nút bấm đếm</option>
+            <option value="todo">Ví dụ: Danh sách việc cần làm</option>
+            <option value="canvas">Ví dụ: Vẽ bằng Canvas</option>
+            <option value="blob">Ví dụ: Hoạt hình CSS</option>
+          </select>
+          <button class="btn btn-primary" id="pg-run">▶ Chạy</button>
+          <button class="btn btn-ghost" id="pg-clear">Xóa tất cả</button>
+          <span class="pg-hint">Phím Tab chèn 2 khoảng trắng</span>
+        </div>
+        <div class="pg-editors">
+          <div class="editor-pane"><label><i style="background:#e34f26"></i>HTML</label><textarea id="pg-html" spellcheck="false"></textarea></div>
+          <div class="editor-pane"><label><i style="background:#2965f1"></i>CSS</label><textarea id="pg-css" spellcheck="false"></textarea></div>
+          <div class="editor-pane"><label><i style="background:#f0c419"></i>JavaScript</label><textarea id="pg-js" spellcheck="false"></textarea></div>
+        </div>
+        <div class="pg-out">
+          <div class="pg-out-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:8px">Kết quả</span></div>
+          <iframe id="pg-frame" title="Kết quả" sandbox="allow-scripts allow-modals"></iframe>
+          <div class="pg-console" id="pg-console"><span class="muted">Console: lỗi và console.log sẽ hiện ở đây.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VẬT LÝ ================= -->
+    <section class="module" id="mod-physics" hidden>
+      <div class="mod-head">
+        <div><h2>Phòng thí nghiệm Vật lý</h2><p>Kéo tham số, nhấn chạy và quan sát quy luật vật lý vận hành.</p></div>
+        <span class="xp-hint">+10 XP lần đầu chạy mỗi mô phỏng</span>
+      </div>
+      <div class="tabs" id="sim-tabs">
+        <button class="tab active" data-sim="pendulum">Con lắc đơn</button>
+        <button class="tab" data-sim="projectile">Ném xiên</button>
+        <button class="tab" data-sim="wave">Sóng cơ học</button>
+        <button class="tab" data-sim="spring">Con lắc lò xo</button>
+        <button class="tab" data-sim="physplot">Vẽ theo công thức</button>
+        <button class="tab" data-sim="solve">📝 Giải đề & vẽ hình</button>
+        <button class="tab" data-sim="formula">🧮 Máy giải công thức</button>
+      </div>
+
+      <div class="sim-pane" id="sim-pendulum">
+        <div class="sim-grid">
+          <div class="stage"><canvas id="cv-pendulum"></canvas></div>
+          <div class="sim-side">
+            <div class="ctl"><label>Chiều dài L <span class="val" id="pend-l-v">1.00 m</span></label><input type="range" id="pend-l" min="0.2" max="2" step="0.05" value="1"></div>
+            <div class="ctl"><label>Gia tốc trọng trường g <span class="val" id="pend-g-v">9.81 m/s²</span></label><input type="range" id="pend-g" min="1.6" max="25" step="0.01" value="9.81"></div>
+            <div class="ctl"><label>Góc ban đầu α₀ <span class="val" id="pend-a-v">30°</span></label><input type="range" id="pend-a" min="5" max="80" step="1" value="30"></div>
+            <div class="sim-btns">
+              <button class="btn btn-primary" id="pend-play">▶ Chạy</button>
+              <button class="btn btn-ghost" id="pend-reset">Đặt lại</button>
+            </div>
+            <div class="readouts">
+              <div>Góc θ<b id="pend-th">30.0°</b></div>
+              <div>Chu kỳ T ≈<b id="pend-T">2.01 s</b></div>
+              <div>Thời gian<b id="pend-t">0.00 s</b></div>
+              <div>Vận tốc vật<b id="pend-v">0.00 m/s</b></div>
+            </div>
+            <p class="note">Phương trình θ'' = −(g/L)·sin θ. Chu kỳ gần đúng T = 2π√(L/g) chỉ đúng khi góc nhỏ (&lt; 10°).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-pane" id="sim-projectile" hidden>
+        <div class="sim-grid">
+          <div class="stage"><canvas id="cv-projectile"></canvas></div>
+          <div class="sim-side">
+            <div class="ctl"><label>Vận tốc ban đầu v₀ <span class="val" id="proj-v-v">20 m/s</span></label><input type="range" id="proj-v" min="5" max="50" step="1" value="20"></div>
+            <div class="ctl"><label>Góc ném α <span class="val" id="proj-a-v">45°</span></label><input type="range" id="proj-a" min="5" max="85" step="1" value="45"></div>
+            <div class="ctl"><label>Gia tốc g <span class="val" id="proj-g-v">9.81 m/s²</span></label><input type="range" id="proj-g" min="1.6" max="25" step="0.01" value="9.81"></div>
+            <div class="sim-btns">
+              <button class="btn btn-primary" id="proj-play">▶ Ném</button>
+              <button class="btn btn-ghost" id="proj-reset">Đặt lại</button>
+            </div>
+            <div class="readouts">
+              <div>Tầm xa L<b id="proj-R">40.8 m</b></div>
+              <div>Độ cao cực đại H<b id="proj-H">10.2 m</b></div>
+              <div>Thời gian bay<b id="proj-t">2.88 s</b></div>
+              <div>Độ cao hiện tại<b id="proj-y">0.0 m</b></div>
+            </div>
+            <p class="note">L = v₀²·sin2α / g; H = (v₀·sinα)² / 2g. Góc 45° cho tầm xa lớn nhất (khi bỏ qua sức cản không khí).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-pane" id="sim-wave" hidden>
+        <div class="sim-grid">
+          <div class="stage"><canvas id="cv-wave"></canvas></div>
+          <div class="sim-side">
+            <div class="ctl"><label>Biên độ A <span class="val" id="wave-a-v">40 px</span></label><input type="range" id="wave-a" min="5" max="80" step="1" value="40"></div>
+            <div class="ctl"><label>Tần số f <span class="val" id="wave-f-v">1.0 Hz</span></label><input type="range" id="wave-f" min="0.2" max="3" step="0.1" value="1"></div>
+            <div class="ctl"><label>Tốc độ truyền v <span class="val" id="wave-v-v">120 px/s</span></label><input type="range" id="wave-v" min="20" max="300" step="5" value="120"></div>
+            <div class="sim-btns">
+              <button class="btn btn-primary" id="wave-play">▶ Chạy</button>
+            </div>
+            <div class="readouts">
+              <div>Bước sóng λ = v/f<b id="wave-l">120 px</b></div>
+              <div>Chu kỳ T = 1/f<b id="wave-t">1.00 s</b></div>
+            </div>
+            <p class="note">u = A·cos(ωt − 2πx/λ), với ω = 2πf. Chấm đỏ là một phần tử môi trường: nó chỉ dao động lên xuống, không truyền đi theo sóng.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-pane" id="sim-spring" hidden>
+        <div class="sim-grid">
+          <div class="stage"><canvas id="cv-spring"></canvas></div>
+          <div class="sim-side">
+            <div class="ctl"><label>Khối lượng m <span class="val" id="spr-m-v">0.50 kg</span></label><input type="range" id="spr-m" min="0.1" max="2" step="0.05" value="0.5"></div>
+            <div class="ctl"><label>Độ cứng k <span class="val" id="spr-k-v">20 N/m</span></label><input type="range" id="spr-k" min="5" max="100" step="1" value="20"></div>
+            <div class="ctl"><label>Biên độ A <span class="val" id="spr-a-v">10 cm</span></label><input type="range" id="spr-a" min="2" max="20" step="1" value="10"></div>
+            <div class="sim-btns">
+              <button class="btn btn-primary" id="spr-play">▶ Chạy</button>
+              <button class="btn btn-ghost" id="spr-reset">Đặt lại</button>
+            </div>
+            <div class="readouts">
+              <div>Chu kỳ T = 2π√(m/k)<b id="spr-T">0.99 s</b></div>
+              <div>Li độ x<b id="spr-x">10.0 cm</b></div>
+              <div>Động năng<b id="spr-wd">0 mJ</b></div>
+              <div>Thế năng<b id="spr-wt">100 mJ</b></div>
+            </div>
+            <p class="note">x = A·cos(ωt), ω = √(k/m). Cơ năng W = ½kA² được bảo toàn: động năng và thế năng chuyển hóa qua lại.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-pane" id="sim-physplot" hidden>
+        <div class="panel">
+          <div class="math-bar">
+            <input id="pp-input" value="y(x)= -0.05*x^2 + 1.5*x" placeholder="Ví dụ: y(x)= -0.02x^2 + x">
+            <button class="btn btn-primary" id="pp-plot">Vẽ đồ thị</button>
+          </div>
+          <div class="preset-row" id="pp-presets">
+            <button data-fn="y(x)= -0.05*x^2 + 1.5*x">Quỹ đạo ném xiên</button>
+            <button data-fn="y(x)= 0.3*x">Chuyển động đều</button>
+            <button data-fn="y(x)= 4*sin(0.6*x)">Dao động điều hòa</button>
+            <button data-fn="y(x)= 0.1*x^2">Nhanh dần đều</button>
+            <button data-fn="y(x)= 10*exp(-0.15*x)">Phân rã phóng xạ</button>
+            <button data-fn="y(x)= 6*exp(-0.08*x)*cos(1.2*x)">Dao động tắt dần</button>
+          </div>
+          <div class="stage"><canvas id="pp-canvas"></canvas></div>
+          <p class="note" style="margin-top:10px">Nhập dạng <code>y(x)= ...</code>. Hỗ trợ + − × ÷ ^, sin, cos, tan, sqrt, abs, ln, exp… Trục x từ 0 đến 30, trục y tự co giãn.</p>
+          <p class="note" id="pp-err" style="color:var(--bad)"></p>
+        </div>
+      </div>
+    <div class="sim-pane" id="sim-solve" hidden>
+        <div class="panel">
+          <div class="panel-title">📝 Dán đề bài vật lý <small>AI nhận dạng dạng bài, tóm tắt, giải từng bước và vẽ hình động</small></div>
+          <textarea id="ps-input" style="width:100%;min-height:90px;resize:vertical"></textarea>
+          <div class="preset-row" id="ps-examples" style="margin:10px 0"></div>
+          <button class="btn btn-primary" id="ps-go">🔍 Phân tích & vẽ hình</button>
+        </div>
+        <div class="sim-grid two">
+          <div class="stage"><canvas id="ps-canvas"></canvas></div>
+          <div id="ps-out"></div>
+        </div>
+      </div>
+
+      <div class="sim-pane" id="sim-formula" hidden>
+        <div class="sim-grid two">
+          <div class="panel">
+            <div class="panel-title">🧮 Nhập công thức bất kỳ <small>hoặc chọn từ thư viện</small></div>
+            <div class="math-bar"><input id="fs-input" placeholder="Ví dụ: Q = m*c*Δt  hoặc  T = 2*π*sqrt(l/g)"><button class="btn btn-ghost" id="fs-set">Dùng</button></div>
+            <div id="fs-lib" class="fs-lib"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span id="fs-name">Công thức</span> <small>để trống 1 ô cần tìm</small></div>
+            <div id="fs-fields" class="fs-fields"></div>
+            <button class="btn btn-primary" id="fs-solve" style="margin:12px 0">⚡ Giải</button>
+            <div id="fs-out"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MẠCH ĐIỆN ================= -->
+    <section class="module" id="mod-circuit" hidden>
+      <div class="mod-head">
+        <div><h2>Xưởng mạch điện</h2><p>Kéo pin, dây, đèn, điện trở, công tắc ra bảng để tự lắp mạch như thật — hoặc dán đề bài để LearnVerse vẽ sơ đồ và giải từng bước.</p></div>
+        <span class="xp-hint">+8 XP mỗi thử thách</span>
+      </div>
+      <div class="tabs big-tabs" id="circ-mode">
+        <button class="tab active" data-cm="kit">🔌 Lắp mạch kéo thả</button>
+        <button class="tab" data-cm="solve">✍️ Giải bài từ đề</button>
+      </div>
+      <div id="cck-root"></div>
+      <div class="circ-layout" id="circ-solve" hidden>
+        <div>
+          <div class="panel">
+            <div class="tabs" id="circ-tabs" style="margin-bottom:14px">
+              <button class="tab active" data-ct="text">✍️ Nhập đề</button>
+              <button class="tab" data-ct="build">🧩 Sáng tạo</button>
+            </div>
+            <div id="circ-text">
+              <textarea id="circ-input" class="circ-input" style="width:100%;min-height:150px;resize:vertical"></textarea>
+              <div class="preset-row" id="circ-examples" style="margin:10px 0 4px"></div>
+              <button class="btn btn-primary" id="circ-parse" style="width:100%">⚡ Phân tích & vẽ mạch</button>
+              <p class="note" style="margin-top:10px">Viết theo cách thường gặp trong đề: <i>“R1 = 6Ω nối tiếp với đoạn mạch gồm R2 = 12Ω song song R3”</i>, <i>“(R1 nt R2) // R3”</i>, đèn <i>“Đ (6V – 3W)”</i>, <i>“U = 12V”</i>, <i>“khóa K”</i>, <i>“ampe kế”</i>, điện trở trong <i>“r = 1Ω”</i>.</p>
+            </div>
+            <div id="circ-build" hidden>
+              <p class="note" style="margin-bottom:10px">Nhấn vào một linh kiện trên sơ đồ để chọn, rồi thêm linh kiện mới <b>nối tiếp</b> hoặc <b>song song</b> với nó.</p>
+              <div class="row" style="margin-bottom:8px"><b style="font-size:13px">Thêm:</b>
+                <select id="cb-type" style="flex:1">
+                  <option value="R">Điện trở R</option>
+                  <option value="D">Bóng đèn Đ</option>
+                  <option value="K">Khóa K</option>
+                  <option value="A">Ampe kế A</option>
+                  <option value="V">Vôn kế V</option>
+                  <option value="Rb">Biến trở Rb</option>
+                </select>
+              </div>
+              <div class="circ-tool">
+                <button id="cb-series">➕ Nối tiếp</button>
+                <button id="cb-parallel">⫴ Song song</button>
+                <button id="cb-del">🗑 Xóa</button>
+                <button id="cb-new">✨ Mạch mới</button>
+              </div>
+              <div id="cb-edit"></div>
+            </div>
+            <div class="circ-struct">Cấu trúc mạch: <b id="circ-expr">—</b>
+              <input id="circ-expr-in" placeholder="Sửa trực tiếp, ví dụ: R1 nt (R2 // R3)">
+            </div>
+            <div class="row">
+              <div class="ctl" style="flex:1"><label>Hiệu điện thế nguồn U <span class="val" id="circ-u-v">12 V</span></label><input type="range" id="circ-u" min="1" max="60" step="0.5" value="12"></div>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <label class="note" style="display:flex;gap:6px;align-items:center">Điện trở trong r (Ω) <input id="circ-r" type="number" min="0" step="0.5" value="0" style="width:80px;padding:6px 8px"></label>
+              <span class="spacer"></span>
+              <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="circ-flow" checked> Hiện dòng điện</label>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="circ-stage" id="circ-stage"></div>
+          <div class="kv" id="circ-kv" style="margin-top:14px"></div>
+          <div class="panel">
+            <div class="panel-title">📋 Số liệu từng linh kiện <small>nhấn vào linh kiện để làm nổi bật</small></div>
+            <div style="overflow-x:auto"><table class="circ-results" id="circ-table"></table></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">🧮 Lời giải từng bước</div>
+            <ol class="steps-list" id="circ-steps"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HÓA HỌC ================= -->
+    <section class="module" id="mod-chemistry" hidden>
+      <div class="mod-head">
+        <div><h2>Phòng thí nghiệm Hóa học</h2><p>Tự tay pha chế: rót axit, bazơ, muối vào cốc, thả kim loại, đun nóng — quan sát kết tủa, bọt khí, đổi màu như thật. Hoặc tra cứu bảng tuần hoàn.</p></div>
+        <span class="xp-hint">+6 XP mỗi phản ứng mới</span>
+      </div>
+      <div class="tabs big-tabs" id="chem-mode">
+        <button class="tab active" data-chm="lab">🧪 Phòng pha chế</button>
+        <button class="tab" data-chm="body">🧍 Hóa chất & cơ thể</button>
+        <button class="tab" data-chm="table">🗂️ Bảng tuần hoàn</button>
+      </div>
+      <div id="chemlab-root"></div>
+      <div id="chembody-root" hidden></div>
+      <div class="chem-layout" id="chem-table-wrap" hidden>
+        <div class="panel">
+          <div class="chem-search"><input id="chem-q" placeholder="Tìm: Fe, sắt, iron, 26…"><span class="note" id="chem-count"></span></div>
+          <div class="legend" id="chem-legend"></div>
+          <div class="chem-table" id="chem-table"></div>
+        </div>
+        <div class="panel chem-detail">
+          <div class="el-head">
+            <div class="el-badge" id="el-badge">O</div>
+            <div><h3 id="el-name">Oxi</h3><span id="el-en">Oxygen</span></div>
+          </div>
+          <div class="el-stats">
+            <div>Số hiệu Z<b id="el-z">8</b></div>
+            <div>Nguyên tử khối<b id="el-m">15.999</b></div>
+            <div>Chu kỳ<b id="el-p">2</b></div>
+            <div>Nhóm<b id="el-g">16</b></div>
+            <div>Phân loại<b id="el-c">Phi kim</b></div>
+            <div>e lớp ngoài cùng<b id="el-val">6</b></div>
+          </div>
+          <div class="el-shells">Số e mỗi lớp: <b id="el-shells">2, 6</b></div>
+          <div class="el-shells">Cấu hình: <b id="el-conf">1s² 2s² 2p⁴</b></div>
+          <canvas id="bohr-canvas"></canvas>
+          <p class="note" style="margin-top:8px">Cấu hình theo quy tắc Klechkowski; một số nguyên tố (Cr, Cu…) có ngoại lệ trong thực tế.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SINH HỌC ================= -->
+    <section class="module" id="mod-biology" hidden>
+      <div class="mod-head">
+        <div><h2>Phòng thí nghiệm Sinh học</h2><p>Khám phá tế bào, dịch mã ADN → protein, lai giống theo Mendel và cơ thể người — tất cả đều bấm được.</p></div>
+        <span class="xp-hint">+2 XP mỗi câu đố đúng</span>
+      </div>
+      <div class="tabs" id="bio-tabs">
+        <button class="tab active" data-bt="cell">🦠 Tế bào</button>
+        <button class="tab" data-bt="dna">🧬 ADN → Protein</button>
+        <button class="tab" data-bt="cross">🌱 Lai di truyền</button>
+        <button class="tab" data-bt="body">🫀 Cơ thể người</button>
+        <button class="tab" data-bt="gen2">🧬 Di truyền nâng cao <em class="tab-new">14 dạng</em></button>
+        <button class="tab" data-bt="sel">🐇 Chọn lọc tự nhiên</button>
+        <button class="tab" data-bt="excr">💧 Bài tiết (thận)</button>
+        <button class="tab" data-bt="circ">❤️ Tuần hoàn máu</button>
+      </div>
+      <div class="bio-pane" id="bio-gen2" hidden></div>
+      <div class="bio-pane" id="bio-sel" hidden></div>
+      <div class="bio-pane" id="bio-excr" hidden></div>
+      <div class="bio-pane" id="bio-circ" hidden></div>
+
+      <div class="bio-pane" id="bio-cell">
+        <div class="sim-grid">
+          <div class="stage bio-stage" id="cell-stage"></div>
+          <div class="sim-side">
+            <div class="tabs" style="margin:0"><button class="tab active" data-cell="animal">Tế bào động vật</button><button class="tab" data-cell="plant">Tế bào thực vật</button></div>
+            <div id="cell-info" class="bio-info"></div>
+            <button class="btn btn-soft" id="cell-quiz">🎯 Đố nhanh</button>
+            <p id="cell-quiz-q" style="font-size:14px"></p>
+            <p id="cell-quiz-msg" class="note"></p>
+            <p class="note">Bấm vào từng bào quan để xem chức năng.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bio-pane" id="bio-dna" hidden>
+        <div class="panel">
+          <div class="row" style="margin-bottom:10px">
+            <select id="dna-strand"><option value="coding">Tôi nhập mạch bổ sung (5′→3′)</option><option value="template">Tôi nhập mạch mã gốc (3′→5′)</option></select>
+            <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="dna-aug" checked> Bắt đầu dịch từ bộ ba AUG</label>
+          </div>
+          <div class="math-bar"><input id="dna-in" value="ATGGCTTCAAAGTTTGGATAA" placeholder="Nhập trình tự gồm A, T, G, C"><button class="btn btn-primary" id="dna-go">Phiên mã & dịch mã</button></div>
+          <div class="row" style="margin-bottom:12px"><span class="note">Đột biến nhanh:</span><select id="dna-mut-type"><option value="sub">Thay thế 1 cặp</option><option value="del">Mất 1 cặp</option><option value="ins">Thêm 1 cặp</option></select><label class="note">tại vị trí <input id="dna-mut-pos" type="number" min="1" value="5" style="width:70px;padding:6px 8px"></label><button class="btn btn-ghost small" id="dna-mut">Tạo đột biến</button></div>
+          <div id="dna-out"></div>
+        </div>
+      </div>
+
+      <div class="bio-pane" id="bio-cross" hidden>
+        <div class="panel">
+          <div class="math-bar"><input id="cross-in" value="AaBb x AaBb" placeholder="Ví dụ: AaBb x Aabb"><button class="btn btn-primary" id="cross-go">Lập bảng Punnett</button></div>
+          <div class="math-bar"><input id="cross-traits" value="A: hạt vàng, a: hạt xanh; B: vỏ trơn, b: vỏ nhăn" placeholder="Tính trạng (tùy chọn): A: hạt vàng, a: hạt xanh; B: ..." style="font-family:inherit"></div>
+          <div class="preset-row" id="cross-presets">
+            <button data-c="Aa x Aa" data-t="A: hoa đỏ, a: hoa trắng">Aa × Aa</button>
+            <button data-c="Aa x aa" data-t="A: thân cao, a: thân thấp">Lai phân tích</button>
+            <button data-c="AaBb x AaBb" data-t="A: hạt vàng, a: hạt xanh; B: vỏ trơn, b: vỏ nhăn">Mendel 9:3:3:1</button>
+            <button data-c="AaBb x aabb" data-t="A: hạt vàng, a: hạt xanh; B: vỏ trơn, b: vỏ nhăn">AaBb × aabb</button>
+            <button data-c="AaBbDd x AaBbDd" data-t="">Ba cặp gen</button>
+          </div>
+          <div id="cross-out"></div>
+        </div>
+      </div>
+
+      <div class="bio-pane" id="bio-body" hidden>
+        <div class="sim-grid">
+          <div class="stage bio-stage" id="body-stage"></div>
+          <div class="sim-side">
+            <div id="body-info" class="bio-info"><h3>Cơ thể người</h3><p class="note">Bấm vào một cơ quan để tìm hiểu chức năng.</p></div>
+            <button class="btn btn-soft" id="body-quiz">🎯 Đố nhanh</button>
+            <p id="body-quiz-q" style="font-size:14px"></p>
+            <p id="body-quiz-msg" class="note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NGOẠI NGỮ ================= -->
+    <section class="module" id="mod-language" hidden>
+      <div class="mod-head">
+        <div><h2>Trung tâm Từ vựng & Tiếng Anh</h2><p>Kích hoạt khóa học miễn phí, học theo lộ trình, mở khóa dần theo tiến độ. 9 dạng bài: hình ảnh, nối từ, ghép câu, viết câu… và ôn tập ngắt quãng.</p></div>
+        <span class="xp-hint">+1 XP thẻ nhớ · +2 XP câu đúng</span>
+      </div>
+      <div class="tabs" id="lang-top">
+        <button class="tab active" data-lt="home">🏠 Khóa học</button>
+        <button class="tab" data-lt="my">📚 Từ vựng của tôi</button>
+        <button class="tab" data-lt="learn">▶ Học từ vựng</button>
+        <button class="tab" data-lt="classic">🎤 Nghe · Nói · Ngữ pháp</button>
+      </div>
+      <div id="lt-home"></div>
+      <div id="lt-course" hidden></div>
+      <div id="lt-my" hidden></div>
+      <div id="lt-learn" hidden></div>
+      <div id="lt-run" hidden></div>
+      <div id="lt-classic" hidden>
+      <div class="panel">
+        <div class="lang-controls">
+          <div class="lv-wrap" id="lv-wrap"></div>
+          <div class="row">
+            <div class="tabs" style="margin:0">
+              <button class="tab active" data-lm="card">Flashcard</button>
+              <button class="tab" data-lm="quiz">Trắc nghiệm</button>
+              <button class="tab" data-lm="spell">Đánh vần</button>
+              <button class="tab" data-lm="listen">Luyện nghe</button>
+              <button class="tab" data-lm="dict">🎧 Nghe – viết</button>
+              <button class="tab" data-lm="speak">🎤 Nói (AI chấm)</button>
+              <button class="tab" data-lm="trans">🔁 Nghe – dịch</button>
+              <button class="tab" data-lm="grammar">📘 Ngữ pháp</button>
+            </div>
+          </div>
+          <div class="pill-row" id="cat-pills"></div>
+        </div>
+
+        <div id="card-mode">
+          <div class="flip-card" id="flip-card" tabindex="0">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div id="fc-img" class="fc-emoji">🍎</div>
+                <span class="w" id="fc-word">apple</span>
+                <small id="fc-ipa">/ˈæpəl/</small>
+                <small style="opacity:.7">Nhấn để lật thẻ</small>
+              </div>
+              <div class="flip-back"><span class="m" id="fc-mean">Táo</span><span class="ex" id="fc-ex"></span></div>
+            </div>
+          </div>
+          <div class="fc-btns" id="fc-btns">
+            <button class="btn btn-ghost" id="fc-speak" type="button">🔊 Phát âm</button>
+            <button class="btn btn-danger" id="fc-unknown">Chưa nhớ</button>
+            <button class="btn btn-primary" id="fc-known">Đã nhớ ✓</button>
+          </div>
+          <div class="fc-progress" id="fc-progress">Thẻ 1 / 10</div>
+          <div class="fc-done" id="fc-done" hidden>
+            <b id="fc-score">0/10</b>
+            <p class="note" id="fc-score-note"></p>
+            <button class="btn btn-primary" id="fc-again" style="margin-top:14px">Học lại</button>
+          </div>
+        </div>
+
+        <div id="quiz-mode" hidden>
+          <div class="quiz-q" id="quiz-q"></div>
+          <div class="quiz-opts" id="quiz-opts"></div>
+          <div class="quiz-progress" id="quiz-progress"></div>
+          <div class="quiz-end" id="quiz-end" hidden>
+            <b id="quiz-score">0/10</b>
+            <p class="note" id="quiz-note"></p>
+            <button class="btn btn-primary" id="quiz-again" style="margin-top:14px">Chơi lại</button>
+          </div>
+        </div>
+
+        <div id="spell-mode" hidden>
+          <div class="spell-wrap">
+            <div class="fc-emoji" id="sp-img">🍎</div>
+            <h3 id="sp-mean">Táo</h3>
+            <small class="muted" id="sp-ipa">/ˈæpəl/</small>
+            <small class="muted" id="sp-hint"></small>
+            <input id="sp-input" placeholder="Gõ từ tiếng Anh" autocomplete="off" spellcheck="false">
+            <div class="fc-btns">
+              <button class="btn btn-ghost" id="sp-speak">🔊 Nghe</button>
+              <button class="btn btn-primary" id="sp-check">Kiểm tra</button>
+              <button class="btn btn-ghost" id="sp-next">Từ tiếp →</button>
+            </div>
+            <p class="note" id="sp-msg"></p>
+          </div>
+        </div>
+
+        <div id="listen-mode" hidden>
+          <div class="spell-wrap">
+            <h3>Bạn nghe được từ gì?</h3>
+            <button class="btn btn-primary" id="ls-speak">🔊 Nghe lại</button>
+            <div class="quiz-opts" id="ls-opts" style="margin-top:10px;width:100%"></div>
+            <p class="note" id="ls-msg"></p>
+            <button class="btn btn-ghost" id="ls-next" hidden>Câu tiếp theo →</button>
+          </div>
+        </div>
+
+        <div id="dict-mode" hidden>
+          <div class="spell-wrap">
+            <div class="fc-emoji">🎧</div>
+            <h3>Nghe và gõ lại từ tiếng Anh</h3>
+            <div class="fc-btns" style="margin:0"><button class="btn btn-primary" id="dict-play">🔊 Nghe</button><button class="btn btn-ghost" id="dict-slow">🐢 Nghe chậm</button><button class="btn btn-ghost" id="dict-hint-btn">💡 Gợi ý</button></div>
+            <input id="dict-input" class="big-in" placeholder="Gõ từ bạn nghe được" autocomplete="off" spellcheck="false">
+            <small class="muted" id="dict-hint"></small>
+            <div class="fc-btns"><button class="btn btn-primary" id="dict-check">Kiểm tra</button><button class="btn btn-ghost" id="dict-next">Bỏ qua →</button></div>
+            <p class="note" id="dict-msg"></p>
+            <small class="muted" id="dict-progress"></small>
+          </div>
+        </div>
+
+        <div id="speak-mode" hidden>
+          <div class="spell-wrap">
+            <div class="fc-emoji" id="speak-img">🗣️</div>
+            <span class="speak-word" id="speak-word">hello</span>
+            <small class="muted" id="speak-ipa"></small>
+            <small id="speak-mean"></small>
+            <small class="muted" id="speak-ex" style="font-style:italic"></small>
+            <div class="fc-btns"><button class="btn btn-ghost" id="speak-play">🔊 Nghe mẫu</button><button class="btn btn-primary mic-btn" id="speak-mic">🎤 Nói</button><button class="btn btn-ghost" id="speak-next">Từ tiếp →</button></div>
+            <div id="speak-res" style="width:100%;max-width:520px"></div>
+          </div>
+        </div>
+
+        <div id="trans-mode" hidden>
+          <div class="spell-wrap">
+            <div class="fc-emoji">🔁</div>
+            <h3 id="trans-word">🔊 ???</h3>
+            <p class="note">Nghe từ tiếng Anh rồi gõ <b>nghĩa tiếng Việt</b> (không cần dấu cũng được).</p>
+            <button class="btn btn-primary" id="trans-play">🔊 Nghe lại</button>
+            <input id="trans-input" class="big-in" placeholder="Nghĩa tiếng Việt là…" autocomplete="off">
+            <div class="fc-btns"><button class="btn btn-primary" id="trans-check">Kiểm tra</button><button class="btn btn-ghost" id="trans-next">Bỏ qua →</button></div>
+            <p class="note" id="trans-msg"></p>
+            <small class="muted" id="trans-progress"></small>
+          </div>
+        </div>
+
+        <div id="grammar-mode" hidden>
+          <p class="note" id="gram-level" style="text-align:center;margin-top:8px"></p>
+          <div id="gram-box"></div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= TOÁN ================= -->
+    <section class="module" id="mod-math" hidden>
+      <div class="mod-head">
+        <div><h2>Đồ thị hàm số</h2><p>Nhập một hoặc nhiều hàm theo x, cách nhau bởi dấu <code>;</code>. Rê chuột để dò tọa độ, cuộn để phóng to.</p></div>
+        <span class="xp-hint">+5 XP mỗi đồ thị mới</span>
+      </div>
+      <div class="panel">
+        <div class="panel-title">📝 Nhập đề bài hàm số <small>AI đọc đề → vẽ đồ thị, tìm đỉnh, nghiệm, giao điểm và giải từng bước</small></div>
+        <textarea id="mp-input" style="width:100%;min-height:70px;resize:vertical" placeholder="Ví dụ: Cho parabol (P): y = x² và đường thẳng (d): y = 2x + 3. Tìm tọa độ giao điểm."></textarea>
+        <div class="preset-row" id="mp-examples" style="margin:10px 0"></div>
+        <button class="btn btn-primary" id="mp-go">🔍 Phân tích đề & vẽ</button>
+        <div id="mp-out" style="margin-top:14px"></div>
+      </div>
+      <div class="panel">
+        <div class="math-bar">
+          <input id="fn-input" value="x^2 - 2; 2sin(x)" placeholder="Ví dụ: x^3 - 3x; sin(x); 1/x">
+          <button class="btn btn-primary" id="fn-plot">Vẽ đồ thị</button>
+        </div>
+        <div class="preset-row" id="fn-presets">
+          <button data-fn="x^2">x²</button>
+          <button data-fn="x^3 - 3x">x³ − 3x</button>
+          <button data-fn="-x^4 + 2x^2 + 1">Trùng phương</button>
+          <button data-fn="(2x+1)/(x-1)">Phân thức bậc nhất</button>
+          <button data-fn="sin(x); cos(x)">sin & cos</button>
+          <button data-fn="tan(x)">tan(x)</button>
+          <button data-fn="sqrt(x); -sqrt(x)">±√x</button>
+          <button data-fn="2^x; ln(x)">Mũ & logarit</button>
+          <button data-fn="|x| - 2">|x| − 2</button>
+          <button data-fn="exp(-x^2)">Hình chuông</button>
+        </div>
+        <div class="stage" id="fn-stage">
+          <canvas id="fn-canvas"></canvas>
+          <div class="stage-tools"><button id="fn-zin" title="Phóng to">+</button><button id="fn-zout" title="Thu nhỏ">−</button><button id="fn-zreset" title="Về mặc định">⟲</button></div>
+          <div class="stage-coord" id="fn-coord">x = 0, y = 0</div>
+        </div>
+        <div class="fn-legend" id="fn-legend"></div>
+        <p class="note" id="fn-err" style="color:var(--bad);margin-top:6px"></p>
+        <p class="note" style="margin-top:6px">Hỗ trợ: + − * / ^, nhân ngầm (2x, 3(x+1)), |x|, sin, cos, tan, cot, sqrt, cbrt, ln, log10, exp, abs, floor, round, min, max · hằng số pi, e.</p>
+      </div>
+    </section>
+
+    <!-- ================= HÌNH HỌC ================= -->
+    <section class="module" id="mod-geometry" hidden>
+      <div class="mod-head">
+        <div><h2>Vẽ hình từ đề bài</h2><p>Nhập đề hình học phẳng — hệ thống nhận diện loại hình, đường cao, trung tuyến, phân giác, đường tròn… rồi vẽ chính xác.</p></div>
+        <span class="xp-hint">+3 XP mỗi hình mới</span>
+      </div>
+      <div class="panel">
+        <div class="math-bar">
+          <input id="geo-input" value="Cho tam giác ABC vuông tại A, đường cao AH. Gọi M là trung điểm BC." placeholder="VD: Tam giác ABC cân tại A, AM là trung tuyến, vẽ đường tròn ngoại tiếp">
+          <button class="btn btn-primary" id="geo-draw">Vẽ hình</button>
+          <button class="btn btn-soft" id="geo-ai" title="Dùng Claude để phân tích đề phức tạp (cần kết nối trong Cài đặt AI)">🤖 AI phân tích sâu</button>
+        </div>
+        <div class="preset-row" id="geo-presets">
+          <button data-geo="Cho tam giác ABC đều, G là trọng tâm, vẽ đường tròn ngoại tiếp.">Đều + trọng tâm</button>
+          <button data-geo="Cho tam giác ABC vuông tại A, đường cao AH. Gọi M là trung điểm BC.">Vuông + đường cao</button>
+          <button data-geo="Cho tam giác ABC cân tại A, AM là trung tuyến.">Cân + trung tuyến</button>
+          <button data-geo="Cho tam giác ABC, AD là phân giác góc A, vẽ đường tròn nội tiếp.">Phân giác + nội tiếp</button>
+          <button data-geo="Cho tam giác ABC nhọn, các đường cao AD, BE, CF cắt nhau tại H.">Trực tâm H</button>
+          <button data-geo="Cho tam giác MNP vuông tại M, MK là đường cao, vẽ đường tròn ngoại tiếp.">Đổi tên đỉnh</button>
+          <button data-geo="Cho hình chữ nhật ABCD, hai đường chéo cắt nhau tại O.">Hình chữ nhật</button>
+          <button data-geo="Cho hình vuông ABCD, vẽ đường tròn ngoại tiếp.">Hình vuông</button>
+          <button data-geo="Cho hình bình hành ABCD có hai đường chéo cắt nhau tại O.">Bình hành</button>
+          <button data-geo="Cho hình thang ABCD (AB // CD).">Hình thang</button>
+          <button data-geo="Cho đường tròn (O), dây AB, M là trung điểm AB.">Đường tròn + dây</button>
+          <button data-geo="Cho tam giác ABC có AB = 5 cm, AC = 7 cm, góc A = 60°. Gọi M là trung điểm BC.">📏 Có số đo</button>
+          <button data-geo="Cho tam giác ABC vuông tại A có AB = 6 cm, BC = 10 cm, đường cao AH. Trên cạnh BC lấy điểm D sao cho BD = 2DC.">📏 Vuông + tỉ lệ</button>
+          <button data-geo="Cho tam giác ABC, M là trung điểm BC. Gọi D là điểm đối xứng với A qua M.">Đối xứng tâm</button>
+          <button data-geo="Cho tam giác ABC nhọn, vẽ đường tròn đường kính BC. Kẻ AH vuông góc với BC.">Đường kính BC</button>
+          <button data-geo="Cho tam giác ABC, M là trung điểm AB. Qua M kẻ đường thẳng song song với BC cắt AC tại N.">Đường trung bình</button>
+        </div>
+        <div class="geo-out">
+          <div class="stage"><canvas id="geo-canvas"></canvas></div>
+          <div class="geo-info" id="geo-info"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LUYỆN THI ================= -->
+    <section class="module" id="mod-exam" hidden>
+      <div class="mod-head">
+        <div><h2>Luyện thi vào lớp 10 & THPT / Đại học</h2><p>Ngân hàng câu hỏi theo cấu trúc đề mới: trắc nghiệm 4 lựa chọn, đúng/sai, trả lời ngắn. Có giải thích chi tiết.</p></div>
+        <span class="xp-hint">+3 XP mỗi câu đúng</span>
+      </div>
+      <div id="exam-home"></div>
+      <div id="exam-run" hidden></div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../JS/app.js"></script>
+<script src="../JS/illustrations.js"></script>
+<script src="../JS/themes.js"></script>
+<script src="../JS/ai.js"></script>
+<script src="../JS/playground.js"></script>
+<script src="../JS/physics.js"></script>
+<script src="../JS/physplot.js"></script>
+<script src="../JS/physsolve.js"></script>
+<script src="../JS/circuit.js"></script>
+<script src="../JS/chemistry.js"></script>
+<script src="../JS/biology.js"></script>
+<script src="../JS/language-data.js"></script>
+<script src="../JS/lv-nokids.js"></script>
+<script src="../JS/language.js"></script>
+<script src="../JS/grammar-data.js"></script>
+<script src="../JS/language2.js"></script>
+<script src="../JS/vocab-data2.js"></script>
+<script src="../JS/lv-nokids.js"></script>
+<script src="../JS/vocab.js"></script>
+<script src="../JS/math.js"></script>
+<script src="../JS/mathproblem.js"></script>
+<script src="../JS/geometry.js"></script>
+<script src="../JS/exam-data.js"></script>
+<script src="../JS/exam.js"></script>
+<script src="../JS/sims.js"></script>
+<script src="../JS/sims2.js"></script>
+<script src="../JS/warsim.js"></script>
+<script src="../JS/cck.js"></script>
+<script src="../JS/chemlab.js"></script>
+<script src="../JS/bio2.js"></script>
+<script src="../JS/chembody.js"></script>
+<script>
+(function(){
+  function tabs(sel, attr, map){ document.querySelectorAll(sel + ' .tab').forEach(function(t){ t.addEventListener('click', function(){ document.querySelectorAll(sel + ' .tab').forEach(function(x){ x.classList.toggle('active', x === t); }); var k = t.getAttribute(attr); Object.keys(map).forEach(function(m){ var el = document.getElementById(map[m]); if (el) el.hidden = m !== k; }); window.dispatchEvent(new Event('resize')); }); }); }
+  tabs('#circ-mode', 'data-cm', { kit: 'cck-root', solve: 'circ-solve' });
+  tabs('#chem-mode', 'data-chm', { lab: 'chemlab-root', body: 'chembody-root', table: 'chem-table-wrap' });
+})();
+</script>
+<script src="../JS/courses-data-it.js"></script>
+<script src="../JS/courses-data-sci.js"></script>
+<script src="../JS/courses-data-sci2.js"></script>
+<script src="../JS/courses-data-soc.js"></script>
+<script src="../JS/courses-data-more.js"></script>
+<script src="../JS/courses.js"></script>
+</body>
+</html>

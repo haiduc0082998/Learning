@@ -72,12 +72,12 @@ const accShow=()=>{if((location.hash||'').slice(1)==='tai-khoan')setTimeout(admi
 addEventListener('hashchange',accShow);document.addEventListener('l2:account',()=>{hashLoaded=false;accShow();decorate();setTimeout(check,0)});document.addEventListener('DOMContentLoaded',accShow);
 
 /* ---------- Tiếng Anh: 1 mục, các phần con hiện thành hàng chip ---------- */
-const EN=['tieng-anh','il-home','il-roadmap','il-placement','il-phonics','il-ipa','il-chart','il-stress','il-fast','il-listen','il-vocab','il-dict','il-grammar','il-exam','il-social','il-dialog','il-practice','il-progress','il-kids'];
+const EN=['tieng-anh','il-home','il-roadmap','il-placement','il-phonics','il-ipa','il-chart','il-stress','il-fast','il-listen','il-vocab','il-dict','il-grammar','il-exam','il-social','il-dialog','il-practice','il-progress','il-kids','lv-language'];
 function label(id){if(id==='tieng-anh')return 'Tiếng Anh 9';const v=document.getElementById(id);const h=v&&v.querySelector('.vh h1');return (h?h.textContent:id).replace(/^[^\p{L}\p{N}]+/u,'').replace(/ tiếng Anh$/i,'')}
 function decorate(){const v=document.querySelector('.view.on');if(!v||!EN.includes(v.id))return;let nav=v.querySelector(':scope > nav.ensub');const ok=unlocked();
  if(!nav){nav=document.createElement('nav');nav.className='ensub';nav.setAttribute('aria-label','Các phần của Tiếng Anh');v.prepend(nav)}
  const key=v.id+'|'+ok;if(nav.dataset.k===key)return;nav.dataset.k=key;
- nav.innerHTML=EN.map(id=>`<a href="#${id}"${id===v.id?' aria-current="page"':''}>${id!=='tieng-anh'&&!ok?'🔒 ':''}${label(id).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</a>`).join('');
+ nav.innerHTML=EN.map(id=>`<a href="#${id}"${id===v.id?' aria-current="page"':''}>${id!=='tieng-anh'&&!id.startsWith('lv-')&&!ok?'🔒 ':''}${label(id).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</a>`).join('');
  const cur=nav.querySelector('[aria-current]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest',inline:'center'})}
 const deco=()=>{decorate();setTimeout(decorate,60);setTimeout(decorate,500)};
 addEventListener('hashchange',deco);document.addEventListener('DOMContentLoaded',deco);if(document.readyState!=='loading')deco();
