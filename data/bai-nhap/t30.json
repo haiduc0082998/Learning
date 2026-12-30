@@ -7,7 +7,7 @@
    "t": "Bài 27 – Vận dụng & luyện tập góc nội tiếp (30/12): MA·MB = MC·MD = MO² − R², góc tạo bởi tiếp tuyến và dây",
    "lop": "9",
    "nguon": "Ghi lại và trình bày đầy đủ theo bảng lớp ngày 30/12 (Toán 9 HK2, Bài 27 – Góc nội tiếp). Kiến thức nền: Bài 27, Kiến th",
-   "tom": "- Từ M ngoài (O) kẻ hai cát tuyến MAB, MCD: ΔMAD ∽ ΔMCB (g.g) ⇒ MA·MB = MC·MD\n- Tia MO cắt (O) tại N, K: MA·MB = MN·MK = (MO − R)(MO + R) = MO² − R²\n- Cách 2: kẻ OH ⊥ AB ⇒ H trung điểm AB ⇒ MA·MB = MH² − AH² = (MO² − OH²) − (R² − OH²) = MO² − R²\n- Góc tạo bởi tiếp tuyến MA và dây AC bằng góc nội tiếp chắn cung AC: ∠MAC = ∠ADC = ½ sđ AC\n- Hệ quả: MA tiếp tuyến ⇒ MA² = MC·MD = MO² − R²",
+   "tom": "- Từ M ngoài (O) kẻ hai cát tuyến MAB, MCD: ΔMAD ∽ ΔMCB (g.g) ⇒ MA·MB = MC·MD\n- Tia MO cắt (O) tại N, K: MA·MB = MN·MK = (MO − R)(MO + R) = MO² − R²\n- Cách 2: kẻ OH ⊥ AB ⇒ H trung điểm AB ⇒ MA·MB = MH² − AH² = (MO² − OH²) − (R² − OH²) = MO² − R²\n- Bài 2: kẻ đường kính AE ⇒ ∠MAC = ∠CEA (cùng phụ ∠CAE) = ∠CDA (cùng chắn cung AC)\n- Góc tạo bởi tiếp tuyến MA và dây AC bằng góc nội tiếp chắn cung AC: ∠MAC = ∠ADC = ½ sđ AC\n- Hệ quả: MA tiếp tuyến ⇒ MA² = MC·MD = MO² − R²",
    "c": "Ba bài trên bảng đều dùng cùng một ý: hai góc nội tiếp cùng chắn một cung thì bằng nhau → được cặp góc bằng nhau → hai tam giác đồng dạng → tỉ số cạnh → tích bằng nhau. Kết quả MA·MB = MO² − R² không phụ thuộc cát tuyến nào (gọi là phương tích của điểm M đối với đường tròn).",
    "sec": [
     {
@@ -27,8 +27,12 @@
      "c": "Kẻ OH ⊥ AB tại H.\n• ΔAOB cân tại O (OA = OB = R), OH là đường cao (OH ⊥ AB tại H, cách dựng) ⇒ OH cũng là trung tuyến ⇒ H là trung điểm AB ⇒ HA = HB = [AB|2].\n• Từ OH ⊥ AB tại H suy ra 3 điều dùng tiếp: ① ∠OHM = ∠OHB = 90°; ② ΔMOH vuông tại H, ΔAOH vuông tại H; ③ H là trung điểm AB.\n• Vì A nằm giữa M và H (A nằm giữa M, B; H là trung điểm AB):\n MA·MB = (MH − AH)(MH + HB) = (MH − AH)(MH + AH) (vì HA = HB) = MH² − AH².\n• Pythagore: MH² = MO² − OH² (ΔMHO vuông tại H); AH² = OA² − OH² (ΔAHO vuông tại H).\n• Nên MA·MB = MO² − OH² − (OA² − OH²) = MO² − OH² − OA² + OH² = MO² − OA² = MO² − R² (OA = R).\nSo sánh: Cách 1 dùng đồng dạng (góc nội tiếp); Cách 2 chỉ cần tam giác cân + Pythagore, không cần góc nội tiếp. Cách 2 cũng làm được với M trong đường tròn (khi đó MA·MB = AH² − MH² = R² − MO²)."
     },
     {
-     "h": "4. Bài 2 – Góc tạo bởi tiếp tuyến và dây cung",
-     "c": "Đề: MA là tiếp tuyến của (O) tại A, cát tuyến MCD (C nằm giữa M, D). ∠MAC là góc tạo bởi tia tiếp tuyến AM và dây cung AC. Chứng minh ∠MAC = ∠ADC.\nChứng minh (dùng bán kính OA, xét trường hợp như hình: cung AC nhỏ, D nằm trên cung lớn AC):\n• MA ⊥ OA (tiếp tuyến vuông góc với bán kính tại tiếp điểm) ⇒ ∠OAM = 90°.\n• ΔOAC cân tại O ⇒ ∠OAC = [180° − ∠AOC|2] = 90° − ½∠AOC.\n• ∠MAC = ∠OAM − ∠OAC = 90° − (90° − ½∠AOC) = ½∠AOC = ½ sđ AC.\n• ∠ADC là góc nội tiếp chắn cung AC ⇒ ∠ADC = ½ sđ AC.\n⇒ ∠MAC = ∠ADC.\nHệ quả: ΔMAC ∽ ΔMDA (∠AMD chung, ∠MAC = ∠MDA) ⇒ [MA|MD] = [MC|MA] ⇒ MA² = MC·MD. Kết hợp Bài 1: MA² = MC·MD = MO² − R² (cũng đúng theo Pythagore trong ΔOAM vuông tại A)."
+     "h": "4. Bài 2 – Góc tạo bởi tiếp tuyến và dây cung (cách trên bảng: kẻ đường kính AE)",
+     "c": "Đề: MA là tiếp tuyến của (O) tại A, cát tuyến MCD (C nằm giữa M, D). ∠MAC là góc tạo bởi tia tiếp tuyến AM và dây cung AC. Chứng minh ∠MAC = ∠CDA.\nChứng minh (bảng lớp): Kẻ đường kính AE của (O).\n• ∠ACE = 90° (góc nội tiếp chắn nửa đường tròn đường kính AE) ⇒ ΔACE vuông tại C ⇒ ∠CEA + ∠CAE = 90°.\n• MA ⊥ AE (tiếp tuyến vuông góc với bán kính OA tại A) ⇒ ∠MAC + ∠CAE = ∠MAE = 90°.\n⇒ ∠MAC = ∠CEA (cùng phụ ∠CAE).\n• ∠CEA = ∠CDA (hai góc nội tiếp cùng chắn cung AC).\nNên ∠MAC = ∠CDA (= ∠CEA).\n\nGhi nhớ (bảng lớp):\n① ∠ADC là góc nội tiếp chắn cung AC;\n② ∠MAC là góc tạo bởi tia tiếp tuyến và dây cung, chắn cung AC;\n⇒ ∠ADC = ∠MAC (= ∠CEA): góc tạo bởi tiếp tuyến và dây bằng góc nội tiếp cùng chắn một cung = ½ sđ cung đó.\n\nHệ quả: ΔMAC ∽ ΔMDA (∠AMD chung, ∠MAC = ∠MDA) ⇒ [MA|MD] = [MC|MA] ⇒ MA² = MC·MD. Kết hợp Bài 1: MA² = MC·MD = MO² − R² (cũng đúng theo Pythagore trong ΔOAM vuông tại A)."
+    },
+    {
+     "h": "4b. Bài 2 – Cách khác: dùng bán kính OA và tam giác cân OAC",
+     "c": "Chứng minh ∠MAC = ∠ADC.\nChứng minh (dùng bán kính OA, xét trường hợp như hình: cung AC nhỏ, D nằm trên cung lớn AC):\n• MA ⊥ OA (tiếp tuyến vuông góc với bán kính tại tiếp điểm) ⇒ ∠OAM = 90°.\n• ΔOAC cân tại O ⇒ ∠OAC = [180° − ∠AOC|2] = 90° − ½∠AOC.\n• ∠MAC = ∠OAM − ∠OAC = 90° − (90° − ½∠AOC) = ½∠AOC = ½ sđ AC.\n• ∠ADC là góc nội tiếp chắn cung AC ⇒ ∠ADC = ½ sđ AC.\n⇒ ∠MAC = ∠ADC."
     },
     {
      "h": "5. Mở rộng – M nằm trong đường tròn",
@@ -234,6 +238,32 @@
      ],
      "ans": 0,
      "id": "nh-toan9-bai27-van-dung-phuong-tich-15"
+    },
+    {
+     "de": "Bài 2 (cách trên bảng): kẻ đường kính AE. Vì sao ∠MAC = ∠CEA?",
+     "sol": "∠MAC + ∠CAE = 90° (MA ⊥ AE) và ∠CEA + ∠CAE = 90° (ΔACE vuông tại C) ⇒ ∠MAC = ∠CEA.",
+     "kieu": "tn",
+     "opts": [
+      "Cùng phụ với ∠CAE",
+      "Cùng chắn cung AE",
+      "Hai góc đối đỉnh",
+      "Cùng bù với ∠ACE"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-16"
+    },
+    {
+     "de": "Vì sao ∠ACE = 90° khi AE là đường kính?",
+     "sol": "Góc nội tiếp chắn nửa đường tròn là góc vuông.",
+     "kieu": "tn",
+     "opts": [
+      "Góc nội tiếp chắn nửa đường tròn",
+      "Tiếp tuyến vuông góc bán kính",
+      "ΔOAC cân",
+      "Hai góc kề bù"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-17"
     }
    ]
   }
