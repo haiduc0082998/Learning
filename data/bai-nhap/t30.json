@@ -7,7 +7,7 @@
    "t": "Bài 27 – Vận dụng & luyện tập góc nội tiếp (30/12): MA·MB = MC·MD = MO² − R², góc tạo bởi tiếp tuyến và dây",
    "lop": "9",
    "nguon": "Ghi lại và trình bày đầy đủ theo bảng lớp ngày 30/12 (Toán 9 HK2, Bài 27 – Góc nội tiếp). Kiến thức nền: Bài 27, Kiến th",
-   "tom": "- Từ M ngoài (O) kẻ hai cát tuyến MAB, MCD: ΔMAD ∽ ΔMCB (g.g) ⇒ MA·MB = MC·MD\n- Tia MO cắt (O) tại N, K: MA·MB = MN·MK = (MO − R)(MO + R) = MO² − R²\n- Góc tạo bởi tiếp tuyến MA và dây AC bằng góc nội tiếp chắn cung AC: ∠MAC = ∠ADC = ½ sđ AC\n- Hệ quả: MA tiếp tuyến ⇒ MA² = MC·MD = MO² − R²",
+   "tom": "- Từ M ngoài (O) kẻ hai cát tuyến MAB, MCD: ΔMAD ∽ ΔMCB (g.g) ⇒ MA·MB = MC·MD\n- Tia MO cắt (O) tại N, K: MA·MB = MN·MK = (MO − R)(MO + R) = MO² − R²\n- Cách 2: kẻ OH ⊥ AB ⇒ H trung điểm AB ⇒ MA·MB = MH² − AH² = (MO² − OH²) − (R² − OH²) = MO² − R²\n- Góc tạo bởi tiếp tuyến MA và dây AC bằng góc nội tiếp chắn cung AC: ∠MAC = ∠ADC = ½ sđ AC\n- Hệ quả: MA tiếp tuyến ⇒ MA² = MC·MD = MO² − R²",
    "c": "Ba bài trên bảng đều dùng cùng một ý: hai góc nội tiếp cùng chắn một cung thì bằng nhau → được cặp góc bằng nhau → hai tam giác đồng dạng → tỉ số cạnh → tích bằng nhau. Kết quả MA·MB = MO² − R² không phụ thuộc cát tuyến nào (gọi là phương tích của điểm M đối với đường tròn).",
    "sec": [
     {
@@ -19,8 +19,12 @@
      "c": "Đề: Từ M nằm ngoài (O; R) kẻ hai cát tuyến MAB và MCD (A nằm giữa M, B; C nằm giữa M, D). Chứng minh MA·MB = MC·MD.\nSơ đồ phân tích (đi ngược từ kết luận):\nMA·MB = MC·MD ⇐ [MA|MC] = [MD|MB] ⇐ ΔMAD ∽ ΔMCB.\nChứng minh:\nXét ΔMAD và ΔMCB có:\n• ∠BMD chung;\n• ∠MDA = ∠MBC (hai góc nội tiếp ∠CDA và ∠CBA cùng chắn cung AC).\n⇒ ΔMAD ∽ ΔMCB (g.g) ⇒ [MA|MC] = [MD|MB] ⇒ MA·MB = MC·MD.\nLưu ý: phải viết đúng thứ tự đỉnh tương ứng: M ↔ M, A ↔ C, D ↔ B. (Trên ảnh bảng chữ của cặp góc thứ hai bị mờ; cặp góc đúng theo hình là ∠MDA = ∠MBC.)"
     },
     {
-     "h": "3. Bài 1b – Chứng minh MA·MB = MO² − R²",
+     "h": "3. Bài 1b – Chứng minh MA·MB = MO² − R² (Cách 1: tia MO cắt đường tròn)",
      "c": "Cách 1 (bảng lớp): Tia MO cắt (O) tại N và K (N nằm giữa M và O). Khi đó MN = MO − ON = MO − R, MK = MO + OK = MO + R.\n• Chứng minh ΔMAK ∽ ΔMNB:\n – ∠AMK chung;\n – ∠MKA = ∠MBN (hai góc nội tiếp ∠NKA và ∠NBA cùng chắn cung AN).\n ⇒ ΔMAK ∽ ΔMNB (g.g) ⇒ [MA|MN] = [MK|MB] (= [AK|NB]) ⇒ MA·MB = MN·MK (1).\n• MN·MK = (MO − R)(MO + R) = MO² − R² (2) (hằng đẳng thức hiệu hai bình phương).\n• Từ (1), (2) và câu a: MO² − R² = MA·MB = MC·MD (= MN·MK).\nÝ nghĩa: dù kẻ cát tuyến nào qua M, tích hai đoạn từ M đến hai giao điểm luôn bằng MO² − R²."
+    },
+    {
+     "h": "3b. Bài 1b – Cách 2: kẻ OH ⊥ AB (dùng Pythagore)",
+     "c": "Kẻ OH ⊥ AB tại H.\n• ΔAOB cân tại O (OA = OB = R), OH là đường cao (OH ⊥ AB tại H, cách dựng) ⇒ OH cũng là trung tuyến ⇒ H là trung điểm AB ⇒ HA = HB = [AB|2].\n• Từ OH ⊥ AB tại H suy ra 3 điều dùng tiếp: ① ∠OHM = ∠OHB = 90°; ② ΔMOH vuông tại H, ΔAOH vuông tại H; ③ H là trung điểm AB.\n• Vì A nằm giữa M và H (A nằm giữa M, B; H là trung điểm AB):\n MA·MB = (MH − AH)(MH + HB) = (MH − AH)(MH + AH) (vì HA = HB) = MH² − AH².\n• Pythagore: MH² = MO² − OH² (ΔMHO vuông tại H); AH² = OA² − OH² (ΔAHO vuông tại H).\n• Nên MA·MB = MO² − OH² − (OA² − OH²) = MO² − OH² − OA² + OH² = MO² − OA² = MO² − R² (OA = R).\nSo sánh: Cách 1 dùng đồng dạng (góc nội tiếp); Cách 2 chỉ cần tam giác cân + Pythagore, không cần góc nội tiếp. Cách 2 cũng làm được với M trong đường tròn (khi đó MA·MB = AH² − MH² = R² − MO²)."
     },
     {
      "h": "4. Bài 2 – Góc tạo bởi tiếp tuyến và dây cung",
@@ -191,6 +195,45 @@
      ],
      "ans": 0,
      "id": "nh-toan9-bai27-van-dung-phuong-tich-12"
+    },
+    {
+     "de": "Cách 2 Bài 1b: kẻ OH ⊥ AB tại H. Vì sao H là trung điểm AB?",
+     "sol": "OA = OB = R ⇒ ΔAOB cân tại O; trong tam giác cân, đường cao từ đỉnh cũng là trung tuyến ⇒ HA = HB.",
+     "kieu": "tn",
+     "opts": [
+      "ΔAOB cân tại O nên đường cao OH đồng thời là trung tuyến",
+      "Vì MA = MB",
+      "Vì OH là đường kính",
+      "Vì ∠AOB = 90°"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-13"
+    },
+    {
+     "de": "Với H là trung điểm AB (A nằm giữa M và H), MA·MB bằng:",
+     "sol": "MA = MH − AH, MB = MH + HB = MH + AH ⇒ MA·MB = MH² − AH².",
+     "kieu": "tn",
+     "opts": [
+      "MH² − AH²",
+      "MH² + AH²",
+      "(MH − AH)²",
+      "MO² + OH²"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-14"
+    },
+    {
+     "de": "(O; 5 cm), dây AB = 8 cm, OH ⊥ AB tại H, M nằm trên đường thẳng AB, ngoài đoạn AB về phía A với MH = 7 cm. Tính MA·MB.",
+     "sol": "AH = 8 : 2 = 4 cm ⇒ MA·MB = MH² − AH² = 49 − 16 = 33 cm². Kiểm tra: OH² = 25 − 16 = 9, MO² = 49 + 9 = 58 ⇒ MO² − R² = 58 − 25 = 33 ✓.",
+     "kieu": "tn",
+     "opts": [
+      "MA·MB = 33 cm²",
+      "MA·MB = 49 cm²",
+      "MA·MB = 65 cm²",
+      "MA·MB = 24 cm²"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-15"
     }
    ]
   }
