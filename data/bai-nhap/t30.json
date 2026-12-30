@@ -1,0 +1,198 @@
+{
+ "from": "t30.json",
+ "lessons": [
+  {
+   "id": "bn-toan9-bai27-van-dung-phuong-tich",
+   "mon": "Toán",
+   "t": "Bài 27 – Vận dụng & luyện tập góc nội tiếp (30/12): MA·MB = MC·MD = MO² − R², góc tạo bởi tiếp tuyến và dây",
+   "lop": "9",
+   "nguon": "Ghi lại và trình bày đầy đủ theo bảng lớp ngày 30/12 (Toán 9 HK2, Bài 27 – Góc nội tiếp). Kiến thức nền: Bài 27, Kiến th",
+   "tom": "- Từ M ngoài (O) kẻ hai cát tuyến MAB, MCD: ΔMAD ∽ ΔMCB (g.g) ⇒ MA·MB = MC·MD\n- Tia MO cắt (O) tại N, K: MA·MB = MN·MK = (MO − R)(MO + R) = MO² − R²\n- Góc tạo bởi tiếp tuyến MA và dây AC bằng góc nội tiếp chắn cung AC: ∠MAC = ∠ADC = ½ sđ AC\n- Hệ quả: MA tiếp tuyến ⇒ MA² = MC·MD = MO² − R²",
+   "c": "Ba bài trên bảng đều dùng cùng một ý: hai góc nội tiếp cùng chắn một cung thì bằng nhau → được cặp góc bằng nhau → hai tam giác đồng dạng → tỉ số cạnh → tích bằng nhau. Kết quả MA·MB = MO² − R² không phụ thuộc cát tuyến nào (gọi là phương tích của điểm M đối với đường tròn).",
+   "sec": [
+    {
+     "h": "1. Nhắc lại: chứng minh định lí (trường hợp tâm O nằm trên một cạnh)",
+     "c": "Cho góc nội tiếp ∠BAC của (O), AC là đường kính (O ∈ AC). Chứng minh ∠BAC = ½ ∠BOC.\n• ΔAOB cân tại O (OA = OB = bán kính) ⇒ ∠OAB = ∠OBA (1).\n• ∠BOC là góc ngoài của ΔAOB (∠BOC kề bù ∠BOA): ∠BOC = 180° − ∠BOA (2).\n• Tổng ba góc ΔAOB: ∠OAB + ∠OBA = 180° − ∠BOA (3).\n• Từ (1), (2), (3): 2∠BAC = ∠BOC ⇒ ∠BAC = ½ ∠BOC = ½ sđ BC.\n(Bài đầy đủ cả 3 trường hợp: xem “Bài 27 – Góc nội tiếp”.)"
+    },
+    {
+     "h": "2. Bài 1a – Hai cát tuyến từ điểm M ngoài đường tròn",
+     "c": "Đề: Từ M nằm ngoài (O; R) kẻ hai cát tuyến MAB và MCD (A nằm giữa M, B; C nằm giữa M, D). Chứng minh MA·MB = MC·MD.\nSơ đồ phân tích (đi ngược từ kết luận):\nMA·MB = MC·MD ⇐ [MA|MC] = [MD|MB] ⇐ ΔMAD ∽ ΔMCB.\nChứng minh:\nXét ΔMAD và ΔMCB có:\n• ∠BMD chung;\n• ∠MDA = ∠MBC (hai góc nội tiếp ∠CDA và ∠CBA cùng chắn cung AC).\n⇒ ΔMAD ∽ ΔMCB (g.g) ⇒ [MA|MC] = [MD|MB] ⇒ MA·MB = MC·MD.\nLưu ý: phải viết đúng thứ tự đỉnh tương ứng: M ↔ M, A ↔ C, D ↔ B. (Trên ảnh bảng chữ của cặp góc thứ hai bị mờ; cặp góc đúng theo hình là ∠MDA = ∠MBC.)"
+    },
+    {
+     "h": "3. Bài 1b – Chứng minh MA·MB = MO² − R²",
+     "c": "Cách 1 (bảng lớp): Tia MO cắt (O) tại N và K (N nằm giữa M và O). Khi đó MN = MO − ON = MO − R, MK = MO + OK = MO + R.\n• Chứng minh ΔMAK ∽ ΔMNB:\n – ∠AMK chung;\n – ∠MKA = ∠MBN (hai góc nội tiếp ∠NKA và ∠NBA cùng chắn cung AN).\n ⇒ ΔMAK ∽ ΔMNB (g.g) ⇒ [MA|MN] = [MK|MB] (= [AK|NB]) ⇒ MA·MB = MN·MK (1).\n• MN·MK = (MO − R)(MO + R) = MO² − R² (2) (hằng đẳng thức hiệu hai bình phương).\n• Từ (1), (2) và câu a: MO² − R² = MA·MB = MC·MD (= MN·MK).\nÝ nghĩa: dù kẻ cát tuyến nào qua M, tích hai đoạn từ M đến hai giao điểm luôn bằng MO² − R²."
+    },
+    {
+     "h": "4. Bài 2 – Góc tạo bởi tiếp tuyến và dây cung",
+     "c": "Đề: MA là tiếp tuyến của (O) tại A, cát tuyến MCD (C nằm giữa M, D). ∠MAC là góc tạo bởi tia tiếp tuyến AM và dây cung AC. Chứng minh ∠MAC = ∠ADC.\nChứng minh (dùng bán kính OA, xét trường hợp như hình: cung AC nhỏ, D nằm trên cung lớn AC):\n• MA ⊥ OA (tiếp tuyến vuông góc với bán kính tại tiếp điểm) ⇒ ∠OAM = 90°.\n• ΔOAC cân tại O ⇒ ∠OAC = [180° − ∠AOC|2] = 90° − ½∠AOC.\n• ∠MAC = ∠OAM − ∠OAC = 90° − (90° − ½∠AOC) = ½∠AOC = ½ sđ AC.\n• ∠ADC là góc nội tiếp chắn cung AC ⇒ ∠ADC = ½ sđ AC.\n⇒ ∠MAC = ∠ADC.\nHệ quả: ΔMAC ∽ ΔMDA (∠AMD chung, ∠MAC = ∠MDA) ⇒ [MA|MD] = [MC|MA] ⇒ MA² = MC·MD. Kết hợp Bài 1: MA² = MC·MD = MO² − R² (cũng đúng theo Pythagore trong ΔOAM vuông tại A)."
+    },
+    {
+     "h": "5. Mở rộng – M nằm trong đường tròn",
+     "c": "Nếu hai dây AB, CD cắt nhau tại I nằm trong (O) thì IA·IB = IC·ID (xem Bài 27, mục 8). Làm tương tự Bài 1b với đường kính qua I: IA·IB = (R − OI)(R + OI) = R² − OI²."
+    },
+    {
+     "h": "6. Các bước làm dạng bài “chứng minh tích bằng nhau”",
+     "c": "1) Đổi tích thành tỉ lệ: MA·MB = MC·MD ⇔ [MA|MC] = [MD|MB].\n2) Mỗi tỉ số lấy 1 cạnh của mỗi tam giác → chọn hai tam giác chứa MA, MD và MC, MB: ΔMAD, ΔMCB.\n3) Tìm 2 cặp góc bằng nhau: góc chung/đối đỉnh + hai góc nội tiếp cùng chắn một cung (hoặc góc tạo bởi tiếp tuyến và dây).\n4) Kết luận đồng dạng (g.g), viết tỉ số theo đúng thứ tự đỉnh."
+    }
+   ],
+   "q": [
+    {
+     "de": "Từ M ngoài (O) kẻ cát tuyến MAB, MCD. Để chứng minh MA·MB = MC·MD, cần chứng minh hai tam giác nào đồng dạng?",
+     "sol": "MA·MB = MC·MD ⇔ [MA|MC] = [MD|MB]: MA, MD thuộc ΔMAD; MC, MB thuộc ΔMCB.",
+     "kieu": "tn",
+     "opts": [
+      "ΔMAD ∽ ΔMCB",
+      "ΔMAB ∽ ΔMCD",
+      "ΔMAC ∽ ΔMBD (theo thứ tự M–A–C, M–B–D)",
+      "ΔOAB ∽ ΔOCD"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-1"
+    },
+    {
+     "de": "Trong Bài 1a, vì sao ∠MDA = ∠MBC?",
+     "sol": "∠CDA và ∠CBA đều là góc nội tiếp chắn cung AC nên bằng nhau.",
+     "kieu": "tn",
+     "opts": [
+      "Hai góc nội tiếp cùng chắn cung AC",
+      "Hai góc đối đỉnh",
+      "Hai góc so le trong",
+      "Hai góc ở tâm cùng chắn cung BD"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-2"
+    },
+    {
+     "de": "M ngoài (O), MA = 4 cm, MB = 9 cm, MC = 3 cm (cát tuyến MAB, MCD). Tính MD.",
+     "sol": "MC·MD = MA·MB = 4·9 = 36 ⇒ MD = 36 : 3 = 12 cm.",
+     "kieu": "tn",
+     "opts": [
+      "MD = 12 cm",
+      "MD = 6,75 cm",
+      "MD = 10 cm",
+      "MD = 16 cm"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-3"
+    },
+    {
+     "de": "Cho (O; 6 cm), OM = 10 cm, cát tuyến MAB. Tính MA·MB.",
+     "sol": "MA·MB = MO² − R² = 100 − 36 = 64 (cm²).",
+     "kieu": "tn",
+     "opts": [
+      "MA·MB = 64 cm²",
+      "MA·MB = 136 cm²",
+      "MA·MB = 16 cm²",
+      "MA·MB = 4 cm²"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-4"
+    },
+    {
+     "de": "Tia MO cắt (O; R) tại N, K (N nằm giữa M và O). Biểu thức nào đúng?",
+     "sol": "MN = MO − ON = MO − R, MK = MO + OK = MO + R ⇒ MN·MK = MO² − R².",
+     "kieu": "tn",
+     "opts": [
+      "MN·MK = (MO − R)(MO + R)",
+      "MN·MK = MO² + R²",
+      "MN·MK = (MO − R)²",
+      "MN + MK = 2R"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-5"
+    },
+    {
+     "de": "Trong Bài 1b, ΔMAK ∽ ΔMNB vì có ∠AMK chung và:",
+     "sol": "∠NKA và ∠NBA là hai góc nội tiếp cùng chắn cung AN.",
+     "kieu": "tn",
+     "opts": [
+      "∠MKA = ∠MBN (cùng chắn cung AN)",
+      "∠MAK = ∠MBN (cùng chắn cung AK)",
+      "∠AKM = 90°",
+      "AK = NB"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-6"
+    },
+    {
+     "de": "MA là tiếp tuyến tại A, AC là dây, sđ cung nhỏ AC = 80°. Tính ∠MAC.",
+     "sol": "Góc tạo bởi tiếp tuyến và dây = ½ sđ cung bị chắn = 80° : 2 = 40° (bằng góc nội tiếp ∠ADC).",
+     "kieu": "tn",
+     "opts": [
+      "∠MAC = 40°",
+      "∠MAC = 80°",
+      "∠MAC = 160°",
+      "∠MAC = 100°"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-7"
+    },
+    {
+     "de": "Trong Bài 2, vì sao ∠OAM = 90°?",
+     "sol": "Tính chất tiếp tuyến: MA ⊥ OA tại A.",
+     "kieu": "tn",
+     "opts": [
+      "Tiếp tuyến vuông góc với bán kính tại tiếp điểm",
+      "ΔOAC cân tại O",
+      "Góc nội tiếp chắn nửa đường tròn",
+      "OA = OC"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-8"
+    },
+    {
+     "de": "MA tiếp tuyến tại A, cát tuyến MCD có MC = 4 cm, CD = 5 cm. Tính MA.",
+     "sol": "MD = MC + CD = 9 cm. MA² = MC·MD = 4·9 = 36 ⇒ MA = 6 cm.",
+     "kieu": "tn",
+     "opts": [
+      "MA = 6 cm",
+      "MA = √20 cm",
+      "MA = 4,5 cm",
+      "MA = 9 cm"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-9"
+    },
+    {
+     "de": "Cát tuyến MAB của (O; 3 cm) có MA = 2 cm, AB = 6 cm. Tính OM.",
+     "sol": "MB = 8 cm, MA·MB = 16 = OM² − 9 ⇒ OM² = 25 ⇒ OM = 5 cm.",
+     "kieu": "tn",
+     "opts": [
+      "OM = 5 cm",
+      "OM = 4 cm",
+      "OM = √7 cm",
+      "OM = 8 cm"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-10"
+    },
+    {
+     "de": "Hai dây AB, CD cắt nhau tại I trong (O; 5 cm), OI = 3 cm. Tính IA·IB.",
+     "sol": "IA·IB = R² − OI² = 25 − 9 = 16 (cm²).",
+     "kieu": "tn",
+     "opts": [
+      "IA·IB = 16 cm²",
+      "IA·IB = 34 cm²",
+      "IA·IB = 4 cm²",
+      "IA·IB = 8 cm²"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-11"
+    },
+    {
+     "de": "Đúng hay sai: Với M cố định ngoài (O), tích MA·MB thay đổi khi ta đổi cát tuyến MAB.",
+     "sol": "Bài 1b: MA·MB = MO² − R² với mọi cát tuyến qua M.",
+     "kieu": "tn",
+     "opts": [
+      "Sai – luôn bằng MO² − R²",
+      "Đúng – phụ thuộc góc của cát tuyến",
+      "Đúng – chỉ không đổi khi cát tuyến qua O",
+      "Sai – luôn bằng R²"
+     ],
+     "ans": 0,
+     "id": "nh-toan9-bai27-van-dung-phuong-tich-12"
+    }
+   ]
+  }
+ ]
+}
