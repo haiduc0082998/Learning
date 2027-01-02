@@ -1,0 +1,112 @@
+{
+ "from": "nv0201.json",
+ "lessons": [
+  {
+   "id": "bn-nv9-hinh-tuong-chiec-la-20270102",
+   "mon": "Ngữ văn",
+   "t": "Phân tích thơ: hình tượng chiếc lá – ghi bảng 2/1",
+   "lop": "9",
+   "nguon": "Ghi lại từ bảng lớp Ngữ văn ngày 2/1. Ảnh chỉ chụp phần ý chính, chưa có tên và văn bản bài thơ; vài chữ trên bảng mờ nê",
+   "tom": "- Tâm thế: tích cực, lạc quan, yêu đời, không sợ hãi trước hoàn cảnh khắc nghiệt (“ngụp xoáy”, “trời rầu rầu giông bão”) mà “vẫn hát bài ca yêu”, “mỉm cười”\n- Lối sống: sống hết mình, tận hiến, trọn vẹn → lí tưởng sống cao đẹp\n- Điểm sáng nhất: nhớ về cội nguồn → đạo lí “uống nước nhớ nguồn”, truyền thống tốt đẹp của dân tộc Việt Nam",
+   "c": "Chiếc lá trong bài thơ là một hình tượng mang ý nghĩa biểu tượng: qua chiếc lá, tác giả nói về cách sống của con người. Khi phân tích, đi theo 3 tầng: tâm thế → lối sống, lí tưởng → điểm sáng nhất (ý nghĩa sâu xa).",
+   "sec": [
+    {
+     "h": "1. Trước hết, chiếc lá hiện lên với tâm thế tích cực",
+     "c": "• Tâm thế: tích cực, lạc quan, yêu đời, không sợ hãi.\n• Từ ngữ cần dẫn: “ngụp xoáy”, “trời rầu rầu giông bão” (hoàn cảnh khắc nghiệt, thử thách) — đặt cạnh “vẫn hát bài ca yêu”, “mỉm cười” (thái độ bình thản, yêu đời).\n• Cách phân tích: chỉ ra phép đối lập giữa hoàn cảnh dữ dội và thái độ ung dung; biện pháp nhân hóa (chiếc lá biết hát, biết mỉm cười) khiến chiếc lá như một con người; từ “vẫn” nhấn mạnh sự kiên định, không gục ngã."
+    },
+    {
+     "h": "2. Lối sống, tư thế: sống hết mình, tận hiến, trọn vẹn",
+     "c": "• Chiếc lá sống hết mình, tận hiến, trọn vẹn cho cuộc đời.\n• → Thể hiện lí tưởng sống cao đẹp, một lẽ sống đẹp đẽ: sống là cho đi, cống hiến đến cùng.\n(Chữ đầu dòng trên bảng bị che một phần, đọc được là “…thế sống” — có thể là “tư thế sống”.)"
+    },
+    {
+     "h": "3. Điểm sáng nhất của hình tượng chiếc lá: nhớ về cội nguồn",
+     "c": "• Chiếc lá nhớ về cội nguồn (gợi thành ngữ “lá rụng về cội”).\n• → Gợi đạo lí “uống nước nhớ nguồn”, một truyền thống tốt đẹp của dân tộc Việt Nam.\n• Liên hệ khi viết: lòng biết ơn tổ tiên, cha mẹ, quê hương; ý thức sống có trách nhiệm với nguồn cội."
+    },
+    {
+     "h": "4. Cách viết đoạn phân tích một hình tượng thơ",
+     "c": "1) Câu chủ đề: nêu nhận xét về hình tượng (vd. “Trước hết, chiếc lá hiện lên với tâm thế tích cực, lạc quan”).\n2) Dẫn chứng: trích từ ngữ, hình ảnh đắt giá trong bài.\n3) Phân tích: biện pháp tu từ (nhân hóa, đối lập, ẩn dụ…), từ ngữ đặc sắc, giọng điệu.\n4) Ý nghĩa: hình tượng nói gì về con người, cuộc sống (lí tưởng sống, đạo lí).\n5) Câu chốt / liên hệ: truyền thống, bài học cho bản thân."
+    }
+   ],
+   "q": [
+    {
+     "de": "Theo ghi bảng, tâm thế của chiếc lá được khái quát là gì?",
+     "sol": "Chiếc lá vẫn “hát bài ca yêu”, “mỉm cười” giữa giông bão → tích cực, lạc quan, không sợ hãi.",
+     "kieu": "tn",
+     "opts": [
+      "Tích cực, lạc quan, yêu đời, không sợ hãi",
+      "Buồn bã, cam chịu số phận",
+      "Lo âu trước giông bão",
+      "Thờ ơ với cuộc đời"
+     ],
+     "ans": 0,
+     "id": "nh-nv9-hinh-tuong-chiec-la-20270102-1"
+    },
+    {
+     "de": "Các từ ngữ “ngụp xoáy”, “trời rầu rầu giông bão” gợi điều gì?",
+     "sol": "Đây là hình ảnh hoàn cảnh dữ dội, làm nền đối lập với thái độ “mỉm cười”, “vẫn hát”.",
+     "kieu": "tn",
+     "opts": [
+      "Hoàn cảnh khắc nghiệt, nhiều thử thách",
+      "Niềm vui của chiếc lá",
+      "Vẻ đẹp mùa xuân",
+      "Lòng biết ơn cội nguồn"
+     ],
+     "ans": 0,
+     "id": "nh-nv9-hinh-tuong-chiec-la-20270102-2"
+    },
+    {
+     "de": "Chiếc lá “vẫn hát bài ca yêu”, “mỉm cười” – biện pháp tu từ nổi bật là:",
+     "sol": "Chiếc lá được gán hành động của con người (hát, mỉm cười) → nhân hóa.",
+     "kieu": "tn",
+     "opts": [
+      "Nhân hóa",
+      "Hoán dụ",
+      "Nói quá",
+      "Liệt kê"
+     ],
+     "ans": 0,
+     "id": "nh-nv9-hinh-tuong-chiec-la-20270102-3"
+    },
+    {
+     "de": "Sống hết mình, tận hiến, trọn vẹn thể hiện điều gì?",
+     "sol": "Theo ghi bảng: sống hết mình, tận hiến, trọn vẹn → lí tưởng sống cao đẹp, lẽ sống đẹp đẽ.",
+     "kieu": "tn",
+     "opts": [
+      "Lí tưởng sống cao đẹp",
+      "Sự ích kỉ",
+      "Nỗi sợ cái chết",
+      "Sự nuối tiếc tuổi trẻ"
+     ],
+     "ans": 0,
+     "id": "nh-nv9-hinh-tuong-chiec-la-20270102-4"
+    },
+    {
+     "de": "Điểm sáng nhất của hình tượng chiếc lá gợi đạo lí nào?",
+     "sol": "Chiếc lá nhớ về cội nguồn → đạo lí “uống nước nhớ nguồn”, truyền thống tốt đẹp của dân tộc.",
+     "kieu": "tn",
+     "opts": [
+      "Uống nước nhớ nguồn",
+      "Tôn sư trọng đạo",
+      "Lá lành đùm lá rách",
+      "Có công mài sắt có ngày nên kim"
+     ],
+     "ans": 0,
+     "id": "nh-nv9-hinh-tuong-chiec-la-20270102-5"
+    },
+    {
+     "de": "Thứ tự hợp lí khi phân tích hình tượng chiếc lá theo ghi bảng là:",
+     "sol": "Ghi bảng đi từ “Trước hết… tâm thế”, rồi lối sống/lí tưởng, cuối cùng “điểm sáng nhất” là nhớ về cội nguồn.",
+     "kieu": "tn",
+     "opts": [
+      "Tâm thế → lối sống, lí tưởng → điểm sáng nhất (cội nguồn)",
+      "Cội nguồn → tâm thế → nghệ thuật",
+      "Nghệ thuật → tác giả → hoàn cảnh",
+      "Lí tưởng → tâm thế → kết luận"
+     ],
+     "ans": 0,
+     "id": "nh-nv9-hinh-tuong-chiec-la-20270102-6"
+    }
+   ]
+  }
+ ]
+}
